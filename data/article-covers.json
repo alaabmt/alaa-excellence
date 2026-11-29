@@ -2639,6 +2639,27 @@
         "subtitle": "Early warnings, controls and physical safeguards",
         "alt": "Original illustration of a Japanese high-speed train on railway tracks"
       }
+    },
+    {
+      "slug": "article-preventive-engineering-ceramic-stove-transport-fmea",
+      "background": "assets/previews/story-backgrounds/article-preventive-engineering-ceramic-stove-transport-fmea.jpg",
+      "category": "prevention",
+      "ar": {
+        "title": [
+          "ما الذي",
+          "خفّض الكسر؟"
+        ],
+        "subtitle": "نقل المواقد الفخارية",
+        "alt": "غلاف سلسلة منهجية هندسة الوقاية (FMEA) بالكحلي والذهبي بعنوان «ما الذي خفّض الكسر؟»، عن نقل المواقد الفخارية."
+      },
+      "en": {
+        "title": [
+          "What Cut",
+          "the Breakage?"
+        ],
+        "subtitle": "Shipping ceramic stoves.",
+        "alt": "Navy and gold FMEA · Failure Mode & Effects Analysis cover titled “What Cut the Breakage?” about shipping ceramic stoves."
+      }
     }
   ]
 }
