@@ -144,9 +144,15 @@ async def check_one(browser, lang, width):
                     arabicSentenceContinuity: (() => {
                       if (document.documentElement.lang !== 'ar') return true;
                       const texts = data.spoken.map(x => x.text);
-                      const sentence = document.querySelector('article.article-content > p[data-tenx-speech]')?.getAttribute('data-tenx-speech');
-                      const firstSentence = sentence?.split(/(?<=[.!?؟؛])\s+/u)[0] || '';
-                      return firstSentence.length > 30 && texts.some(t => t.trim() === firstSentence.trim());
+                      const sentence = document.querySelector('article.article-content > p[data-tenx-speech]')?.getAttribute('data-tenx-speech') || '';
+                      const leadingWords = sentence.normalize('NFC').split(/\s+/u).slice(0, 10).join(' ');
+                      // Actual Web Speech preparation normalizes Unicode and can remove
+                      // terminal tanwin. Check a continuous spoken passage, not
+                      // a byte-for-byte match with quoted punctuation.
+                      return leadingWords.length > 30 && texts.some(t =>
+                        t.normalize('NFC').startsWith(leadingWords) &&
+                        t.trim().split(/\s+/u).length >= 12
+                      );
                     })(),
                 };
             }""")
