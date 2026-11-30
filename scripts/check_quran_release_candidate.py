@@ -139,6 +139,15 @@ async def check_one(browser, lang, width):
                     versePronunciationSelected: spoken.normalize('NFC').includes('﴿مَا أَصَابَ'.normalize('NFC')) &&
                       spoken.normalize('NFC').includes('﴿لِّكَيْلَا'.normalize('NFC')),
                     noInlineCitationRead: !/\[[0-9]+[،–\s0-9]*\]/u.test(spoken),
+                    // A fully vowelled Arabic sentence must not be split at arbitrary
+                    // eight-word boundaries: those can force unnatural waqf/wasl.
+                    arabicSentenceContinuity: (() => {
+                      if (document.documentElement.lang !== 'ar') return true;
+                      const texts = data.spoken.map(x => x.text);
+                      const sentence = document.querySelector('article.article-content > p[data-tenx-speech]')?.getAttribute('data-tenx-speech');
+                      const firstSentence = sentence?.split(/(?<=[.!?؟؛])\s+/u)[0] || '';
+                      return firstSentence.length > 30 && texts.some(t => t.trim() === firstSentence.trim());
+                    })(),
                 };
             }""")
             result["speechControls"] = {"speed": speed, "paused": paused, "resumed": resumed, "stopped": stopped, "end": ending}
@@ -149,7 +158,7 @@ async def check_one(browser, lang, width):
                 and speed["top"] == "1.15" and speed["floating"] == "1.15" and speed["lastRate"] == 1.15
                 and paused and resumed and stopped and ending["referencesExcluded"] and ending["navigationExcluded"]
                 and ending["finalFloatingHidden"]
-                and (lang != "ar" or (ending["versePronunciationSelected"] and ending["noInlineCitationRead"]))
+                and (lang != "ar" or (ending["versePronunciationSelected"] and ending["noInlineCitationRead"] and ending["arabicSentenceContinuity"]))
             )
         return result
     finally:
