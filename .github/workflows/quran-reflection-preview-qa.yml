@@ -17,6 +17,7 @@ on:
       - 'sitemap.xml'
       - 'data/quranic-reflection-topics.json'
       - 'data/article-publication-dates.json'
+      - 'automation/quran-reflections-state.json'
       - 'scripts/check_quran_release_bundle.py'
       - 'scripts/check_quran_voice_layer.py'
       - 'assets/js/site-engagement.js'
@@ -38,6 +39,7 @@ on:
       - 'scripts/check_quran_voice_layer.py'
       - 'scripts/check_quran_release_candidate.py'
       - '.github/workflows/quran-reflection-preview-qa.yml'
+      - 'automation/quran-reflections-state.json'
   workflow_dispatch:
 permissions:
   contents: read
