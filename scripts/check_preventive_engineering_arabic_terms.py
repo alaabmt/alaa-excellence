@@ -12,6 +12,17 @@ errors = []
 
 def check_text(label: str, text: str) -> None:
     remainder = text.replace(FULL, "")
+    # Exact published bibliographic titles and the distinct book designation are not Arabic editorial terminology.
+    source_titles = (
+        "A comparison of FMEA, AFMEA and FTA",
+        "Enhancing FMEA with ChatGPT: Structured Outputs, Qualitative Evaluations, and AI-Human Hybrid FMEA",
+        "Failure modes and effects analysis (FMEA and FMECA)",
+        "AIAG–VDA FMEA Handbook",
+        "Failure Mode and Effects Analysis and Action (FMEA²)",
+    )
+    for title in source_titles:
+        remainder = remainder.replace(title, "")
+    remainder = remainder.replace("FMEA²", "")
     # Match the acronym as its own token. AFMEA is a distinct acronym and must
     # not be misclassified as a bare FMEA occurrence.
     bare_fmea = re.findall(r"(?<![A-Za-z0-9])FMEA(?![A-Za-z0-9])", remainder)
