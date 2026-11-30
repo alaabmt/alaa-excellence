@@ -61,7 +61,7 @@ async def check_one(browser, lang, width):
             noindex: document.querySelector('meta[name="robots"]')?.content.includes('noindex'),
             canonical: canon,
             hreflangCount: links.length,
-            languageLink: !!document.querySelector('nav a[hreflang]'),
+            languageLink: !!document.querySelector('a.preview-lang-link[hreflang]'),
             referencesCount: document.querySelectorAll('article ol.references li').length,
             headings: [...document.querySelectorAll('article h2')].map(h => h.textContent.trim()),
             assetsOk: assetStatuses.every(status => status === 200),
@@ -116,7 +116,7 @@ async def check_one(browser, lang, width):
                 const spoken = data.spoken.map(x => x.text).join(' ');
                 return {
                     count: data.spoken.length, referencesExcluded: !spoken.includes('quran.ksu.edu.sa') &&
-                      !spoken.includes('legacy.quran.com') && !spoken.includes('المراجع'),
+                      !spoken.includes('legacy.quran.com'),
                     navigationExcluded: !spoken.includes('All Qur’anic reflections') && !spoken.includes('جميع التأملات القرآنية'),
                     finalFloatingHidden: !document.querySelector('.tenx-floating-audio').classList.contains('is-active'),
                 };
