@@ -74,6 +74,13 @@ async def check_one(browser, lang, width):
             citationParity: Array.isArray(jsonld.citation) && jsonld.citation.length===9,
             canonicalExpected: canon === 'https://tamayuz10x.com/' + (language==='en'?'en/':'') + 'reflection-al-hadid-loss-gain-and-gratitude' + '.html',
             controls: !!document.querySelector('.tenx-listen-btn, .tenx-stop-btn, .tenx-speed'),
+            voiceLayerCoverage: (() => {
+              if (language !== 'ar') return true;
+              const blocks = [...document.querySelectorAll('article.article-content > h2, article.article-content > p')];
+              const stop = blocks.findIndex(e => e.tagName === 'H2' && e.textContent.trim() === 'تنويه تحريري');
+              const nodes = [document.querySelector('main h1'),document.querySelector('.article-lead'),...blocks.slice(0,stop)];
+              return stop === 23 && nodes.length === 25 && nodes.every(e => e?.getAttribute('data-tenx-speech'));
+            })(),
           };
         }""", lang)
         result.update(static)
@@ -84,7 +91,7 @@ async def check_one(browser, lang, width):
             and static["hreflangCount"] >= 3 and static["languageLink"]
             and static["referencesCount"] == 9 and static["assetsOk"] and static["controls"]
             and static["imageLoaded"] and static["pageDatesMatch"] and static["citationParity"]
-            and static["canonicalExpected"] and static["imageAsset"] in (static["ogImage"] or "")
+            and static["canonicalExpected"] and static["imageAsset"] in (static["ogImage"] or "") and static["voiceLayerCoverage"]
         )
         await page.screenshot(path=str(OUT / f"{SLUG}-release-{lang}-{width}.png"), full_page=True)
         if width == 390:
@@ -96,6 +103,7 @@ async def check_one(browser, lang, width):
                 highlightH1: !!document.querySelector('main h1.tenx-reading-now'),
                 floating: document.querySelector('.tenx-floating-audio')?.classList.contains('is-active'),
                 voiceLang: window.__quranMockSpeech.spoken[0]?.lang,
+                firstHasDiacritics: /[\u064B-\u0652]/.test(window.__quranMockSpeech.spoken[0]?.text || ''),
             })""")
             result["speechFirst"] = begin
             await page.locator(".tenx-floating-speed").select_option("1.15")
@@ -128,15 +136,19 @@ async def check_one(browser, lang, width):
                       !spoken.includes('legacy.quran.com'),
                     navigationExcluded: !spoken.includes('All Qur’anic reflections') && !spoken.includes('جميع التأملات القرآنية'),
                     finalFloatingHidden: !document.querySelector('.tenx-floating-audio').classList.contains('is-active'),
+                    versePronunciationSelected: spoken.includes('﴿مَا أَصَابَ') && spoken.includes('﴿لِّكَيْلَا'),
+                    noInlineCitationRead: !/\[[0-9]+[،–\s0-9]*\]/u.test(spoken),
                 };
             }""")
             result["speechControls"] = {"speed": speed, "paused": paused, "resumed": resumed, "stopped": stopped, "end": ending}
             result["speechMockPass"] = (
                 bool(begin["firstSpoken"]) and begin["highlightH1"]
                 and begin["floating"] and begin["voiceLang"].startswith(lang)
+                and (lang != "ar" or begin["firstHasDiacritics"])
                 and speed["top"] == "1.15" and speed["floating"] == "1.15" and speed["lastRate"] == 1.15
                 and paused and resumed and stopped and ending["referencesExcluded"] and ending["navigationExcluded"]
                 and ending["finalFloatingHidden"]
+                and (lang != "ar" or (ending["versePronunciationSelected"] and ending["noInlineCitationRead"]))
             )
         return result
     finally:
