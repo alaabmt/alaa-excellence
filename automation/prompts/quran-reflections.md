@@ -59,7 +59,3 @@ data/quranic-reflection-topics.json
 ## CAPA — 2026-11-30
 
 Actual schedule: daily 17:00 Asia/Dubai. For unfinished work, execute the first actionable step, not just checkpoint inspection. Split quality_gate into unpublished bilingual preview creation, mobile/technical verification, listening logic verification, and final decision. Record each attempted action, evidence, exact blocker, and next action in the checkpoint; track consecutive no-progress attempts and reset on documented progress. Escalate after two consecutive no-progress attempts, even if the blocker is unchanged. Use existing authorized GitHub Actions on an unpublished preview branch when available; never waive mandatory gates or platform confirmations. Preserve the scoped audible-TTS exception, lease and duplicate controls. A completed scheduler run is not publication success.
-
-## تبسيط فصل الصوت عن التحرير — مقترح مراجعة
-
-لا تجعل الرقم الآلي لتغطية التشكيل قرارًا بتحقق الصوت. على الوكيل تسجيل ثلاث نتائج مستقلة من مراجعها: اختبار GitHub Actions التقني مع SHA، مراجعة لغوية مستقلة للجمل المشكّلة/الوقف والوصل، واختبار صوت مسموع حقيقي أو `audible_pending_environment` مع سبب البيئة عند انطباق الاستثناء المحدود فقط. المرجع التنفيذي التفصيلي: `automation/quran-reflections/README.md`؛ المرجع اللغوي: `ARABIC-LANGUAGE-AND-TTS-STANDARD.md`. لا تكرر كتابة سياسة ثالثة هنا، ولا تحوّل اقتراح هذه الفقرة إلى موافقة على تقليل شرط قائم قبل اعتماده. لا تنشر أي مادة تفشل بوابة أخرى، ولا تعد إعادة تشغيل CI بمثابة اختبار صوت مسموع.
