@@ -170,7 +170,7 @@ def main():
         errors.append("Arabic Quran verse text lost during HTML conversion")
     if pages["ar"].count("quran.ksu.edu.sa") < 8 or pages["en"].count("quran.ksu.edu.sa") < 8:
         errors.append("tafsir links missing")
-    if len(re.findall(r"<h2>", pages["ar"])) != len(re.findall(r"<h2>", pages["en"])):
+    if len(re.findall(r"<h2\b[^>]*>", pages["ar"])) != len(re.findall(r"<h2\b[^>]*>", pages["en"])):
         errors.append("Arabic/English section count differs")
     if errors:
         fail(errors)
