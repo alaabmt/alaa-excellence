@@ -5,6 +5,7 @@ on:
       - 'article-preventive-engineering-*.html'
       - 'en/article-preventive-engineering-*.html'
       - 'assets/js/fmea-weekly-quiz.js'
+      - 'assets/js/fmea-reader-feedback.js'
       - 'scripts/test_fmea_weekly_browser.py'
       - '.github/workflows/fmea-weekly-browser-qa.yml'
   pull_request:
@@ -12,6 +13,7 @@ on:
       - 'article-preventive-engineering-*.html'
       - 'en/article-preventive-engineering-*.html'
       - 'assets/js/fmea-weekly-quiz.js'
+      - 'assets/js/fmea-reader-feedback.js'
       - 'scripts/test_fmea_weekly_browser.py'
       - '.github/workflows/fmea-weekly-browser-qa.yml'
 permissions:
@@ -30,37 +32,33 @@ jobs:
       - run: python scripts/test_fmea_weekly_browser.py
 
   private-feedback-delivery:
-    # Explicit, single synthetic private delivery authorized for this QA batch.
-    # Routine QA never transmits messages to the live service.
-    if: github.event_name == 'push' && github.ref == 'refs/heads/editorial/fmea-qa-2026-11-30' && github.event.head_commit.message == 'FMEA private feedback delivery QA single synthetic test'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/editorial/fmea-qa-2026-11-30' && github.event.head_commit.message == 'FMEA Supabase isolated backend integration test'
     runs-on: ubuntu-24.04
     timeout-minutes: 3
     steps:
-      - name: Check real private feedback submission response (one synthetic message)
+      - name: Verify real isolated feedback API (synthetic private message only)
         run: |
           python - <<'PY'
-          import urllib.request, urllib.parse, json
-          token = "FMEA-QA-20261130-SYNTHETIC-PRIVATE-001"
-          fields = {
-              "_subject": "Synthetic FMEA editorial QA — private test",
-              "article_id": "article-preventive-engineering-fmea-afmea-fta",
-              "language": "en",
-              "inquiry_type": "Reader feedback",
-              "message": token + " — authorized automated private QA; no reader data, please disregard."
-          }
-          req = urllib.request.Request(
-              "https://formspree.io/f/xrpgabye",
-              data=urllib.parse.urlencode(fields).encode(),
-              headers={"Accept":"application/json","Content-Type":"application/x-www-form-urlencoded"},
-              method="POST"
-          )
-          try:
-              with urllib.request.urlopen(req, timeout=25) as res:
-                  status=res.status
-                  data=json.loads(res.read().decode())
-                  print("Private synthetic delivery HTTP",status,"explicit success:",data.get("ok") is True)
-                  assert status in (200,201,202) and data.get("ok") is True, "No explicit success response"
-          except Exception as exc:
-              print("Real endpoint test did not confirm acceptance:",type(exc).__name__)
-              raise
+          import json,urllib.request,urllib.error
+          origin="https://tamayuz10x.com"
+          cfg="https://dqrsjhcfmpjhcxvtxosy.supabase.co/functions/v1/public-auth-config"
+          endpoint="https://dqrsjhcfmpjhcxvtxosy.supabase.co/functions/v1/fmea-reader-feedback"
+          with urllib.request.urlopen(urllib.request.Request(cfg,headers={"Origin":origin}),timeout=20) as res:
+              v=json.load(res)
+          key=v["supabaseAnonKey"]
+          assert key.startswith("eyJ") and v["supabaseUrl"]=="https://dqrsjhcfmpjhcxvtxosy.supabase.co"
+          def call(payload,where=origin):
+              request=urllib.request.Request(endpoint,data=json.dumps(payload).encode(),headers={"Origin":where,"Authorization":"Bearer "+key,"apikey":key,"Content-Type":"application/json"},method="POST")
+              try:
+                  with urllib.request.urlopen(request,timeout=20) as res:return res.status,json.load(res)
+              except urllib.error.HTTPError as exc:return exc.code,{}
+          p={"article_id":"article-preventive-engineering-fmea-afmea-fta","language":"en","message":"FMEA-QA-20261130-SUPABASE-PRIVATE-002 — synthetic test, not a reader comment","email":"","honeypot":""}
+          assert call(p,"https://example.invalid")[0]==403
+          assert call(dict(p,message="x"))[0]==400
+          assert call(dict(p,article_id="invalid"))[0]==400
+          assert call(dict(p,honeypot="spam"))[0]==400
+          code,result=call(p)
+          print("Synthetic private feedback:",code,"pending:",result.get("status")=="pending")
+          assert code==201 and result.get("ok") is True and result.get("status")=="pending"
+          print("PASS: origin, minimum length, article allowlist, honeypot, real insert response")
           PY
