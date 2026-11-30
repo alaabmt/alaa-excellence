@@ -1,10 +1,9 @@
-name: Qur'anic Reflection Unpublished Preview QA
+name: Qur'anic Reflection Al-Hadid Candidate QA
 on:
   push:
     branches:
       - capa/quran-al-hadid-preview-20261130
     paths:
-      - 'qa-preview/**'
       - 'reflection-al-hadid-loss-gain-and-gratitude.html'
       - 'en/reflection-al-hadid-loss-gain-and-gratitude.html'
       - 'data/article-covers.json'
@@ -22,7 +21,6 @@ on:
       - 'automation/quran-reflections/README.md'
       - 'automation/prompts/quran-reflections.md'
       - 'scripts/check_quran_release_candidate.py'
-      - 'scripts/check_quran_preview.py'
       - '.github/workflows/quran-reflection-preview-qa.yml'
   workflow_dispatch:
 permissions:
@@ -32,7 +30,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   isolated-preview-qa:
-    name: Unpublished mobile / parity / mock listening
+    name: Release candidate mobile / parity / mock listening
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
@@ -50,8 +48,6 @@ jobs:
         run: |
           python3 -m pip install playwright==1.51.0
           python3 -m playwright install --with-deps chromium
-      - name: Test the two unpublished Al-Hadid HTML previews
-        run: python3 scripts/check_quran_preview.py
       - name: Generate full bilingual social cards for the unpublished candidates
         run: |
           sudo apt-get install -y libraqm0
