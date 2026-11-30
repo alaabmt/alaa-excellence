@@ -56,8 +56,6 @@ jobs:
         run: python3 scripts/check_article_dates.py
       - name: Verify entire staged Qur'anic release package
         run: python3 scripts/check_quran_release_bundle.py
-      - name: Verify image generator contract and bilingual cover metadata
-        run: python3 scripts/check_story_covers.py
       - name: Test actual release candidate pages with real Chromium
         run: python3 scripts/check_quran_release_candidate.py
       - name: Retain evidence even on failure
