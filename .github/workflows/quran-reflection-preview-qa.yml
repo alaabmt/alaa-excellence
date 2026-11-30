@@ -16,6 +16,7 @@ on:
       - 'data/quranic-reflection-topics.json'
       - 'data/article-publication-dates.json'
       - 'scripts/check_quran_release_bundle.py'
+      - 'scripts/check_quran_voice_layer.py'
       - 'scripts/check_quran_release_candidate.py'
       - 'scripts/check_quran_preview.py'
       - '.github/workflows/quran-reflection-preview-qa.yml'
@@ -52,6 +53,8 @@ jobs:
           sudo apt-get install -y libraqm0
           python3 -m pip install pillow==12.3.0
           python3 scripts/generate_story_covers.py --slug reflection-al-hadid-loss-gain-and-gratitude
+      - name: Validate vocalized Arabic voice text against visible article and verified Quran
+        run: python3 scripts/check_quran_voice_layer.py
       - name: Verify original site publication-date constraints
         run: python3 scripts/check_article_dates.py
       - name: Verify entire staged Qur'anic release package
