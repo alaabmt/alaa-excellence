@@ -136,7 +136,8 @@ async def check_one(browser, lang, width):
                       !spoken.includes('legacy.quran.com'),
                     navigationExcluded: !spoken.includes('All Qur’anic reflections') && !spoken.includes('جميع التأملات القرآنية'),
                     finalFloatingHidden: !document.querySelector('.tenx-floating-audio').classList.contains('is-active'),
-                    versePronunciationSelected: spoken.includes('﴿مَا أَصَابَ') && spoken.includes('﴿لِّكَيْلَا'),
+                    versePronunciationSelected: spoken.normalize('NFC').includes('﴿مَا أَصَابَ'.normalize('NFC')) &&
+                      spoken.normalize('NFC').includes('﴿لِّكَيْلَا'.normalize('NFC')),
                     noInlineCitationRead: !/\[[0-9]+[،–\s0-9]*\]/u.test(spoken),
                 };
             }""")
