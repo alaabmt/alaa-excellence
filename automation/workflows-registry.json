@@ -4,7 +4,7 @@
   "branch": "main",
   "website": "https://tamayuz10x.com",
   "timezone": "Asia/Dubai",
-  "updated_at": "2026-11-28",
+  "updated_at": "2026-11-30",
   "coordinator": {
     "automation_id": "Automation_cacced3948c481918f73ff76b779965d",
     "title": "استئناف مهام التميّز 10X",
@@ -18,7 +18,7 @@
       "state_path": "automation/quran-reflections-state.json",
       "artifact_root": "automation/quran-reflections/",
       "primary_automation_id": "6b0a4d5461008191b09f0e3589d9253a",
-      "primary_schedule": "dedicated hourly Chat task; daily start at or after 17:00 Asia/Dubai",
+      "primary_schedule": "daily 17:00 Asia/Dubai; dedicated Chat task",
       "recovery_enabled": false,
       "priority": 1,
       "prompt_path": "automation/prompts/quran-reflections.md",
