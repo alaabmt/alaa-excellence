@@ -5,13 +5,13 @@
   "branch": "main",
   "website": "https://tamayuz10x.com",
   "timezone": "Asia/Dubai",
-  "updated_at": "2026-11-28",
+  "updated_at": "2026-11-30",
   "workflow_status": "in_progress",
   "current_stage": "quality_gate",
   "current_article": {
     "article_id": "quran-reflection-2026-11-19-al-hadid-loss-gain-and-gratitude",
     "cycle_date": "2026-11-19",
-    "status": "drafts_reviewed_preview_qa_pending",
+    "status": "drafts_reviewed_preview_qa_passed_release_qa_pending",
     "preflight_path": "automation/quran-reflections/2026-11-19-preflight.md",
     "slug": "reflection-al-hadid-loss-gain-and-gratitude",
     "working_title_ar": "كيف نستقبل الخسارة والنجاح دون أن نفقد اتزاننا؟",
@@ -100,7 +100,7 @@
     "routine_approval": "Continue without routine editorial approval when capabilities permit; stop for confirmations required by the platform.",
     "tts_capability_exception": "See automation/prompts/quran-reflections.md; audible playback deferred only for demonstrated environment limitation, not a real site defect; all other gates mandatory."
   },
-  "next_action": "Resume existing Al-Hadid drafts at quality_gate: prepare non-public bilingual HTML previews; test actual mobile rendering and technical parity, reviewed voice layer and listening behavior (mock Web Speech only if real voices unavailable). Recheck all editorial and duplicate gates. If only audible playback is unavailable due to environment, document the limited exception and record pending_tts after verified publication; never claim audible playback passed. Continue to repository_publish only after other mandatory gates pass. Reconcile historic published TTS blockers without republishing.",
+  "next_action": "Al-Hadid unpublished AR/EN HTML previews have passed real Chromium mobile 8/8, basic technical metadata/structural parity, and mock listening 2/2 (Actions run 46456176144; branch capa/quran-al-hadid-preview-20261130). NEXT: build final production-ready bilingual HTML candidates with complete approved metadata, social images, dates, canonical/hreflang, editorial/recitation review; test final candidates (not just previews) on real mobile and voice control logic; enforce Quranic, editorial, source, full technical parity, duplication and release gates. Audible TTS still NOT VERIFIED; use the limited pending_tts exception ONLY if it is the sole remaining issue after all other gates pass. Do not publish, start another topic, or mark quality_gate passed until mandatory checks are complete.",
   "last_run": {
     "mode": "coordinator_resume",
     "status": "blocked",
@@ -2371,6 +2371,25 @@
     },
     "decision": "Scoped technical exception for environmental lack of audible TTS only; all editorial, Quran, mobile, technical parity, functional listening and publication gates remain mandatory. See automation/prompts/quran-reflections.md. No tests marked passed by this recovery.",
     "status": "resume_ready"
+  },
+  "capa_preview_2026_11_30": {
+    "status": "unpublished_technical_preview_passed_final_quality_gate_still_open",
+    "preview_branch": "capa/quran-al-hadid-preview-20261130",
+    "exact_tested_commit": "667c90ed1809ac058621a788a27a173daf0a46b0",
+    "successful_actions_run_id": 46456176144,
+    "evidence_artifact_id": 15396407030,
+    "report_path": "automation/quran-reflections/reflection-al-hadid-loss-gain-and-gratitude/capa-preview-qa-2026-11-30.md",
+    "actual_chromium_mobile": "PASS_8_of_8_AR_EN_320_375_390_430",
+    "metadata_basic_and_structural_parity": "PASS_preview_only",
+    "mocked_listening_logic": "PASS_AR_EN_390px",
+    "audible_TTS": "NOT_VERIFIED",
+    "final_editorial_technical_release_gates": "NOT_VERIFIED",
+    "live_publication": "NOT_PUBLISHED",
+    "consecutive_no_progress_attempts": 0,
+    "previous_failed_attempts": [
+      46455713028,
+      46455800601
+    ]
   },
   "pending_tts": []
 }
