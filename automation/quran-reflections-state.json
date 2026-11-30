@@ -68,7 +68,10 @@
       "actual_tts": "NOT_VERIFIED_audible_only_environment_exception_requires_every_other_gate_PASS",
       "reviewed_vocalized_hidden_speech_layer": "PRESENT_25_25_ORTHOGRAPHY_PASS_731_731_VOWELLED_INDEPENDENT_LANGUAGE_REVIEW_PENDING",
       "final_release_quality_score": "NOT_ASSIGNED_mandatory_gate_open",
-      "release_candidate_report": "automation/quran-reflections/reflection-al-hadid-loss-gain-and-gratitude/capa-voice-layer-qa-2026-11-30.md"
+      "release_candidate_report": "automation/quran-reflections/reflection-al-hadid-loss-gain-and-gratitude/capa-voice-layer-qa-2026-11-30.md",
+      "audio_chunking_technical_test": "PASS_at_branch_head_70fa9efb_Run_46463730217",
+      "independent_audible_qa": "NOT_VERIFIED",
+      "audio_policy_change": "PROPOSED_ON_DRAFT_PR_265_NOT_APPROVED"
     }
   },
   "stage_order": [
@@ -103,7 +106,7 @@
     "routine_approval": "Continue without routine editorial approval when capabilities permit; stop for confirmations required by the platform.",
     "tts_capability_exception": "See automation/prompts/quran-reflections.md; audible playback deferred only for demonstrated environment limitation, not a real site defect; all other gates mandatory."
   },
-  "next_action": "Al-Hadid has advanced to final QUALITY_GATE: draft PR #265 candidate exact SHA 88c22209da0860c063c337a572b1879a698f546f, GitHub Actions full bundle run 46461386052 PASS including 25/25 hidden vocalization mappings, 731/731 Arabic words vocalized, Quran 57:22-23 exact preservation, AR/EN mobile 8/8 and mocked listening 2/2. DO NOT recreate previews/pages/audio/assets or rerun research. NEXT: obtain independent sentence-by-sentence linguistic review of the actual new hidden vocalization and final editorial/Quranic release signoff/score >=90. Audible playback on real voices remains NOT VERIFIED; only the documented 2026-11-28 audible-only exception could permit later publication if it is the sole unresolved issue. Before merge verify no duplicate, actual first publication date vs staged 2026-11-30, exact main/head; then approved merge and verify latest Pages/Actions, both public URLs/images/indexes. Maintain pending_tts on verified release if applicable. Never mark quality gate or scheduled CAPA done early.",
+  "next_action": "Al-Hadid unchanged in QUALITY_GATE, draft PR #265. Scoped audio simplification is implemented on PR review branch: fully vocalized Arabic sentences no longer split every 8 words, English and legacy reader unaffected. Exact-head GitHub Actions run 46463730217 PASS on SHA 70fa9efbdb4193302c8d3cc3e9e656161a0dff5d: real Chromium AR/EN mobile 8/8, mocked listening 2/2 including sentence continuity, Quran exact, 25/25 hidden speech mappings, 731/731 vowelled words, bundle. DO NOT restart prior steps. NEXT: independently review language/prosody/waqf/wasl and assess actual sound on a device; grant documented final Quranic/editorial score >=90 only with independent evidence. New risk-tiered TTS policy amendments in PR are proposals, not approved exemptions; old mandatory gates still apply. If genuinely only audible verification impossible due environment after ALL other gates pass, use narrow existing exception with pending_tts, never mark audio audible success. Check duplicates, actual publication date, branch/main SHAs; don't merge or publish until final gates pass. Future CAPA scheduled effectiveness still unverified.",
   "last_run": {
     "mode": "coordinator_resume",
     "status": "blocked",
@@ -2440,5 +2443,20 @@
     "full_bundle": "PASS",
     "final_editorial_score": "NOT_ASSIGNED_REQUIRED_GATE_OPEN",
     "report_path": "automation/quran-reflections/reflection-al-hadid-loss-gain-and-gratitude/capa-voice-layer-qa-2026-11-30.md"
+  },
+  "capa_audio_simplification_2026_11_30": {
+    "status": "SCOPED_BRANCH_CHANGE_TECHNICAL_CI_PASS_POLICY_REVIEW_PENDING",
+    "pull_request": 265,
+    "branch": "capa/quran-al-hadid-preview-20261130",
+    "test_head_sha": "70fa9efbdb4193302c8d3cc3e9e656161a0dff5d",
+    "successful_run_id": 46463730217,
+    "evidence_artifact_id": 15399788371,
+    "change": "For Arabic elements carrying data-tenx-speech, preserve full sentences in browser reader instead of splitting at ~8 word boundaries; older non-vocalized pages and English retain existing behavior.",
+    "evidence": "Full real Chromium AR/EN mobile 8/8, mocked controls 2/2 including explicit long-sentence continuity, Quran exact text, 25/25 speech-mapping, 731/731 vowel-mark coverage, metadata, images, indexes and dates PASS.",
+    "audible_pronunciation": "NOT_VERIFIED_REAL_VOICES",
+    "independent_phonetic_review": "NOT_VERIFIED",
+    "review_of_policy_simplification": "PROPOSED_NOT_ENFORCED_ON_MAIN",
+    "release_status": "DRAFT_PR_UNMERGED_NO_PUBLICATION",
+    "next_action": "Independent human/agent language and sound/prosody review of actual Arabic vocalization and effect on pause/resume; full final Quranic/editorial assessment with score >=90; only after every other gate passes consider strictly audible-only documented exception; then verify latest release Pages/URLs."
   }
 }
