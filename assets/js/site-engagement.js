@@ -80,8 +80,17 @@
       // Keep a durable fallback checkpoint every few spoken words. When boundary
       // callbacks do fire, the player resumes at the last reported word instead.
       const appendShortChunks = (sentence) => {
-        const words = cleanText(sentence).split(/\s+/u).filter(Boolean);
-        if (!words.length) return;
+        const spoken = cleanText(sentence);
+        if (!spoken) return;
+        // A full vocalized Arabic sentence is a single natural prosodic unit.
+        // The old eight-word splitting created artificial stops in Quranic
+        // readings and at tanwin/wasl boundaries. Keep English and older pages
+        // on their original resumable short chunks until device audio tests pass.
+        if (!IS_ENGLISH_PAGE && el.hasAttribute('data-tenx-speech')) {
+          result.push({ el, text: spoken });
+          return;
+        }
+        const words = spoken.split(/\s+/u).filter(Boolean);
         const chunkCount = Math.ceil(words.length / 8);
         const chunkSize = Math.ceil(words.length / chunkCount);
         for (let offset = 0; offset < words.length; offset += chunkSize) {
