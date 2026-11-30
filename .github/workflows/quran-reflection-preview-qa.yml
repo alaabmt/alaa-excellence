@@ -1,0 +1,44 @@
+name: Qur'anic Reflection Unpublished Preview QA
+on:
+  push:
+    branches:
+      - capa/quran-al-hadid-preview-20261130
+    paths:
+      - 'qa-preview/**'
+      - 'scripts/check_quran_preview.py'
+      - '.github/workflows/quran-reflection-preview-qa.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: quran-reflection-preview-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  isolated-preview-qa:
+    name: Unpublished mobile / parity / mock listening
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - name: Check out exact preview commit
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4 pinned
+        with:
+          persist-credentials: false
+      - name: Configure Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7 pinned
+        with:
+          python-version: '3.12'
+      - name: Keep existing published reflection selection regression protected
+        run: python3 -m unittest discover -s tests -p 'test_reflection_mobile_selection.py' -v
+      - name: Install real Chromium testing tools
+        run: |
+          python3 -m pip install playwright==1.51.1
+          python3 -m playwright install --with-deps chromium
+      - name: Test the two unpublished Al-Hadid HTML previews
+        run: python3 scripts/check_quran_preview.py
+      - name: Retain evidence even on failure
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4 pinned
+        with:
+          name: quran-al-hadid-unpublished-preview-evidence
+          path: editorial-qa/mobile-artifacts/reflection-al-hadid-loss-gain-and-gratitude-*
+          if-no-files-found: warn
