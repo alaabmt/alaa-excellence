@@ -73,8 +73,12 @@ def main():
     registrations = [r for r in topics["reflections"] if r["slug"] == SLUG]
     if len(registrations) != 1:
         errors.append("expected exactly one topic registry entry")
-    elif registrations[0]["publication_status"] != "staged_release_candidate_pending_final_quality_gate_not_published":
-        errors.append("staged registry must not claim publication")
+    elif registrations[0]["publication_status"] not in (
+        "staged_release_candidate_pending_final_quality_gate_not_published",
+        "release_approved_pending_live_verification",
+        "published_live_verified_pending_audible",
+    ):
+        errors.append("Al-Hadid registry status is neither staged, approved pending live verification nor live verified")
 
     for language in ("ar", "en"):
         relative = (Path("en") if language == "en" else Path(".")) / (SLUG + ".html")
