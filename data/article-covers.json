@@ -2660,6 +2660,27 @@
         "subtitle": "Shipping ceramic stoves.",
         "alt": "Navy and gold FMEA · Failure Mode & Effects Analysis cover titled “What Cut the Breakage?” about shipping ceramic stoves."
       }
+    },
+    {
+      "slug": "reflection-al-hadid-loss-gain-and-gratitude",
+      "background": "assets/previews/story-backgrounds/reflection-al-baqarah-write-it-down.jpg",
+      "category": "reflection",
+      "ar": {
+        "title": [
+          "كيف نستقبل الخسارة",
+          "والنجاح دون غرور؟"
+        ],
+        "subtitle": "الصبر على ما فات، والشكر دون تكبّر.",
+        "alt": "غلاف رمزي بالكحلي والذهبي لتأمل الحديد 57:22–23 عن استقبال الخسارة بالصبر والنجاح بالشكر دون غرور."
+      },
+      "en": {
+        "title": [
+          "Meeting Loss and Success",
+          "Without Losing Balance"
+        ],
+        "subtitle": "Patience after loss; gratitude without pride.",
+        "alt": "Navy and gold cover for a reflection on Al-Hadid 57:22–23, meeting loss with patience and success with gratitude, without pride."
+      }
     }
   ]
 }

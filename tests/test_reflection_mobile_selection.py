@@ -54,6 +54,21 @@ class SelectionTests(unittest.TestCase):
         with self.assertRaises(SystemExit):
             self.select({"current_article": {"slug": "current"}}, {"current.html"})
 
+    def test_explicit_unpublished_release_candidate_uses_last_published(self):
+        draft = {"slug": "hadid", "status": "full_voice_layer_technical_QA_passed_independent_linguistic_editorial_gate_pending",
+                 "quality_gate": {"status": "pending_reviewed_vocalized_speech_layer_and_final_editorial_signoff"}}
+        state = {"current_stage": "quality_gate", "workflow_status": "in_progress",
+                 "current_article": draft, "previous_blocked_article": published("hashr")}
+        self.assertEqual(self.select(state, {
+            "hadid.html", "en/hadid.html", "hashr.html", "en/hashr.html"
+        })[0], "hashr")
+
+    def test_unrecorded_new_page_without_explicit_draft_remains_failure(self):
+        state = {"current_article": {"slug": "unknown"},
+                 "previous_blocked_article": published("hashr")}
+        with self.assertRaises(SystemExit):
+            self.select(state, {"unknown.html", "en/unknown.html", "hashr.html", "en/hashr.html"})
+
     def test_missing_recorded_page_fails(self):
         with self.assertRaises(SystemExit):
             self.select({"current_article": published("current")}, {"current.html"})
