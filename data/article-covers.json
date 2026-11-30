@@ -665,19 +665,19 @@
       "category": "prevention",
       "ar": {
         "title": [
-          "حين لا تكفي",
-          "زاوية واحدة للفشل"
+          "مقارنة أدوات",
+          "تحليل الفشل"
         ],
-        "subtitle": "منهجية هندسة الوقاية (FMEA) مع AFMEA وFTA في نظام واحد",
-        "alt": "غلاف منهجية هندسة الوقاية (FMEA) بالكحلي والذهبي بعنوان «حين لا تكفي زاوية واحدة للفشل»، عن التكامل مع AFMEA وFTA."
+        "subtitle": "تكامل منهجية هندسة الوقاية (FMEA) مع AFMEA وFTA",
+        "alt": "غلاف يعبّر عن مقارنة أدوات تحليل مآتي الفشل وآثارها ودمجها بتحليل شجرة الأعطال."
       },
       "en": {
         "title": [
-          "When One View",
-          "Is Not Enough"
+          "Comparing FMEA,",
+          "AFMEA and FTA"
         ],
-        "subtitle": "Connecting FMEA, AFMEA and fault-tree logic.",
-        "alt": "Navy and gold FMEA · Failure Mode & Effects Analysis cover titled “When One View Is Not Enough,” focused on FMEA, AFMEA and Fault Tree Analysis."
+        "subtitle": "Connecting system behaviour, component analysis and fault trees.",
+        "alt": "Illustrative cover comparing FMEA, AFMEA and fault-tree analysis."
       }
     },
     {

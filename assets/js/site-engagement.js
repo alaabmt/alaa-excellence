@@ -101,7 +101,7 @@
     };
 
     add(document.querySelector('.case-hero h1, .article-hero h1, .idea-hero h1, main h1'));
-    add(document.querySelector('.case-lead, .article-lead, .idea-lead, .article-hero p, .idea-hero p, main article header.page-header h1 + p'));
+    add(document.querySelector('.case-lead, .article-lead, .idea-lead, .pe-lead, .article-hero p, .idea-hero p, main article header.page-header h1 + p'));
 
     const selector = 'h2,h3,h4,p,li,blockquote,.plain,.note,.move,.metric,.lens,.use-card,.transfer-card,.reflection';
     const reflectionPage = /\/reflection-/.test(path);
@@ -168,7 +168,7 @@
       </div>
       <div class="tenx-audio-status" aria-live="polite"></div>`;
 
-    const lead = document.querySelector('.case-lead, .article-lead, .idea-lead, .article-hero p, .idea-hero p, main article header.page-header h1 + p');
+    const lead = document.querySelector('.case-lead, .article-lead, .idea-lead, .pe-lead, .article-hero p, .idea-hero p, main article header.page-header h1 + p');
     if (lead) lead.insertAdjacentElement('afterend', bar);
     else article.insertAdjacentElement('afterbegin', bar);
 
