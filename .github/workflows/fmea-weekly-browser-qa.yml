@@ -28,3 +28,39 @@ jobs:
       - run: python -m pip install playwright==1.56.0
       - run: python -m playwright install --with-deps chromium
       - run: python scripts/test_fmea_weekly_browser.py
+
+  private-feedback-delivery:
+    # Explicit, single synthetic private delivery authorized for this QA batch.
+    # Routine QA never transmits messages to the live service.
+    if: github.event_name == 'push' && github.ref == 'refs/heads/editorial/fmea-qa-2026-11-30' && github.event.head_commit.message == 'FMEA private feedback delivery QA single synthetic test'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: Check real private feedback submission response (one synthetic message)
+        run: |
+          python - <<'PY'
+          import urllib.request, urllib.parse, json
+          token = "FMEA-QA-20261130-SYNTHETIC-PRIVATE-001"
+          fields = {
+              "_subject": "Synthetic FMEA editorial QA — private test",
+              "article_id": "article-preventive-engineering-fmea-afmea-fta",
+              "language": "en",
+              "inquiry_type": "Reader feedback",
+              "message": token + " — authorized automated private QA; no reader data, please disregard."
+          }
+          req = urllib.request.Request(
+              "https://formspree.io/f/xrpgabye",
+              data=urllib.parse.urlencode(fields).encode(),
+              headers={"Accept":"application/json","Content-Type":"application/x-www-form-urlencoded"},
+              method="POST"
+          )
+          try:
+              with urllib.request.urlopen(req, timeout=25) as res:
+                  status=res.status
+                  data=json.loads(res.read().decode())
+                  print("Private synthetic delivery HTTP",status,"explicit success:",data.get("ok") is True)
+                  assert status in (200,201,202) and data.get("ok") is True, "No explicit success response"
+          except Exception as exc:
+              print("Real endpoint test did not confirm acceptance:",type(exc).__name__)
+              raise
+          PY
