@@ -8,6 +8,14 @@ on:
       - 'reflection-al-hadid-loss-gain-and-gratitude.html'
       - 'en/reflection-al-hadid-loss-gain-and-gratitude.html'
       - 'data/article-covers.json'
+      - 'articles.html'
+      - 'en/articles.html'
+      - 'quranic-reflections.html'
+      - 'en/quranic-reflections.html'
+      - 'sitemap.xml'
+      - 'data/quranic-reflection-topics.json'
+      - 'data/article-publication-dates.json'
+      - 'scripts/check_quran_release_bundle.py'
       - 'scripts/check_quran_release_candidate.py'
       - 'scripts/check_quran_preview.py'
       - '.github/workflows/quran-reflection-preview-qa.yml'
@@ -44,6 +52,12 @@ jobs:
           sudo apt-get install -y libraqm0
           python3 -m pip install pillow==12.3.0
           python3 scripts/generate_story_covers.py --slug reflection-al-hadid-loss-gain-and-gratitude
+      - name: Verify original site publication-date constraints
+        run: python3 scripts/check_article_dates.py
+      - name: Verify entire staged Qur'anic release package
+        run: python3 scripts/check_quran_release_bundle.py
+      - name: Verify image generator contract and bilingual cover metadata
+        run: python3 scripts/check_story_covers.py
       - name: Test actual release candidate pages with real Chromium
         run: python3 scripts/check_quran_release_candidate.py
       - name: Retain evidence even on failure
