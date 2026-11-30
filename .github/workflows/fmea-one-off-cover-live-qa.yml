@@ -1,0 +1,77 @@
+name: Scoped FMEA cover and live verification
+on:
+  push:
+    branches: ['editorial/fmea-scoped-cover-2026-11-30']
+    paths: ['.github/workflows/fmea-one-off-cover-live-qa.yml']
+permissions:
+  contents: write
+jobs:
+  cover:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libraqm0
+          pip install pillow==12.3.0
+      - name: Verify deployed public article pair and generate only its covers
+        run: |
+          python - <<'PY'
+          import urllib.request, time
+          from html.parser import HTMLParser
+          class Page(HTMLParser):
+              def __init__(self, s): super().__init__(); self.h1=False; self.title=""; self.quiz=0; self.feedback=0; self.feed(s)
+              def handle_starttag(self, tag, attrs):
+                  a=dict(attrs)
+                  if tag=="h1": self.h1=True
+                  if tag=="form" and "data-fmea-quiz" in a:self.quiz+=1
+                  if tag=="form" and "data-fmea-feedback" in a:self.feedback+=1
+              def handle_endtag(self,t):
+                  if t=="h1":self.h1=False
+              def handle_data(self,t):
+                  if self.h1:self.title+=t
+          for lang,prefix in [("ar",""),("en","en/")]:
+              u="https://tamayuz10x.com/"+prefix+"article-preventive-engineering-fmea-afmea-fta.html?qa=20261130"
+              with urllib.request.urlopen(urllib.request.Request(u,headers={"User-Agent":"Tamayuz-Editorial-QA/1.0","Cache-Control":"no-cache"}),timeout=25) as response:
+                  assert response.status==200
+                  page=Page(response.read().decode("utf-8"))
+                  assert page.quiz==2 and page.feedback==1
+                  assert ("قراءة نقدية وتطبيقية" if lang=="ar" else "Tamayuz 10X Critical and Applied Review") in page.title
+              print("LIVE PASS",lang,"HTTP 200, new title, 2 quizzes, private feedback form")
+          PY
+          python scripts/generate_story_covers.py --slug article-preventive-engineering-fmea-afmea-fta
+          python - <<'PY'
+          import sys,re
+          from pathlib import Path
+          from PIL import Image
+          sys.path.insert(0,'scripts')
+          import sync_story_covers as s
+          slug='article-preventive-engineering-fmea-afmea-fta'
+          for lang in ('ar','en'):
+              prefix=Path('en') if lang=='en' else Path('.')
+              page=prefix/(slug+'.html')
+              s.sync_page(page,slug,lang)
+              image=Path('assets/previews/story')/(slug+'-'+lang+'.jpg')
+              with Image.open(image) as im:
+                  assert im.size==(1200,630) and im.format=='JPEG'
+                  im.load()
+              assert image.stat().st_size < s.SPEC['maxBytes']
+              for name in ('articles.html','fmea.html'):
+                  index=prefix/name
+                  text=index.read_text()
+                  text=re.sub(r'<article\b[^>]*>.*?</article>',lambda m:s.sync_card(m[0],lang) if s.slug_from_card(m[0])==slug else m[0],text,flags=re.S)
+                  index.write_text(text)
+              assert s.image_path(slug,lang) in page.read_text()
+              print("COVER PASS",lang,image.stat().st_size)
+          PY
+      - name: Commit only the reviewed cover pair and its exact references
+        run: |
+          git add assets/previews/story/article-preventive-engineering-fmea-afmea-fta-ar.jpg assets/previews/story/article-preventive-engineering-fmea-afmea-fta-en.jpg article-preventive-engineering-fmea-afmea-fta.html en/article-preventive-engineering-fmea-afmea-fta.html articles.html en/articles.html fmea.html en/fmea.html
+          git diff --cached --stat
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git diff --cached --quiet; then git commit -m "Generate scoped FMEA covers [skip ci]"; git push origin HEAD:editorial/fmea-scoped-cover-2026-11-30; fi
