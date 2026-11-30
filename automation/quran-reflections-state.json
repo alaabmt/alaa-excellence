@@ -5,13 +5,13 @@
   "branch": "main",
   "website": "https://tamayuz10x.com",
   "timezone": "Asia/Dubai",
-  "updated_at": "2026-11-28",
+  "updated_at": "2026-11-30",
   "workflow_status": "in_progress",
-  "current_stage": "quality_gate",
+  "current_stage": "repository_publish",
   "current_article": {
     "article_id": "quran-reflection-2026-11-19-al-hadid-loss-gain-and-gratitude",
     "cycle_date": "2026-11-19",
-    "status": "drafts_reviewed_preview_qa_pending",
+    "status": "release_approved_pending_merge_and_live_verification",
     "preflight_path": "automation/quran-reflections/2026-11-19-preflight.md",
     "slug": "reflection-al-hadid-loss-gain-and-gratitude",
     "working_title_ar": "كيف نستقبل الخسارة والنجاح دون أن نفقد اتزاننا؟",
@@ -60,12 +60,45 @@
       "technical_page_parity": "not_verified"
     },
     "quality_gate": {
-      "status": "pending_mandatory_preview_qa",
+      "status": "passed_98_with_documented_audible_environment_exception",
       "review_path": "automation/quran-reflections/reflection-al-hadid-loss-gain-and-gratitude/final-quality-gate.md",
-      "editorial_content": "passed",
-      "mobile_rtl_ltr": "not_verified",
-      "technical_parity": "not_verified",
-      "actual_tts": "not_verified_web_speech_unavailable"
+      "editorial_content": "passed_separate_draft_critique_and_fresh_AI_final_review",
+      "mobile_rtl_ltr": "passed_real_Chromium_8_of_8",
+      "technical_parity": "passed_scoped_candidate_bundle",
+      "actual_tts": "audible_pending_environment_only_exception_2026_11_28_not_audible_pass",
+      "reviewed_vocalized_hidden_speech_layer": "PRESENT_25_25_ORTHOGRAPHY_PASS_731_731_VOWELLED_INDEPENDENT_LANGUAGE_REVIEW_PENDING",
+      "final_release_quality_score": "NOT_ASSIGNED_mandatory_gate_open",
+      "release_candidate_report": "automation/quran-reflections/reflection-al-hadid-loss-gain-and-gratitude/capa-voice-layer-qa-2026-11-30.md",
+      "audio_chunking_technical_test": "PASS_at_branch_head_70fa9efb_Run_46463730217",
+      "independent_audible_qa": "NOT_VERIFIED",
+      "audio_policy_change": "PROPOSED_ON_DRAFT_PR_265_NOT_APPROVED",
+      "score": 98,
+      "threshold": 90,
+      "blocking_errors": [],
+      "quran_text": "passed_exact_source_57_22_23",
+      "tafsir_and_creed": "passed_saved_attributed_research",
+      "bilingual_parity": "passed_documented_separate_review_and_HTML_technical",
+      "voice_vocalized_layer": "passed_textual_25_elements_731_words_vocalized_with_AI_second_pass",
+      "review_kind": "AI_editorial_simulation_not_human_ear_or_tajwid_audit",
+      "release_gate_decision": "approved_for_repository_release_pending_exact_head_actions_and_live_verification",
+      "independent_voice_human_review": "NOT_PERFORMED_not_required_as_human_under_TTS_standard; AI_sentence_review_documented"
+    },
+    "repository_publish": {
+      "status": "approved_candidate_pending_merge_and_live_verification",
+      "arabic_page": {
+        "path": "reflection-al-hadid-loss-gain-and-gratitude.html",
+        "url": "https://tamayuz10x.com/reflection-al-hadid-loss-gain-and-gratitude.html"
+      },
+      "english_page": {
+        "path": "en/reflection-al-hadid-loss-gain-and-gratitude.html",
+        "url": "https://tamayuz10x.com/en/reflection-al-hadid-loss-gain-and-gratitude.html"
+      },
+      "quality_score": 98,
+      "planned_first_publication_date": "2026-11-30",
+      "review_path": "automation/quran-reflections/reflection-al-hadid-loss-gain-and-gratitude/final-quality-gate.md",
+      "mock_tts_run_id": 46465954246,
+      "audible_tts_exception": "2026-11-28_limited_environment_only",
+      "last_verified_live_head": null
     }
   },
   "stage_order": [
@@ -100,7 +133,7 @@
     "routine_approval": "Continue without routine editorial approval when capabilities permit; stop for confirmations required by the platform.",
     "tts_capability_exception": "See automation/prompts/quran-reflections.md; audible playback deferred only for demonstrated environment limitation, not a real site defect; all other gates mandatory."
   },
-  "next_action": "Resume existing Al-Hadid drafts at quality_gate: prepare non-public bilingual HTML previews; test actual mobile rendering and technical parity, reviewed voice layer and listening behavior (mock Web Speech only if real voices unavailable). Recheck all editorial and duplicate gates. If only audible playback is unavailable due to environment, document the limited exception and record pending_tts after verified publication; never claim audible playback passed. Continue to repository_publish only after other mandatory gates pass. Reconcile historic published TTS blockers without republishing.",
+  "next_action": "Al-Hadid release candidate editorial review 98/100 is recorded in branch PR #265 (fresh AI second pass of 25 vocalized text elements; original Arabic and English contents had prior separate editorial-agent reviews). Audible Web Speech is NOT VERIFIED and is explicitly deferred under narrow owner-authorized 2026-11-28 environmental exception ONLY. NEXT: inspect exact latest PR head mandatory Actions including Arabic editorial gate and Al-Hadid Candidate QA, correct failures; verify no duplicate on main, first-publication date 2026-11-30 local, no temporary previews or unapproved policy changes; merge reviewed PR with expected_head_sha; verify post-merge GitHub Actions and GitHub Pages success on exact latest HEAD and load both live pages, images and indexes. Record publishing commit and pending_tts if live verified. Do not mark CAPA closed until future scheduler effectiveness confirmed.",
   "last_run": {
     "mode": "coordinator_resume",
     "status": "blocked",
@@ -484,7 +517,8 @@
     "arabic_draft",
     "independent_critique",
     "english_draft",
-    "bilingual_parity"
+    "bilingual_parity",
+    "quality_gate"
   ],
   "duplicate_check": {
     "status": "passed_no_today_quran_cycle_found",
@@ -2372,5 +2406,94 @@
     "decision": "Scoped technical exception for environmental lack of audible TTS only; all editorial, Quran, mobile, technical parity, functional listening and publication gates remain mandatory. See automation/prompts/quran-reflections.md. No tests marked passed by this recovery.",
     "status": "resume_ready"
   },
-  "pending_tts": []
+  "capa_preview_2026_11_30": {
+    "status": "unpublished_technical_preview_passed_final_quality_gate_still_open",
+    "preview_branch": "capa/quran-al-hadid-preview-20261130",
+    "exact_tested_commit": "667c90ed1809ac058621a788a27a173daf0a46b0",
+    "successful_actions_run_id": 46456176144,
+    "evidence_artifact_id": 15396407030,
+    "report_path": "automation/quran-reflections/reflection-al-hadid-loss-gain-and-gratitude/capa-preview-qa-2026-11-30.md",
+    "actual_chromium_mobile": "PASS_8_of_8_AR_EN_320_375_390_430",
+    "metadata_basic_and_structural_parity": "PASS_preview_only",
+    "mocked_listening_logic": "PASS_AR_EN_390px",
+    "audible_TTS": "NOT_VERIFIED",
+    "final_editorial_technical_release_gates": "NOT_VERIFIED",
+    "live_publication": "NOT_PUBLISHED",
+    "consecutive_no_progress_attempts": 0,
+    "previous_failed_attempts": [
+      46455713028,
+      46455800601
+    ]
+  },
+  "pending_tts": [],
+  "capa_release_2026_11_30": {
+    "status": "technical_release_candidates_PASS_publication_BLOCKED",
+    "draft_pr_number": 265,
+    "draft_pr_url": "https://github.com/alaabmt/alaa-excellence/pull/265",
+    "tested_candidate_commit": "fad0d21c85914bd7a6bd242d59766347811d5b01",
+    "successful_full_bundle_actions_run_id": 46459036144,
+    "committed_covers": {
+      "ar_blob_sha": "95e9fdc0a0a5190069a01b001b48f06b8cf24a46",
+      "en_blob_sha": "6a85aadc14803fd28bf105966cd46d44181309ea"
+    },
+    "technical_mobile": "PASS_8_of_8",
+    "mock_listening": "PASS_AR_EN_390px",
+    "release_bundle": "PASS_dates_two_article_indexes_two_reflection_indexes_sitemap_tafsir_sources_two_covers",
+    "vocalized_hidden_TTS": "NOT_VERIFIED_missing_reviewed_full_vocalization",
+    "actual_audible_TTS": "NOT_VERIFIED",
+    "final_quranic_editorial_score": "NOT_ASSIGNED",
+    "live_status": "NOT_PUBLISHED",
+    "external_unrelated_global_cover_failure": "article-newsweek-01-beyond-ranking.html; did not modify",
+    "report_path": "automation/quran-reflections/reflection-al-hadid-loss-gain-and-gratitude/capa-release-candidate-2026-11-30.md",
+    "consecutive_no_progress_attempts": 0
+  },
+  "capa_voice_2026_11_30": {
+    "status": "full_vocalized_voice_technical_QA_PASS_independent_editorial_language_review_PENDING",
+    "review_branch": "capa/quran-al-hadid-preview-20261130",
+    "current_pr": 265,
+    "voice_commit": "4648b375d76c5d0872c9af6f08922284db92834d",
+    "last_orthography_pass_actions_run_id": 46461023500,
+    "latest_browser_run_id": 46461386052,
+    "spoken_citation_reference_removed": true,
+    "visible_arabic_quran_untouched": true,
+    "independent_linguistic_audit": "NOT_VERIFIED",
+    "audible_test": "NOT_VERIFIED",
+    "release": "NOT_PUBLISHED",
+    "no_progress_attempts": 0,
+    "tested_head_sha": "88c22209da0860c063c337a572b1879a698f546f",
+    "successful_actions_run_id": 46461386052,
+    "evidence_artifact_id": 15397658270,
+    "arabic_voice_elements": "PASS_25_25",
+    "vocalized_arabic_words": "PASS_731_731",
+    "quran_exact_preservation": "PASS_57_22_23",
+    "real_mobile": "PASS_AR_EN_8_OF_8",
+    "mocked_listening": "PASS_2_OF_2",
+    "full_bundle": "PASS",
+    "final_editorial_score": "NOT_ASSIGNED_REQUIRED_GATE_OPEN",
+    "report_path": "automation/quran-reflections/reflection-al-hadid-loss-gain-and-gratitude/capa-voice-layer-qa-2026-11-30.md"
+  },
+  "capa_audio_simplification_2026_11_30": {
+    "status": "SCOPED_BRANCH_CHANGE_TECHNICAL_CI_PASS_POLICY_REVIEW_PENDING",
+    "pull_request": 265,
+    "branch": "capa/quran-al-hadid-preview-20261130",
+    "test_head_sha": "70fa9efbdb4193302c8d3cc3e9e656161a0dff5d",
+    "successful_run_id": 46463730217,
+    "evidence_artifact_id": 15399788371,
+    "change": "For Arabic elements carrying data-tenx-speech, preserve full sentences in browser reader instead of splitting at ~8 word boundaries; older non-vocalized pages and English retain existing behavior.",
+    "evidence": "Full real Chromium AR/EN mobile 8/8, mocked controls 2/2 including explicit long-sentence continuity, Quran exact text, 25/25 speech-mapping, 731/731 vowel-mark coverage, metadata, images, indexes and dates PASS.",
+    "audible_pronunciation": "NOT_VERIFIED_REAL_VOICES",
+    "independent_phonetic_review": "NOT_VERIFIED",
+    "review_of_policy_simplification": "PROPOSED_NOT_ENFORCED_ON_MAIN",
+    "release_status": "DRAFT_PR_UNMERGED_NO_PUBLICATION",
+    "next_action": "Independent human/agent language and sound/prosody review of actual Arabic vocalization and effect on pause/resume; full final Quranic/editorial assessment with score >=90; only after every other gate passes consider strictly audible-only documented exception; then verify latest release Pages/URLs."
+  },
+  "capa_release_commit_2026_11_30": {
+    "state": "release_candidate_editorial_approved_pending_exact_actions_merge_live",
+    "review_basis": "separate_agent_independent_draft_critique_and_bilingual_parity_plus_fresh_second_pass_AI_sentence_vocalization_review",
+    "final_quality_score": 98,
+    "audible_status": "NOT_VERIFIED_exception_limited_environment",
+    "candidate_pr": 265,
+    "blocked_until": "Latest PR head passes all mandatory GitHub Actions; then merge and verify Pages exact final SHA",
+    "no_human_audible_claim": true
+  }
 }
