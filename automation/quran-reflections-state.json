@@ -11,7 +11,7 @@
   "current_article": {
     "article_id": "quran-reflection-2026-11-19-al-hadid-loss-gain-and-gratitude",
     "cycle_date": "2026-11-19",
-    "status": "drafts_reviewed_preview_qa_passed_release_qa_pending",
+    "status": "release_candidates_technical_QA_passed_final_editorial_TTS_approval_blocked",
     "preflight_path": "automation/quran-reflections/2026-11-19-preflight.md",
     "slug": "reflection-al-hadid-loss-gain-and-gratitude",
     "working_title_ar": "كيف نستقبل الخسارة والنجاح دون أن نفقد اتزاننا؟",
@@ -60,12 +60,15 @@
       "technical_page_parity": "not_verified"
     },
     "quality_gate": {
-      "status": "pending_mandatory_preview_qa",
+      "status": "pending_reviewed_vocalized_speech_layer_and_final_editorial_signoff",
       "review_path": "automation/quran-reflections/reflection-al-hadid-loss-gain-and-gratitude/final-quality-gate.md",
       "editorial_content": "passed",
-      "mobile_rtl_ltr": "not_verified",
-      "technical_parity": "not_verified",
-      "actual_tts": "not_verified_web_speech_unavailable"
+      "mobile_rtl_ltr": "PASS_final_candidates_real_chromium_8_of_8",
+      "technical_parity": "PASS_final_candidate_structural_metadata_reference_and_index_gates",
+      "actual_tts": "NOT_VERIFIED_audible_speech_only_mock_passed",
+      "reviewed_vocalized_hidden_speech_layer": "NOT_VERIFIED_full_layer_absent_in_candidates",
+      "final_release_quality_score": "NOT_ASSIGNED_mandatory_gate_open",
+      "release_candidate_report": "automation/quran-reflections/reflection-al-hadid-loss-gain-and-gratitude/capa-release-candidate-2026-11-30.md"
     }
   },
   "stage_order": [
@@ -100,7 +103,7 @@
     "routine_approval": "Continue without routine editorial approval when capabilities permit; stop for confirmations required by the platform.",
     "tts_capability_exception": "See automation/prompts/quran-reflections.md; audible playback deferred only for demonstrated environment limitation, not a real site defect; all other gates mandatory."
   },
-  "next_action": "Al-Hadid unpublished AR/EN HTML previews have passed real Chromium mobile 8/8, basic technical metadata/structural parity, and mock listening 2/2 (Actions run 46456176144; branch capa/quran-al-hadid-preview-20261130). NEXT: build final production-ready bilingual HTML candidates with complete approved metadata, social images, dates, canonical/hreflang, editorial/recitation review; test final candidates (not just previews) on real mobile and voice control logic; enforce Quranic, editorial, source, full technical parity, duplication and release gates. Audible TTS still NOT VERIFIED; use the limited pending_tts exception ONLY if it is the sole remaining issue after all other gates pass. Do not publish, start another topic, or mark quality_gate passed until mandatory checks are complete.",
+  "next_action": "Resume Al-Hadid from QUALITY_GATE with draft PR #265 and proven exact branch QA run 46459036144. Do NOT repeat previews, research, drafts, image generation or index creation. NEXT ACTION: prepare and independently review fully vocalized hidden Arabic TTS segments matched to visible text, then retest real Chromium and mock Web Speech, complete final Quranic/aqidah/editorial release assessment and numerical score >=90. Audible-only environment exception can be applied ONLY when other mandatory gates pass; remain transparent and create pending_tts after actual verified live release. Check main branch, current checkpoint and actual first-publication date before merge. Only then merge PR and verify Actions, Pages latest exact HEAD and both live URLs, images and all indexes. No new topic until this closes. Escalate after two no-progress attempts.",
   "last_run": {
     "mode": "coordinator_resume",
     "status": "blocked",
@@ -2391,5 +2394,26 @@
       46455800601
     ]
   },
-  "pending_tts": []
+  "pending_tts": [],
+  "capa_release_2026_11_30": {
+    "status": "technical_release_candidates_PASS_publication_BLOCKED",
+    "draft_pr_number": 265,
+    "draft_pr_url": "https://github.com/alaabmt/alaa-excellence/pull/265",
+    "tested_candidate_commit": "fad0d21c85914bd7a6bd242d59766347811d5b01",
+    "successful_full_bundle_actions_run_id": 46459036144,
+    "committed_covers": {
+      "ar_blob_sha": "95e9fdc0a0a5190069a01b001b48f06b8cf24a46",
+      "en_blob_sha": "6a85aadc14803fd28bf105966cd46d44181309ea"
+    },
+    "technical_mobile": "PASS_8_of_8",
+    "mock_listening": "PASS_AR_EN_390px",
+    "release_bundle": "PASS_dates_two_article_indexes_two_reflection_indexes_sitemap_tafsir_sources_two_covers",
+    "vocalized_hidden_TTS": "NOT_VERIFIED_missing_reviewed_full_vocalization",
+    "actual_audible_TTS": "NOT_VERIFIED",
+    "final_quranic_editorial_score": "NOT_ASSIGNED",
+    "live_status": "NOT_PUBLISHED",
+    "external_unrelated_global_cover_failure": "article-newsweek-01-beyond-ranking.html; did not modify",
+    "report_path": "automation/quran-reflections/reflection-al-hadid-loss-gain-and-gratitude/capa-release-candidate-2026-11-30.md",
+    "consecutive_no_progress_attempts": 0
+  }
 }
