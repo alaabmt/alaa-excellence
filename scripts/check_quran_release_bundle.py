@@ -114,6 +114,12 @@ def main():
             errors.append(f"{language}: Quran and tafsir sources changed")
         if source.count('<ol class="references"') != 1:
             errors.append(f"{language}: missing bibliography container")
+        expected_disclaimer = "<h2>تنويه تحريري</h2>" if language == "ar" else "<h2>Editorial Disclaimer</h2>"
+        if expected_disclaimer not in source:
+            errors.append(f"{language}: mandatory editorial disclaimer missing before references")
+        if source.index(expected_disclaimer) > source.index('<ol class="references"'):
+            errors.append(f"{language}: editorial disclaimer occurs after bibliography")
+
         image = f"/assets/previews/story/{SLUG}-{language}.jpg"
         image_path = ROOT / image.lstrip("/")
         cover = matches[0].get(language, {}) if matches else {}
