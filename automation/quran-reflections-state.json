@@ -7,11 +7,11 @@
   "timezone": "Asia/Dubai",
   "updated_at": "2026-11-30",
   "workflow_status": "in_progress",
-  "current_stage": "repository_publish",
+  "current_stage": "live_verification",
   "current_article": {
     "article_id": "quran-reflection-2026-11-19-al-hadid-loss-gain-and-gratitude",
     "cycle_date": "2026-11-19",
-    "status": "release_approved_pending_merge_and_live_verification",
+    "status": "repository_published_pages_deployed_http_smoke_pending",
     "preflight_path": "automation/quran-reflections/2026-11-19-preflight.md",
     "slug": "reflection-al-hadid-loss-gain-and-gratitude",
     "working_title_ar": "كيف نستقبل الخسارة والنجاح دون أن نفقد اتزاننا؟",
@@ -84,7 +84,7 @@
       "independent_voice_human_review": "NOT_PERFORMED_not_required_as_human_under_TTS_standard; AI_sentence_review_documented"
     },
     "repository_publish": {
-      "status": "approved_candidate_pending_merge_and_live_verification",
+      "status": "completed_pages_deployed",
       "arabic_page": {
         "path": "reflection-al-hadid-loss-gain-and-gratitude.html",
         "url": "https://tamayuz10x.com/reflection-al-hadid-loss-gain-and-gratitude.html"
@@ -98,7 +98,50 @@
       "review_path": "automation/quran-reflections/reflection-al-hadid-loss-gain-and-gratitude/final-quality-gate.md",
       "mock_tts_run_id": 46465954246,
       "audible_tts_exception": "2026-11-28_limited_environment_only",
-      "last_verified_live_head": null
+      "last_verified_live_head": null,
+      "publication_date": "2026-11-30",
+      "published_at": "2026-11-30T20:53:44+04:00",
+      "publication_commit": "a1c3b9abf80d5cd12c1a0a2441f234ba0a6623c0",
+      "deployed_content_head": "f00f348ad29839bce8d849c16ae8253d0858c971",
+      "deployed_pages_run_id": 46467175070,
+      "report_path": "automation/quran-reflections/reflection-al-hadid-loss-gain-and-gratitude/repository-publish-report-2026-11-30.md",
+      "urls": {
+        "ar": "https://tamayuz10x.com/reflection-al-hadid-loss-gain-and-gratitude.html",
+        "en": "https://tamayuz10x.com/en/reflection-al-hadid-loss-gain-and-gratitude.html"
+      },
+      "social_assets": [
+        "assets/previews/story/reflection-al-hadid-loss-gain-and-gratitude-ar.jpg",
+        "assets/previews/story/reflection-al-hadid-loss-gain-and-gratitude-en.jpg"
+      ],
+      "live_http_status": "NOT_VERIFIED_environment_network_unavailable",
+      "audible_tts_status": "PENDING_UNDER_NARROW_ENVIRONMENT_EXCEPTION_NOT_AUDIBLE_PASS",
+      "global_social_generator": "FAIL_unrelated_preexisting_Newsweek_SVG"
+    },
+    "actions_and_pages": {
+      "status": "completed_exact_deployed_main_sha",
+      "deployment_commit": "f00f348ad29839bce8d849c16ae8253d0858c971",
+      "pages_run_id": 46467175070,
+      "pages_conclusion": "success",
+      "qa_run_id": 46467120984,
+      "qa_conclusion": "success",
+      "editorial_run_id": 46467120967,
+      "editorial_conclusion": "success",
+      "report_path": "automation/quran-reflections/reflection-al-hadid-loss-gain-and-gratitude/repository-publish-report-2026-11-30.md",
+      "unrelated_social_card_workflow_run_id": 46467120914,
+      "unrelated_social_card_status": "failure"
+    },
+    "live_verification": {
+      "status": "awaiting_direct_public_HTTP_validation",
+      "site_pages_deployed": true,
+      "deployed_sha": "f00f348ad29839bce8d849c16ae8253d0858c971",
+      "checked_at": "2026-11-30T20:54:57+04:00",
+      "ar_url": "https://tamayuz10x.com/reflection-al-hadid-loss-gain-and-gratitude.html",
+      "en_url": "https://tamayuz10x.com/en/reflection-al-hadid-loss-gain-and-gratitude.html",
+      "ar_http": "NOT_VERIFIED",
+      "en_http": "NOT_VERIFIED",
+      "cause": "Direct target origin unavailable in web/container verification environment",
+      "audible_playback": "NOT_VERIFIED",
+      "report_path": "automation/quran-reflections/reflection-al-hadid-loss-gain-and-gratitude/repository-publish-report-2026-11-30.md"
     }
   },
   "stage_order": [
@@ -133,7 +176,7 @@
     "routine_approval": "Continue without routine editorial approval when capabilities permit; stop for confirmations required by the platform.",
     "tts_capability_exception": "See automation/prompts/quran-reflections.md; audible playback deferred only for demonstrated environment limitation, not a real site defect; all other gates mandatory."
   },
-  "next_action": "Al-Hadid release candidate editorial review 98/100 is recorded in branch PR #265 (fresh AI second pass of 25 vocalized text elements; original Arabic and English contents had prior separate editorial-agent reviews). Audible Web Speech is NOT VERIFIED and is explicitly deferred under narrow owner-authorized 2026-11-28 environmental exception ONLY. NEXT: inspect exact latest PR head mandatory Actions including Arabic editorial gate and Al-Hadid Candidate QA, correct failures; verify no duplicate on main, first-publication date 2026-11-30 local, no temporary previews or unapproved policy changes; merge reviewed PR with expected_head_sha; verify post-merge GitHub Actions and GitHub Pages success on exact latest HEAD and load both live pages, images and indexes. Record publishing commit and pending_tts if live verified. Do not mark CAPA closed until future scheduler effectiveness confirmed.",
+  "next_action": "Al-Hadid is ALREADY published on main by commit a1c3b9abf80d5cd12c1a0a2441f234ba0a6623c0; Pages run 46467175070 completed SUCCESS on exact deployed head f00f348ad29839bce8d849c16ae8253d0858c971. DO NOT merge old PR #265 or duplicate the article. Main contains AR/EN pages and images/indices/sitemap, and candidate QA/Arabic editorial succeeded. Direct external HTTP checks of URLs could not run (network/DNS environment), so stage remains live_verification; retry only those public HTTP checks when capability exists; record results and close article then. Audible quality remains pending_tts under previously authorized narrow exception, never mark audible PASS. Global social-card job 46467120914 failed on unrelated pre-existing Newsweek SVG and must not be silently marked success. CAPA scheduled effectiveness requires future daily cycle, not assumed from this publication.",
   "last_run": {
     "mode": "coordinator_resume",
     "status": "blocked",
@@ -518,7 +561,9 @@
     "independent_critique",
     "english_draft",
     "bilingual_parity",
-    "quality_gate"
+    "quality_gate",
+    "repository_publish",
+    "actions_and_pages"
   ],
   "duplicate_check": {
     "status": "passed_no_today_quran_cycle_found",
@@ -2425,7 +2470,21 @@
       46455800601
     ]
   },
-  "pending_tts": [],
+  "pending_tts": [
+    {
+      "slug": "reflection-al-hadid-loss-gain-and-gratitude",
+      "article_id": "quran-reflection-2026-11-19-al-hadid-loss-gain-and-gratitude",
+      "ar_url": "https://tamayuz10x.com/reflection-al-hadid-loss-gain-and-gratitude.html",
+      "en_url": "https://tamayuz10x.com/en/reflection-al-hadid-loss-gain-and-gratitude.html",
+      "status": "pending_actual_audible_ar_en_device_verification",
+      "scope": "audible_only_environment_exception_2026-11-28",
+      "mock_logic": "passed",
+      "voice_layer": "25_25_vocalized_source_aligned",
+      "speech_quality": "NOT_VERIFIED",
+      "created_at": "2026-11-30T20:54:57+04:00",
+      "followup": "Listen to AR/EN real voices and verify Quran citation, pronunciation, hamzat al-wasl, tanwin and waqf/wasl, pause/resume/stop/speed; correct any real defect"
+    }
+  ],
   "capa_release_2026_11_30": {
     "status": "technical_release_candidates_PASS_publication_BLOCKED",
     "draft_pr_number": 265,
@@ -2488,12 +2547,17 @@
     "next_action": "Independent human/agent language and sound/prosody review of actual Arabic vocalization and effect on pause/resume; full final Quranic/editorial assessment with score >=90; only after every other gate passes consider strictly audible-only documented exception; then verify latest release Pages/URLs."
   },
   "capa_release_commit_2026_11_30": {
-    "state": "release_candidate_editorial_approved_pending_exact_actions_merge_live",
+    "state": "PUBLISHED_ON_MAIN_PAGES_DEPLOYED_HTTP_UNVERIFIED",
     "review_basis": "separate_agent_independent_draft_critique_and_bilingual_parity_plus_fresh_second_pass_AI_sentence_vocalization_review",
     "final_quality_score": 98,
     "audible_status": "NOT_VERIFIED_exception_limited_environment",
     "candidate_pr": 265,
     "blocked_until": "Latest PR head passes all mandatory GitHub Actions; then merge and verify Pages exact final SHA",
-    "no_human_audible_claim": true
+    "no_human_audible_claim": true,
+    "publication_commit": "a1c3b9abf80d5cd12c1a0a2441f234ba0a6623c0",
+    "pages_deployed_sha": "f00f348ad29839bce8d849c16ae8253d0858c971",
+    "pages_run_id": 46467175070,
+    "publication_report": "automation/quran-reflections/reflection-al-hadid-loss-gain-and-gratitude/repository-publish-report-2026-11-30.md",
+    "remaining": "direct_http_site_smoke_and_future_scheduled_CAPA_effectiveness; actual_audible_pending"
   }
 }

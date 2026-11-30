@@ -77,6 +77,7 @@ def main():
         "staged_release_candidate_pending_final_quality_gate_not_published",
         "release_approved_pending_live_verification",
         "published_live_verified_pending_audible",
+        "repository_published_pages_deployed_http_pending",
     ):
         errors.append("Al-Hadid registry status is neither staged, approved pending live verification nor live verified")
 
