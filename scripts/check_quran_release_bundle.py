@@ -5,6 +5,7 @@ import re
 import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 from pathlib import Path
+from PIL import Image
 
 SLUG = "reflection-al-hadid-loss-gain-and-gratitude"
 DATE = "2026-11-30"
@@ -114,8 +115,35 @@ def main():
         if source.count('<ol class="references"') != 1:
             errors.append(f"{language}: missing bibliography container")
         image = f"/assets/previews/story/{SLUG}-{language}.jpg"
-        if image not in source or not (ROOT / image.lstrip("/")).is_file():
+        image_path = ROOT / image.lstrip("/")
+        cover = matches[0].get(language, {}) if matches else {}
+        expected_image_url = "https://tamayuz10x.com" + image + "?v=" + manifest["version"]
+        if image not in source or not image_path.is_file():
             errors.append(f"{language}: generated cover missing")
+        else:
+            try:
+                with Image.open(image_path) as im:
+                    if im.format != "JPEG" or im.size != (1200, 630):
+                        errors.append(f"{language}: wrong cover image dimensions/format")
+                if image_path.stat().st_size > manifest["maxBytes"]:
+                    errors.append(f"{language}: cover image exceeds byte limit")
+            except (OSError, ValueError) as ex:
+                errors.append(f"{language}: unreadable cover: {ex}")
+        for key, expected in {
+            "og:image": expected_image_url,
+            "og:image:secure_url": expected_image_url,
+            "twitter:image": expected_image_url,
+            "og:image:alt": cover.get("alt"),
+            "twitter:image:alt": cover.get("alt"),
+            "og:image:type": "image/jpeg",
+            "og:image:width": "1200",
+            "og:image:height": "630",
+            "twitter:card": "summary_large_image",
+        }.items():
+            if parsed.meta.get(key) != expected:
+                errors.append(f"{language}: cover metadata {key} mismatch")
+        if source.count('<figure class="story-cover">') != 1:
+            errors.append(f"{language}: expected exactly one cover")
         if "Dr. Alaa Mohamed Ahmed" in source or "Mohamed" in schema.get("author", {}).get("name", ""):
             errors.append(f"{language}: owner name spelling")
         for index in ("articles.html", "quranic-reflections.html"):
