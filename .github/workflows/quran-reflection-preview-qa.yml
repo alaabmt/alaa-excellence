@@ -2,6 +2,7 @@ name: Qur'anic Reflection Al-Hadid Candidate QA
 on:
   push:
     branches:
+      - main
       - capa/quran-al-hadid-preview-20261130
     paths:
       - 'reflection-al-hadid-loss-gain-and-gratitude.html'
@@ -22,6 +23,19 @@ on:
       - 'ARABIC-LANGUAGE-AND-TTS-STANDARD.md'
       - 'automation/quran-reflections/README.md'
       - 'automation/prompts/quran-reflections.md'
+      - 'scripts/check_quran_release_candidate.py'
+      - '.github/workflows/quran-reflection-preview-qa.yml'
+  pull_request:
+    branches:
+      - main
+    paths:
+      - 'reflection-al-hadid-loss-gain-and-gratitude.html'
+      - 'en/reflection-al-hadid-loss-gain-and-gratitude.html'
+      - 'assets/js/site-engagement.js'
+      - 'data/quranic-reflection-topics.json'
+      - 'data/article-publication-dates.json'
+      - 'scripts/check_quran_release_bundle.py'
+      - 'scripts/check_quran_voice_layer.py'
       - 'scripts/check_quran_release_candidate.py'
       - '.github/workflows/quran-reflection-preview-qa.yml'
   workflow_dispatch:
