@@ -64,3 +64,16 @@ The Qur’anic reflections now have a dedicated daily Chat task, registered in `
 ## CAPA — 2026-11-30
 
 Actual schedule: daily 17:00 Asia/Dubai. For unfinished work, execute the first actionable step, not just checkpoint inspection. Split quality_gate into unpublished bilingual preview creation, mobile/technical verification, listening logic verification, and final decision. Record each attempted action, evidence, exact blocker, and next action in the checkpoint; track consecutive no-progress attempts and reset on documented progress. Escalate after two consecutive no-progress attempts, even if the blocker is unchanged. Use existing authorized GitHub Actions on an unpublished preview branch when available; never waive mandatory gates or platform confirmations. Preserve the scoped audible-TTS exception, lease and duplicate controls. A completed scheduler run is not publication success.
+
+## CAPA proposal — simpler voice gate (review branch; not a waiver)
+
+For new Qur'anic reflections, keep the editorial agent focused on Qur'an/tafsir accuracy, original Arabic/English prose, and independent review. Let GitHub Actions own repeatable checks for heading-to-speech mapping, citation exclusions, voice controls, and AR/EN mobile viewports. Preserve these **distinct** facts in the checkpoint:
+
+- `voice_technical_qa`: proved by a successful exact-head Actions run, with 25/25 mappings where applicable and no missing Qur'anic source text.
+- `voice_language_review`: independent sentence-level review of grammatical endings, ambiguous vocalization, pause/liaison and citation pronunciation; never infer this from a 100% diacritic count.
+- `voice_audible_qa`: device/browser audio-listening evidence. When genuinely unavailable for environment reasons alone, use the existing documented `audible_pending_environment` exception **only if every other required gate passes**, with `pending_tts` follow-up; do not write `PASS`.
+- `voice_publication`: blocked whenever there is a defect in the reader, the Qur'anic text, or any other mandatory editorial gate.
+
+Do not require an agent to re-diacritize text already reviewed and unchanged in Git history. For an edited paragraph, review that paragraph and directly affected neighbors again, then rerun whole-page technical regression. Quranic verses remain exact, unchanged and verified, irrespective of editorial review scope.
+
+Avoid multiplying separate checklists in the task prompt. This README and `ARABIC-LANGUAGE-AND-TTS-STANDARD.md` explain the workflow; the scheduled prompt should point to them and the checkpoint, and should **not** serve as an independent competing TTS policy. This simplification is a proposed policy change until specifically approved through review; current binding gate remains in force.
