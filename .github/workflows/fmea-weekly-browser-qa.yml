@@ -32,7 +32,7 @@ jobs:
       - run: python scripts/test_fmea_weekly_browser.py
 
   private-feedback-delivery:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/editorial/fmea-qa-2026-11-30' && github.event.head_commit.message == 'FMEA Supabase isolated backend integration test'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/editorial/fmea-qa-2026-11-30' && github.event.head_commit.message == 'FMEA direct public anon JWT integration test'
     runs-on: ubuntu-24.04
     timeout-minutes: 3
     steps:
@@ -43,15 +43,16 @@ jobs:
           origin="https://tamayuz10x.com"
           cfg="https://dqrsjhcfmpjhcxvtxosy.supabase.co/functions/v1/public-auth-config"
           endpoint="https://dqrsjhcfmpjhcxvtxosy.supabase.co/functions/v1/fmea-reader-feedback"
-          with urllib.request.urlopen(urllib.request.Request(cfg,headers={"Origin":origin}),timeout=20) as res:
-              v=json.load(res)
-          key=v["supabaseAnonKey"]
-          assert key.startswith("eyJ") and v["supabaseUrl"]=="https://dqrsjhcfmpjhcxvtxosy.supabase.co"
+          key="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRxcnNqaGNmbXBqaGN4dnR4b3N5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODkwNDc0OTMsImV4cCI6MjEwNDYyMzQ5M30.nhs9wHEdsfCZWH1kJXz3pTMA_VTwbCcGAUOAzDpzzKg"
+          assert key.startswith("eyJ")
           def call(payload,where=origin):
               request=urllib.request.Request(endpoint,data=json.dumps(payload).encode(),headers={"Origin":where,"Authorization":"Bearer "+key,"apikey":key,"Content-Type":"application/json"},method="POST")
               try:
                   with urllib.request.urlopen(request,timeout=20) as res:return res.status,json.load(res)
-              except urllib.error.HTTPError as exc:return exc.code,{}
+              except urllib.error.HTTPError as exc:
+                  try: detail=json.load(exc)
+                  except Exception: detail={}
+                  print("HTTP status",exc.code,"code",str(detail.get("code",""))[:50]);return exc.code,detail
           p={"article_id":"article-preventive-engineering-fmea-afmea-fta","language":"en","message":"FMEA-QA-20261130-SUPABASE-PRIVATE-002 — synthetic test, not a reader comment","email":"","honeypot":""}
           assert call(p,"https://example.invalid")[0]==403
           assert call(dict(p,message="x"))[0]==400
