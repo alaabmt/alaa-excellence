@@ -88,7 +88,7 @@ def main():
             errors.append(f"{language}: no Article JSON-LD")
             continue
         schema = json.loads(parsed_ld.group(1))
-        h1 = re.search(r"<h1>(.*?)</h1>", source, re.S)
+        h1 = re.search(r"<h1(?:\\s+[^>]*)?>(.*?)</h1>", source, re.S)
         title = re.search(r"<title>(.*?)</title>", source, re.S)
         h1text = (h1.group(1) if h1 else "").strip()
         if not title or not title.group(1).startswith(h1text + " | "):
