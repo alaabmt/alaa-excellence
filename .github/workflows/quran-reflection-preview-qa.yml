@@ -31,7 +31,7 @@ jobs:
         run: python3 -m unittest discover -s tests -p 'test_reflection_mobile_selection.py' -v
       - name: Install real Chromium testing tools
         run: |
-          python3 -m pip install playwright==1.51.1
+          python3 -m pip install playwright==1.51.0
           python3 -m playwright install --with-deps chromium
       - name: Test the two unpublished Al-Hadid HTML previews
         run: python3 scripts/check_quran_preview.py
