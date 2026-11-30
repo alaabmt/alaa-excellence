@@ -4,7 +4,7 @@ This is the durable operational prompt captured from ChatGPT Work on 20 October 
 
 ---
 
-نفّذ فحص استئناف ساعي لمنظومة التأمل القرآني اليومي في مستودع GitHub alaabmt/alaa-excellence على الفرع main.
+نفّذ فحص استئناف يومي لمنظومة التأمل القرآني اليومي في مستودع GitHub alaabmt/alaa-excellence على الفرع main.
 
 ابدأ كل تشغيل بهذا الترتيب الإلزامي:
 1) افحص قدرة التنفيذ المتاحة الآن: إمكانية قراءة Google Drive، وقراءة/كتابة GitHub، والوصول إلى المصادر العامة، وحدود الاستخدام أو أي تأكيد منصة مطلوب.
@@ -23,7 +23,7 @@ data/quranic-reflection-topics.json
 - إذا كانت هناك حالة workflow_status=in_progress أو retry_waiting، فاستأنف من next_action أو أول مرحلة غير مكتملة. لا تبدأ موضوعًا جديدًا ولا تعيد مرحلة مكتملة.
 - بعد إتمام كل مرحلة مباشرة، احفظ مخرجاتها في automation/quran-reflections/<slug>/، وحدّث automation/quran-reflections-state.json بالحالة الحالية والموضوع والمراجع القرآنية المتحققة والمصادر وحالة المسودة العربية والإنجليزية والنشر وnext_action، ثم commit إلى main قبل بدء المرحلة التالية.
 - احفظ البحث في research-notes.md، والمسودة العربية غير المنشورة في draft-ar.md، والإنجليزية في draft-en.md، والمراجعة في quality-review.md، وتقرير النشر في publication-report.md. بعد النشر اجعل الصفحتين HTML هما النسختين النهائيتين المشار إليهما في checkpoint.
-- إذا منعت حدود الاستخدام أو الصلاحيات استمرار التنفيذ، فلا تمسح checkpoint ولا تقدّم المرحلة. إن أمكن حفظ آمن، ضع workflow_status=retry_waiting مع العائق ونفس next_action؛ وإلا اترك آخر checkpoint صالح كما هو. أعد المحاولة في التشغيل الساعي التالي. لا تفترض أن إعادة ضبط الرصيد تشغّل المهمة تلقائيًا.
+- إذا منعت حدود الاستخدام أو الصلاحيات استمرار التنفيذ، فلا تمسح checkpoint ولا تقدّم المرحلة. إن أمكن حفظ آمن، ضع workflow_status=retry_waiting مع العائق ونفس next_action؛ وإلا اترك آخر checkpoint صالح كما هو. أعد المحاولة في التشغيل اليومي التالي. لا تفترض أن إعادة ضبط الرصيد تشغّل المهمة تلقائيًا.
 - إذا كان العمل السابق completed أو blocked، فلا تبدأ أكثر من مقال واحد في تاريخ Asia/Dubai نفسه. قبل الساعة 17:00 بتوقيت أبوظبي لا تبدأ مقال يوم جديد؛ اكتفِ باستئناف عمل ناقص. بعد 17:00 ابدأ مقال اليوم فقط إذا لم توجد حالة غير مكتملة ولم يُنشر أو يبدأ مقال لذلك التاريخ.
 - إذا اكتمل مقال اليوم، اجعل التشغيلات اللاحقة في اليوم no-op ولا تنشر مقالًا ثانيًا.
 - الحالة blocked يجب أن تتضمن سببًا دقيقًا وإجراءً مطلوبًا؛ لا تستخدم blocked لمجرد انقطاع مؤقت أو حد استخدام قابل لإعادة المحاولة.
@@ -55,3 +55,7 @@ data/quranic-reflection-topics.json
 - قبل النشر، اختبر النسختين HTML غير المنشورتين على متصفح فعلي بعروض 320 و375 و390 و430 بكسل واتجاهي RTL/LTR، وافحص التكافؤ الفني والبيانات الوصفية والروابط وطبقة النطق والأزرار. اختبر منطق بدء القراءة من H1 والتظليل والمزامنة والتحكم والسرعة واستبعاد المراجع والتنقل، باستخدام محاكاة Web Speech في المتصفح إذا تعذر الصوت الحقيقي. سجّل نتائج كل اختبار ودليله، ولا تعتبر وجود الزر أو محاكاة الصوت إثباتًا لسماع الصوت أو لجودة النطق. يمكن استخدام فرع معاينة غير منشور واختبارات GitHub Actions لهذا الغرض؛ لا تُدمج صفحات المعاينة قبل اجتياز البوابات.
 - إذا اجتازت جميع بوابات التحرير والتحقق القرآني والجودة والفحص الفني والهاتف ومنطق الاستماع والنشر الحي، وتعذرت فقط إمكانية اختبار الصوت المسموع بسبب البيئة، وثّق الاستثناء وسجّل published_pending_tts في قائمة pending_tts مستقلة تشمل slug والرابطين والـcommit وسبب العجز ونتائج الاختبار وموعد إعادة الفحص. أغلق دورة إنتاج المحتوى فقط، مع الإفصاح عن بقاء الصوت الفعلي غير متحقق، واستأنف الدورة التالية وفق الجدول. لا تسجّل نجاحًا وهميًا ولا تتجاوز خللًا فعليًا، أو فحصًا إلزاميًا آخر، أو تأكيدًا تفرضه المنصة.
 - راجع pending_tts في كل دورة بما فيها التأملات السابقة المنشورة والمتوقفة بسبب الصوت (الحشر والأحزاب والمائدة) بعد التحقق من سجلاتها وروابطها. عند توفر بيئة داعمة تحقّق من النطق العربي والإنجليزي الفعلي والتظليل والتحكم، وسجّل الدليل وأبلغ عن أي خلل فعلي. لا تعِد نشرها ولا تغيّر تواريخها. صالح أي نشر سابق غير مكتمل اعتمادًا على الأدلة، ولا تدّع اكتماله.
+
+## CAPA — 2026-11-30
+
+Actual schedule: daily 17:00 Asia/Dubai. For unfinished work, execute the first actionable step, not just checkpoint inspection. Split quality_gate into unpublished bilingual preview creation, mobile/technical verification, listening logic verification, and final decision. Record each attempted action, evidence, exact blocker, and next action in the checkpoint; track consecutive no-progress attempts and reset on documented progress. Escalate after two consecutive no-progress attempts, even if the blocker is unchanged. Use existing authorized GitHub Actions on an unpublished preview branch when available; never waive mandatory gates or platform confirmations. Preserve the scoped audible-TTS exception, lease and duplicate controls. A completed scheduler run is not publication success.
