@@ -5,6 +5,8 @@ on:
       - capa/quran-al-hadid-preview-20261130
     paths:
       - 'reflection-al-hadid-loss-gain-and-gratitude.html'
+      - 'automation/quran-reflections/reflection-al-hadid-loss-gain-and-gratitude/draft-ar.md'
+      - 'automation/quran-reflections/reflection-al-hadid-loss-gain-and-gratitude/final-quality-gate.md'
       - 'en/reflection-al-hadid-loss-gain-and-gratitude.html'
       - 'data/article-covers.json'
       - 'articles.html'
