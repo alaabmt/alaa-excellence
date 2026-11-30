@@ -15,6 +15,7 @@ def check_text(label: str, text: str) -> None:
     # Exact published bibliographic titles and the distinct book designation are not Arabic editorial terminology.
     source_titles = (
         "A comparison of FMEA, AFMEA and FTA",
+        "https://www.researchgate.net/publication/241188322_A_comparison_of_FMEA_AFMEA_and_FTA",
         "Enhancing FMEA with ChatGPT: Structured Outputs, Qualitative Evaluations, and AI-Human Hybrid FMEA",
         "Failure modes and effects analysis (FMEA and FMECA)",
         "AIAG–VDA FMEA Handbook",
