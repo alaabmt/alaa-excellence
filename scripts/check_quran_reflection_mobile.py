@@ -26,6 +26,24 @@ def current_pages():
         expected = (Path(f"{slug}.html"), Path("en") / f"{slug}.html") if slug else ()
         if not publish and not any(path.is_file() for path in expected):
             continue
+        # Release candidates on PR branches have real HTML pages but are NOT
+        # published. Verify those pages with the dedicated gated preview suite,
+        # and keep this required check on the last actually published article.
+        # Missing publication records must still fail if no explicit draft
+        # quality-gate checkpoint demonstrates the page is an unreleased draft.
+        gate = article.get("quality_gate") or {}
+        draft_in_review = (
+            not publish
+            and article.get("status") not in ("completed", "completed_published_live_verified")
+            and state.get("current_stage") == "quality_gate"
+            and state.get("workflow_status") == "in_progress"
+            and article is candidates[0]
+            and gate.get("status") not in ("passed", "completed")
+            and all(path.is_file() for path in expected)
+        )
+        if draft_in_review:
+            print(f"Skipping unpublished release candidate {slug}; dedicated candidate CI must verify it")
+            continue
         # Never fall back past an incomplete publication or a public page whose
         # publication record is missing; those remain real failures.
         if not slug or not arabic or not english:
