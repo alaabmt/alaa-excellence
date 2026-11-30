@@ -11,7 +11,7 @@
   "current_article": {
     "article_id": "quran-reflection-2026-11-19-al-hadid-loss-gain-and-gratitude",
     "cycle_date": "2026-11-19",
-    "status": "release_candidates_technical_QA_passed_final_editorial_TTS_approval_blocked",
+    "status": "full_vocalized_voice_layer_added_latest_browser_QA_pending",
     "preflight_path": "automation/quran-reflections/2026-11-19-preflight.md",
     "slug": "reflection-al-hadid-loss-gain-and-gratitude",
     "working_title_ar": "كيف نستقبل الخسارة والنجاح دون أن نفقد اتزاننا؟",
@@ -65,8 +65,8 @@
       "editorial_content": "passed",
       "mobile_rtl_ltr": "PASS_final_candidates_real_chromium_8_of_8",
       "technical_parity": "PASS_final_candidate_structural_metadata_reference_and_index_gates",
-      "actual_tts": "NOT_VERIFIED_audible_speech_only_mock_passed",
-      "reviewed_vocalized_hidden_speech_layer": "NOT_VERIFIED_full_layer_absent_in_candidates",
+      "actual_tts": "NOT_VERIFIED_audible_only_mock",
+      "reviewed_vocalized_hidden_speech_layer": "PRESENT_25_elements_orthography_verified_independent_linguistic_review_pending",
       "final_release_quality_score": "NOT_ASSIGNED_mandatory_gate_open",
       "release_candidate_report": "automation/quran-reflections/reflection-al-hadid-loss-gain-and-gratitude/capa-release-candidate-2026-11-30.md"
     }
@@ -103,7 +103,7 @@
     "routine_approval": "Continue without routine editorial approval when capabilities permit; stop for confirmations required by the platform.",
     "tts_capability_exception": "See automation/prompts/quran-reflections.md; audible playback deferred only for demonstrated environment limitation, not a real site defect; all other gates mandatory."
   },
-  "next_action": "Resume Al-Hadid from QUALITY_GATE with draft PR #265 and proven exact branch QA run 46459036144. Do NOT repeat previews, research, drafts, image generation or index creation. NEXT ACTION: prepare and independently review fully vocalized hidden Arabic TTS segments matched to visible text, then retest real Chromium and mock Web Speech, complete final Quranic/aqidah/editorial release assessment and numerical score >=90. Audible-only environment exception can be applied ONLY when other mandatory gates pass; remain transparent and create pending_tts after actual verified live release. Check main branch, current checkpoint and actual first-publication date before merge. Only then merge PR and verify Actions, Pages latest exact HEAD and both live URLs, images and all indexes. No new topic until this closes. Escalate after two no-progress attempts.",
+  "next_action": "Al-Hadid PR #265 contains complete 25-element hidden vocalized Arabic speech (branch capa/quran-al-hadid-preview-20261130); visible Quran 57:22–23 is unchanged, and static source fidelity pass has already been recorded. DO NOT recreate drafts, previews, images or the voice layer. NEXT: inspect current Actions run 46461386052 and fix only concrete failures; confirm exact latest SHA all-pass real Chromium AR/EN 320/375/390/430, voice layer actual consumption/mocked controls, date, references and images. Then obtain independent sentence-by-sentence phonetic/Arabic review and final editorial score >=90; only when all mandatory gates pass consider scoped audible-only exception. Do not merge/publish or mark completed before verified approval, duplicates, live Pages and two URL checks.",
   "last_run": {
     "mode": "coordinator_resume",
     "status": "blocked",
@@ -2415,5 +2415,19 @@
     "external_unrelated_global_cover_failure": "article-newsweek-01-beyond-ranking.html; did not modify",
     "report_path": "automation/quran-reflections/reflection-al-hadid-loss-gain-and-gratitude/capa-release-candidate-2026-11-30.md",
     "consecutive_no_progress_attempts": 0
+  },
+  "capa_voice_2026_11_30": {
+    "status": "full_hidden_vocalization_prepared_25_elements_CI_pending",
+    "review_branch": "capa/quran-al-hadid-preview-20261130",
+    "current_pr": 265,
+    "voice_commit": "4648b375d76c5d0872c9af6f08922284db92834d",
+    "last_orthography_pass_actions_run_id": 46461023500,
+    "latest_browser_run_id": 46461386052,
+    "spoken_citation_reference_removed": true,
+    "visible_arabic_quran_untouched": true,
+    "independent_linguistic_audit": "NOT_VERIFIED",
+    "audible_test": "NOT_VERIFIED",
+    "release": "BLOCKED",
+    "no_progress_attempts": 0
   }
 }
