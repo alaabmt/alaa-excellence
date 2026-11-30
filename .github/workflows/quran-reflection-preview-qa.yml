@@ -1,0 +1,88 @@
+name: Qur'anic Reflection Al-Hadid Candidate QA
+on:
+  push:
+    branches:
+      - main
+      - capa/quran-al-hadid-preview-20261130
+    paths:
+      - 'reflection-al-hadid-loss-gain-and-gratitude.html'
+      - 'automation/quran-reflections/reflection-al-hadid-loss-gain-and-gratitude/draft-ar.md'
+      - 'automation/quran-reflections/reflection-al-hadid-loss-gain-and-gratitude/final-quality-gate.md'
+      - 'en/reflection-al-hadid-loss-gain-and-gratitude.html'
+      - 'data/article-covers.json'
+      - 'articles.html'
+      - 'en/articles.html'
+      - 'quranic-reflections.html'
+      - 'en/quranic-reflections.html'
+      - 'sitemap.xml'
+      - 'data/quranic-reflection-topics.json'
+      - 'data/article-publication-dates.json'
+      - 'automation/quran-reflections-state.json'
+      - 'scripts/check_quran_release_bundle.py'
+      - 'scripts/check_quran_voice_layer.py'
+      - 'assets/js/site-engagement.js'
+      - 'ARABIC-LANGUAGE-AND-TTS-STANDARD.md'
+      - 'automation/quran-reflections/README.md'
+      - 'automation/prompts/quran-reflections.md'
+      - 'scripts/check_quran_release_candidate.py'
+      - '.github/workflows/quran-reflection-preview-qa.yml'
+  pull_request:
+    branches:
+      - main
+    paths:
+      - 'reflection-al-hadid-loss-gain-and-gratitude.html'
+      - 'en/reflection-al-hadid-loss-gain-and-gratitude.html'
+      - 'assets/js/site-engagement.js'
+      - 'data/quranic-reflection-topics.json'
+      - 'data/article-publication-dates.json'
+      - 'scripts/check_quran_release_bundle.py'
+      - 'scripts/check_quran_voice_layer.py'
+      - 'scripts/check_quran_release_candidate.py'
+      - '.github/workflows/quran-reflection-preview-qa.yml'
+      - 'automation/quran-reflections-state.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: quran-reflection-preview-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  isolated-preview-qa:
+    name: Release candidate mobile / parity / mock listening
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - name: Check out exact preview commit
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4 pinned
+        with:
+          persist-credentials: false
+      - name: Configure Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7 pinned
+        with:
+          python-version: '3.12'
+      - name: Keep existing published reflection selection regression protected
+        run: python3 -m unittest discover -s tests -p 'test_reflection_mobile_selection.py' -v
+      - name: Install real Chromium testing tools
+        run: |
+          python3 -m pip install playwright==1.51.0
+          python3 -m playwright install --with-deps chromium
+      - name: Generate full bilingual social cards for the unpublished candidates
+        run: |
+          sudo apt-get install -y libraqm0
+          python3 -m pip install pillow==12.3.0
+          python3 scripts/generate_story_covers.py --slug reflection-al-hadid-loss-gain-and-gratitude
+      - name: Validate vocalized Arabic voice text against visible article and verified Quran
+        run: python3 scripts/check_quran_voice_layer.py
+      - name: Verify original site publication-date constraints
+        run: python3 scripts/check_article_dates.py
+      - name: Verify entire staged Qur'anic release package
+        run: python3 scripts/check_quran_release_bundle.py
+      - name: Test actual release candidate pages with real Chromium
+        run: python3 scripts/check_quran_release_candidate.py
+      - name: Retain evidence even on failure
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4 pinned
+        with:
+          name: quran-al-hadid-unpublished-preview-evidence
+          path: editorial-qa/mobile-artifacts/reflection-al-hadid-loss-gain-and-gratitude-*
+          if-no-files-found: warn
