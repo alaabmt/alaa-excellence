@@ -58,7 +58,7 @@ async def check_one(browser, lang, width):
             titleConsistent: title.split(' | ')[0] === h1?.textContent.trim() &&
               og === h1?.textContent.trim() && twitter === og && jsonld.headline === og,
             h1Visible: !!h1 && h1.getBoundingClientRect().height > 0,
-            noindex: document.querySelector('meta[name="robots"]')?.content.includes('noindex'),
+            indexable: document.querySelector('meta[name="robots"]')?.content.startsWith('index,follow'),
             canonical: canon,
             hreflangCount: links.length,
             languageLink: !!document.querySelector('a.preview-lang-link[hreflang]'),
@@ -176,7 +176,7 @@ async def main():
     for item in results:
         print(json.dumps({k:v for k,v in item.items() if k in ("language","width","mobilePass","speechMockPass","error")}, ensure_ascii=False))
     if not (mobile and listening and parity):
-        raise SystemExit("FAIL: preview QA; inspect artifact. No publication authorized.")
+        raise SystemExit("FAIL: release candidate QA; inspect artifact. No publication authorized.")
     print("PASS: full release candidate technical checks only. Publication remains a separate gated decision.")
 
 if __name__ == "__main__":
