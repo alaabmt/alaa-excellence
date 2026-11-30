@@ -1,1 +1,0 @@
-CAPA connectivity probe 2026-11-30. Non-production branch. No editorial or deployment changes.
