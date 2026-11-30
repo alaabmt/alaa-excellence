@@ -5,6 +5,10 @@ on:
       - capa/quran-al-hadid-preview-20261130
     paths:
       - 'qa-preview/**'
+      - 'reflection-al-hadid-loss-gain-and-gratitude.html'
+      - 'en/reflection-al-hadid-loss-gain-and-gratitude.html'
+      - 'data/article-covers.json'
+      - 'scripts/check_quran_release_candidate.py'
       - 'scripts/check_quran_preview.py'
       - '.github/workflows/quran-reflection-preview-qa.yml'
   workflow_dispatch:
@@ -35,6 +39,13 @@ jobs:
           python3 -m playwright install --with-deps chromium
       - name: Test the two unpublished Al-Hadid HTML previews
         run: python3 scripts/check_quran_preview.py
+      - name: Generate full bilingual social cards for the unpublished candidates
+        run: |
+          sudo apt-get install -y libraqm0
+          python3 -m pip install pillow==12.3.0
+          python3 scripts/generate_story_covers.py --slug reflection-al-hadid-loss-gain-and-gratitude
+      - name: Test actual release candidate pages with real Chromium
+        run: python3 scripts/check_quran_release_candidate.py
       - name: Retain evidence even on failure
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4 pinned
