@@ -7,15 +7,10 @@
   "branch": "main",
   "website": "https://tamayuz10x.com",
   "timezone": "Asia/Dubai",
-  "updated_at": "2026-12-01T12:57:00+04:00",
+  "updated_at": "2026-12-01T12:57:31+04:00",
   "workflow_status": "in_progress",
   "current_stage": "final_quality_gate",
-  "run_lease": {
-    "owner": "chat-owner-barcelona-20261201-1250",
-    "acquired_at": "2026-12-01T12:50:16+04:00",
-    "expires_at": "2026-12-01T14:40:16+04:00",
-    "base_head": "9d4a927a5ff1d01276d2861e391cea631b724861"
-  },
+  "run_lease": null,
   "current_item": {
     "slug": "case-barcelona-superblocks-measured-local-benefits",
     "publication_date": "2026-12-01",
@@ -46,6 +41,19 @@
     "bilingual_parity": {
       "status": "draft_pair_semantic_parity_pass_live_not_tested",
       "path": "automation/10x-cases/case-barcelona-superblocks-measured-local-benefits/bilingual-parity-review.md"
+    },
+    "final_quality_gate": {
+      "status": "NOT_READY_blocking_HTML_mobile_TTS_raster_Pages",
+      "path": "automation/10x-cases/case-barcelona-superblocks-measured-local-benefits/quality-review.md",
+      "blocking_gates": [
+        "bilingual_release_HTML",
+        "mobile_RTL_LTR_runtime",
+        "actual_audio_and_vocalized_layer",
+        "bilingual_raster_social_cards",
+        "metadata_registry_index_sitemap",
+        "CI_Pages_live"
+      ],
+      "source_review": "evidence_and_bilingual_draft_completed"
     }
   },
   "stage_order": [
@@ -87,12 +95,12 @@
     "duplicate_rule": "Check the checkpoint, repository records, intended artifacts and live destination before publication or delivery.",
     "routine_approval": "Continue without routine editorial approval when authorized; stop for confirmations required by the platform."
   },
-  "next_action": "Run final_quality_gate on saved Barcelona bilingual drafts and site assembly. Preserve mandatory AR clarity and mobile RTL/LTR as NOT VERIFIED unless actual browser tested. Verify YouTube uploader/playback or omit. Build and test bilingual HTML, original social cards, metadata, indices, date registry, video and TTS; do not publish if any non-exempt required check cannot pass. If constrained, save quality report and retry checkpoint, never claim Dec 1 publication.",
+  "next_action": "Resume final_quality_gate by assembling and testing bilingual Barcelona HTML and original cards on nonpublic branch, actual mobile/audio/video validation, then atomic main publication plus exact-head Pages and live verification if all required gates pass.",
   "last_run": {
     "mode": "owner_authorized_immediate_chat_resume",
     "status": "in_progress",
     "last_checkpoint": "bilingual_parity",
-    "notes": "Evidence pack accepted with bounded observational effects, explicit negative Horta findings and modelled traffic displacement; no website publication; lease retained."
+    "notes": "Owner-requested immediate resumption completed research, evidence pack, backcasting, Arabic draft, simulated critique, original English draft and bilingual parity in committed checkpoints. Final quality audit reports mandatory release gaps; no Barcelona public HTML written, no false Pages/pass. Lease released."
   },
   "last_completed_item": {
     "slug": "case-brazil-family-health-strategy-community-primary-care",
@@ -246,7 +254,11 @@
     "english_draft",
     "bilingual_parity"
   ],
-  "blocker": null,
+  "blocker": {
+    "type": "prepublication_nonpassing_gates",
+    "detail": "Editorial and evidence stages committed; new Barcelona HTML pair, original raster cards, real browser mobile QA, Arabic vocalized TTS and actual playback, metadata/date/index/sitemap, CI/Pages and live URLs not yet performed. Do not assume Copenhagen's exceptional waiver applies to Barcelona.",
+    "retry_action": "Resume final_quality_gate by assembling and testing bilingual Barcelona HTML and original cards on nonpublic branch, actual mobile/audio/video validation, then atomic main publication plus exact-head Pages and live verification if all required gates pass."
+  },
   "pending_tts": [
     {
       "slug": "case-brazil-family-health-strategy-community-primary-care",
