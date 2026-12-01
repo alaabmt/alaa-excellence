@@ -21,7 +21,7 @@ html,body{width:100%;max-width:100%;overflow-x:hidden}body{position:relative}.si
 <article class="pe-article" data-tenx-article="true" aria-label="A Galvanizing Line’s Equipment Effectiveness Rose After FMEA. Which of the Study’s Defect Figures Can We Trust?">
 <section>
 <h2>What problem did the galvanizing line face?</h2>
-<p>Steel in the plant’s galvanizing line, which the study calls <bdi dir="ltr">NOF1</bdi>, passes through connected stages: uncoiling, edge welding, alkaline cleaning, annealing in a furnace, hot-dip zinc coating, thickness control with jets of air that wipe off excess zinc, post-treatment, and recoiling. A stop at one stage can delay the stages after it. The study mapped the flow in a SIPOC diagram (suppliers, inputs, process, outputs, customers). <a href="#ref-1" class="citation">[1]</a></p>
+<p>Steel in the plant’s galvanizing line, which the study calls <bdi dir="ltr">NOF1</bdi>, passes through connected stages: uncoiling, edge welding, alkaline cleaning, annealing in a furnace, hot-dip zinc coating, thickness control with jets of air that wipe off excess zinc, post-treatment, and recoiling. A stop at one stage can delay the stages after it. <a href="#ref-1" class="citation">[1]</a></p>
 <p>The researchers measured OEE. It is the product of three ratios: availability (running time against planned time), performance (actual speed against ideal speed), and quality (good output against total output). It averaged 74.13% from November 2024 to January 2025. Adding the study’s monthly figures, we get 245 hours of unplanned downtime out of 1,896 planned hours. <a href="#ref-1" class="citation">[1]</a></p>
 <p class="visual-takeaway">By our calculation, the printed OEE does not equal the product of its three ratios in two of the three months: 73.6% against 71.4% for November, and 73.2% against 71.0% for January. December matches (75.6%). <a href="#ref-1" class="citation">[1]</a></p>
 </section>
@@ -37,12 +37,7 @@ html,body{width:100%;max-width:100%;overflow-x:hidden}body{position:relative}.si
 <tr><td>Furnace side scraping</td><td><bdi dir="ltr">7·4·6</bdi></td><td>High</td><td>Furnace recalibration</td><td>Low</td></tr>
 <tr><td>Electrical outage</td><td><bdi dir="ltr">7·3·4</bdi></td><td>Medium</td><td>Backup power and an alarm</td><td>Low</td></tr>
 </tbody></table></div>
-<p class="visual-takeaway">The study does not show the scores after the actions, only the revised level. Another table shows the RPN for ten failure modes before and after, with drops of 50% to 70%. That conflicts with its statement that AP replaced the RPN. We also multiplied the scores above and compared them with that other table. Three modes differ, as the table below shows. <a href="#ref-1" class="citation">[1]</a></p>
-<div class="table-wrap"><table class="pe-table"><caption>Product of the scores against the RPN in the other table (ours)</caption><thead><tr><th>Failure mode</th><th>Product of the scores</th><th>RPN in the other table</th></tr></thead><tbody>
-<tr><td>Roller shaft breakage</td><td>180</td><td>210</td></tr>
-<tr><td>Coating shaft slip (our match)</td><td>240</td><td>150</td></tr>
-<tr><td>Furnace side scraping</td><td>168</td><td>144</td></tr>
-</tbody></table></div>
+<p class="visual-takeaway">The study does not show the scores after the actions, only the revised level. Another table shows the RPN for ten failure modes before and after, with drops of 50% to 70%. That conflicts with its statement that AP replaced the RPN. Multiplying the scores above, we get 180 for roller shaft breakage, 240 for coating shaft slip, and 168 for furnace scraping. The other table gives 210, 150, and 144. <a href="#ref-1" class="citation">[1]</a></p>
 </section>
 
 <section>
@@ -63,20 +58,24 @@ html,body{width:100%;max-width:100%;overflow-x:hidden}body{position:relative}.si
 </section>
 
 <section>
+<h2>How did the team get from the SIPOC diagram to failure modes, and what did it choose to fix?</h2>
+<p>The study drew a SIPOC diagram (suppliers, inputs, process, outputs, customers) to tie inefficiencies to stages of the line, but it does not explain how it moved from there to failure modes. It says only that a cross-functional team held workshops on welding, annealing, and coating, drew block diagrams of functions and interfaces, and then identified failure modes for each step. It shows neither the diagrams, nor why those three of eight stages were chosen, nor the full list of failure modes, only selected examples. <a href="#ref-1" class="citation">[1]</a></p>
+<p>After ranking risk, the team acted on failure modes at a high or medium level, and a cross-department team reviewed the matrix for feasibility and cost. The study shows no low-level modes. By its two tables, six failure modes were high before the actions and none after, while its text says the number fell from six to two. <a href="#ref-1" class="citation">[1]</a></p>
+</section>
+
+<section>
 <h2>Which of FMEA’s nine stages does the study show?</h2>
-<p>Teams often run FMEA in nine stages. The study used a five-step research design and the seven-step AIAG–VDA guide (from planning and structure analysis to optimization and documentation). We mapped it onto the nine stages; the mapping is ours.</p>
 <div class="table-wrap"><table class="pe-table"><caption>The nine stages (mapping is ours)</caption><thead><tr><th>Stage</th><th>What the study shows</th></tr></thead><tbody>
-<tr><td>1. Scope</td><td>One line; eight stages in the text.</td></tr>
-<tr><td>2. Components and tasks</td><td>A SIPOC diagram; block diagrams mentioned, not shown.</td></tr>
-<tr><td>3. Failure modes, effects, causes</td><td>Failure modes, briefly described.</td></tr>
+<tr><td>1. Scope</td><td>One line.</td></tr>
+<tr><td>2. Components and tasks</td><td>A SIPOC diagram.</td></tr>
+<tr><td>3. Failure modes, effects, causes</td><td>Selected examples.</td></tr>
 <tr><td>4. Current prevention and detection</td><td>Not shown.</td></tr>
-<tr><td>5. Risk evaluation</td><td>S/O/D from workshops, scale not stated.</td></tr>
-<tr><td>6. Priorities</td><td>AP levels, plus an RPN elsewhere.</td></tr>
-<tr><td>7. Actions</td><td>Maintenance, training, sensors, calibration.</td></tr>
-<tr><td>8. Verification</td><td>Before and after measures; no revised scores.</td></tr>
+<tr><td>5. Risk evaluation</td><td>Workshop scores, no scale.</td></tr>
+<tr><td>6. Priorities</td><td>AP levels.</td></tr>
+<tr><td>7. Actions</td><td>High and medium only.</td></tr>
+<tr><td>8. Verification</td><td>Before and after; no scores.</td></tr>
 <tr><td>9. Ongoing review</td><td>Not described.</td></tr>
 </tbody></table></div>
-<p class="visual-takeaway">In our reading, stages 4 and 9 are not shown, and stage 2 is thin.</p>
 </section>
 
 <section class="limits">
@@ -84,7 +83,7 @@ html,body{width:100%;max-width:100%;overflow-x:hidden}body{position:relative}.si
 <p>This is a <strong>limited trial</strong>: one line, three months before and three after, and actions carried out together. The study did no long-term validation. <a href="#ref-1" class="citation">[1]</a></p>
 <ul>
 <li>With one line, no comparison group, and several actions at once, the study cannot show which action caused the gain, and its test rests on three months per period.</li>
-<li>February OEE is 79.8% in one table and 78.9% in the text. The line’s stages in the SIPOC diagram (including pickling and cooling) differ from those in the text (including edge welding and annealing).</li>
+<li>February OEE is 79.8% in one table and 78.9% in the text.</li>
 <li>It says each action had an owner and a timeline but publishes no start dates. January availability is 84.7% in one table and 84.1% in another.</li>
 </ul>
 <p>An independent study explains that action priority is meant to replace the risk priority number. <a href="#ref-2" class="citation">[2]</a> A team that uses it should report its levels before and after each action.</p>
@@ -101,7 +100,7 @@ html,body{width:100%;max-width:100%;overflow-x:hidden}body{position:relative}.si
 
 <section>
 <h2>What does this case add to the 10X view?</h2>
-<p>The question here is which number to believe. OEE rose in every version of the data we checked, but the size of the gain varies: 6.6 points between January and February, and about 7 points between the three-month averages (about 74% and 81%). The drop in defects ranges from 41% to 68%, depending on the table. It did not compare ranking tools, but it shows how much trust depends on consistent measurement: one definition of a defect, equal periods, and records others can recalculate.</p>
+<p>The question here is which number to believe. OEE rose by 6.6 points between January and February, and by about 7 between three-month averages (about 74% and 81%). The drop in defects ranges from 41% to 68%, depending on the table. It did not compare ranking tools, but it shows how much trust depends on consistent measurement: one definition of a defect, equal periods, and records others can recalculate.</p>
 </section>
 
 <section class="question"><h2>What is your preventive engineering question?</h2><p>In your plant, which improvement number do you announce that nobody else could recalculate from your records?</p></section>
