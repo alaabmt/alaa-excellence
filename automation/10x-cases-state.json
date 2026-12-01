@@ -7,9 +7,9 @@
   "branch": "main",
   "website": "https://tamayuz10x.com",
   "timezone": "Asia/Dubai",
-  "updated_at": "2026-12-01T12:54:00+04:00",
+  "updated_at": "2026-12-01T12:53:00+04:00",
   "workflow_status": "in_progress",
-  "current_stage": "arabic_draft",
+  "current_stage": "company_insider_critique",
   "run_lease": {
     "owner": "chat-owner-barcelona-20261201-1250",
     "acquired_at": "2026-12-01T12:50:16+04:00",
@@ -30,6 +30,10 @@
     "analysis": {
       "status": "passed_bounded_pillars",
       "path": "automation/10x-cases/case-barcelona-superblocks-measured-local-benefits/backcasting-and-10x-analysis.md"
+    },
+    "arabic_draft": {
+      "status": "draft_complete_editorial_review_pending",
+      "path": "automation/10x-cases/case-barcelona-superblocks-measured-local-benefits/draft-ar.md"
     }
   },
   "stage_order": [
@@ -71,11 +75,11 @@
     "duplicate_rule": "Check the checkpoint, repository records, intended artifacts and live destination before publication or delivery.",
     "routine_approval": "Continue without routine editorial approval when authorized; stop for confirmations required by the platform."
   },
-  "next_action": "Draft original, problem-first Arabic Barcelona case using committed evidence and analytical contract. Include claims [E03,E04,E06] together, source references and limits; no unearned tenfold claim. Save draft checkpoint, then simulated insider critique, English originality, bilingual parity, final gate and technical/Pages checks before publication.",
+  "next_action": "Complete simulated Company Insider Critique against saved Arabic draft and original sources. Address physical intervention, baseline, 2017/2018 point measurements, Horta negative results, network spillovers, participation, and exact claims; explicitly label simulation not real interview. Check main and lease, commit critique stage, then draft original American English counterpart and bilingual parity. Publication gated.",
   "last_run": {
     "mode": "owner_authorized_immediate_chat_resume",
     "status": "in_progress",
-    "last_checkpoint": "backcasting_and_10x_analysis",
+    "last_checkpoint": "arabic_draft",
     "notes": "Evidence pack accepted with bounded observational effects, explicit negative Horta findings and modelled traffic displacement; no website publication; lease retained."
   },
   "last_completed_item": {
@@ -224,7 +228,8 @@
     "duplicate_check",
     "candidate_scan",
     "evidence_pack",
-    "backcasting_and_10x_analysis"
+    "backcasting_and_10x_analysis",
+    "arabic_draft"
   ],
   "blocker": null,
   "pending_tts": [
