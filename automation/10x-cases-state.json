@@ -9,7 +9,7 @@
   "timezone": "Asia/Dubai",
   "updated_at": "2026-12-01T12:19:12+04:00",
   "workflow_status": "in_progress",
-  "current_stage": "candidate_scan",
+  "current_stage": "evidence_pack",
   "run_lease": {
     "owner": "primary-daily-chat-run-now-2026-12-01",
     "acquired_at": "2026-12-01T12:19:12+04:00",
@@ -19,7 +19,7 @@
     "slug": "case-barcelona-superblocks-measured-local-benefits",
     "publication_date": "2026-12-01",
     "artifact_root": "automation/10x-cases/case-barcelona-superblocks-measured-local-benefits/",
-    "candidate_status": "under_evidence_review"
+    "candidate_status": "selected_evidence_review_pending"
   },
   "stage_order": [
     "capability_check",
@@ -60,11 +60,11 @@
     "duplicate_rule": "Check the checkpoint, repository records, intended artifacts and live destination before publication or delivery.",
     "routine_approval": "Continue without routine editorial approval when authorized; stop for confirmations required by the platform."
   },
-  "next_action": "Research candidate superblocks and compare with strong alternatives; save candidate-notes.md with primary and independent evidence, implementation, adverse findings and causal boundaries; reject if quality inadequate.",
+  "next_action": "Build claim-by-claim evidence-pack.md with municipality primary source and independent observational and OECD studies, measurement and scaling limitations; then decide evidence PASS/REJECT before any 10X analysis, drafting or publication.",
   "last_run": {
     "mode": "primary_daily_manual_catchup_2026_12_01",
     "status": "in_progress",
-    "last_checkpoint": "duplicate_check",
+    "last_checkpoint": "candidate_scan",
     "notes": "Triggered original enabled Chat automation via run_now following disabled-schedule repair; one new 2026-12-01 candidate only. Copenhagen remains in published_followups."
   },
   "last_completed_item": {
@@ -210,7 +210,8 @@
   "completed_stages": [
     "capability_check",
     "load_checkpoint",
-    "duplicate_check"
+    "duplicate_check",
+    "candidate_scan"
   ],
   "blocker": null,
   "pending_tts": [
