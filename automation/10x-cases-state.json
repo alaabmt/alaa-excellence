@@ -9,7 +9,7 @@
   "timezone": "Asia/Dubai",
   "updated_at": "2026-12-01T12:19:12+04:00",
   "workflow_status": "in_progress",
-  "current_stage": "duplicate_check",
+  "current_stage": "candidate_scan",
   "run_lease": {
     "owner": "primary-daily-chat-run-now-2026-12-01",
     "acquired_at": "2026-12-01T12:19:12+04:00",
@@ -60,11 +60,11 @@
     "duplicate_rule": "Check the checkpoint, repository records, intended artifacts and live destination before publication or delivery.",
     "routine_approval": "Continue without routine editorial approval when authorized; stop for confirmations required by the platform."
   },
-  "next_action": "Confirm no 2026-12-01 10X case across registry, both article indexes, sitemap and exact intended routes; checkpoint duplicate_check before candidate_scan.",
+  "next_action": "Research candidate superblocks and compare with strong alternatives; save candidate-notes.md with primary and independent evidence, implementation, adverse findings and causal boundaries; reject if quality inadequate.",
   "last_run": {
     "mode": "primary_daily_manual_catchup_2026_12_01",
     "status": "in_progress",
-    "last_checkpoint": "load_checkpoint",
+    "last_checkpoint": "duplicate_check",
     "notes": "Triggered original enabled Chat automation via run_now following disabled-schedule repair; one new 2026-12-01 candidate only. Copenhagen remains in published_followups."
   },
   "last_completed_item": {
@@ -209,7 +209,8 @@
   "run_date": "2026-12-01",
   "completed_stages": [
     "capability_check",
-    "load_checkpoint"
+    "load_checkpoint",
+    "duplicate_check"
   ],
   "blocker": null,
   "pending_tts": [
