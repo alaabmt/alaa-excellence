@@ -7,15 +7,10 @@
   "branch": "main",
   "website": "https://tamayuz10x.com",
   "timezone": "Asia/Dubai",
-  "updated_at": "2026-12-01T17:05:30+04:00",
-  "workflow_status": "reconciling",
-  "current_stage": "actions_and_pages",
-  "run_lease": {
-    "owner": "chat-github-404-social-repair-20261201",
-    "acquired_at": "2026-12-01T17:05:30+04:00",
-    "expires_at": "2026-12-01T18:55:30+04:00",
-    "reason": "Owner authorized GitHub investigation and repair; reconcile exact Pages deployment and repair two missing social-card entries"
-  },
+  "updated_at": "2026-12-01T17:28:00+04:00",
+  "workflow_status": "blocked",
+  "current_stage": "live_verification",
+  "run_lease": null,
   "current_item": {
     "slug": "case-barcelona-superblocks-measured-local-benefits",
     "publication_date": "2026-12-01",
@@ -48,17 +43,15 @@
       "path": "automation/10x-cases/case-barcelona-superblocks-measured-local-benefits/bilingual-parity-review.md"
     },
     "final_quality_gate": {
-      "status": "NOT_READY_blocking_HTML_mobile_TTS_raster_Pages",
+      "status": "owner_authorized_immediate_release_with_independent_runtime_followups_unverified",
       "path": "automation/10x-cases/case-barcelona-superblocks-measured-local-benefits/quality-review.md",
       "blocking_gates": [
-        "bilingual_release_HTML",
-        "mobile_RTL_LTR_runtime",
+        "actual_public_http_and_metadata",
+        "actual_mobile_RTL_LTR_runtime",
         "actual_audio_and_vocalized_layer",
-        "bilingual_raster_social_cards",
-        "metadata_registry_index_sitemap",
-        "CI_Pages_live"
+        "actual_social_crawler_image_preview"
       ],
-      "source_review": "evidence_and_bilingual_draft_completed"
+      "source_review": "source_evidence_draft_parity_done; actual runtime tests not done"
     },
     "owner_publication_override": {
       "date": "2026-12-01",
@@ -66,26 +59,31 @@
       "scope": "Immediate bilingual release; mobile, audio, raster cards and optional video remain unverified; no false PASS."
     },
     "publishing": {
-      "status": "repository_release_pending_deployment_verification",
+      "status": "deployed_on_github_pages_exact_asset_head_live_http_not_verified",
       "arabic_url": "https://tamayuz10x.com/case-barcelona-superblocks-measured-local-benefits.html",
       "english_url": "https://tamayuz10x.com/en/case-barcelona-superblocks-measured-local-benefits.html",
       "pages": {
-        "run_id": 46652542462,
-        "head_sha": "7ff64e5b61f71176e8a8ea402a619e7df4f5b2c2",
         "status": "success",
-        "deploy_job_id": 142660619202,
-        "both_paths_listed_in_build": true
+        "run_id": 46656430662,
+        "head_sha": "a54b2d867f705e0b988c2c16943f5e00b8a36dae",
+        "completed_at": "2026-12-01T13:27:49Z"
       },
       "social_cards": {
-        "status": "repair_initiated",
-        "prior_failed_run": 46652545082,
-        "blockers": [
-          "missing_barcelona_manifest",
-          "missing_newsweek_manifest",
-          "legacy_newsweek_svg_index"
-        ],
-        "next_action": "Rerun maintained generator after adding two reviewed entries; inspect final CI and generated JPEGs"
-      }
+        "status": "generator_and_global_check_passed",
+        "run_id": 46656286634,
+        "conclusion": "success",
+        "arabic_asset": "assets/previews/story/case-barcelona-superblocks-measured-local-benefits-ar.jpg",
+        "english_asset": "assets/previews/story/case-barcelona-superblocks-measured-local-benefits-en.jpg",
+        "actual_image_render_review": "not_verified"
+      },
+      "publication_commit": "d006fdc6f49b1b2f08cf2a1cb4faca03676b8b18",
+      "disclaimer_fix_commit": "7ff64e5b61f71176e8a8ea402a619e7df4f5b2c2",
+      "social_manifest_repair_commit": "21b20fefe08e1e200c66848147823c030cccdd18",
+      "social_bot_commit": "a54b2d867f705e0b988c2c16943f5e00b8a36dae",
+      "live_http": "not_verified_network_blocked",
+      "mobile_browser": "not_verified",
+      "tts_actual_playback": "not_verified",
+      "optional_video": "omitted_unverified"
     }
   },
   "stage_order": [
@@ -127,12 +125,12 @@
     "duplicate_rule": "Check the checkpoint, repository records, intended artifacts and live destination before publication or delivery.",
     "routine_approval": "Continue without routine editorial approval when authorized; stop for confirmations required by the platform."
   },
-  "next_action": "Confirm new Generate social share cards run for manifest and generator repair, inspect exact failure logs or success, verify bot generated assets/metadata/index and latest Pages head. Direct live HTTP remains inaccessible from research network; do not claim HTTP 200. After success, release lease and save status with exact run and commit.",
+  "next_action": "On an HTTP/browser-capable runner, verify both Barcelona public URLs HTTP 200, body/H1, mobile 340/390/454 RTL/LTR, actual bilingual TTS/Arabic vocalized layer and hover/scroll controls, image meta and social crawler. If a real failure is found, fix without republishing another article or changing datePublished. Prior exact asset head a54b2d8 successfully deployed via Pages run 46656430662. Inspect the final state/report-commit Pages run too.",
   "last_run": {
     "mode": "owner_authorized_immediate_chat_resume",
-    "status": "reconciling",
-    "last_checkpoint": "repository_publish",
-    "notes": "Bilingual HTML, indexes, sitemap and dates committed atomically under explicit owner immediate publication instruction."
+    "status": "partial_publication_verified_pages_but_browser_tests_open",
+    "last_checkpoint": "pages_exact_head_social_cover_success",
+    "notes": "Owner's 404 screenshot predates successful deploy; approved disclaimers and shared cover pipeline repaired; direct public HTTP inaccessible from environment, follow-up not falsely closed."
   },
   "last_completed_item": {
     "slug": "case-brazil-family-health-strategy-community-primary-care",
@@ -287,8 +285,9 @@
     "bilingual_parity"
   ],
   "blocker": {
-    "type": "postpublication_verification_pending",
-    "detail": "Owner authorized immediate release; mobile, actual TTS, original raster cards and live deployment not verified."
+    "type": "live_browser_runtime_validation_unavailable",
+    "detail": "GitHub Pages deployed both cases at exact asset commit; site HTTP cannot be probed due inaccessible web tool/DNS; actual mobile/TTS and social crawler previews untested. These are independent followups, not claimed passed.",
+    "decision_required": false
   },
   "pending_tts": [
     {
@@ -472,6 +471,27 @@
       ],
       "prior_current_stage": "live_verification",
       "prior_run_date": "2026-11-26"
+    },
+    {
+      "slug": "case-barcelona-superblocks-measured-local-benefits",
+      "status": "published_on_main_pages_success_live_browser_followups_open",
+      "publication_date": "2026-12-01",
+      "arabic_url": "https://tamayuz10x.com/case-barcelona-superblocks-measured-local-benefits.html",
+      "english_url": "https://tamayuz10x.com/en/case-barcelona-superblocks-measured-local-benefits.html",
+      "verified": {
+        "pages_exact_head": "a54b2d867f705e0b988c2c16943f5e00b8a36dae",
+        "pages_run": 46656430662,
+        "social_cards_run": 46656286634,
+        "bilingual_jpeg_assets": true
+      },
+      "unverified": [
+        "HTTP200_AR_EN",
+        "mobile_RTL_LTR_340_390_454",
+        "AR_EN_real_TTS_and_vocalized_layer",
+        "social_crawler_raster",
+        "optional_video"
+      ],
+      "next_action": "On an HTTP/browser-capable runner, verify both Barcelona public URLs HTTP 200, body/H1, mobile 340/390/454 RTL/LTR, actual bilingual TTS/Arabic vocalized layer and hover/scroll controls, image meta and social crawler. If a real failure is found, fix without republishing another article or changing datePublished. Prior exact asset head a54b2d8 successfully deployed via Pages run 46656430662. Inspect the final state/report-commit Pages run too."
     }
   ]
 }
