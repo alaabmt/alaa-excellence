@@ -59,12 +59,12 @@ ar.append(('',f"""<div class="kicker">مركز طبي جامعي</div>
   <div style="margin-top:18px">
     <div class="stat"><span class="n" {SL}>38%</span><p>هي نسبة المرضى الذين خرجوا قبل الظهر في المتوسط خلال {L('13')}&nbsp;شهرًا من المبادرة، وكانت {L('11%')} قبلها.</p></div>
   </div>
-  <p class="small" style="margin-top:16px">ووضع العاملون معًا قائمة بالمهام اليومية، وبدأوا جولة بعد الظهر يحددون فيها من يمكن أن يخرج قبل ظهر اليوم التالي. وصار المرضى يبقون أقصر من المدة المتوقعة لمرضى مثلهم. لكنها دراسة قبل وبعد، أي أنها قارنت القسمين نفسيهما قبل المبادرة وبعدها، دون قسم آخر للمقارنة.</p>""",C12))
+  <p class="small" style="margin-top:16px">ووضع العاملون معًا قائمة بالمهام اليومية، وبدأ أطباء وممرضون وغيرهم جولة على المرضى بعد الظهر، يحددون فيها من يمكن أن يخرج قبل ظهر اليوم التالي. وصار المرضى يبقون أقصر من المدة المتوقعة لمرضى مثلهم. لكنها دراسة قبل وبعد، أي أنها قارنت القسمين نفسيهما قبل المبادرة وبعدها، دون قسم آخر للمقارنة.</p>""",C12))
 ar.append(('',f"""<div class="kicker">مدة الإقامة</div>
   <h2 style="line-height:1.8">لم يرتبط الخروج قبل الظهر دائمًا بإقامة أقصر</h2>
   <ul class="clean">
-    <li {LI}>في {L('38,365')}&nbsp;حالة دخول لبالغين في مركز طبي جامعي، ارتبط الخروج قبل الظهر بإقامة أطول قليلًا، لا أقصر.</li>
-    <li {LI}>وفي {L('8,226')}&nbsp;حالة دخول لمرضى في سن {L('21')}&nbsp;عامًا فأقل في مركز آخر، ارتبط بإقامة أقصر بنحو ربع يوم من الخروج بعد الظهر لدى مرضى الأمراض الباطنية، لا لدى مرضى الجراحة.</li>
+    <li {LI}>في {L('38,365')}&nbsp;حالة دخول لبالغين في الأقسام الباطنية والجراحية بمركز طبي جامعي، ارتبط الخروج قبل الظهر بإقامة أطول قليلًا، لا أقصر، مقارنة بالخروج بعد الظهر.</li>
+    <li {LI}>وفي {L('8,226')}&nbsp;حالة دخول لمرضى في سن {L('21')}&nbsp;عامًا فأقل في مركز آخر، ارتبط بإقامة أقصر بنحو ست ساعات ونصف من الخروج بعد الظهر لدى مرضى الأمراض الباطنية، لا لدى مرضى الجراحة.</li>
   </ul>
   <p class="small" style="margin-top:16px">والدراستان تبيّنان ارتباطًا، لا سببًا. ولم يعرف الباحثون في الأولى هل أُخِّر خروج بعض المرضى إلى الصباح.</p>""",C34))
 ar.append(('',f"""<div class="kicker">مستشفى كبير آخر</div>
@@ -74,10 +74,10 @@ ar.append(('',f"""<div class="kicker">مستشفى كبير آخر</div>
     <p>ولم يرتبط الخروج قبل الظهر بمدة الإقامة، ولا بعودة المرضى إلى المستشفى خلال {L('30')}&nbsp;يومًا.</p>
   </div>""",C5))
 ar.append(('amber',f"""<div class="kicker">مرضى الطوارئ في المستشفى نفسه</div>
-  <div class="stat" style="margin-top:14px"><span class="n" {SL}>41</span><p>هو عدد الدقائق التي زاد بها وسيط انتظار مرضى الطوارئ حتى يُنقلوا إلى سرير في القسم، بعد المبادرة.</p></div>
+  <div class="stat" style="margin-top:14px"><span class="n" {SL}>41</span><p>هو عدد الدقائق التي زاد بها وسيط انتظار مرضى الطوارئ حتى يُنقلوا إلى سرير في القسم، بعد المبادرة. وهي زيادة يُستبعَد أن تكون صدفةً.</p></div>
   <ul class="clean">
     <li {LI}>والوسيط هو القيمة التي يقع نصف الحالات قبلها ونصفها بعدها.</li>
-    <li {LI}>وقال الباحثون إن هناك حاجة إلى بحوث أخرى، لإيجاد طرق تجعل الخروج في وقته، وتقلّل انتظار مرضى الطوارئ معًا.</li>
+    <li {LI}>وقال الباحثون إن الأمر يحتاج إلى بحث أكثر، لمعرفة طرق تجعل الخروج في وقته، وتقلّل انتظار مرضى الطوارئ معًا.</li>
   </ul>""",C5))
 ar.append(('dark',f"""<div class="kicker">ما يستنتجه الكاتب من الدراسات</div>
   <h2>ما الذي يستطيع القائد فعله؟</h2>
@@ -91,8 +91,8 @@ ar.append(('dark',f"""<div class="kicker">ما يستنتجه الكاتب من 
 ar.append(('',f"""<div class="kicker">المصادر وحدود الدليل</div>
   <h2 style="font-size:46px">حدود هذه الأدلة</h2>
   <ul class="clean" style="margin-top:2px">
-    <li style="font-size:22px;padding:6px 0">الدراسات الخمس كلها في مستشفى واحد لكل منها، وليس فيها تجربة وُزّعت فيها المستشفيات بالقرعة.</li>
-    <li style="font-size:22px;padding:6px 0">ودراستا المبادرتين قارنتا المكان نفسه قبل المبادرة وبعدها، دون مكان آخر للمقارنة، ودراستا مدة الإقامة تبيّنان ارتباطًا، لا سببًا.</li>
+    <li style="font-size:22px;padding:6px 0">أُجريت كل دراسة من الخمس في مستشفى واحد، وليس فيها تجربة وُزّعت فيها المستشفيات بالقرعة.</li>
+    <li style="font-size:22px;padding:6px 0">والدراسات الثلاث عن المبادرتين قارنت المكان نفسه قبل المبادرة وبعدها، دون مكان آخر للمقارنة، ودراستا مدة الإقامة تبيّنان ارتباطًا، لا سببًا.</li>
     <li style="font-size:22px;padding:6px 0">ولا تذكر الملخصات المنشورة للدراسات الخمس أي مستشفى عربي، ولم تختبر أيٌّ منها الفكرة خارج المستشفيات.</li>
   </ul>
   <p class="small" style="margin-top:6px;font-size:18px;line-height:1.5"><b>تنويه تحريري:</b> الآراء والتحليلات الواردة في هذا المقال تمثل رأي الكاتب وتحليله المهني استنادًا إلى المصادر المشار إليها، ولا تمثل بالضرورة المواقف الرسمية للجهات المذكورة. وللاطلاع على المعلومات والمراجع الأصلية والكاملة والأحدث، يُرجى الرجوع مباشرة إلى المصادر الأصلية والوثائق الرسمية الواردة في قائمة المراجع.</p>
@@ -119,8 +119,8 @@ en.append(('',f"""<div class="kicker">An academic medical center</div>
 en.append(('',f"""<div class="kicker">Length of stay</div>
   <h2>Discharge before noon was not always linked to a shorter stay</h2>
   <ul class="clean">
-    <li {LI}>In 38,365 adult hospitalizations at an academic medical center, discharge before noon had a small link to a longer stay, not a shorter one.</li>
-    <li {LI}>In 8,226 hospitalizations of patients aged 21 or younger at another center, it was linked to a stay about a quarter of a day shorter than afternoon discharge for medical patients, but not for surgical patients.</li>
+    <li {LI}>In 38,365 adult medical and surgical hospitalizations at an academic medical center, discharge before noon had a small link to a longer stay, not a shorter one.</li>
+    <li {LI}>In 8,226 hospitalizations of patients aged 21 or younger at another center, it was linked to a stay about six and a half hours shorter than afternoon discharge for medical patients, but not for surgical patients.</li>
   </ul>
   <p class="small" style="margin-top:16px">Both studies show links, not causes. In the first, the researchers could not tell whether some discharges were delayed to the next morning.</p>""",C34))
 en.append(('',f"""<div class="kicker">Another large hospital</div>
@@ -128,7 +128,7 @@ en.append(('',f"""<div class="kicker">Another large hospital</div>
   <p class="lead" style="margin-top:18px">The hospital built early discharge into daily rounds, sped up lab results and consultations, and arranged car transport for some patients.</p>
   <div class="box"><p>Discharge before noon was not linked to length of stay or to readmissions within 30 days.</p></div>""",C5))
 en.append(('amber',f"""<div class="kicker">Emergency patients at the same hospital</div>
-  <div class="stat" style="margin-top:14px"><span class="n" {SL}>41</span><p>more minutes: the rise in the median time emergency patients waited to be moved to a ward bed after the initiative.</p></div>
+  <div class="stat" style="margin-top:14px"><span class="n" {SL}>41</span><p>more minutes: the statistically significant rise in the median time emergency patients waited to be moved to a ward bed after the initiative.</p></div>
   <ul class="clean">
     <li {LI}>The median is the value with half the cases before it and half after it.</li>
     <li {LI}>The researchers said more research is needed to find ways to make discharges timely while also reducing these waits.</li>
@@ -145,8 +145,8 @@ en.append(('dark',f"""<div class="kicker">The author's reading of the studies</d
 en.append(('',f"""<div class="kicker">Sources and limits</div>
   <h2 style="font-size:48px">What this evidence can and cannot tell us</h2>
   <ul class="clean" style="margin-top:2px">
-    <li style="font-size:22px;padding:6px 0">All five studies took place in a single hospital each, and none was a trial in which hospitals were assigned by chance.</li>
-    <li style="font-size:22px;padding:6px 0">The two initiative studies compared the same place before and after, with no other place for comparison; the two length-of-stay studies show links, not causes.</li>
+    <li style="font-size:22px;padding:6px 0">Each of the five studies was done in a single hospital, and none was a trial in which hospitals were assigned by chance.</li>
+    <li style="font-size:22px;padding:6px 0">The three studies of the two initiatives compared the same place before and after, with no other place for comparison; the two length-of-stay studies show links, not causes.</li>
     <li style="font-size:22px;padding:6px 0">The published abstracts of the five studies do not mention any Arab hospital, and none of the studies tested the idea outside hospitals.</li>
   </ul>
   <p class="small" style="margin-top:6px;font-size:18px;line-height:1.5"><b>Editorial disclaimer:</b> The views and analyses presented in this article represent the author’s professional interpretation based on the cited sources and do not necessarily represent the official positions of the organizations mentioned. For the original, complete and most current information, please consult the primary sources and official documents listed in the references.</p>
