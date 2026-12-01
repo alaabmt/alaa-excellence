@@ -7,10 +7,15 @@
   "branch": "main",
   "website": "https://tamayuz10x.com",
   "timezone": "Asia/Dubai",
-  "updated_at": "2026-12-01T12:57:31+04:00",
+  "updated_at": "2026-12-01T17:05:30+04:00",
   "workflow_status": "reconciling",
   "current_stage": "actions_and_pages",
-  "run_lease": null,
+  "run_lease": {
+    "owner": "chat-github-404-social-repair-20261201",
+    "acquired_at": "2026-12-01T17:05:30+04:00",
+    "expires_at": "2026-12-01T18:55:30+04:00",
+    "reason": "Owner authorized GitHub investigation and repair; reconcile exact Pages deployment and repair two missing social-card entries"
+  },
   "current_item": {
     "slug": "case-barcelona-superblocks-measured-local-benefits",
     "publication_date": "2026-12-01",
@@ -63,7 +68,24 @@
     "publishing": {
       "status": "repository_release_pending_deployment_verification",
       "arabic_url": "https://tamayuz10x.com/case-barcelona-superblocks-measured-local-benefits.html",
-      "english_url": "https://tamayuz10x.com/en/case-barcelona-superblocks-measured-local-benefits.html"
+      "english_url": "https://tamayuz10x.com/en/case-barcelona-superblocks-measured-local-benefits.html",
+      "pages": {
+        "run_id": 46652542462,
+        "head_sha": "7ff64e5b61f71176e8a8ea402a619e7df4f5b2c2",
+        "status": "success",
+        "deploy_job_id": 142660619202,
+        "both_paths_listed_in_build": true
+      },
+      "social_cards": {
+        "status": "repair_initiated",
+        "prior_failed_run": 46652545082,
+        "blockers": [
+          "missing_barcelona_manifest",
+          "missing_newsweek_manifest",
+          "legacy_newsweek_svg_index"
+        ],
+        "next_action": "Rerun maintained generator after adding two reviewed entries; inspect final CI and generated JPEGs"
+      }
     }
   },
   "stage_order": [
@@ -105,7 +127,7 @@
     "duplicate_rule": "Check the checkpoint, repository records, intended artifacts and live destination before publication or delivery.",
     "routine_approval": "Continue without routine editorial approval when authorized; stop for confirmations required by the platform."
   },
-  "next_action": "Reconcile exact publication commit and Pages deployment, public URLs and indexes; then complete original raster cards, actual mobile and audio checks without republishing or changing original date.",
+  "next_action": "Confirm new Generate social share cards run for manifest and generator repair, inspect exact failure logs or success, verify bot generated assets/metadata/index and latest Pages head. Direct live HTTP remains inaccessible from research network; do not claim HTTP 200. After success, release lease and save status with exact run and commit.",
   "last_run": {
     "mode": "owner_authorized_immediate_chat_resume",
     "status": "reconciling",

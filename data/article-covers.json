@@ -2702,6 +2702,48 @@
         "subtitle": "A galvanized steel line.",
         "alt": "Navy and gold FMEA · Failure Mode & Effects Analysis cover titled “Which Number Counts?” about a galvanized steel line."
       }
+    },
+    {
+      "slug": "case-barcelona-superblocks-measured-local-benefits",
+      "category": "case",
+      "procedural_scene": "street",
+      "ar": {
+        "title": [
+          "برشلونة أعادت",
+          "وظيفة الشارع"
+        ],
+        "subtitle": "تحسن موضعي في الهواء، ونتائج متفاوتة بين الأحياء.",
+        "alt": "رسم توضيحي أصلي لمسار مشاة وأشجار وشوارع حضرية في إطار تجربة برشلونة، دون الادعاء بأنه صورة لموقع حقيقي."
+      },
+      "en": {
+        "title": [
+          "Barcelona Changed",
+          "What Streets Do"
+        ],
+        "subtitle": "Local air gains, but uneven neighbourhood results.",
+        "alt": "Original illustrative streetscape with walking space and trees for the Barcelona case, not a photograph of a real site."
+      }
+    },
+    {
+      "slug": "article-newsweek-01-beyond-ranking",
+      "category": "article",
+      "procedural_scene": "community-primary-care",
+      "ar": {
+        "title": [
+          "ما وراء تصنيف",
+          "أفضل المستشفيات"
+        ],
+        "subtitle": "ما الذي تقيسه القوائم الدولية، وما الذي لا تقيسه؟",
+        "alt": "غلاف توضيحي أصلي عن تقييم جودة المستشفيات، دون استخدام شعارات أو صور رسمية لنيوزويك وستاتيستا."
+      },
+      "en": {
+        "title": [
+          "Beyond Hospital",
+          "Rankings"
+        ],
+        "subtitle": "What global league tables measure—and miss.",
+        "alt": "Original illustrative hospital-quality cover without Newsweek or Statista branding or endorsement."
+      }
     }
   ]
 }
