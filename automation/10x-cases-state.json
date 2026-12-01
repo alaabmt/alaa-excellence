@@ -7,10 +7,15 @@
   "branch": "main",
   "website": "https://tamayuz10x.com",
   "timezone": "Asia/Dubai",
-  "updated_at": "2026-12-01T12:21:51+04:00",
+  "updated_at": "2026-12-01T12:50:16+04:00",
   "workflow_status": "in_progress",
   "current_stage": "evidence_pack",
-  "run_lease": null,
+  "run_lease": {
+    "owner": "chat-owner-barcelona-20261201-1250",
+    "acquired_at": "2026-12-01T12:50:16+04:00",
+    "expires_at": "2026-12-01T14:40:16+04:00",
+    "base_head": "9d4a927a5ff1d01276d2861e391cea631b724861"
+  },
   "current_item": {
     "slug": "case-barcelona-superblocks-measured-local-benefits",
     "publication_date": "2026-12-01",
