@@ -7,7 +7,7 @@
 
 Late-afternoon discharges are thought to delay admissions for patients who are waiting for a bed, including patients in the emergency department. That is why many hospitals set a target: discharge more patients before noon.
 
-On two units of an academic medical center, the share of patients discharged before noon rose from 11% to an average of 38% after a staff-led initiative. But at another large hospital that ran a similar initiative, emergency patients waited longer for a ward bed than before: the median wait rose by about 41 minutes. (The median is the value with half the cases before it and half after it.)
+On two units of an academic medical center, the share of patients discharged before noon rose from 11% to an average of 38% during an initiative that involved all staff. But at another large hospital that ran a similar initiative, emergency patients waited longer for a ward bed than before: the median wait rose by about 41 minutes. (The median is the value with half the cases before it and half after it.) Both results come from before-and-after studies in a single hospital each, so they show change over time, not proof of cause.
 
 In my reading, a numeric target is a means, not an end. I expect a target to work better when its effect on the people it was set for is measured alongside it.
 

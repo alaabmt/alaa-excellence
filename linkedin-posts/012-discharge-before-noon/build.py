@@ -59,12 +59,12 @@ ar.append(('',f"""<div class="kicker">مركز طبي جامعي</div>
   <div style="margin-top:18px">
     <div class="stat"><span class="n" {SL}>38%</span><p>هي نسبة المرضى الذين خرجوا قبل الظهر في المتوسط خلال {L('13')}&nbsp;شهرًا من المبادرة، وكانت {L('11%')} قبلها.</p></div>
   </div>
-  <p class="small" style="margin-top:16px">ووضع العاملون معًا قائمة بالمهام اليومية، وبدأ أطباء وممرضون وغيرهم جولة على المرضى بعد الظهر، يحددون فيها من يمكن أن يخرج قبل ظهر اليوم التالي. وصار المرضى يبقون أقصر من المدة المتوقعة لمرضى مثلهم. لكنها دراسة قبل وبعد، أي أنها قارنت القسمين نفسيهما قبل المبادرة وبعدها، دون قسم آخر للمقارنة.</p>""",C12))
+  <p class="small" style="margin-top:16px">ووضع العاملون معًا قائمة بالمهام اليومية، وبدأ عاملون من تخصصات مختلفة جولة على المرضى بعد الظهر، يحددون فيها من يمكن أن يخرج قبل ظهر اليوم التالي. وكان المرضى يبقون أطول من المدة المتوقعة لمرضى مثلهم بنحو 6%، فصاروا يبقون أقصر منها بنحو 4%. لكنها دراسة قبل وبعد، أي أنها قارنت القسمين نفسيهما قبل المبادرة وبعدها، دون قسم آخر للمقارنة.</p>""",C12))
 ar.append(('',f"""<div class="kicker">مدة الإقامة</div>
   <h2 style="line-height:1.8">لم يرتبط الخروج قبل الظهر دائمًا بإقامة أقصر</h2>
   <ul class="clean">
     <li {LI}>في {L('38,365')}&nbsp;حالة دخول لبالغين في الأقسام الباطنية والجراحية بمركز طبي جامعي، ارتبط الخروج قبل الظهر بإقامة أطول قليلًا، لا أقصر، مقارنة بالخروج بعد الظهر.</li>
-    <li {LI}>وفي {L('8,226')}&nbsp;حالة دخول لمرضى في سن {L('21')}&nbsp;عامًا فأقل في مركز آخر، ارتبط بإقامة أقصر بنحو ست ساعات ونصف من الخروج بعد الظهر لدى مرضى الأمراض الباطنية، لا لدى مرضى الجراحة.</li>
+    <li {LI}>وفي {L('8,226')}&nbsp;حالة دخول لمرضى في سن {L('21')}&nbsp;عامًا فأقل في مركز آخر، ارتبط بإقامة أقصر من الخروج بعد الظهر بنحو ست ساعات ونصف في المجمل، وبنحو سبع ساعات لدى مرضى الأمراض الباطنية. ولم يظهر لدى مرضى الجراحة اختلاف يُستبعَد أن يكون صدفةً.</li>
   </ul>
   <p class="small" style="margin-top:16px">والدراستان تبيّنان ارتباطًا، لا سببًا. ولم يعرف الباحثون في الأولى هل أُخِّر خروج بعض المرضى إلى الصباح.</p>""",C34))
 ar.append(('',f"""<div class="kicker">مستشفى كبير آخر</div>
@@ -108,19 +108,19 @@ en.append(('dark',f"""<div class="cover-logo">{imgs("logo")}</div>
   <div class="swipe">Swipe →</div>""",EN_NAME))
 en.append(('',f"""<div class="kicker">The idea</div>
   <h2>Why do hospitals care about discharge time?</h2>
-  <p class="lead">When a patient leaves late in the day, the bed stays occupied for longer. This is thought to delay new admissions, including patients waiting in the emergency department.</p>
-  <div class="box"><p>The idea is to free beds in the morning so they are ready for new patients earlier in the day, including patients waiting in the emergency department.</p></div>""",C15))
+  <p class="lead">When a patient leaves late in the day, the bed stays occupied for longer. This is thought to delay new admissions and add to crowding.</p>
+  <div class="box"><p>A before-noon target is meant to free beds in the morning, so they are ready earlier in the day for new patients, including those waiting in the emergency department.</p></div>""",C15))
 en.append(('',f"""<div class="kicker">An academic medical center</div>
-  <h2>The before-noon rate rose on two units after a staff-led initiative</h2>
+  <h2>The before-noon rate rose on two units after an initiative that involved all staff</h2>
   <div style="margin-top:18px">
     <div class="stat"><span class="n" {SL}>38%</span><p>of patients left before noon, on average, over the 13 months of the initiative, compared with 11% before.</p></div>
   </div>
-  <p class="small" style="margin-top:16px">Staff wrote a checklist of daily tasks together and started afternoon rounds to identify patients who could leave before noon the next day. Stays became shorter than expected for similar patients. But this was a before-and-after study: it compared the same two units before and after, with no other unit for comparison.</p>""",C12))
+  <p class="small" style="margin-top:16px">Staff wrote a checklist of daily tasks together and started afternoon rounds to identify patients who could leave before noon the next day. Stays went from about 6% longer than expected for similar patients to about 4% shorter. But this was a before-and-after study: it compared the same two units before and after, with no other unit for comparison.</p>""",C12))
 en.append(('',f"""<div class="kicker">Length of stay</div>
   <h2>Discharge before noon was not always linked to a shorter stay</h2>
   <ul class="clean">
     <li {LI}>In 38,365 adult medical and surgical hospitalizations at an academic medical center, discharge before noon had a small link to a longer stay, not a shorter one.</li>
-    <li {LI}>In 8,226 hospitalizations of patients aged 21 or younger at another center, it was linked to a stay about six and a half hours shorter than afternoon discharge for medical patients, but not for surgical patients.</li>
+    <li {LI}>In 8,226 hospitalizations of patients aged 21 or younger at another center, it was linked to a stay about six and a half hours shorter than afternoon discharge overall, and about seven hours shorter for medical patients. For surgical patients, there was no statistically significant difference.</li>
   </ul>
   <p class="small" style="margin-top:16px">Both studies show links, not causes. In the first, the researchers could not tell whether some discharges were delayed to the next morning.</p>""",C34))
 en.append(('',f"""<div class="kicker">Another large hospital</div>
