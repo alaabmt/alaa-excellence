@@ -7,14 +7,10 @@
   "branch": "main",
   "website": "https://tamayuz10x.com",
   "timezone": "Asia/Dubai",
-  "updated_at": "2026-12-01T12:19:12+04:00",
+  "updated_at": "2026-12-01T12:21:51+04:00",
   "workflow_status": "in_progress",
   "current_stage": "evidence_pack",
-  "run_lease": {
-    "owner": "primary-daily-chat-run-now-2026-12-01",
-    "acquired_at": "2026-12-01T12:19:12+04:00",
-    "expires_at": "2026-12-01T14:09:12+04:00"
-  },
+  "run_lease": null,
   "current_item": {
     "slug": "case-barcelona-superblocks-measured-local-benefits",
     "publication_date": "2026-12-01",
@@ -60,12 +56,12 @@
     "duplicate_rule": "Check the checkpoint, repository records, intended artifacts and live destination before publication or delivery.",
     "routine_approval": "Continue without routine editorial approval when authorized; stop for confirmations required by the platform."
   },
-  "next_action": "Build claim-by-claim evidence-pack.md with municipality primary source and independent observational and OECD studies, measurement and scaling limitations; then decide evidence PASS/REJECT before any 10X analysis, drafting or publication.",
+  "next_action": "Complete evidence_pack for case-barcelona-superblocks-measured-local-benefits with verified claim-by-claim municipality, BMC Public Health, OECD and independent evidence, including geographical scope, confounding, traffic displacement and adverse findings; reject candidate if insufficient. After evidence PASS, continue backcasting, original Arabic/English drafts, critique, parity, quality, final mobile and technical checks before any bilingual publication. Preserve pending Copenhagen follow-ups. Never claim a Dec 1 publication until verified.",
   "last_run": {
     "mode": "primary_daily_manual_catchup_2026_12_01",
     "status": "in_progress",
     "last_checkpoint": "candidate_scan",
-    "notes": "Triggered original enabled Chat automation via run_now following disabled-schedule repair; one new 2026-12-01 candidate only. Copenhagen remains in published_followups."
+    "notes": "Daily Chat automation restored and invoked manually. Checkpoints capability_check, load_checkpoint, duplicate_check, candidate_scan committed. Provisional Barcelona superblocks candidate selected; evidence pack, analysis, editorial and publication gates remain OPEN. No 2026-12-01 article published. Lease released at safe boundary. Copenhagen carried over without repeat publication."
   },
   "last_completed_item": {
     "slug": "case-brazil-family-health-strategy-community-primary-care",
