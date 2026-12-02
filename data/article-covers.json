@@ -2744,6 +2744,27 @@
         "subtitle": "What global league tables measure—and miss.",
         "alt": "Original illustrative hospital-quality cover without Newsweek or Statista branding or endorsement."
       }
+    },
+    {
+      "slug": "article-preventive-engineering-lung-sbrt-fmea",
+      "background": "assets/previews/story-backgrounds/article-preventive-engineering-lung-sbrt-fmea.jpg",
+      "category": "prevention",
+      "ar": {
+        "title": [
+          "هل أُغلقت",
+          "الحلقة؟"
+        ],
+        "subtitle": "علاج الرئة بالأشعة",
+        "alt": "غلاف سلسلة منهجية هندسة الوقاية (FMEA) بالكحلي والذهبي بعنوان «هل أُغلقت الحلقة؟»، عن العلاج الإشعاعي لسرطان الرئة."
+      },
+      "en": {
+        "title": [
+          "Was the Loop",
+          "Closed?"
+        ],
+        "subtitle": "Lung cancer radiotherapy.",
+        "alt": "Navy and gold FMEA · Failure Mode & Effects Analysis cover titled “Was the Loop Closed?” about lung cancer radiotherapy."
+      }
     }
   ]
 }
