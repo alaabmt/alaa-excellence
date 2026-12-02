@@ -20,6 +20,7 @@ def check_text(label: str, text: str) -> None:
         "Failure modes and effects analysis (FMEA and FMECA)",
         "AIAG–VDA FMEA Handbook",
         "Failure Mode and Effects Analysis and Action (FMEA²)",
+        "Implementation of an FMEA-guided quality-improvement workflow is associated with improved setup accuracy in lung stereotactic body radiotherapy",
     )
     for title in source_titles:
         remainder = remainder.replace(title, "")
