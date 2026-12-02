@@ -7,10 +7,14 @@
   "branch": "main",
   "website": "https://tamayuz10x.com",
   "timezone": "Asia/Dubai",
-  "updated_at": "2026-12-01T17:28:00+04:00",
-  "workflow_status": "blocked",
-  "current_stage": "live_verification",
-  "run_lease": null,
+  "updated_at": "2026-12-02T08:36:00+04:00",
+  "workflow_status": "in_progress",
+  "current_stage": "operational_repair",
+  "run_lease": {
+    "owner": "chat-owner-approved-2026-12-02-operational-repair",
+    "acquired_at": "2026-12-02T04:36:00Z",
+    "expires_at": "2026-12-02T06:26:00Z"
+  },
   "current_item": {
     "slug": "case-barcelona-superblocks-measured-local-benefits",
     "publication_date": "2026-12-01",
@@ -125,12 +129,12 @@
     "duplicate_rule": "Check the checkpoint, repository records, intended artifacts and live destination before publication or delivery.",
     "routine_approval": "Continue without routine editorial approval when authorized; stop for confirmations required by the platform."
   },
-  "next_action": "On an HTTP/browser-capable runner, verify both Barcelona public URLs HTTP 200, body/H1, mobile 340/390/454 RTL/LTR, actual bilingual TTS/Arabic vocalized layer and hover/scroll controls, image meta and social crawler. If a real failure is found, fix without republishing another article or changing datePublished. Prior exact asset head a54b2d8 successfully deployed via Pages run 46656430662. Inspect the final state/report-commit Pages run too.",
+  "next_action": "Repair operational prompt/registry scope and checkpoint clean daily eligibility; preserve published followups and no duplicate content.",
   "last_run": {
-    "mode": "owner_authorized_immediate_chat_resume",
-    "status": "partial_publication_verified_pages_but_browser_tests_open",
-    "last_checkpoint": "pages_exact_head_social_cover_success",
-    "notes": "Owner's 404 screenshot predates successful deploy; approved disclaimers and shared cover pipeline repaired; direct public HTTP inaccessible from environment, follow-up not falsely closed."
+    "mode": "owner_authorized_chat_operational_repair",
+    "status": "in_progress",
+    "last_checkpoint": "lease_acquired",
+    "notes": "Reconcile historical Barcelona followup separately; repair daily cadence and state priority without publishing duplicate."
   },
   "last_completed_item": {
     "slug": "case-brazil-family-health-strategy-community-primary-care",
