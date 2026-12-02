@@ -9,7 +9,7 @@
   "timezone": "Asia/Dubai",
   "updated_at": "2026-12-02T08:48:00+04:00",
   "workflow_status": "in_progress",
-  "current_stage": "repository_publish",
+  "current_stage": "actions_and_pages",
   "run_lease": {
     "owner": "chat-github-nz-bowel-screening-20261202",
     "acquired_at": "2026-12-02T08:46:58+04:00",
@@ -62,6 +62,17 @@
         "public_live_http",
         "social_crawler"
       ]
+    },
+    "publishing": {
+      "status": "committed_to_main_cards_and_pages_pending",
+      "publication_commit": "679b05abb78be103d991043add594eb8780d4ae4",
+      "arabic_url": "https://tamayuz10x.com/case-new-zealand-bowel-screening-early-detection.html",
+      "english_url": "https://tamayuz10x.com/en/case-new-zealand-bowel-screening-early-detection.html",
+      "static_review": "pass",
+      "image_generation": "pending",
+      "pages": "pending",
+      "live_http": "not_verified",
+      "tts": "not_verified"
     }
   },
   "stage_order": [
@@ -103,7 +114,7 @@
     "duplicate_rule": "Check the checkpoint, repository records, intended artifacts and live destination before publication or delivery.",
     "routine_approval": "Continue without routine editorial approval when authorized; stop for confirmations required by the platform."
   },
-  "next_action": "Atomic main content release with two routes, indexes, date registry, cover manifest, sitemap and metadata; then reconcile generator and Pages",
+  "next_action": "Check workflow runs at publication commit, reconcile bot-generated cover assets and final Pages; test both live pages and asset metadata",
   "last_run": {
     "mode": "owner_authorized_chat_operational_repair",
     "status": "completed_operational_rules_only_daily_case_not_published",
@@ -266,7 +277,8 @@
     "company_insider_critique",
     "english_draft",
     "bilingual_parity",
-    "final_quality_gate"
+    "final_quality_gate",
+    "repository_publish"
   ],
   "blocker": {
     "type": "live_browser_runtime_validation_unavailable",
@@ -480,8 +492,8 @@
   ],
   "daily_content_cycle": {
     "date": "2026-12-02",
-    "status": "in_progress",
-    "next_action": "Atomic main content release with two routes, indexes, date registry, cover manifest, sitemap and metadata; then reconcile generator and Pages",
+    "status": "committed_validation_pending",
+    "next_action": "Check workflow runs at publication commit, reconcile bot-generated cover assets and final Pages; test both live pages and asset metadata",
     "publication_count_verified_on_2026_12_02": 0,
     "duplicate_check_scope": "Repository state dated 2026-12-01 and Git commit/Pages records through 2026-12-02 04:17Z; full live content comparison remains required at actual publication",
     "quality_gate_policy": "unchanged",
