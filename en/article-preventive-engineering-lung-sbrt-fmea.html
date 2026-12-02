@@ -21,74 +21,52 @@ html,body{width:100%;max-width:100%;overflow-x:hidden}body{position:relative}.si
 <article class="pe-article" data-tenx-article="true" aria-label="What Happened to Patient Positioning in Lung Cancer Radiotherapy After a Hospital Used Failure Mode and Effects Analysis (FMEA)?">
 <section>
 <h2>What problem did the hospital face?</h2>
-<p>In this treatment, a lung cancer patient moves through connected steps: immobilization (holding the patient still), planning scans, outlining the target, the plan, and verification and delivery. A failure mode is a way a step can fail, such as irregular breathing. The authors say an error at any step can carry into the next, and that up to 76% of radiotherapy incidents happen before the dose is delivered. <a href="#ref-1" class="citation">[1]</a></p>
+<p>In this treatment, a lung cancer patient moves through connected steps: immobilization (holding the patient still), planning scans, outlining the target, the plan, and verification and delivery. The authors say an error at any step can carry into the next, and that up to 76% of radiotherapy incidents happen before the dose is delivered. <a href="#ref-1" class="citation">[1]</a></p>
 <p>At one hospital in Ganzhou, the study compared 63 patients treated from July 2023 to December 2024 under routine controls with 65 patients treated from January 2025 to February 2026 after the method was applied. Before each session, a cone-beam CT (CBCT) scan checks the patient’s position. The study measures how far the treatment couch had to move to correct it: the smaller the move, the better the starting position. <a href="#ref-1" class="citation">[1]</a></p>
 </section>
 
 <section>
-<h2>How did the team get from a process map to failure modes?</h2>
-<p>The hospital trained a team of eight (two senior radiation oncologists, a medical physicist, four senior radiation therapists, and an oncology nurse specialist) on Task Group 100 of the American Association of Physicists in Medicine (<bdi dir="ltr">AAPM TG-100</bdi>), a radiotherapy risk-analysis guide. The team split the process into six modules, from registration and education to verification and delivery. The six modules contain six main steps and 25 sub-steps, drawn in its Figure 1. It found possible failure modes through brainstorming and a review of deviations in the earlier group. <a href="#ref-1" class="citation">[1]</a></p>
-<p>The text does not give the total number of failure modes found. Figure 1 may show it. <a href="#ref-1" class="citation">[1]</a></p>
-</section>
-
-<section>
-<h2>How did the team choose what to fix?</h2>
-<p>Each team member scored every failure mode independently from 1 to 10 for severity (how bad the effect is), occurrence (how often it happens), and detection (how hard it is to catch). The product of the three scores is the risk priority number (RPN). If two ratings differed by more than three points, a consensus meeting reviewed it, and raters could revise their scores. <a href="#ref-1" class="citation">[1]</a></p>
-<p>The rule, set in advance, was an initial RPN above 125. But the RPN was not the only test. Failure modes with potentially serious consequences were reviewed even if their scores were lower. Kornek and Bert note that multiplying the three scores gives them equal weight. <a href="#ref-2" class="citation">[2]</a> The team chose 11 failure modes. Its actions included standard immobilization, mold testing, logged breathing coaching, and dual verification. The table below lists the 11, with the risk score before the actions (initial) and after them (residual). <a href="#ref-1" class="citation">[1]</a></p>
-<div class="table-wrap"><table class="pe-table"><caption>RPN before and after the actions (median of eight raters, as reported)</caption><thead><tr><th>Failure mode</th><th>Initial</th><th>Residual</th></tr></thead><tbody>
-<tr><td>Inconsistent posture in immobilization</td><td>213</td><td>30</td></tr>
-<tr><td>Mold shrinkage or deformation</td><td>174</td><td>39</td></tr>
-<tr><td>Inconsistent breathing phase when marking the aiming point (isocenter)</td><td>205</td><td>45</td></tr>
-<tr><td>Contrast injection affecting posture</td><td>177.5</td><td>48</td></tr>
-<tr><td>Irregular breathing</td><td>192</td><td>48</td></tr>
-<tr><td>Incorrect 4D images</td><td>142</td><td>26</td></tr>
-<tr><td>Plan and prescription mismatch</td><td>165</td><td>26</td></tr>
-<tr><td>Inconsistent reference images</td><td>164</td><td>26</td></tr>
-<tr><td>CBCT registration misalignment</td><td>213</td><td>48</td></tr>
-<tr><td>Inappropriate gating settings</td><td>165</td><td>45</td></tr>
-<tr><td>Patient motion during the session</td><td>220</td><td>16</td></tr>
+<h2>How did the team carry out FMEA, step by step?</h2>
+<p>This series describes FMEA in nine stages. Here they are as the team carried them out, with one example followed through: the failure mode “irregular breathing” during the planning CT scan. A failure mode is a way a step can fail. <a href="#ref-1" class="citation">[1]</a></p>
+<ol>
+<li><strong>Scope.</strong> The high-dose lung cancer treatment process at one hospital, from registration to delivery.</li>
+<li><strong>Process mapping.</strong> The hospital built a team of eight: two senior radiation oncologists, a medical physicist, four senior radiation therapists, and an oncology nurse specialist. It trained them on Task Group 100 of the American Association of Physicists in Medicine (<bdi dir="ltr">AAPM TG-100</bdi>). They mapped the process into six phases and 25 sub-steps, including breathing training within the CT scan (Figure 1).</li>
+<li><strong>Failure modes.</strong> Through brainstorming and a review of deviations in the earlier group, the team tied each failure mode to a sub-step. It settled on 11, in only three phases: immobilization, the CT scan, and verification and delivery. None fall in registration, target outlining, or planning, and the study does not say whether those were assessed.</li>
+<li><strong>Effects and causes.</strong> For our example, the cause is no structured breathing training and no coaching records. The effect, the authors say, can be irregular scans and an inaccurate target volume.</li>
+<li><strong>Risk scoring.</strong> Each member scored every failure mode independently from 1 to 10 for occurrence (how often it happens), severity (how bad the effect is), and detection (how hard it is to catch). If two ratings differed by more than three points, a consensus meeting reviewed it. Our example: occurrence 8.5, severity 8.0, detection 3.0.</li>
+<li><strong>Priorities.</strong> The product of the three scores is the risk priority number (RPN). It was computed for each member, then the median was taken, so our example is 192, not 204. The rule, set in advance, was an initial RPN above 125, plus a review of severe risks however low their score, because multiplying gives the three scores equal weight. <a href="#ref-2" class="citation">[2]</a></li>
+<li><strong>Actions.</strong> One or more actions for each failure mode chosen. For our example: breathing-training videos, and one-to-one coaching before treatment with a compliance log. Others included mold testing and dual verification.</li>
+<li><strong>Verification.</strong> The same eight raters re-scored after implementation, with the same criteria. Our example became: occurrence 4.0, severity 7.5, detection 1.0, RPN 48.</li>
+<li><strong>Ongoing review.</strong> The study does not describe it.</li>
+</ol>
+<p>The table below lists all 11. <a href="#ref-1" class="citation">[1]</a></p>
+<div class="table-wrap"><table class="pe-table"><caption>The 11 failure modes: occurrence · severity · detection, then the RPN, before and after the actions (median of eight raters, from supplementary Table S1)</caption><thead><tr><th>Failure mode (step)</th><th>Before</th><th>After</th></tr></thead><tbody>
+<tr><td>Inconsistent posture (mold making)</td><td><bdi dir="ltr">7.5·8.0·3.5 = 213</bdi></td><td><bdi dir="ltr">3.5·2.5·3.5 = 30</bdi></td></tr>
+<tr><td>Mold shrinkage or deformation (mold making)</td><td><bdi dir="ltr">6.5·7.0·4.0 = 174</bdi></td><td><bdi dir="ltr">4.0·2.5·3.5 = 39</bdi></td></tr>
+<tr><td>Inconsistent breathing phase when marking the aiming point (isocenter marking)</td><td><bdi dir="ltr">5.5·8.0·5.0 = 205</bdi></td><td><bdi dir="ltr">5.5·3.0·3.5 = 45</bdi></td></tr>
+<tr><td>Contrast injection affecting posture (contrast CT)</td><td><bdi dir="ltr">4.5·7.0·6.0 = 177.5</bdi></td><td><bdi dir="ltr">2.0·6.0·3.5 = 48</bdi></td></tr>
+<tr><td>Irregular breathing (CT scanning)</td><td><bdi dir="ltr">8.5·8.0·3.0 = 192</bdi></td><td><bdi dir="ltr">4.0·7.5·1.0 = 48</bdi></td></tr>
+<tr><td>Incorrect 4D images (CT reconstruction)</td><td><bdi dir="ltr">3.5·6.0·7.0 = 142</bdi></td><td><bdi dir="ltr">1.5·4.0·5.0 = 26</bdi></td></tr>
+<tr><td>Plan and prescription mismatch (information verification)</td><td><bdi dir="ltr">6.5·8.0·3.0 = 165</bdi></td><td><bdi dir="ltr">2.0·7.0·2.0 = 26</bdi></td></tr>
+<tr><td>Inconsistent reference images (information verification)</td><td><bdi dir="ltr">5.5·7.0·4.0 = 164</bdi></td><td><bdi dir="ltr">1.5·6.5·3.0 = 26</bdi></td></tr>
+<tr><td>CBCT registration misalignment (CBCT registration)</td><td><bdi dir="ltr">7.5·8.0·3.5 = 213</bdi></td><td><bdi dir="ltr">2.0·7.5·2.5 = 48</bdi></td></tr>
+<tr><td>Inappropriate gating settings (delivery)</td><td><bdi dir="ltr">6.5·8.0·3.0 = 165</bdi></td><td><bdi dir="ltr">2.5·7.5·2.0 = 45</bdi></td></tr>
+<tr><td>Patient motion during the session (delivery)</td><td><bdi dir="ltr">9.0·9.0·2.5 = 220</bdi></td><td><bdi dir="ltr">2.0·8.0·1.0 = 16</bdi></td></tr>
 </tbody></table></div>
-<p class="visual-takeaway">The residual RPN is the same team’s own rating after the actions, and the raters knew which actions had been taken. The overall median for the 11 failure modes fell from 177.5 to 39.0 (p = 0.003). That test compares 11 summary scores from one team that knew the actions taken, so it says little about patients. The study does not show the failure modes that scored below 125, or how many there were, and its action table and score table do not list exactly the same 11 items. <a href="#ref-1" class="citation">[1]</a></p>
+<p class="visual-takeaway">In our example, the drop came from occurrence and detection, not severity, which is what an action on the cause should do. But severity itself fell from 7–8 to 2.5–3.0 for the first three failure modes, and the study does not explain why. The study does not show failure modes that scored below 125. <a href="#ref-1" class="citation">[1]</a></p>
 </section>
 
 <section>
 <h2>What did the study measure after the actions?</h2>
-<p>The study measured two things that do not rest on the team’s scores, although the center recorded both: how far the couch had to move before each session, and process deviations that required a correction, re-verification, or a delay. <a href="#ref-1" class="citation">[1]</a></p>
-<div class="table-wrap"><table class="pe-table"><caption>Measures in the two groups (patient medians, as reported)</caption><thead><tr><th>Measure</th><th>Before (63 patients)</th><th>After (65 patients)</th></tr></thead><tbody>
-<tr><td>Vertical correction (cm)</td><td>0.19</td><td>0.12</td></tr>
-<tr><td>Longitudinal correction (cm)</td><td>0.21</td><td>0.13</td></tr>
-<tr><td>Lateral correction (cm)</td><td>0.21</td><td>0.14</td></tr>
-<tr><td>Rotation (degrees)</td><td>0.40</td><td>0.30</td></tr>
-<tr><td>Pitch (degrees)</td><td>0.40</td><td>0.30</td></tr>
-<tr><td>Roll (degrees)</td><td>0.50</td><td>0.30</td></tr>
-<tr><td>Process deviations</td><td>7 of 63 (11.11%)</td><td>2 of 65 (3.08%)</td></tr>
-</tbody></table></div>
-<p class="visual-takeaway">The corrections got smaller in all six measures, including the three rotation angles, and the differences were statistically significant. The deviations were too few to be sure of the difference (7 against 2, p = 0.093). Defective molds, which had their own fix, fell only from 3 to 2. <a href="#ref-1" class="citation">[1]</a></p>
-</section>
-
-<section>
-<h2>Which of FMEA’s nine stages does the study show?</h2>
-<p>This series describes FMEA in nine stages, from setting the scope to ongoing review. The table maps the study onto them; the mapping is ours. Stage 9 is missing, and stage 4 is thin.</p>
-<div class="table-wrap"><table class="pe-table"><caption>The nine stages (mapping is ours)</caption><thead><tr><th>Stage</th><th>What the study shows</th></tr></thead><tbody>
-<tr><td>1. Scope</td><td>The whole lung treatment process.</td></tr>
-<tr><td>2. Components and tasks</td><td>Six modules, 25 sub-steps.</td></tr>
-<tr><td>3. Failure modes, effects, causes</td><td>Eleven failure modes with causes.</td></tr>
-<tr><td>4. Current prevention and detection</td><td>Only the earlier group’s general controls.</td></tr>
-<tr><td>5. Risk evaluation</td><td>Independent scores, a scale, and a reliability measure.</td></tr>
-<tr><td>6. Priorities</td><td>A threshold of 125, plus review of severe risks.</td></tr>
-<tr><td>7. Actions</td><td>One or more actions for each failure mode chosen.</td></tr>
-<tr><td>8. Verification</td><td>Re-scoring, and before and after measures.</td></tr>
-<tr><td>9. Ongoing review</td><td>Not described.</td></tr>
-</tbody></table></div>
+<p>It measured what is not the team’s own scoring, although the center recorded it: how far the treatment couch had to move before each session, and process deviations. The corrections got smaller in all six measures, such as vertical from 0.19 to 0.12 cm, and the differences were statistically significant. Deviations fell from 7 of 63 patients (11.11%) to 2 of 65 (3.08%), too few to be sure of the difference (p = 0.093). Defective molds, which had their own fix, fell only from 3 to 2. <a href="#ref-1" class="citation">[1]</a></p>
 </section>
 
 <section class="limits">
 <h2>What do we not know?</h2>
-<p>This is a <strong>limited trial</strong>: a quality-improvement study at one hospital, comparing with earlier patients rather than concurrent ones, with a bundle of actions taken together. The study says it does not establish cause. <a href="#ref-1" class="citation">[1]</a></p>
+<p>This is a <strong>limited trial</strong>: a quality-improvement study at one hospital, comparing with earlier patients, with a bundle of actions taken together. The authors say it was not designed to establish definitive cause. <a href="#ref-1" class="citation">[1]</a></p>
 <ul>
-<li>The study cannot isolate the effect of each action, or tell whether results improved because of the method or because the team gained experience over time.</li>
-<li>The same team re-rated the risks, and agreement between raters on the overall score was weaker afterward (0.513 against 0.758). The significance test (p = 0.003) was run on 11 summaries, not on patients. The failure modes also came partly from the earlier group’s deviations, which then served as the comparison.</li>
-<li>The earlier group’s events were reviewed after the fact, while the later group’s were tracked as they happened, so detection of deviations may differ.</li>
+<li>The study cannot isolate the effect of each action, or tell whether the method or the team’s growing experience made the difference.</li>
+<li>The same team re-rated the risks, and agreement between raters was weaker afterward (0.513 against 0.758, where 1 is perfect). The significance test (p = 0.003) was run on 11 summaries, not on patients. The failure modes also came partly from the earlier group’s deviations, which then served as the comparison.</li>
 <li>The study did not measure the dose delivered or clinical toxicity.</li>
 </ul>
 </section>
@@ -96,22 +74,22 @@ html,body{width:100%;max-width:100%;overflow-x:hidden}body{position:relative}.si
 <section>
 <h2>How can you start a small pilot of your own?</h2>
 <ul>
-<li>Map your process step by step, and write the selection rule before scoring, with a clause to review severe risks however low their score.</li>
-<li>Pick a measure that does not rest on the team’s scores, such as the size of a correction or a count of deviations, and define a deviation once.</li>
-<li>Publish the full list of failure modes.</li>
+<li>Map your process in phases and sub-steps, and name each failure mode’s step and cause.</li>
+<li>Write the scoring scale and the selection rule before scoring, with a clause to review severe risks.</li>
+<li>Pick a measure that does not rest on the team’s scores, and publish the full list of failure modes and their scores before and after.</li>
 </ul>
 </section>
 
 <section>
 <h2>What does this case add to the 10X view?</h2>
-<p>The authors say they tried to tie risk scores to specific actions, and then to a later measure: the correction to the patient’s position. The residual risk, which is the team’s opinion, fell, and in the same period the corrections got smaller. The study did not measure delivered dose or patient harm, and the drop in deviations is too uncertain to rely on, so it cannot tell us whether this bundle reduces harm. For any improvement, we would look for a count the team does not score itself, and note who recorded it.</p>
+<p>The authors say they tried to tie risk scores to specific actions, and then to a later measure. The residual risk, which is the team’s opinion, fell, and in the same period the corrections got smaller. But the drop in deviations is too uncertain to rely on, and neither dose nor harm was measured, so we do not know whether this bundle reduces harm. For any improvement, we would look for a count the team does not score itself, and note who recorded it.</p>
 </section>
 
 <section class="question"><h2>What is your preventive engineering question?</h2><p>At which step of your process does an error pass to the next step without being measured? After an improvement, how will you know that the risk really fell?</p></section>
 
 <section class="tenx-disclaimer"><h2>Editorial disclaimer</h2><p>The views and analyses presented in this article represent the author’s professional interpretation based on the cited sources and do not necessarily represent the official positions of the organizations mentioned. For the original, complete and most current information, please consult the primary sources and official documents listed in the references.</p></section>
 <section class="refs" data-no-speech="true"><h2>References</h2><ol>
-<li id="ref-1">Wen Z, Liu Z, Li W, Wu W, Yin H. <em>Implementation of an FMEA-guided quality-improvement workflow is associated with improved setup accuracy in lung stereotactic body radiotherapy.</em> Frontiers in Oncology. 2026;16:1860664. License CC BY. DOI: <a href="https://doi.org/10.3389/fonc.2026.1860664" target="_blank" rel="noopener">10.3389/fonc.2026.1860664</a>. Open full text: <a href="https://europepmc.org/article/PMC/PMC13437325" target="_blank" rel="noopener">Europe PMC (PMC13437325)</a>. We read the full text and its tables. We did not open Figures 1 and 2 and relied on their published descriptions.</li>
+<li id="ref-1">Wen Z, Liu Z, Li W, Wu W, Yin H. <em>Implementation of an FMEA-guided quality-improvement workflow is associated with improved setup accuracy in lung stereotactic body radiotherapy.</em> Frontiers in Oncology. 2026;16:1860664. License CC BY. DOI: <a href="https://doi.org/10.3389/fonc.2026.1860664" target="_blank" rel="noopener">10.3389/fonc.2026.1860664</a>. Open full text: <a href="https://europepmc.org/article/PMC/PMC13437325" target="_blank" rel="noopener">Europe PMC (PMC13437325)</a>. We read the full text and its tables, and opened Figure 1 and supplementary Table S1 (the occurrence, severity, and detection scores) from the Europe PMC supplementary files.</li>
 <li id="ref-2">Kornek D, Bert C. <em>Process failure mode and effects analysis for external beam radiotherapy: Introducing a literature-based template and a novel action priority.</em> Zeitschrift für Medizinische Physik. 2024;34(3):358–370. License CC BY 4.0. DOI: <a href="https://doi.org/10.1016/j.zemedi.2024.02.002" target="_blank" rel="noopener">10.1016/j.zemedi.2024.02.002</a>. Open full text: <a href="https://europepmc.org/article/PMC/PMC11384953" target="_blank" rel="noopener">Europe PMC (PMC11384953)</a>. An independent source in the same field; our reading was limited to the introduction, on why action priority replaces the risk priority number.</li>
 </ol></section>
 </article></main>
