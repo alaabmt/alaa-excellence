@@ -1,0 +1,51 @@
+id,chapter,name_ar,name_en,formats,priority,status
+T001,1,ورقة البداية,Quick Start,web/pdf,P0,planned
+T002,1,ملف هندسة الوقاية الكامل,FMEA² Workbook,xlsx,P0,planned
+T003,1,اختيار العملية,Process Selection,docx,P1,planned
+T004,1,تحديد نطاق التحليل,Scope Definition,docx,P0,planned
+T005,1,ميثاق فريق العمل,Team Charter,docx,P1,planned
+T006,1,جمع المعلومات,Data Collection,xlsx,P1,planned
+T007,2,رسم العمليات,Process Mapping,web/pdf,P0,planned
+T008,2,مخطط الموردين والمدخلات والعملية والمخرجات والمستفيدين,SIPOC,web/xlsx,P0,planned
+T009,2,مخطط التدفق,Flowchart,web/pdf,P1,planned
+T010,2,مخطط المسارات,Swimlane Diagram,web/pdf,P1,planned
+T011,2,خريطة تدفق القيمة,Value Stream Map,xlsx,P2,planned
+T012,2,رحلة المستفيد,Customer Journey,docx,P2,planned
+T013,2,مصفوفة المسؤوليات,RACI,xlsx,P1,planned
+T014,2,المهمة ومتطلبات النجاح,Task Requirements,xlsx,P0,planned
+T015,2,ملاحظة العملية,Process Observation,docx,P1,planned
+T016,3,استكشاف أوجه الفشل,Failure Mode Checklist,pdf,P0,planned
+T017,3,العصف الذهني المنظم,Structured Brainstorming,docx,P1,planned
+T018,3,التحليل الاستباقي للفشل,Premortem,docx,P1,planned
+T019,3,تحليل السبب الجذري,RCA,docx/xlsx,P0,planned
+T020,3,مخطط عظم السمكة,Fishbone,web/pdf,P0,planned
+T021,3,لماذا الخمس,5 Whys,web/docx,P0,planned
+T022,3,شجرة الأعطال,FTA,web,P1,planned
+T023,3,تحليل باريتو,Pareto,xlsx,P1,planned
+T024,3,مخطط العلاقات السببية,Causal Mapping,web,P2,planned
+T025,3,تحليل الحواجز,Barrier Analysis,docx,P1,planned
+T026,3,التحقق من الأسباب,Cause Verification,docx,P0,planned
+T027,4,سلم الشدة,Severity Scale,pdf/xlsx,P0,planned
+T028,4,سلم الحدوث,Occurrence Scale,pdf/xlsx,P0,planned
+T029,4,سلم قابلية الكشف,Detection Scale,pdf/xlsx,P0,planned
+T030,4,حاسبة رقم أولوية الخطر,RPN Calculator,web/xlsx,P0,planned
+T031,4,مصفوفة المخاطر,Risk Matrix,web/xlsx,P1,planned
+T032,4,دليل أولوية الإجراء,Action Priority,pdf,P1,planned
+T033,4,سجل المخاطر,Risk Register,xlsx,P1,planned
+T034,4,أدلة تقدير الخطر,Risk Evidence,xlsx,P0,planned
+T035,5,تراتبية وسائل التحكم,Hierarchy of Controls,pdf,P1,planned
+T036,5,منع الخطأ بالتصميم,Poka-Yoke,docx,P1,planned
+T037,5,اختيار المعالجة,Action Selection,xlsx,P0,planned
+T038,5,تصميم الحواجز,Barrier Design,docx,P1,planned
+T039,5,تحليل ربطة العنق,Bowtie,web,P2,planned
+T040,5,خطة التنفيذ,Action Plan,xlsx,P0,planned
+T041,5,مخاطر التغيير,Change Risk,xlsx,P1,planned
+T042,6,الرباعية التائية,PDSA,web/xlsx/pdf,P0,planned
+T043,6,خط الأساس,Baseline Measurement,xlsx,P0,planned
+T044,6,قبل المعالجة وبعدها,Before and After,xlsx,P0,planned
+T045,6,مخطط متابعة النتائج,Run Chart,web/xlsx,P1,planned
+T046,6,مخطط الضبط,Control Chart,xlsx,P2,planned
+T047,6,إعادة تقييم الخطر,Risk Reassessment,xlsx,P0,planned
+T048,6,التحقق من الفاعلية,Effectiveness Checklist,web/pdf,P0,planned
+T049,6,استدامة التحسين,Sustainability Plan,docx,P1,planned
+T050,6,إغلاق المعالجة وإعادة فتح التحليل,Action Closure,docx,P0,planned
