@@ -9,85 +9,21 @@
   "timezone": "Asia/Dubai",
   "updated_at": "2026-12-02T08:48:00+04:00",
   "workflow_status": "in_progress",
-  "current_stage": "evidence_pack",
+  "current_stage": "backcasting_and_10x_analysis",
   "run_lease": {
     "owner": "chat-github-nz-bowel-screening-20261202",
     "acquired_at": "2026-12-02T08:46:58+04:00",
     "expires_at": "2026-12-02T10:36:58+04:00"
   },
   "current_item": {
-    "slug": "case-barcelona-superblocks-measured-local-benefits",
-    "publication_date": "2026-12-01",
-    "artifact_root": "automation/10x-cases/case-barcelona-superblocks-measured-local-benefits/",
-    "candidate_status": "selected_evidence_review_pending",
+    "slug": "case-new-zealand-bowel-screening-early-detection",
+    "publication_date": "2026-12-02",
+    "artifact_root": "automation/10x-cases/case-new-zealand-bowel-screening-early-detection/",
+    "candidate_status": "accepted_verified_sources",
     "evidence_pack": {
-      "status": "passed_bounded_locality_and_explicit_negative_evidence",
-      "path": "automation/10x-cases/case-barcelona-superblocks-measured-local-benefits/evidence-pack.md",
-      "confidence": "high_local_measurements_medium_attribution",
-      "source_count": 6
-    },
-    "analysis": {
-      "status": "passed_bounded_pillars",
-      "path": "automation/10x-cases/case-barcelona-superblocks-measured-local-benefits/backcasting-and-10x-analysis.md"
-    },
-    "arabic_draft": {
-      "status": "draft_complete_editorial_review_pending",
-      "path": "automation/10x-cases/case-barcelona-superblocks-measured-local-benefits/draft-ar.md"
-    },
-    "company_insider_critique": {
-      "status": "simulated_completed_with_external_gates_open",
-      "path": "automation/10x-cases/case-barcelona-superblocks-measured-local-benefits/company-insider-critique.md"
-    },
-    "english_draft": {
-      "status": "draft_complete_parity_review_pending",
-      "path": "automation/10x-cases/case-barcelona-superblocks-measured-local-benefits/draft-en.md"
-    },
-    "bilingual_parity": {
-      "status": "draft_pair_semantic_parity_pass_live_not_tested",
-      "path": "automation/10x-cases/case-barcelona-superblocks-measured-local-benefits/bilingual-parity-review.md"
-    },
-    "final_quality_gate": {
-      "status": "owner_authorized_immediate_release_with_independent_runtime_followups_unverified",
-      "path": "automation/10x-cases/case-barcelona-superblocks-measured-local-benefits/quality-review.md",
-      "blocking_gates": [
-        "actual_public_http_and_metadata",
-        "actual_mobile_RTL_LTR_runtime",
-        "actual_audio_and_vocalized_layer",
-        "actual_social_crawler_image_preview"
-      ],
-      "source_review": "source_evidence_draft_parity_done; actual runtime tests not done"
-    },
-    "owner_publication_override": {
-      "date": "2026-12-01",
-      "instruction": "انشرها على الموقع الآن.",
-      "scope": "Immediate bilingual release; mobile, audio, raster cards and optional video remain unverified; no false PASS."
-    },
-    "publishing": {
-      "status": "deployed_on_github_pages_exact_asset_head_live_http_not_verified",
-      "arabic_url": "https://tamayuz10x.com/case-barcelona-superblocks-measured-local-benefits.html",
-      "english_url": "https://tamayuz10x.com/en/case-barcelona-superblocks-measured-local-benefits.html",
-      "pages": {
-        "status": "success",
-        "run_id": 46656430662,
-        "head_sha": "a54b2d867f705e0b988c2c16943f5e00b8a36dae",
-        "completed_at": "2026-12-01T13:27:49Z"
-      },
-      "social_cards": {
-        "status": "generator_and_global_check_passed",
-        "run_id": 46656286634,
-        "conclusion": "success",
-        "arabic_asset": "assets/previews/story/case-barcelona-superblocks-measured-local-benefits-ar.jpg",
-        "english_asset": "assets/previews/story/case-barcelona-superblocks-measured-local-benefits-en.jpg",
-        "actual_image_render_review": "not_verified"
-      },
-      "publication_commit": "d006fdc6f49b1b2f08cf2a1cb4faca03676b8b18",
-      "disclaimer_fix_commit": "7ff64e5b61f71176e8a8ea402a619e7df4f5b2c2",
-      "social_manifest_repair_commit": "21b20fefe08e1e200c66848147823c030cccdd18",
-      "social_bot_commit": "a54b2d867f705e0b988c2c16943f5e00b8a36dae",
-      "live_http": "not_verified_network_blocked",
-      "mobile_browser": "not_verified",
-      "tts_actual_playback": "not_verified",
-      "optional_video": "omitted_unverified"
+      "status": "completed",
+      "path": "automation/10x-cases/case-new-zealand-bowel-screening-early-detection/evidence-pack.md",
+      "confidence": "high_admin_medium_causal"
     }
   },
   "stage_order": [
@@ -286,12 +222,7 @@
     "load_checkpoint",
     "duplicate_check",
     "candidate_scan",
-    "evidence_pack",
-    "backcasting_and_10x_analysis",
-    "arabic_draft",
-    "company_insider_critique",
-    "english_draft",
-    "bilingual_parity"
+    "evidence_pack"
   ],
   "blocker": {
     "type": "live_browser_runtime_validation_unavailable",
@@ -506,7 +437,7 @@
   "daily_content_cycle": {
     "date": "2026-12-02",
     "status": "in_progress",
-    "next_action": "Build evidence pack and critical analysis.",
+    "next_action": "Build critical 10X backcasting and the bilingual article pair",
     "publication_count_verified_on_2026_12_02": 0,
     "duplicate_check_scope": "Repository state dated 2026-12-01 and Git commit/Pages records through 2026-12-02 04:17Z; full live content comparison remains required at actual publication",
     "quality_gate_policy": "unchanged",
