@@ -7,14 +7,10 @@
   "branch": "main",
   "website": "https://tamayuz10x.com",
   "timezone": "Asia/Dubai",
-  "updated_at": "2026-12-02T08:48:00+04:00",
-  "workflow_status": "in_progress",
-  "current_stage": "actions_and_pages",
-  "run_lease": {
-    "owner": "chat-github-nz-bowel-screening-20261202",
-    "acquired_at": "2026-12-02T08:46:58+04:00",
-    "expires_at": "2026-12-02T10:36:58+04:00"
-  },
+  "updated_at": "2026-12-02",
+  "workflow_status": "blocked",
+  "current_stage": "live_verification",
+  "run_lease": null,
   "current_item": {
     "slug": "case-new-zealand-bowel-screening-early-detection",
     "publication_date": "2026-12-02",
@@ -53,7 +49,7 @@
       "path": "automation/10x-cases/case-new-zealand-bowel-screening-early-detection/bilingual-parity-review.md"
     },
     "final_quality_gate": {
-      "status": "editorial_static_pass_runtime_not_verified_owner_direct_release",
+      "status": "editorial_static_pass_deployed_live_tests_NOT_VERIFIED",
       "path": "automation/10x-cases/case-new-zealand-bowel-screening-early-detection/quality-review.md",
       "unverified": [
         "actual_mobile",
@@ -61,18 +57,56 @@
         "raster_card_render",
         "public_live_http",
         "social_crawler"
-      ]
+      ],
+      "publication_report": "automation/10x-cases/case-new-zealand-bowel-screening-early-detection/publication-report.md"
     },
     "publishing": {
-      "status": "committed_to_main_cards_and_pages_pending",
+      "status": "deployed_on_github_pages_exact_content_head_live_http_not_verified",
       "publication_commit": "679b05abb78be103d991043add594eb8780d4ae4",
       "arabic_url": "https://tamayuz10x.com/case-new-zealand-bowel-screening-early-detection.html",
       "english_url": "https://tamayuz10x.com/en/case-new-zealand-bowel-screening-early-detection.html",
       "static_review": "pass",
       "image_generation": "pending",
-      "pages": "pending",
-      "live_http": "not_verified",
-      "tts": "not_verified"
+      "pages": {
+        "status": "success",
+        "run_id": 46813072183,
+        "head_sha": "c637a2266152b6a4ef4f42288d5f77d03772ea9a"
+      },
+      "live_http": "NOT_VERIFIED",
+      "tts": "NOT_VERIFIED",
+      "asset_commit": "281651c72755e2a8b700f7e6205c8a069be7c3ff",
+      "content_head": "c637a2266152b6a4ef4f42288d5f77d03772ea9a",
+      "site_health": {
+        "run_id": 46813072928,
+        "conclusion": "success"
+      },
+      "article_dates": {
+        "run_id": 46813072879,
+        "conclusion": "success"
+      },
+      "social_cards": {
+        "run_id": 46813072875,
+        "conclusion": "success",
+        "arabic_asset": "assets/previews/story/case-new-zealand-bowel-screening-early-detection-ar.jpg",
+        "english_asset": "assets/previews/story/case-new-zealand-bowel-screening-early-detection-en.jpg",
+        "raster_visual_review": "passed_in_connector_image_review"
+      },
+      "disclaimer": {
+        "run_id": 46813072853,
+        "conclusion": "success"
+      },
+      "sitemap": {
+        "run_id": 46813072705,
+        "conclusion": "success"
+      },
+      "arabic_editorial_gate": {
+        "run_id": 46813072905,
+        "status": "in_progress_last_check"
+      },
+      "mobile": "NOT_VERIFIED",
+      "social_crawler": "NOT_VERIFIED",
+      "youtube_video": "omitted_unverified",
+      "linkedin": "not_submitted"
     }
   },
   "stage_order": [
@@ -114,17 +148,17 @@
     "duplicate_rule": "Check the checkpoint, repository records, intended artifacts and live destination before publication or delivery.",
     "routine_approval": "Continue without routine editorial approval when authorized; stop for confirmations required by the platform."
   },
-  "next_action": "Check workflow runs at publication commit, reconcile bot-generated cover assets and final Pages; test both live pages and asset metadata",
+  "next_action": "Published NZ case on main and successful Pages; independently verify public AR/EN HTTP + image MIME, mobile RTL/LTR, audible TTS and social crawler on capable runner; do not republish. Next daily Chat checks 2026-12-03 date/duplicate before new case.",
   "last_run": {
-    "mode": "owner_authorized_chat_operational_repair",
-    "status": "completed_operational_rules_only_daily_case_not_published",
-    "last_checkpoint": "daily_eligibility_restored",
-    "notes": "Updated automation README, workflow registry to exclude tenx_cases from hourly coordinator, and daily prompt priority. Kept published_followups and pending_tts intact. Historical Barcelona Pages success checked; live mobile/audio/HTTP not marked passed; actual daily platform schedule not verified.",
-    "repair_commits": [
-      "7a56fe735f76647ee3c092953b5e71aca8b06207",
-      "1680f3bf1b3564a34d36c3659840183c5f52551f",
-      "50727444b9c2ab149139ded5c3eb370c350026a6"
-    ]
+    "mode": "owner_directed_chat_github_publication",
+    "status": "deployed_pages_success_public_http_and_runtime_not_verified",
+    "date": "2026-12-02",
+    "publication_commit": "679b05abb78be103d991043add594eb8780d4ae4",
+    "content_head": "c637a2266152b6a4ef4f42288d5f77d03772ea9a",
+    "pages_run_id": 46813072183,
+    "site_health_run_id": 46813072928,
+    "report_path": "automation/10x-cases/case-new-zealand-bowel-screening-early-detection/publication-report.md",
+    "notes": "Static editorial and two languages delivered; actual website HTTP, mobile, TTS and social crawler not tested. No LinkedIn submitted."
   },
   "last_completed_item": {
     "slug": "case-brazil-family-health-strategy-community-primary-care",
@@ -278,12 +312,13 @@
     "english_draft",
     "bilingual_parity",
     "final_quality_gate",
-    "repository_publish"
+    "repository_publish",
+    "actions_and_pages"
   ],
   "blocker": {
-    "type": "live_browser_runtime_validation_unavailable",
-    "detail": "GitHub Pages deployed both cases at exact asset commit; site HTTP cannot be probed due inaccessible web tool/DNS; actual mobile/TTS and social crawler previews untested. These are independent followups, not claimed passed.",
-    "decision_required": false
+    "type": "post_release_environment_verification_unavailable",
+    "decision_required": false,
+    "detail": "No usable public HTTP/browser-capable website runner; do not claim HTTP/mobile/TTS/crawler PASS. Revisit on capable runner without republishing."
   },
   "pending_tts": [
     {
@@ -488,16 +523,39 @@
         "optional_video"
       ],
       "next_action": "On an HTTP/browser-capable runner, verify both Barcelona public URLs HTTP 200, body/H1, mobile 340/390/454 RTL/LTR, actual bilingual TTS/Arabic vocalized layer and hover/scroll controls, image meta and social crawler. If a real failure is found, fix without republishing another article or changing datePublished. Prior exact asset head a54b2d8 successfully deployed via Pages run 46656430662. Inspect the final state/report-commit Pages run too."
+    },
+    {
+      "slug": "case-new-zealand-bowel-screening-early-detection",
+      "publication_date": "2026-12-02",
+      "status": "published_main_and_pages_success_live_browser_checks_pending",
+      "arabic_url": "https://tamayuz10x.com/case-new-zealand-bowel-screening-early-detection.html",
+      "english_url": "https://tamayuz10x.com/en/case-new-zealand-bowel-screening-early-detection.html",
+      "publication_commit": "679b05abb78be103d991043add594eb8780d4ae4",
+      "latest_pages_head": "c637a2266152b6a4ef4f42288d5f77d03772ea9a",
+      "pages_run_id": 46813072183,
+      "pages_result": "success",
+      "report_path": "automation/10x-cases/case-new-zealand-bowel-screening-early-detection/publication-report.md",
+      "unverified": [
+        "public_AR_EN_HTTP_200_and_actual_content",
+        "actual_raster_web_MIME",
+        "actual_mobile_340_390_454_RTL_LTR",
+        "actual_AR_EN_TTS_playback",
+        "social_crawler_image_preview",
+        "linkedin_profile_and_public_post_gate"
+      ],
+      "next_action": "Use network/browser-capable runtime to verify both final URLs and mobile/TTS; proceed with separate LinkedIn promotion only once public image and profile/post checks pass; do not republish article or change datePublished."
     }
   ],
   "daily_content_cycle": {
     "date": "2026-12-02",
-    "status": "committed_validation_pending",
-    "next_action": "Check workflow runs at publication commit, reconcile bot-generated cover assets and final Pages; test both live pages and asset metadata",
+    "status": "published_on_main_pages_success_live_verification_pending",
+    "next_action": "Dec 3 daily case may begin after date/duplicate/lease checks; NZ follow-up noncritical environment checks in published_followups.",
     "publication_count_verified_on_2026_12_02": 0,
     "duplicate_check_scope": "Repository state dated 2026-12-01 and Git commit/Pages records through 2026-12-02 04:17Z; full live content comparison remains required at actual publication",
     "quality_gate_policy": "unchanged",
     "platform_task_schedule": "not_verified_from_GitHub",
-    "slug": "case-new-zealand-bowel-screening-early-detection"
+    "slug": "case-new-zealand-bowel-screening-early-detection",
+    "publication_count_on_main_and_pages_2026_12_02": 1,
+    "publication_count_live_http_verified_2026_12_02": 0
   }
 }
