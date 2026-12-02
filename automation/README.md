@@ -1,12 +1,12 @@
 # Tamayuz 10X Work Automation Checkpoints
 
-This directory is the durable source of truth for resumable ChatGPT Work automations. Conversation memory is useful but never authoritative.
+This directory is the durable source of truth for resumable scheduled workflows. The 10X cases workflow runs in ordinary Chat only under the owner's current instruction. Conversation memory is useful but never authoritative.
 
 ## Registry and states
 
 - `workflows-registry.json` maps every active automation to its state file and artifact root.
 - Each primary task reads its state before starting a cycle.
-- The hourly coordinator resumes unfinished work and never duplicates a primary start.
+- The hourly coordinator must not select or resume `tenx_cases`. That workflow is resumed only by its existing daily Chat task; no additional schedule may be created. Other workflows retain their own documented cadence.
 
 Valid states are `completed`, `in_progress`, `retry_waiting`, `blocked`, `reconciling`, and `idle`.
 
@@ -20,11 +20,11 @@ Acquire a 110-minute committed lease containing `owner`, `acquired_at`, and `exp
 
 ## Interruptions and uncertain effects
 
-Resume only from a completed stage boundary. If an external write may have succeeded, use `reconciling`, inspect the target, and never blindly replay it. On a usage limit, keep the last valid checkpoint. If a safe write remains possible, set `retry_waiting`, preserve `next_action`, record the blocker, release the lease, and let the hourly coordinator retry.
+Resume only from a completed stage boundary. If an external write may have succeeded, use `reconciling`, inspect the target, and never blindly replay it. On a usage limit, keep the last valid checkpoint. If a safe write remains possible, set `retry_waiting`, preserve `next_action`, record the blocker, and release the lease. For `tenx_cases`, retry at the next existing daily Chat execution only; other workflows follow their separately authorized schedule.
 
 ## Starting cycles
 
-Primary schedules start cycles. The coordinator resumes incomplete work only, except that it also starts the daily Qur'anic reflection at or after 17:00 Asia/Dubai. A new cycle requires the previous one to be `completed` or explicitly `blocked`, plus the workflow's cadence and duplicate checks.
+Primary schedules start cycles. The coordinator must exclude `tenx_cases`, whose owner-authorized primary schedule is daily 08:00 Asia/Dubai in ordinary Chat only. Other workflows retain their separately authorized recovery rules. A new cycle requires the previous one to be `completed` or explicitly `blocked`, plus the workflow's cadence and duplicate checks.
 
 Publication completes only after final commit, checks, GitHub Pages, live pages, indexes and bilingual counterparts are verified. Monitoring and document workflows complete when their dated artifacts exist and delivery is recorded.
 
