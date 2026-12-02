@@ -9,7 +9,7 @@
   "timezone": "Asia/Dubai",
   "updated_at": "2026-12-02T08:48:00+04:00",
   "workflow_status": "in_progress",
-  "current_stage": "arabic_draft",
+  "current_stage": "bilingual_parity",
   "run_lease": {
     "owner": "chat-github-nz-bowel-screening-20261202",
     "acquired_at": "2026-12-02T08:46:58+04:00",
@@ -35,6 +35,18 @@
         7,
         8
       ]
+    },
+    "arabic_draft": {
+      "status": "completed_editorial_static",
+      "path": "automation/10x-cases/case-new-zealand-bowel-screening-early-detection/draft-ar.md"
+    },
+    "english_draft": {
+      "status": "completed_editorial_static",
+      "path": "automation/10x-cases/case-new-zealand-bowel-screening-early-detection/draft-en.md"
+    },
+    "company_insider_critique": {
+      "status": "simulated_completed",
+      "path": "automation/10x-cases/case-new-zealand-bowel-screening-early-detection/company-insider-critique.md"
     }
   },
   "stage_order": [
@@ -76,7 +88,7 @@
     "duplicate_rule": "Check the checkpoint, repository records, intended artifacts and live destination before publication or delivery.",
     "routine_approval": "Continue without routine editorial approval when authorized; stop for confirmations required by the platform."
   },
-  "next_action": "Write Arabic original draft and checkpoint, then English original and critique",
+  "next_action": "Check bilingual semantic parity, write quality report, then commit consistent bilingual release and index/date/cover bundle",
   "last_run": {
     "mode": "owner_authorized_chat_operational_repair",
     "status": "completed_operational_rules_only_daily_case_not_published",
@@ -234,7 +246,10 @@
     "duplicate_check",
     "candidate_scan",
     "evidence_pack",
-    "backcasting_and_10x_analysis"
+    "backcasting_and_10x_analysis",
+    "arabic_draft",
+    "company_insider_critique",
+    "english_draft"
   ],
   "blocker": {
     "type": "live_browser_runtime_validation_unavailable",
@@ -449,7 +464,7 @@
   "daily_content_cycle": {
     "date": "2026-12-02",
     "status": "in_progress",
-    "next_action": "Build critical 10X backcasting and the bilingual article pair",
+    "next_action": "Check bilingual semantic parity, write quality report, then commit consistent bilingual release and index/date/cover bundle",
     "publication_count_verified_on_2026_12_02": 0,
     "duplicate_check_scope": "Repository state dated 2026-12-01 and Git commit/Pages records through 2026-12-02 04:17Z; full live content comparison remains required at actual publication",
     "quality_gate_policy": "unchanged",
