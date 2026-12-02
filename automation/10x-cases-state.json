@@ -9,7 +9,7 @@
   "timezone": "Asia/Dubai",
   "updated_at": "2026-12-02T08:48:00+04:00",
   "workflow_status": "in_progress",
-  "current_stage": "backcasting_and_10x_analysis",
+  "current_stage": "arabic_draft",
   "run_lease": {
     "owner": "chat-github-nz-bowel-screening-20261202",
     "acquired_at": "2026-12-02T08:46:58+04:00",
@@ -24,6 +24,17 @@
       "status": "completed",
       "path": "automation/10x-cases/case-new-zealand-bowel-screening-early-detection/evidence-pack.md",
       "confidence": "high_admin_medium_causal"
+    },
+    "analysis": {
+      "status": "completed",
+      "path": "automation/10x-cases/case-new-zealand-bowel-screening-early-detection/backcasting-and-10x-analysis.md",
+      "focused_pillars": [
+        2,
+        4,
+        5,
+        7,
+        8
+      ]
     }
   },
   "stage_order": [
@@ -65,7 +76,7 @@
     "duplicate_rule": "Check the checkpoint, repository records, intended artifacts and live destination before publication or delivery.",
     "routine_approval": "Continue without routine editorial approval when authorized; stop for confirmations required by the platform."
   },
-  "next_action": "Document verified primary and peer-reviewed evidence before bilingual editorial and atomic main publication",
+  "next_action": "Write Arabic original draft and checkpoint, then English original and critique",
   "last_run": {
     "mode": "owner_authorized_chat_operational_repair",
     "status": "completed_operational_rules_only_daily_case_not_published",
@@ -222,7 +233,8 @@
     "load_checkpoint",
     "duplicate_check",
     "candidate_scan",
-    "evidence_pack"
+    "evidence_pack",
+    "backcasting_and_10x_analysis"
   ],
   "blocker": {
     "type": "live_browser_runtime_validation_unavailable",
