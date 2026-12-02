@@ -2765,6 +2765,27 @@
         "subtitle": "Lung cancer radiotherapy.",
         "alt": "Navy and gold FMEA · Failure Mode & Effects Analysis cover titled “What Was Actually Measured?” about lung cancer radiotherapy."
       }
+    },
+    {
+      "slug": "case-new-zealand-bowel-screening-early-detection",
+      "category": "case",
+      "procedural_scene": "community-primary-care",
+      "ar": {
+        "title": [
+          "نيوزيلندا",
+          "الكشف يبدأ في المنزل"
+        ],
+        "subtitle": "3,415 سرطانًا مكتشفًا، وفجوات في المشاركة.",
+        "alt": "رسم توضيحي أصلي رمزي لفريق رعاية أولية داخل حي سكني، للتعبير عن انتقال فحص سرطان الأمعاء إلى المنازل؛ ليس صورة لبرنامج نيوزيلندا الحقيقي."
+      },
+      "en": {
+        "title": [
+          "New Zealand",
+          "Screening Starts at Home"
+        ],
+        "subtitle": "3,415 cancers detected, with uneven participation.",
+        "alt": "Original symbolic illustration of community health outreach and homes for New Zealand bowel screening; not a photograph of the actual program."
+      }
     }
   ]
 }
