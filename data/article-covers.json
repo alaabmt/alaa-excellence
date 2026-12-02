@@ -2751,19 +2751,19 @@
       "category": "prevention",
       "ar": {
         "title": [
-          "هل أُغلقت",
-          "الحلقة؟"
+          "ما الذي",
+          "قيس فعلًا؟"
         ],
         "subtitle": "علاج الرئة بالأشعة",
-        "alt": "غلاف سلسلة منهجية هندسة الوقاية (FMEA) بالكحلي والذهبي بعنوان «هل أُغلقت الحلقة؟»، عن العلاج الإشعاعي لسرطان الرئة."
+        "alt": "غلاف سلسلة منهجية هندسة الوقاية (FMEA) بالكحلي والذهبي بعنوان «ما الذي قيس فعلًا؟»، عن العلاج الإشعاعي لسرطان الرئة."
       },
       "en": {
         "title": [
-          "Was the Loop",
-          "Closed?"
+          "What Was",
+          "Actually Measured?"
         ],
         "subtitle": "Lung cancer radiotherapy.",
-        "alt": "Navy and gold FMEA · Failure Mode & Effects Analysis cover titled “Was the Loop Closed?” about lung cancer radiotherapy."
+        "alt": "Navy and gold FMEA · Failure Mode & Effects Analysis cover titled “What Was Actually Measured?” about lung cancer radiotherapy."
       }
     }
   ]
