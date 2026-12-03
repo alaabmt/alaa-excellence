@@ -1,0 +1,129 @@
+{
+ "slug": "lung-sbrt-fmea",
+ "source": {
+  "doi": "10.3389/fonc.2026.1860664",
+  "title": "Implementation of an FMEA-guided quality-improvement workflow is associated with improved setup accuracy in lung stereotactic body radiotherapy",
+  "full_text_read": true,
+  "full_text_origin": "Europe PMC fullTextXML (PMC13437325); the publisher PDF render returned 403 and was not bypassed",
+  "supplementary_opened": [
+   "Table1.xlsx (sheet TableS1 only)",
+   "fonc-16-1860664-g001.jpg"
+  ],
+  "supplementary_missing": [
+   "Initial_ratings worksheet (rater-level)",
+   "Residual_ratings worksheet (rater-level)"
+  ],
+  "inventory_updated": "2026-12-02"
+ },
+ "items": [
+  {
+   "id": "Table 1",
+   "type": "table",
+   "title_original": "Baseline characteristics of 128 patients with lung cancer",
+   "page_or_location": "Frontiers in Oncology 2026;16:1860664 (Europe PMC PMC13437325)",
+   "importance": "core",
+   "license": "CC BY 4.0 (open access; reuse with attribution)",
+   "placement": "source-table-1",
+   "treatment": "translated",
+   "verification": "verified-values",
+   "notes": "Footnote reproduced in full. Numeric cells equal the source XML (script)."
+  },
+  {
+   "id": "Table 2",
+   "type": "table",
+   "title_original": "TG-100 report: risk level scoring criteria for failure modes",
+   "page_or_location": "Frontiers in Oncology 2026;16:1860664 (Europe PMC PMC13437325)",
+   "importance": "core",
+   "license": "CC BY 4.0 (open access; reuse with attribution)",
+   "placement": "source-table-2",
+   "treatment": "translated",
+   "verification": "verified-values",
+   "notes": "Numeric cells equal the source XML. The source has no footnote."
+  },
+  {
+   "id": "Table 3",
+   "type": "table",
+   "title_original": "Potential failure modes and interventions in the lung SBRT workflow",
+   "page_or_location": "Frontiers in Oncology 2026;16:1860664 (Europe PMC PMC13437325)",
+   "importance": "core",
+   "license": "CC BY 4.0 (open access; reuse with attribution)",
+   "placement": "source-table-3",
+   "treatment": "translated",
+   "verification": "verified-values",
+   "notes": "Full content restored on 2026-12-02 (an earlier version was condensed in both languages, and only the English page said so). Only the '3 mm' threshold differs under tokenisation. Source labels differ from Table 4 for the last two failure modes."
+  },
+  {
+   "id": "Table 4",
+   "type": "table",
+   "title_original": "Comparison of pre- and post-intervention RPN scores for high-risk failure modes",
+   "page_or_location": "Frontiers in Oncology 2026;16:1860664 (Europe PMC PMC13437325)",
+   "importance": "core",
+   "license": "CC BY 4.0 (open access; reuse with attribution)",
+   "placement": "source-table-4",
+   "treatment": "translated",
+   "verification": "verified-values",
+   "notes": "Footnote reproduced in full. Internal observation: three failure modes show an identical residual RPN median and IQR (26.0, 15.5-42.0) while their S1 component medians differ."
+  },
+  {
+   "id": "Table 5",
+   "type": "table",
+   "title_original": "CBCT-derived six-dimensional setup deviations and linear mixed-effects model results",
+   "page_or_location": "Frontiers in Oncology 2026;16:1860664 (Europe PMC PMC13437325)",
+   "importance": "core",
+   "license": "CC BY 4.0 (open access; reuse with attribution)",
+   "placement": "source-table-5",
+   "treatment": "translated",
+   "verification": "verified-values",
+   "notes": "Footnote reproduced in full. CI wording 'to' rendered as 'إلى' in Arabic."
+  },
+  {
+   "id": "Table 6",
+   "type": "table",
+   "title_original": "Workflow-related adverse events in the two study cohorts",
+   "page_or_location": "Frontiers in Oncology 2026;16:1860664 (Europe PMC PMC13437325)",
+   "importance": "core",
+   "license": "CC BY 4.0 (open access; reuse with attribution)",
+   "placement": "source-table-6",
+   "treatment": "translated",
+   "verification": "verified-values",
+   "notes": "Footnote reproduced in full. 7/63 vs 2/65, RR 0.277, P 0.093."
+  },
+  {
+   "id": "Figure 1",
+   "type": "figure",
+   "title_original": "Main steps of the lung SBRT risk workflow",
+   "page_or_location": "Frontiers in Oncology 2026;16:1860664 (Europe PMC PMC13437325)",
+   "importance": "core",
+   "license": "CC BY 4.0 (open access; reuse with attribution)",
+   "placement": "الشكل 1",
+   "treatment": "reproduced",
+   "verification": "verified-values",
+   "notes": "Original JPG from the supplementary files, CC BY, with alt text."
+  },
+  {
+   "id": "Supplementary Table S1",
+   "type": "supplement",
+   "title_original": "Pre- and post-intervention occurrence, severity, detectability, and risk priority number ratings for the 11 high-risk failure modes",
+   "page_or_location": "Frontiers in Oncology 2026;16:1860664 (Europe PMC PMC13437325)",
+   "importance": "core",
+   "license": "CC BY 4.0 (open access; reuse with attribution)",
+   "placement": "source-table-s1",
+   "treatment": "reformatted",
+   "verification": "verified-values",
+   "notes": "Built programmatically from Table1.xlsx. The two RPN columns are omitted here because Table 4 reports them; O, S and D medians keep their IQR. Re-verification on 2026-12-03 was blocked by HTTP 500 from the Europe PMC supplement endpoint; the check used a workbook rebuilt from the values read on 2026-12-02, so it proves match to that read, not to the publisher file. Source-internal difference: initial RPN IQR for CBCT registration is 191.2 in S1 and 191.3 in Table 4."
+  },
+  {
+   "id": "Supplementary worksheets Initial_ratings and Residual_ratings",
+   "type": "supplement",
+   "title_original": "Rater-level initial and residual ratings",
+   "page_or_location": "Frontiers in Oncology 2026;16:1860664 (Europe PMC PMC13437325)",
+   "importance": "supporting",
+   "license": "CC BY 4.0 (open access; reuse with attribution)",
+   "placement": null,
+   "treatment": "excluded",
+   "verification": "not-verified",
+   "notes": "The S1 note and the Table 4 footnote point to them.",
+   "exclusion_reason": "Not in the copy of the supplementary file we opened (the source notes imply they exist); not re-checkable on 2026-12-03 because the supplement endpoint returned HTTP 500."
+  }
+ ]
+}

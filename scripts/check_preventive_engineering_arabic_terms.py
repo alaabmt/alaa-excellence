@@ -7,6 +7,7 @@ import sys
 
 FULL = "منهجية هندسة الوقاية (FMEA)"
 RISK_TRIAD = "ثلاثية تحديد الخطر (Severity, Occurrence, Detection — S/O/D)"
+BANNED_FAILURE_MODE_TERMS = ("مأتى", "مآتي", "وجوه الفشل", "وجوه فشل")  # approved: وجه/أوجه الفشل
 LEGACY_RISK_TERMS = ("ثالوث" + " الخطر", "ثلاثية " + "تقييم الخطر")
 errors = []
 
@@ -30,6 +31,9 @@ def check_text(label: str, text: str) -> None:
     bare_fmea = re.findall(r"(?<![A-Za-z0-9])FMEA(?![A-Za-z0-9])", remainder)
     if bare_fmea:
         errors.append(f"{label}: {len(bare_fmea)} bare FMEA occurrence(s); use {FULL}")
+    for banned in BANNED_FAILURE_MODE_TERMS:
+        if banned in text:
+            errors.append(f"{label}: banned failure-mode term «{banned}»; use «وجه الفشل / أوجه الفشل»")
     risk_remainder = text.replace(RISK_TRIAD, "")
     for old_phrase in LEGACY_RISK_TERMS:
         if old_phrase in risk_remainder:
@@ -39,6 +43,13 @@ def check_text(label: str, text: str) -> None:
 
 for path in sorted(Path(".").glob("article-preventive-engineering-*.html")):
     check_text(str(path), path.read_text(encoding="utf-8"))
+
+for extra in (Path("fmea.html"),):
+    if extra.exists():
+        t = extra.read_text(encoding="utf-8")
+        for banned in BANNED_FAILURE_MODE_TERMS:
+            if banned in t:
+                errors.append(f"{extra}: banned failure-mode term «{banned}»")
 
 index = Path("articles.html")
 if index.exists():

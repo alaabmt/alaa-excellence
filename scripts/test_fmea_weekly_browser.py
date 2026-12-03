@@ -3,7 +3,7 @@ from functools import partial
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from threading import Thread
 from playwright.sync_api import sync_playwright
-SLUGS=["fmea-afmea-fta"]
+SLUGS=["fmea-afmea-fta","lung-sbrt-fmea"]
 CFG="https://dqrsjhcfmpjhcxvtxosy.supabase.co/functions/v1/public-auth-config"
 ENDPOINT="https://dqrsjhcfmpjhcxvtxosy.supabase.co/functions/v1/fmea-reader-feedback"
 server=ThreadingHTTPServer(("127.0.0.1",0),partial(SimpleHTTPRequestHandler,directory="."))

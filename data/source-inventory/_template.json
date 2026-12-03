@@ -1,0 +1,28 @@
+{
+ "_comment": "Template. Copy to data/source-inventory/<slug>.json and fill every field. See standards/fmea/SOURCE_MATERIAL_INVENTORY.md.",
+ "slug": "",
+ "source": {
+  "doi": "",
+  "title": "",
+  "full_text_read": false,
+  "full_text_origin": "",
+  "supplementary_opened": [],
+  "supplementary_missing": [],
+  "inventory_updated": ""
+ },
+ "items": [
+  {
+   "id": "Table 1",
+   "type": "table",
+   "title_original": "",
+   "page_or_location": "",
+   "importance": "core",
+   "license": "",
+   "placement": null,
+   "treatment": "excluded",
+   "verification": "not-verified",
+   "exclusion_reason": "",
+   "notes": ""
+  }
+ ]
+}
