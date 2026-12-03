@@ -1,0 +1,123 @@
+{
+  "mode": "rehearsal_only",
+  "base_sha": "6250525daf64139d83d4bb605fb52bc1356f12b3",
+  "run_id": 47110182661,
+  "technical": {
+    "mode": "synthetic_no_publish",
+    "technical_result": "PASS",
+    "candidate_sha": "64bb01c2ed80bbc058be67fe7f0a259b03fda342",
+    "files": {
+      "articles.html": "593606ce4e3f2f89ddb30ee985b2eac39cc5befecf1ce601685c0a020148e1f6",
+      "assets/previews/story/case-synthetic-release-fixture-ar.jpg": "17cd83838c980fb75e8bfddd68eb22932636033bdc0d02e0754b8ce080204fd4",
+      "assets/previews/story/case-synthetic-release-fixture-en.jpg": "99e41b80f0eab83d7e9e20fe3a9aa76ec368df1b07fd3f25cf01eb9181d4e952",
+      "case-synthetic-release-fixture.html": "dea22ff21d566ebce409a352b346ccbfbfc3de53ebe2c8974bec2f5d0ae33c67",
+      "data/article-covers.json": "8a27527f5259bb190267cdf73b743ea03680be1ba27bf32088e59583bdf04244",
+      "data/article-publication-dates.json": "8efb727703a49a6dd84f77bb1e3b466ea02e92807fb5e893fbf71c9bdbb3a0fd",
+      "en/articles.html": "1f539921bafce3fd2c805bfa8d7cf6e7bdf5cb8f9fa7c02cac6a1b77d3c1e351",
+      "en/case-synthetic-release-fixture.html": "21332179b69ab9a516d626632a632ff3af20a4a37d1144d9423450a06896a742",
+      "sitemap.xml": "ebcb2e18e3ba6d84572ba1f62b1da095b1a4c3423b8b3aec7075c5e1d65569a3"
+    },
+    "bundle_sha": "957357ff1905528f6b681691a82614f9364870bca9c5e9ef9569269aba59d65a",
+    "mobile": [
+      {
+        "viewport": 340,
+        "pageWidth": 340,
+        "direction": "rtl",
+        "h1": true,
+        "cover": true,
+        "coverCount": 1,
+        "listen": true,
+        "stop": true,
+        "speed": true,
+        "lang": "ar",
+        "width": 340,
+        "failed_assets": []
+      },
+      {
+        "viewport": 390,
+        "pageWidth": 390,
+        "direction": "rtl",
+        "h1": true,
+        "cover": true,
+        "coverCount": 1,
+        "listen": true,
+        "stop": true,
+        "speed": true,
+        "lang": "ar",
+        "width": 390,
+        "failed_assets": []
+      },
+      {
+        "viewport": 454,
+        "pageWidth": 454,
+        "direction": "rtl",
+        "h1": true,
+        "cover": true,
+        "coverCount": 1,
+        "listen": true,
+        "stop": true,
+        "speed": true,
+        "lang": "ar",
+        "width": 454,
+        "failed_assets": []
+      },
+      {
+        "viewport": 340,
+        "pageWidth": 340,
+        "direction": "ltr",
+        "h1": true,
+        "cover": true,
+        "coverCount": 1,
+        "listen": true,
+        "stop": true,
+        "speed": true,
+        "lang": "en",
+        "width": 340,
+        "failed_assets": []
+      },
+      {
+        "viewport": 390,
+        "pageWidth": 390,
+        "direction": "ltr",
+        "h1": true,
+        "cover": true,
+        "coverCount": 1,
+        "listen": true,
+        "stop": true,
+        "speed": true,
+        "lang": "en",
+        "width": 390,
+        "failed_assets": []
+      },
+      {
+        "viewport": 454,
+        "pageWidth": 454,
+        "direction": "ltr",
+        "h1": true,
+        "cover": true,
+        "coverCount": 1,
+        "listen": true,
+        "stop": true,
+        "speed": true,
+        "lang": "en",
+        "width": 454,
+        "failed_assets": []
+      }
+    ],
+    "editorial": "NOT VERIFIED",
+    "sources": "NOT VERIFIED",
+    "audio": "NOT VERIFIED",
+    "publication": "NOT APPLICABLE",
+    "release_rehearsal": {
+      "mode": "local_fixture_only",
+      "result": "PASS",
+      "exact_release_sha": "64bb01c2ed80bbc058be67fe7f0a259b03fda342",
+      "file_hashes_verified": 9,
+      "idempotent_replay": "PASS",
+      "stale_release_rejected": "PASS",
+      "github_pages": "NOT TESTED",
+      "public_http": "NOT TESTED"
+    }
+  },
+  "publication": "NOT APPLICABLE"
+}
