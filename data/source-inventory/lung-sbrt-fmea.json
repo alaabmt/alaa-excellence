@@ -109,8 +109,8 @@
    "license": "CC BY 4.0 (open access; reuse with attribution)",
    "placement": "source-table-s1",
    "treatment": "reformatted",
-   "verification": "verified-cell-by-cell",
-   "notes": "Built programmatically from Table1.xlsx. The two RPN columns are omitted here because Table 4 reports them; O, S and D medians keep their IQR."
+   "verification": "verified-values",
+   "notes": "Built programmatically from Table1.xlsx. The two RPN columns are omitted here because Table 4 reports them; O, S and D medians keep their IQR. Re-verification on 2026-12-03 was blocked by HTTP 500 from the Europe PMC supplement endpoint; the check used a workbook rebuilt from the values read on 2026-12-02, so it proves match to that read, not to the publisher file. Source-internal difference: initial RPN IQR for CBCT registration is 191.2 in S1 and 191.3 in Table 4."
   },
   {
    "id": "Supplementary worksheets Initial_ratings and Residual_ratings",
@@ -123,7 +123,7 @@
    "treatment": "excluded",
    "verification": "not-verified",
    "notes": "The S1 note and the Table 4 footnote point to them.",
-   "exclusion_reason": "Not present in the supplementary file available to us; the article says so in the critical reading."
+   "exclusion_reason": "Not in the copy of the supplementary file we opened (the source notes imply they exist); not re-checkable on 2026-12-03 because the supplement endpoint returned HTTP 500."
   }
  ]
 }
