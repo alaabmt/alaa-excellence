@@ -26,7 +26,7 @@ class HandoffTests(unittest.TestCase):
                       for r,t in zip(self.spec["references"],("primary","independent"))]},
           "video":{"status":"searched_no_suitable_video","basis":"Synthetic fixture video disposition, no claim of actual search."}}
         self.release={"action":"release","slug":self.spec["slug"],"date":date_now(),
-             "candidate_sha":"a"*40,"bundle_sha":"b"*64,"standards_sha":"c"*64,"build_run_id":123,
+             "candidate_sha":"a"*40,"bundle_sha":"b"*64,"standards_sha":"c"*40,"build_run_id":123,
              "visual_review":{"ar":"PASS","en":"PASS","basis":"Synthetic review of both candidate covers."}}
     def test_build_contract(self):self.assertEqual(validate_build(self.req),self.spec["slug"])
     def test_bad_gate(self):

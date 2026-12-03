@@ -6,6 +6,7 @@ public evidence, never confidential drafts, personal data, or credentials.
 """
 from __future__ import annotations
 import argparse
+import base64
 import copy
 import hashlib
 import json
@@ -33,7 +34,13 @@ HEX=re.compile(r"[0-9a-f]{64}")
 STAGING="refs/heads/tenx-candidate/"
 REPORT="automation/10x-handoff/candidate-report.json"
 
-def git(root,*args,data=None,check=True):
+def git(root,*args,data=None,check=True,auth=None):
+    env={**os.environ,"GIT_TERMINAL_PROMPT":"0","GIT_AUTHOR_NAME":"Tamayuz 10X automation",
+         "GIT_AUTHOR_EMAIL":"41898282+github-actions[bot]@users.noreply.github.com",
+         "GIT_COMMITTER_NAME":"Tamayuz 10X automation","GIT_COMMITTER_EMAIL":"41898282+github-actions[bot]@users.noreply.github.com"}
+    if auth:
+        env.update(GIT_CONFIG_COUNT="1",GIT_CONFIG_KEY_0="http.https://github.com/.extraheader",
+                   GIT_CONFIG_VALUE_0="AUTHORIZATION: basic "+base64.b64encode(("x-access-token:"+auth).encode()).decode())
     p=subprocess.run(["git",*args],cwd=root,input=data,capture_output=True,timeout=120,
         env={**os.environ,"GIT_TERMINAL_PROMPT":"0","GIT_AUTHOR_NAME":"Tamayuz 10X automation",
              "GIT_AUTHOR_EMAIL":"41898282+github-actions[bot]@users.noreply.github.com",
@@ -57,9 +64,14 @@ def substantive(s):
     return isinstance(s,str) and len(s.strip())>=20 and len(s)<=30000
 
 def standards_hash(root):
+    # Commit identity available from GitHub; compare actual standards blobs, not a guessed digest.
+    load_standards(root)
+    return textgit(root,"rev-parse","HEAD")
+
+def standards_match(root,ref):
     from .editorial import STANDARDS
     load_standards(root)
-    return digest({p:hashlib.sha256((root/p).read_bytes()).hexdigest() for p in STANDARDS})
+    return safe_sha(ref) and git(root,"merge-base","--is-ancestor",ref,"HEAD",check=False).returncode==0 and git(root,"diff","--quiet",ref,"HEAD","--",*STANDARDS,check=False).returncode==0
 
 def date_now():
     return datetime.now(ZoneInfo("Asia/Dubai")).date().isoformat()
@@ -77,7 +89,7 @@ def artifact_root(slug):
 def validate_build(req,root=ROOT,fixture=False):
     require(isinstance(req,dict) and set(req)=={"action","spec","editorial","standards_sha","video"},
             "unexpected handoff fields")
-    require(req["action"]=="build" and req["standards_sha"]==standards_hash(root),"stale standards")
+    require(req["action"]=="build" and standards_match(root,req["standards_sha"]),"stale standards")
     slug=validate_spec(req["spec"])
     require(fixture or ("synthetic" not in slug and "fixture" not in slug),"fixture cannot publish")
     e=req["editorial"]; require(isinstance(e,dict) and set(e)=={"review_type","reviewed_at","claims","insider_critique","gates","review_ar","review_en"},"missing editorial review")
@@ -105,7 +117,7 @@ def validate_build(req,root=ROOT,fixture=False):
 def validate_release(req):
     require(isinstance(req,dict) and set(req)=={"action","slug","date","candidate_sha","build_run_id","bundle_sha","visual_review","standards_sha"},"invalid release approval")
     require(req["action"]=="release" and req["date"]==date_now(),"release is not current Dubai date")
-    require(safe_sha(req["candidate_sha"]) and safe_hex(req["bundle_sha"]) and safe_hex(req["standards_sha"]),"invalid approval digest")
+    require(safe_sha(req["candidate_sha"]) and safe_hex(req["bundle_sha"]) and safe_sha(req["standards_sha"]),"invalid approval digest")
     require(type(req["build_run_id"]) is int and req["build_run_id"]>0,"missing build run")
     root=artifact_root(req["slug"])
     require("synthetic" not in root and "fixture" not in root,"fixture cannot publish")
@@ -127,7 +139,7 @@ def remote_ref(root,ref):
     require(len(s.splitlines())==1 and safe_sha(s.split()[0]),"unexpected remote ref")
     return s.split()[0]
 
-def authenticated_push(root,commit,ref,expected):
+def authenticated_push(root,commit,ref,expected,token):
     require(safe_sha(commit),"invalid push commit")
     observed=remote_ref(root,ref)
     if observed==commit:return
@@ -135,7 +147,7 @@ def authenticated_push(root,commit,ref,expected):
     if expected is not None:
         require(git(root,"merge-base","--is-ancestor",expected,commit,check=False).returncode==0,"non-fast-forward publication blocked")
     # No force: the server also rejects a raced non-fast-forward push.
-    git(root,"push","origin",commit+":"+ref)
+    git(root,"push","origin",commit+":"+ref,auth=token)
     require(remote_ref(root,ref)==commit,"push result not exact; reconcile")
 
 def api(path,token,method="GET"):
@@ -151,7 +163,7 @@ def git_bytes(root,commit,path):
 
 def hash_bytes(b):return hashlib.sha256(b).hexdigest()
 
-def build_request(req,run_id):
+def build_request(req,run_id,token):
     slug=validate_build(req)
     confirm_no_duplicate(ROOT,slug,req["spec"]["date"])
     require(os.environ.get("GITHUB_REF")=="refs/heads/main","main-only handoff")
@@ -174,7 +186,7 @@ def build_request(req,run_id):
             git(w,"add","--",REPORT,evidence)
             git(w,"-c","commit.gpgsign=false","commit","-qm","Record candidate QA; not published")
             staged=textgit(w,"rev-parse","HEAD")
-            authenticated_push(w,staged,ref,None)
+            authenticated_push(w,staged,ref,None,token)
             print(json.dumps({"status":"candidate_ready_for_visual_review","slug":slug,"candidate_sha":staged,
                               "bundle_sha":result["bundle_sha"],"run_id":run_id,"staging_ref":ref}))
         verify_in_worktree(req["spec"],Path(temp)/"report.json","hybrid_candidate",on_verified=retain)
@@ -182,7 +194,7 @@ def build_request(req,run_id):
 def release_request(req,token):
     slug=validate_release(req); day=req["date"]
     require(os.environ.get("GITHUB_REF")=="refs/heads/main","main-only release")
-    require(req["standards_sha"]==standards_hash(ROOT),"standards changed")
+    require(standards_match(ROOT,req["standards_sha"]),"standards changed")
     base=textgit(ROOT,"rev-parse","HEAD")
     require(remote_ref(ROOT,"refs/heads/main")==base,"main moved")
     confirm_no_duplicate(ROOT,slug,day)
@@ -201,6 +213,7 @@ def release_request(req,token):
     require(safe_sha(original) and git(ROOT,"merge-base","--is-ancestor",original,base,check=False).returncode==0,"candidate base not on main")
     build=json.loads(git_bytes(ROOT,original,REQUEST))
     require(validate_build(build)==slug and digest(build)==report["request_sha"],"candidate package mismatch")
+    require(build["standards_sha"]==req["standards_sha"],"approval standards ref mismatch")
     require(build["spec"]==report["spec"] and build["editorial"]==report["editorial"] and build["video"]==report["video"],"candidate content changed")
     tech=report["technical"]; files=tech["files"]
     require(tech["technical_result"]=="PASS" and tech["mode"]=="hybrid_candidate" and
@@ -244,7 +257,7 @@ def release_request(req,token):
             git(w,"-c","commit.gpgsign=false","commit","-qm","Publish reviewed bilingual 10X case "+slug)
             release=textgit(w,"rev-parse","HEAD")
             require(set(textgit(w,"diff","--name-only",base,release).splitlines())==set(files)|{receipt},"unexpected release paths")
-            authenticated_push(w,release,"refs/heads/main",base)
+            authenticated_push(w,release,"refs/heads/main",base,token)
             print(json.dumps({"status":"committed_on_main","release_sha":release,"slug":slug}),flush=True)
         finally:
             git(ROOT,"worktree","remove","--force",str(w))
@@ -278,10 +291,10 @@ def main():
     p.add_argument("--execute",action="store_true",required=True);p.parse_args()
     require(os.environ.get("GITHUB_REPOSITORY")=="alaabmt/alaa-excellence","wrong repository")
     require(os.environ.get("GITHUB_REF")=="refs/heads/main","main only")
-    req=readjson(ROOT/REQUEST); token=os.environ.get("GH_TOKEN","")
+    req=readjson(ROOT/REQUEST); token=os.environ.pop("GH_TOKEN","")
     require(token and os.environ.get("GITHUB_RUN_ID","").isdigit(),"native runner credentials missing")
     try:
-        if req.get("action")=="build":build_request(req,int(os.environ["GITHUB_RUN_ID"]))
+        if req.get("action")=="build":build_request(req,int(os.environ["GITHUB_RUN_ID"]),token)
         elif req.get("action")=="release":release_request(req,token)
         else:raise Invalid("unknown handoff action")
         return 0
