@@ -12,7 +12,7 @@ const make = (ar) => ({question:ar?'هذا سؤال تجريبي لاختبار 
 const feedback = ar => ({rationales:Array.from({length:4},(_,i)=>(ar?'تفسير تجريبي للخيار ':'Synthetic rationale ')+(i+1)),lesson:ar?'قاعدة تعليمية تجريبية':'Synthetic learning rule',feedback:{topic:ar?'موضوع تجريبي':'Synthetic topic',domain:ar?'العمليات':'Process',difficulty:ar?'سهل':'Easy',justification:ar?'تفسير عام تجريبي للنص العربي واختبار اتجاه العرض.':'Synthetic overall explanation.',mindset:[{number:1,title:ar?'مبدأ تجريبي':'Synthetic principle',explanation:ar?'شرح المبدأ للتأكد من سلامة العرض.':'Synthetic mindset explanation.'}],thinking:ar?'طريقة التفكير التجريبية':'Synthetic thinking',trap:ar?'خطأ تجريبي':'Synthetic trap'}});
 const visual = ar => ({kind:'fishbone-scatter-v1',title:ar?'تفسير مرئي':'Visual explanation',intro:ar?'مثال تعليمي':'Educational example',causeTitle:ar?'مخطط الأسباب':'Cause diagram',effect:ar?'مشكلة':'Problem',causes:ar?['عامل أول','عامل ثان','عامل ثالث','عامل رابع']:['Factor one','Factor two','Factor three','Factor four'],causeCaption:ar?'أسباب محتملة':'Possible causes',scatterTitle:ar?'مخطط التشتت':'Scatter diagram',xLabel:ar?'متغير أول':'First variable',yLabel:ar?'متغير ثان':'Second variable',scatterCaption:ar?'علاقة محتملة':'Potential association',takeaway:ar?'الارتباط لا يثبت السببية':'Association is not causation',sampleLabel:ar?'بيانات افتراضية':'Illustrative data'});
 function item(pos,selected,reveal){const q={...make(false),position:pos,selected,ar:make(true)};if(reveal){Object.assign(q,{correct_index:1,...feedback(false)});Object.assign(q.ar,feedback(true));if(pos===1){q.feedback.visual=visual(false);q.ar.feedback.visual=visual(true);}}return q;}
-export async function createAuthClient(){let a=null;return {auth:{getUser:async()=>({data:{user:{id:'synthetic-test-user',is_anonymous:false}},error:null})},rpc:async(name,args={})=>{let data;if(name==='pmp_mock_catalog')data={available:180,target:180,preview:5,minutes:240};else if(name==='pmp_mock_preview')data=item(args.p_position,args.p_choice,args.p_choice!==null);else if(name==='pmp_mock_session'){const action=args.p_action;if(action==='start')a={id:'fixture-'+args.p_mode,mode:args.p_mode,total:180,answers:{},flags:{},finished:false,deadline:args.p_mode==='exam'?new Date(Date.now()+14400000).toISOString():null};if(action==='answer')a.answers[args.p_position]=args.p_choice;if(action==='finish'){a.finished=true;a.score=Object.values(a.answers).filter(i=>i===1).length;}if(action==='flag')a.flags[args.p_position]=args.p_flag;data={...a,server_now:new Date().toISOString()};if(args.p_position){const selected=a.answers[args.p_position]??null;Object.assign(data,item(args.p_position,selected,a.finished||(a.mode==='practice'&&selected!==null)));}}else throw Error('Unexpected RPC');return {data,error:null};}};}
+export async function createAuthClient(){let a=null;return {auth:{getUser:async()=>({data:{user:{id:'synthetic-test-user',is_anonymous:false}},error:null})},rpc:async(name,args={})=>{let data;if(name==='pmp_mock_catalog')data={available:180,target:180,preview:5,minutes:240};else if(name==='pmp_mock_preview')data=item(args.p_position,args.p_choice,args.p_choice!==null);else if(name==='pmp_mock_session'){const action=args.p_action;if(action==='start'){const fixture=new URLSearchParams(location.search).get('fixture');a={id:'fixture-'+args.p_mode,mode:args.p_mode,total:fixture==='short'?5:180,answers:Object.fromEntries(Array.from({length:fixture==='full'||fixture==='expired'||fixture==='partial'?179:0},(_,i)=>[i+1,i<124?1:0])),flags:{},finished:false,deadline:args.p_mode==='exam'?new Date(Date.now()+(fixture==='expired'?-1000:14400000)).toISOString():null};}if(action==='answer')a.answers[args.p_position]=args.p_choice;if(action==='finish'){a.finished=true;if(a.total===180&&Object.keys(a.answers).length===180){a.score=Object.values(a.answers).filter(i=>i===1).length;a.dashboard={total:180,correct:a.score,incorrect:180-a.score,classified_tasks:180,breakdown:[{level:'domain',domain_code:'D1',code:'D1',en:'People',ar:'الأفراد',total:59,correct:59},{level:'domain',domain_code:'D2',code:'D2',en:'Process',ar:'العمليات',total:74,correct:65},{level:'domain',domain_code:'D3',code:'D3',en:'Business Environment',ar:'بيئة الأعمال',total:47,correct:0},{level:'task',domain_code:'D3',parent:'D3',code:'D3-T01',en:'Project governance',ar:'حوكمة المشروع',total:47,correct:0},{level:'enabler',domain_code:'D3',parent:'D3-T01',code:'D3-T01-E01',en:'Governance framework',ar:'إطار الحوكمة',total:20,correct:0},{level:'topic',domain_code:'D3',parent:'D3-T01',code:'TOP-synthetic',en:'Synthetic topic',ar:'موضوع تجريبي',total:5,correct:0}]};}}if(action==='flag')a.flags[args.p_position]=args.p_flag;data={...a,server_now:new Date().toISOString()};if(args.p_position){const selected=a.answers[args.p_position]??null;Object.assign(data,item(args.p_position,selected,a.finished||(a.mode==='practice'&&selected!==null)));}}else throw Error('Unexpected RPC');return {data,error:null};}};}
 """
 class Quiet(http.server.SimpleHTTPRequestHandler):
     def log_message(self,*args): pass
@@ -85,7 +85,52 @@ with sync_playwright() as pw:
         expect(page.locator("#question input").nth(1)).to_be_checked();clean(page);layout(page,"ar")
         page.locator("#finish").click()
         revealed(page);expect(page.locator("#result")).to_be_visible();layout(page,"ar")
+        expect(page.locator(".pmp-dashboard")).to_have_count(0)
         page.screenshot(path=str(OUT/f"exam-review-ar-{width}.png"),full_page=True)
+        # Use new browser storage for each independent synthetic attempt.
+        for mode in ("practice","exam"):
+            for fixture in ("partial","full"):
+                page.evaluate("localStorage.clear()")
+                page.goto(base+f"/pmp-registered.html?mode={mode}&lang=en&fixture={fixture}")
+                expect(page.locator("#question input")).to_have_count(4)
+                expect(page.locator(".pmp-dashboard")).to_have_count(0)
+                if fixture=="full":
+                    page.locator("#see-all").click()
+                    page.locator("#navigator button").nth(179).click()
+                    expect(page.locator("#question-number")).to_have_text("Question 180")
+                    page.locator("#question input").nth(0).check()
+                    if mode=="practice": page.locator("#question button[type=submit]").click()
+                    expect(page.locator("#counter")).to_contain_text("180 answered")
+                    expect(page.locator(".pmp-dashboard")).to_have_count(0)
+                page.locator("#finish").click()
+                expect(page.locator("#result")).to_be_visible()
+                if fixture=="partial":
+                    expect(page.locator(".pmp-dashboard")).to_have_count(0)
+                    expect(page.locator("#result")).to_contain_text("179 / 180")
+                else:
+                    expect(page.locator(".pmp-dashboard")).to_be_visible()
+                    expect(page.locator(".pmp-dashboard")).to_contain_text("124 / 180")
+                    expect(page.locator(".pmp-dashboard-domain")).to_have_count(3)
+                    page.locator(".pmp-dashboard-domain details summary").last.click()
+                    expect(page.locator(".pmp-dashboard")).to_contain_text("Synthetic topic")
+                    expect(page.locator(".pmp-dashboard")).to_contain_text("Not assessed")
+                    layout(page,"en")
+                    page.locator("#lang-ar").click()
+                    expect(page.locator(".pmp-dashboard")).to_contain_text("تحليل الأداء الشخصي")
+                    page.locator(".pmp-dashboard-domain details summary").last.click()
+                    expect(page.locator(".pmp-dashboard")).to_contain_text("موضوع تجريبي")
+                    layout(page,"ar")
+                    page.screenshot(path=str(OUT/f"dashboard-{mode}-ar-{width}.png"),full_page=True)
+        page.evaluate("localStorage.clear()")
+        page.goto(base+"/pmp-registered.html?mode=practice&lang=en&fixture=short")
+        expect(page.locator("#question input")).to_have_count(4)
+        page.locator("#finish").click()
+        expect(page.locator("#result")).to_be_visible()
+        expect(page.locator(".pmp-dashboard")).to_have_count(0)
+        page.evaluate("localStorage.clear()")
+        page.goto(base+"/pmp-registered.html?mode=exam&lang=en&fixture=expired")
+        expect(page.locator("#result")).to_be_visible(timeout=10000)
+        expect(page.locator(".pmp-dashboard")).to_have_count(0)
         context.close()
     browser.close()
 server.shutdown()
