@@ -183,7 +183,7 @@ def fixture_spec():
     return {"slug":"case-synthetic-release-fixture","date":datetime.now(ZoneInfo("Asia/Dubai")).date().isoformat(),
             "ar":edition(True),"en":edition(False),"references":[{"title":"Synthetic fixture, not a source","url":"https://example.invalid/fixture"}]}
 
-def verify_in_worktree(spec,report,mode="synthetic_no_publish"):
+def verify_in_worktree(spec,report,mode="synthetic_no_publish",on_verified=None):
     report=Path(report).resolve()
     with tempfile.TemporaryDirectory(prefix="tenx-candidate-") as tmp:
         w=Path(tmp)/"site"
@@ -204,6 +204,8 @@ def verify_in_worktree(spec,report,mode="synthetic_no_publish"):
             if mode=="synthetic_no_publish":
                 from .release_rehearsal import rehearse
                 result["release_rehearsal"]=rehearse(w,Path(tmp)/"release.git",base,result["candidate_sha"],files)
+            if on_verified is not None:
+                on_verified(w,base,result,report.parent/"candidate-mobile")
             report.parent.mkdir(parents=True,exist_ok=True)
             report.write_text(json.dumps(result,indent=2)+"\n")
             return result
