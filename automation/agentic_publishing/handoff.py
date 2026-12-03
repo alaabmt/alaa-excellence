@@ -41,11 +41,7 @@ def git(root,*args,data=None,check=True,auth=None):
     if auth:
         env.update(GIT_CONFIG_COUNT="1",GIT_CONFIG_KEY_0="http.https://github.com/.extraheader",
                    GIT_CONFIG_VALUE_0="AUTHORIZATION: basic "+base64.b64encode(("x-access-token:"+auth).encode()).decode())
-    p=subprocess.run(["git",*args],cwd=root,input=data,capture_output=True,timeout=120,
-        env={**os.environ,"GIT_TERMINAL_PROMPT":"0","GIT_AUTHOR_NAME":"Tamayuz 10X automation",
-             "GIT_AUTHOR_EMAIL":"41898282+github-actions[bot]@users.noreply.github.com",
-             "GIT_COMMITTER_NAME":"Tamayuz 10X automation",
-             "GIT_COMMITTER_EMAIL":"41898282+github-actions[bot]@users.noreply.github.com"})
+    p=subprocess.run(["git",*args],cwd=root,input=data,capture_output=True,timeout=120,env=env)
     if check and p.returncode: raise Conflict("Git operation failed: "+args[0])
     return p
 
