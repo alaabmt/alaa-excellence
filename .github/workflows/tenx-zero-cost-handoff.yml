@@ -1,0 +1,34 @@
+name: Tamayuz 10X — zero-cost native handoff
+on:
+  push:
+    branches: [main]
+    paths: ['automation/10x-handoff/request.json']
+permissions:
+  contents: write
+  pages: write
+  actions: read
+concurrency:
+  group: tenx-zero-cost-native-handoff
+  cancel-in-progress: false
+jobs:
+  handoff:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: true
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - name: Existing free standard runner — renderer and browser
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libraqm0
+          python -m pip install pillow==12.3.0 beautifulsoup4==4.13.5 playwright
+          python -m playwright install --with-deps chromium
+      - name: Validate approved content and execute native handoff
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -m automation.agentic_publishing.handoff --execute
