@@ -40,7 +40,7 @@ with sync_playwright() as pw:
         context=browser.new_context(viewport={"width":width,"height":900})
         page=context.new_page()
         page.route("**/assets/js/assessment-auth-client.js",lambda route:route.fulfill(status=200,content_type="text/javascript",body=MOCK))
-        page.route("**/*",lambda route:route.continue_() if route.request.url.startswith(base) else route.abort())
+        page.route("**/*",lambda route:route.fallback() if route.request.url.startswith(base) else route.abort())
         page.on("dialog",lambda d:d.accept())
         page.goto(base+"/pmp-free.html?lang=ar")
         expect(page.locator("#availability")).to_contain_text("180")
