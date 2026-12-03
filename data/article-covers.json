@@ -2767,6 +2767,27 @@
       }
     },
     {
+      "slug": "article-preventive-engineering-oil-gas-digital-twin-fmmea",
+      "background": "assets/previews/story-backgrounds/article-preventive-engineering-oil-gas-digital-twin-fmmea.jpg",
+      "category": "prevention",
+      "ar": {
+        "title": [
+          "أي الأعطال",
+          "نرصد أولًا؟"
+        ],
+        "subtitle": "نظام الإكمال الذكي",
+        "alt": "غلاف سلسلة منهجية هندسة الوقاية (FMEA) بالكحلي والذهبي بعنوان «أي الأعطال نرصد أولًا؟»، عن نظام الإكمال الذكي في آبار النفط."
+      },
+      "en": {
+        "title": [
+          "Which Failures",
+          "Do We Watch First?"
+        ],
+        "subtitle": "Intelligent completion in oil wells.",
+        "alt": "Navy and gold FMEA · Failure Mode & Effects Analysis cover titled “Which Failures Do We Watch First?” about an intelligent completion system in oil wells."
+      }
+    },
+    {
       "slug": "case-new-zealand-bowel-screening-early-detection",
       "category": "case",
       "procedural_scene": "community-primary-care",
