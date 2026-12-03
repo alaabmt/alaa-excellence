@@ -1,9 +1,9 @@
-name: Agentic publishing phase 3 fixture tests
+name: Agentic publishing phase 3–4 fixture tests
 on:
   pull_request:
     paths:
       - 'automation/agentic_publishing/**'
-      - 'tests/test_agentic_publishing_controller.py'
+      - 'tests/test_agentic_publishing*.py'
       - '.github/workflows/agentic-publishing-fixture.yml'
   workflow_dispatch:
 permissions:
@@ -20,6 +20,6 @@ jobs:
         with:
           python-version: '3.12'
       - name: Offline tests (no API or production access)
-        run: python -m unittest discover -s tests -p 'test_agentic_publishing_controller.py' -v
+        run: python -m unittest discover -s tests -p 'test_agentic_publishing*.py' -v
       - name: Full synthetic cycle
         run: python -m automation.agentic_publishing.fixture --demo
