@@ -7,108 +7,11 @@
   "branch": "main",
   "website": "https://tamayuz10x.com",
   "timezone": "Asia/Dubai",
-  "updated_at": "2026-12-02",
-  "workflow_status": "blocked",
-  "current_stage": "live_verification",
+  "updated_at": "2026-12-03",
+  "workflow_status": "idle",
+  "current_stage": "daily_preflight",
   "run_lease": null,
-  "current_item": {
-    "slug": "case-new-zealand-bowel-screening-early-detection",
-    "publication_date": "2026-12-02",
-    "artifact_root": "automation/10x-cases/case-new-zealand-bowel-screening-early-detection/",
-    "candidate_status": "accepted_verified_sources",
-    "evidence_pack": {
-      "status": "completed",
-      "path": "automation/10x-cases/case-new-zealand-bowel-screening-early-detection/evidence-pack.md",
-      "confidence": "high_admin_medium_causal"
-    },
-    "analysis": {
-      "status": "completed",
-      "path": "automation/10x-cases/case-new-zealand-bowel-screening-early-detection/backcasting-and-10x-analysis.md",
-      "focused_pillars": [
-        2,
-        4,
-        5,
-        7,
-        8
-      ]
-    },
-    "arabic_draft": {
-      "status": "completed_editorial_static",
-      "path": "automation/10x-cases/case-new-zealand-bowel-screening-early-detection/draft-ar.md"
-    },
-    "english_draft": {
-      "status": "completed_editorial_static",
-      "path": "automation/10x-cases/case-new-zealand-bowel-screening-early-detection/draft-en.md"
-    },
-    "company_insider_critique": {
-      "status": "simulated_completed",
-      "path": "automation/10x-cases/case-new-zealand-bowel-screening-early-detection/company-insider-critique.md"
-    },
-    "bilingual_parity": {
-      "status": "draft_parity_pass_live_not_verified",
-      "path": "automation/10x-cases/case-new-zealand-bowel-screening-early-detection/bilingual-parity-review.md"
-    },
-    "final_quality_gate": {
-      "status": "editorial_static_pass_deployed_live_tests_NOT_VERIFIED",
-      "path": "automation/10x-cases/case-new-zealand-bowel-screening-early-detection/quality-review.md",
-      "unverified": [
-        "actual_mobile",
-        "actual_tts",
-        "raster_card_render",
-        "public_live_http",
-        "social_crawler"
-      ],
-      "publication_report": "automation/10x-cases/case-new-zealand-bowel-screening-early-detection/publication-report.md"
-    },
-    "publishing": {
-      "status": "deployed_on_github_pages_exact_content_head_live_http_not_verified",
-      "publication_commit": "679b05abb78be103d991043add594eb8780d4ae4",
-      "arabic_url": "https://tamayuz10x.com/case-new-zealand-bowel-screening-early-detection.html",
-      "english_url": "https://tamayuz10x.com/en/case-new-zealand-bowel-screening-early-detection.html",
-      "static_review": "pass",
-      "image_generation": "pending",
-      "pages": {
-        "status": "success",
-        "run_id": 46813072183,
-        "head_sha": "c637a2266152b6a4ef4f42288d5f77d03772ea9a"
-      },
-      "live_http": "NOT_VERIFIED",
-      "tts": "NOT_VERIFIED",
-      "asset_commit": "281651c72755e2a8b700f7e6205c8a069be7c3ff",
-      "content_head": "c637a2266152b6a4ef4f42288d5f77d03772ea9a",
-      "site_health": {
-        "run_id": 46813072928,
-        "conclusion": "success"
-      },
-      "article_dates": {
-        "run_id": 46813072879,
-        "conclusion": "success"
-      },
-      "social_cards": {
-        "run_id": 46813072875,
-        "conclusion": "success",
-        "arabic_asset": "assets/previews/story/case-new-zealand-bowel-screening-early-detection-ar.jpg",
-        "english_asset": "assets/previews/story/case-new-zealand-bowel-screening-early-detection-en.jpg",
-        "raster_visual_review": "passed_in_connector_image_review"
-      },
-      "disclaimer": {
-        "run_id": 46813072853,
-        "conclusion": "success"
-      },
-      "sitemap": {
-        "run_id": 46813072705,
-        "conclusion": "success"
-      },
-      "arabic_editorial_gate": {
-        "run_id": 46813072905,
-        "status": "in_progress_last_check"
-      },
-      "mobile": "NOT_VERIFIED",
-      "social_crawler": "NOT_VERIFIED",
-      "youtube_video": "omitted_unverified",
-      "linkedin": "not_submitted"
-    }
-  },
+  "current_item": null,
   "stage_order": [
     "capability_check",
     "load_checkpoint",
@@ -148,7 +51,7 @@
     "duplicate_rule": "Check the checkpoint, repository records, intended artifacts and live destination before publication or delivery.",
     "routine_approval": "Continue without routine editorial approval when authorized; stop for confirmations required by the platform."
   },
-  "next_action": "Published NZ case on main and successful Pages; independently verify public AR/EN HTTP + image MIME, mobile RTL/LTR, audible TTS and social crawler on capable runner; do not republish. Next daily Chat checks 2026-12-03 date/duplicate before new case.",
+  "next_action": "Use zero-cost handoff only after native rehearsal succeeds. Reconcile prior publication and check Dubai date/duplicates/lease; no paid API.",
   "last_run": {
     "mode": "owner_directed_chat_github_publication",
     "status": "deployed_pages_success_public_http_and_runtime_not_verified",
@@ -299,27 +202,9 @@
       "status": "partial_blocked_tts"
     }
   },
-  "run_date": "2026-12-02",
-  "completed_stages": [
-    "capability_check",
-    "load_checkpoint",
-    "duplicate_check",
-    "candidate_scan",
-    "evidence_pack",
-    "backcasting_and_10x_analysis",
-    "arabic_draft",
-    "company_insider_critique",
-    "english_draft",
-    "bilingual_parity",
-    "final_quality_gate",
-    "repository_publish",
-    "actions_and_pages"
-  ],
-  "blocker": {
-    "type": "post_release_environment_verification_unavailable",
-    "decision_required": false,
-    "detail": "No usable public HTTP/browser-capable website runner; do not claim HTTP/mobile/TTS/crawler PASS. Revisit on capable runner without republishing."
-  },
+  "run_date": "2026-12-03",
+  "completed_stages": [],
+  "blocker": null,
   "pending_tts": [
     {
       "slug": "case-brazil-family-health-strategy-community-primary-care",
@@ -406,9 +291,9 @@
   ],
   "content_cycle_resolution": "published_on_main_but_post_release_verification_not_completed_carryover_preserved",
   "previous_blocker": {
-    "type": "platform_capability_missing",
-    "detail": "The available managed Chrome on 2026-11-13 again reports window.speechSynthesis unavailable and zero voices. Clicking Listen produced no speaking, pending, paused or highlighting state. The mandatory TTS standard requires actual browser/device playback; visible controls alone are insufficient.",
-    "required_decision": "Provide or authorize a TTS-capable browser/device for actual Arabic and English playback verification, or explicitly approve the documented technical exception permitted by ARABIC-LANGUAGE-AND-TTS-STANDARD.md section 10."
+    "type": "post_release_environment_verification_unavailable",
+    "decision_required": false,
+    "detail": "No usable public HTTP/browser-capable website runner; do not claim HTTP/mobile/TTS/crawler PASS. Revisit on capable runner without republishing."
   },
   "legacy_checkpoint_before_copenhagen_reconciliation": {
     "run_date": "2026-11-13",
@@ -547,15 +432,113 @@
     }
   ],
   "daily_content_cycle": {
-    "date": "2026-12-02",
-    "status": "published_on_main_pages_success_live_verification_pending",
-    "next_action": "Dec 3 daily case may begin after date/duplicate/lease checks; NZ follow-up noncritical environment checks in published_followups.",
-    "publication_count_verified_on_2026_12_02": 0,
-    "duplicate_check_scope": "Repository state dated 2026-12-01 and Git commit/Pages records through 2026-12-02 04:17Z; full live content comparison remains required at actual publication",
-    "quality_gate_policy": "unchanged",
-    "platform_task_schedule": "not_verified_from_GitHub",
+    "date": "2026-12-03",
+    "status": "eligible_not_started",
+    "next_action": "Use zero-cost handoff only after native rehearsal succeeds. Reconcile prior publication and check Dubai date/duplicates/lease; no paid API.",
+    "publication_count_on_main_and_pages_2026_12_03": 0
+  },
+  "last_published_item": {
     "slug": "case-new-zealand-bowel-screening-early-detection",
-    "publication_count_on_main_and_pages_2026_12_02": 1,
-    "publication_count_live_http_verified_2026_12_02": 0
+    "publication_date": "2026-12-02",
+    "artifact_root": "automation/10x-cases/case-new-zealand-bowel-screening-early-detection/",
+    "candidate_status": "accepted_verified_sources",
+    "evidence_pack": {
+      "status": "completed",
+      "path": "automation/10x-cases/case-new-zealand-bowel-screening-early-detection/evidence-pack.md",
+      "confidence": "high_admin_medium_causal"
+    },
+    "analysis": {
+      "status": "completed",
+      "path": "automation/10x-cases/case-new-zealand-bowel-screening-early-detection/backcasting-and-10x-analysis.md",
+      "focused_pillars": [
+        2,
+        4,
+        5,
+        7,
+        8
+      ]
+    },
+    "arabic_draft": {
+      "status": "completed_editorial_static",
+      "path": "automation/10x-cases/case-new-zealand-bowel-screening-early-detection/draft-ar.md"
+    },
+    "english_draft": {
+      "status": "completed_editorial_static",
+      "path": "automation/10x-cases/case-new-zealand-bowel-screening-early-detection/draft-en.md"
+    },
+    "company_insider_critique": {
+      "status": "simulated_completed",
+      "path": "automation/10x-cases/case-new-zealand-bowel-screening-early-detection/company-insider-critique.md"
+    },
+    "bilingual_parity": {
+      "status": "draft_parity_pass_live_not_verified",
+      "path": "automation/10x-cases/case-new-zealand-bowel-screening-early-detection/bilingual-parity-review.md"
+    },
+    "final_quality_gate": {
+      "status": "editorial_static_pass_deployed_live_tests_NOT_VERIFIED",
+      "path": "automation/10x-cases/case-new-zealand-bowel-screening-early-detection/quality-review.md",
+      "unverified": [
+        "actual_mobile",
+        "actual_tts",
+        "raster_card_render",
+        "public_live_http",
+        "social_crawler"
+      ],
+      "publication_report": "automation/10x-cases/case-new-zealand-bowel-screening-early-detection/publication-report.md"
+    },
+    "publishing": {
+      "status": "deployed_on_github_pages_exact_content_head_live_http_not_verified",
+      "publication_commit": "679b05abb78be103d991043add594eb8780d4ae4",
+      "arabic_url": "https://tamayuz10x.com/case-new-zealand-bowel-screening-early-detection.html",
+      "english_url": "https://tamayuz10x.com/en/case-new-zealand-bowel-screening-early-detection.html",
+      "static_review": "pass",
+      "image_generation": "pending",
+      "pages": {
+        "status": "success",
+        "run_id": 46813072183,
+        "head_sha": "c637a2266152b6a4ef4f42288d5f77d03772ea9a"
+      },
+      "live_http": "NOT_VERIFIED",
+      "tts": "NOT_VERIFIED",
+      "asset_commit": "281651c72755e2a8b700f7e6205c8a069be7c3ff",
+      "content_head": "c637a2266152b6a4ef4f42288d5f77d03772ea9a",
+      "site_health": {
+        "run_id": 46813072928,
+        "conclusion": "success"
+      },
+      "article_dates": {
+        "run_id": 46813072879,
+        "conclusion": "success"
+      },
+      "social_cards": {
+        "run_id": 46813072875,
+        "conclusion": "success",
+        "arabic_asset": "assets/previews/story/case-new-zealand-bowel-screening-early-detection-ar.jpg",
+        "english_asset": "assets/previews/story/case-new-zealand-bowel-screening-early-detection-en.jpg",
+        "raster_visual_review": "passed_in_connector_image_review"
+      },
+      "disclaimer": {
+        "run_id": 46813072853,
+        "conclusion": "success"
+      },
+      "sitemap": {
+        "run_id": 46813072705,
+        "conclusion": "success"
+      },
+      "arabic_editorial_gate": {
+        "run_id": 46813072905,
+        "status": "in_progress_last_check"
+      },
+      "mobile": "NOT_VERIFIED",
+      "social_crawler": "NOT_VERIFIED",
+      "youtube_video": "omitted_unverified",
+      "linkedin": "not_submitted"
+    }
+  },
+  "zero_cost_migration": {
+    "status": "native_rehearsal_requested",
+    "budget_usd": 0,
+    "old_task_id": "6b079e0cb3e88191a576ae1e1bcfd9a0",
+    "schedule": "daily 08:00 Asia/Dubai; same existing Chat task; event-driven native handoff"
   }
 }

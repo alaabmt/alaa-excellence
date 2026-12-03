@@ -1,3 +1,6 @@
+# SUPERSEDED — owner requires zero incremental spending
+Do not follow the previous paid setup below. No OpenAI API key, paid budget, private remote credential or billing setup is requested. Use the zero-cost handoff in `zero-cost-handoff.md`.
+
 # Owner handoff — one-time protected draft pilot setup (not production activation)
  
 The owner asked the implementation team not to request routine per-stage approvals. All local fixture runs and candidate checks are free of OpenAI API charges. No public publication schedule is installed. The manual private-draft pilot is designed to run automatically through research, analysis, writing, critique, assembly, one bounded revision, independent model review and candidate technical QA. It cannot push to the website.
