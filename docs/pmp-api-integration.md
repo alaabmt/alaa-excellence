@@ -11,3 +11,6 @@ Migration 20261203161346 exposes only ar.question and ar.options before answer r
 
 ## Concise feedback (UI v6)
 The numbered PMP Mindset Alignment section is removed in both languages. New items omit feedback.mindset and ar.feedback.mindset; the renderer ignores legacy values. The scenario-specific lesson (PMP Mindset Rule) and all other explanations/optional visuals are unchanged. Historical attempt snapshots remain immutable.
+
+## ECO classification metadata (v1.7)
+See pmp/PMP_ECO_TAXONOMY.md. Private audit.classification holds canonical codes, bilingual labels, enabler fit, rationale and topic code. Localized classification in audit.feedback.classification and audit.ar.feedback.classification is automatically included by the existing permitted feedback payload and new attempt snapshot. No new RPC, schema or public question content. Historical snapshots remain unchanged. Future analytics should use the snapshot classification, not mutable live bank labels.
