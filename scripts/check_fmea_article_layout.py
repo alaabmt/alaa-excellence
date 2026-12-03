@@ -72,7 +72,11 @@ def main():
                         if d != ("rtl" if lang == "ar" else "ltr"):
                             fails.append(f"{tag} Q{qi+1}: computed direction is {d}")
                         rows = q.evaluate("""f=>[...f.querySelectorAll('label')].map(l=>{
-                            const r=l.querySelector('input').getBoundingClientRect(), t=l.querySelector('span')?l.querySelector('span').getBoundingClientRect():null, b=l.getBoundingClientRect();
+                            const r=l.querySelector('input').getBoundingClientRect(), b=l.getBoundingClientRect();
+                            const rg=document.createRange(); let has=false;
+                            for(const n of l.querySelectorAll('span')){ if(n.textContent.trim()){rg.selectNodeContents(n);has=true;break;} }
+                            if(!has){ for(const n of l.childNodes){ if(n.nodeType===3&&n.textContent.trim()){rg.selectNodeContents(n);has=true;break;} } }
+                            const t=has?rg.getBoundingClientRect():null;
                             return {rx:r.left+r.width/2, ry:r.top+r.height/2, tx:t?t.left+t.width/2:null, tt:t?t.top:null, tb:t?t.bottom:null, h:b.height, inside:r.left>=b.left-1&&r.right<=b.right+1};})""")
                         for oi, r in enumerate(rows):
                             if r["tx"] is None:
