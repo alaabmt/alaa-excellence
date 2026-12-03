@@ -87,12 +87,65 @@ def procedural_background(card, spec):
         d.line((x+23,y+78,x+30,y+132),fill='#172b36',width=9)
     return im
 
+
+def procedural_street_background(card, spec):
+    """Original symbolic streetscape, not a depiction or photograph of a real location."""
+    width, height = spec['width'], spec['height']
+    im = Image.new('RGB', (width, height), '#214b63')
+    d = ImageDraw.Draw(im)
+    for y in range(height):
+        t = y / max(1, height-1)
+        d.line((0,y,width,y), fill=(round(40+39*t),round(101+21*t),round(132+2*t)))
+    # Pedestrian-facing mixed-use block buildings, designed as non-identifiable shapes.
+    for x,y,w,h,c in [(-15,155,118,245,'#d6c6a2'),(118,92,140,306,'#e2d4b4'),(273,151,142,258,'#c1d8cf'),(429,109,120,300,'#ddbe99')]:
+        d.rectangle((x,y,x+w,y+h),fill=c)
+        for wy in range(y+33,y+h-35,55):
+            for wx in range(x+18,x+w-20,40):
+                d.rectangle((wx,wy,wx+20,wy+29),fill='#35677d')
+    d.polygon([(0,390),(535,385),(650,630),(0,630)],fill='#b7b6a5')
+    d.polygon([(405,402),(540,402),(750,630),(535,630)],fill='#526779')
+    for x in [16,118,224,329,440]:
+        d.rectangle((x,465,x+65,477),fill='#e6d9aa')
+    # Young trees, shade and street seating, while preserving access beside the walkway.
+    for x,y in [(55,341),(380,356)]:
+        d.line((x,y,x,y+160),fill='#574f3d',width=12)
+        for dx,dy,rx,ry in [(-32,-20,90,58),(14,-39,99,68),(-5,-62,75,60)]:
+            d.ellipse((x+dx-rx//2,y+dy-ry//2,x+dx+rx//2,y+dy+ry//2),fill='#377b60')
+    d.rounded_rectangle((210,490,327,501),radius=4,fill='#8e674a')
+    for x in (222,311): d.line((x,500,x,544),fill='#6c5945',width=9)
+    # Walkers are abstract wayfinding icons; no actual people or unverifiable place.
+    for x,y in [(130,485),(340,501)]:
+        d.ellipse((x,y-27,x+20,y-7),fill='#deb891')
+        d.line((x+10,y-5,x+10,y+48),fill='#163d5d',width=13)
+        d.line((x+10,y+47,x-8,y+83),fill='#163d5d',width=9)
+        d.line((x+10,y+47,x+27,y+83),fill='#163d5d',width=9)
+    return im
+
+def procedural_abstract_background(card, spec):
+    """Symbolic operating-model transformation; no real location or people."""
+    im = Image.new('RGB', (spec['width'], spec['height']), '#163b4a')
+    d = ImageDraw.Draw(im)
+    for y in range(im.height):
+        t = y / max(1, im.height - 1)
+        d.line((0,y,im.width,y),fill=(round(20+12*t),round(50+28*t),round(73+18*t)))
+    points = [(75,175),(205,105),(320,230),(120,365),(260,445),(400,350)]
+    for a,b in ((0,1),(0,3),(1,2),(2,3),(2,5),(3,4),(4,5)):
+        d.line((*points[a],*points[b]),fill='#87b7b5',width=7)
+    for n,(x,y) in enumerate(points):
+        d.ellipse((x-33,y-33,x+33,y+33),fill='#e5bc78' if n==5 else '#b9d2c8',outline='#143b52',width=4)
+    return im
+
+
 def render(card, lang, spec):
     out = OUT / f"{card['slug']}-{lang}.jpg"
     if card.get('reference'):
         im = ImageOps.fit(Image.open(ROOT / card[lang]['source']).convert('RGB'), (spec['width'], spec['height']), method=Image.Resampling.LANCZOS)
         return export_jpeg(im, out)
-    if card.get('procedural_scene'):
+    if card.get('procedural_scene') == 'abstract-transformation':
+        im = procedural_abstract_background(card, spec)
+    elif card.get('procedural_scene') == 'street':
+        im = procedural_street_background(card, spec)
+    elif card.get('procedural_scene'):
         im = procedural_background(card, spec)
     else:
         im = Image.open(ROOT / card['background']).convert('RGB')

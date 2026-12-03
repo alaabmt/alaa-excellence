@@ -1,0 +1,33 @@
+name: FMEA scoped browser QA
+on:
+  push:
+    paths:
+      - 'article-preventive-engineering-*.html'
+      - 'en/article-preventive-engineering-*.html'
+      - 'assets/js/fmea-weekly-quiz.js'
+      - 'assets/js/fmea-reader-feedback.js'
+      - 'scripts/test_fmea_weekly_browser.py'
+      - '.github/workflows/fmea-weekly-browser-qa.yml'
+  pull_request:
+    paths:
+      - 'article-preventive-engineering-*.html'
+      - 'en/article-preventive-engineering-*.html'
+      - 'assets/js/fmea-weekly-quiz.js'
+      - 'assets/js/fmea-reader-feedback.js'
+      - 'scripts/test_fmea_weekly_browser.py'
+      - '.github/workflows/fmea-weekly-browser-qa.yml'
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - run: python -m pip install playwright==1.56.0
+      - run: python -m playwright install --with-deps chromium
+      - run: python scripts/test_fmea_weekly_browser.py
+

@@ -1,0 +1,9 @@
+# Phase 3 — fixture-only controller
+
+Run `python -m unittest discover -s tests -p 'test_agentic_publishing_controller.py' -v` and `python -m automation.agentic_publishing.fixture --demo` from repository root. Python 3.12 and Git only. No dependencies, network, API credentials, site modification or live publish. Synthetic receipts and PASS results are tests of control flow, not editorial/deployment evidence.
+
+Controller checkpoints include artifact bodies, SHA-256, stage cursor, attempt counters, reserved cost, lease, and side-effect intent in one Git commit with atomic expected-ref CAS. The bare repository is a LOCAL fixture store. No remote persistence across hosted runners yet; the next integration needs a restricted remote transport and a production migration adapter. A fixture checkpoint never modifies automation/10x-cases-state.json. The simulator has no live mode.
+
+The controller rejects incomplete stages, stale quality reports, missing candidate paths, unknown quality gates and mismatched release receipts. Real rendering, source retrieval, editorial review, JPEG validation, browser/HTTP and deployment adapters remain unimplemented. Budget reservations are fixture values, not a billing mechanism. On ambiguous effects it refuses replay until explicit reconciliation; after a hard crash the lease expires before another owner takes over. Prior-day incomplete cycles require explicit rollover reconciliation; no backdating. The production policy for continuing such cycles is a later integration.
+
+No cron. The legacy task remains paused. CI is read-only and tests only synthetic data. Phase 4 must implement actual research/API adapters, remote CAS, real per-call and cumulative cost enforcement, timeouts and sanitized result contracts before production integration. No activation or paid API execution before owner-approved credentials and budget.
