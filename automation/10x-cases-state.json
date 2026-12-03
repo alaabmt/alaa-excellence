@@ -51,7 +51,7 @@
     "duplicate_rule": "Check the checkpoint, repository records, intended artifacts and live destination before publication or delivery.",
     "routine_approval": "Continue without routine editorial approval when authorized; stop for confirmations required by the platform."
   },
-  "next_action": "Use zero-cost handoff only after native rehearsal succeeds. Reconcile prior publication and check Dubai date/duplicates/lease; no paid API.",
+  "next_action": "At existing daily Chat run, execute zero-cost handoff; reconcile any prior pending release and verify date/duplicates/lease; no paid API.",
   "last_run": {
     "mode": "owner_directed_chat_github_publication",
     "status": "deployed_pages_success_public_http_and_runtime_not_verified",
@@ -434,7 +434,7 @@
   "daily_content_cycle": {
     "date": "2026-12-03",
     "status": "eligible_not_started",
-    "next_action": "Use zero-cost handoff only after native rehearsal succeeds. Reconcile prior publication and check Dubai date/duplicates/lease; no paid API.",
+    "next_action": "At existing daily Chat run, execute zero-cost handoff; reconcile any prior pending release and verify date/duplicates/lease; no paid API.",
     "publication_count_on_main_and_pages_2026_12_03": 0
   },
   "last_published_item": {
@@ -536,9 +536,12 @@
     }
   },
   "zero_cost_migration": {
-    "status": "native_rehearsal_requested",
+    "status": "native_rehearsal_passed_live_case_pending",
     "budget_usd": 0,
     "old_task_id": "6b079e0cb3e88191a576ae1e1bcfd9a0",
-    "schedule": "daily 08:00 Asia/Dubai; same existing Chat task; event-driven native handoff"
+    "schedule": "daily 08:00 Asia/Dubai; same existing Chat task; event-driven native handoff",
+    "native_rehearsal_run": 47110182661,
+    "head_sha": "6250525daf64139d83d4bb605fb52bc1356f12b3",
+    "paid_pilot_disabled": true
   }
 }
