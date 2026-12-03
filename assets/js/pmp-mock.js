@@ -11,6 +11,40 @@ function recall(m){try{return JSON.parse(localStorage.getItem(key(m))||'null');}
 async function session(action,args={}){attempt=await rpc('pmp_mock_session',{p_action:action,p_attempt:attempt?.id||null,...args});offset=Date.parse(attempt.server_now)-Date.now();return attempt;}
 function nav(){if($('navigator').hidden)return;$('navigator').replaceChildren();for(let i=1;i<=attempt.total;i++){const b=el('button',String(i));b.classList.toggle('answered',attempt.answers?.[i]!==undefined);b.classList.toggle('flagged',!!attempt.flags?.[i]);b.setAttribute('aria-current',String(i===pos));b.setAttribute('aria-label',(lang==='ar'?'السؤال ':'Question ')+i+(attempt.answers?.[i]!==undefined?(lang==='ar'?'، تمت الإجابة':', answered'):'')+(attempt.flags?.[i]?(lang==='ar'?'، محدد للمراجعة':', flagged'):''));b.disabled=busy;b.onclick=()=>go(i);$('navigator').append(b);}}
 function view(){if(!attempt)return;const answered=Object.keys(attempt.answers||{}).length;$('counter').textContent=pos+' / '+attempt.total+' · '+answered+(lang==='ar'?' إجابة':' answered');$('progress').max=attempt.total;$('progress').value=answered;$('mode-label').textContent=guest?tr("Free sample"):attempt.mode==='exam'?tr("Exam Mode"):tr("Practice Mode");$('finish').hidden=guest||attempt.finished;$('flag').hidden=guest||attempt.finished;$('flag').setAttribute('aria-pressed',String(!!attempt.flags?.[pos]));$('flag').textContent=attempt.flags?.[pos]?tr("Flagged — remove flag"):tr("Flag for review");$('back').disabled=busy||pos<=1;$('next').disabled=busy||pos>=attempt.total;$('next').textContent=attempt.finished||attempt.answers?.[pos]!==undefined?tr("Next →"):tr("Skip →");$('finish').disabled=busy;$('flag').disabled=busy;$('result').hidden=!attempt.finished;if(attempt.finished){$('result').replaceChildren(el('h2',tr("Test results")),el('p',attempt.score+' / '+attempt.total+(lang==='ar'?' إجابة صحيحة · ':' correct · ')+Math.round(attempt.score/attempt.total*100)+'%'));const b=el('button',tr("Start a new attempt"));b.disabled=busy;b.onclick=()=>{const m=attempt.mode;attempt=null;current=null;pos=1;start(m,false);};$('result').append(b);}nav();}
+
+/* Optional visual explanation: only called inside the permitted reveal branch.
+   Accept a fixed data-only template, never HTML/SVG supplied by a question. */
+function renderVisual(v){
+ if(!v||v.kind!=='fishbone-scatter-v1')return null;
+ const keys=['title','intro','causeTitle','effect','causeCaption','scatterTitle','xLabel','yLabel','scatterCaption','takeaway','sampleLabel'];
+ if(!keys.every(k=>typeof v[k]==='string'&&v[k].trim()&&v[k].length<=600)||!Array.isArray(v.causes)||v.causes.length!==4||!v.causes.every(t=>typeof t==='string'&&t.length>0&&t.length<=55))return null;
+ const ns='http://www.w3.org/2000/svg',rtl=lang==='ar';
+ const shape=(tag,attrs={},value)=>{const n=document.createElementNS(ns,tag);Object.entries(attrs).forEach(([k,a])=>n.setAttribute(k,String(a)));if(value!==undefined)n.textContent=value;return n;};
+ const canvas=(label,height)=>{const s=shape('svg',{viewBox:'0 0 360 '+height,role:'img','aria-label':label,focusable:'false',direction:'ltr'});return s;};
+ const label=(x,y,t,size=15)=>shape('text',{x,y,'font-size':size,'text-anchor':'middle',fill:'currentColor',direction:rtl?'rtl':'ltr','unicode-bidi':'plaintext'},t);
+ const line=(x1,y1,x2,y2)=>shape('line',{x1,y1,x2,y2,stroke:'#64748b','stroke-width':2,'stroke-linecap':'round'});
+ const block=el('section',undefined,'learning-section pmp-visual');block.append(el('h3',v.title),el('p',v.intro));
+ const grid=el('div',undefined,'pmp-visual-grid');
+ const cause=el('figure',undefined,'pmp-visual-card');cause.append(el('h4',v.causeTitle));
+ const fish=canvas(v.causeTitle+': '+v.causes.join(' / ')+' — '+v.effect,180),mx=x=>rtl?360-x:x;
+ fish.append(line(mx(22),90,mx(244),90));
+ for(const [i,x,y,end] of [[0,45,35,100],[1,154,35,209],[2,45,145,100],[3,154,145,209]]){
+  fish.append(line(mx(x),y<90?y+12:y-12,mx(end),90),label(mx(x+13),y,v.causes[i],14));
+ }
+ fish.append(shape('path',{d:'M'+mx(233)+' 84 L'+mx(244)+' 90 L'+mx(233)+' 96',stroke:'#64748b','stroke-width':2,fill:'none'}));
+ fish.append(shape('rect',{x:rtl?6:246,y:67,width:108,height:46,rx:8,fill:'#e9eff5',stroke:'#94a6b8'}),label(mx(300),95,v.effect,14));
+ cause.append(fish,el('figcaption',v.causeCaption));
+ const scatter=el('figure',undefined,'pmp-visual-card');scatter.append(el('h4',v.scatterTitle));
+ const plot=canvas(v.scatterTitle+': '+v.xLabel+' / '+v.yLabel+' — '+v.sampleLabel,218);
+ for(const y of [40,75,110,145])plot.append(shape('line',{x1:49,y1:y,x2:335,y2:y,stroke:'#dce4ed','stroke-width':1}));
+ plot.append(line(49,20,49,173),line(49,173,337,173));
+ for(const [x,y] of [[68,153],[85,141],[103,150],[125,117],[144,129],[165,102],[185,109],[209,78],[231,88],[251,56],[275,68],[296,36],[319,25]])plot.append(shape('circle',{cx:x,cy:y,r:4.8,fill:'#237b56'}));
+ plot.append(label(190,200,v.xLabel,14));
+ const ylabel=label(17,97,v.yLabel,13);ylabel.setAttribute('transform','rotate(-90 17 97)');plot.append(ylabel);
+ scatter.append(plot,el('p',v.sampleLabel,'muted pmp-visual-note'),el('figcaption',v.scatterCaption));
+ grid.append(cause,scatter);block.append(grid,el('p',v.takeaway,'pmp-visual-takeaway'));return block;
+}
+
 function render(q,focus=false){
  current=q;const original=q;const translated=lang==='ar'&&q?.ar?.question&&Array.isArray(q.ar.options);if(translated)q={...q,...q.ar};view();$('question-number').textContent=(lang==='ar'?'السؤال ':'Question ')+pos;$('question').replaceChildren();$('feedback').replaceChildren();if(!q?.question)return;if(lang==='ar'&&!translated)$('feedback').append(el('p','الترجمة غير متاحة لهذا السؤال؛ يُعرض النص الإنجليزي.','muted'));
  const revealed=Number.isInteger(q.correct_index),form=el('form'),fs=el('fieldset');fs.append(el('legend',q.question));
@@ -22,6 +56,7 @@ function render(q,focus=false){
  if(!correct&&Number.isInteger(q.selected))summary.append(el('p',(lang==='ar'?'اختيارك: ':'Your choice: ')+letter(q.selected)+'. '+q.options[q.selected]),el('p',tr("Let’s see what makes the correct option the better choice.")));f.append(summary);
  const section=(title,body)=>{if(typeof body==='string'&&body.trim()){const s=el('section',undefined,'learning-section');s.append(el('h3',title),el('p',body));f.append(s);}};
  section(tr("Overall explanation"),fb.justification);
+ const visual=renderVisual(fb.visual);if(visual)f.append(visual);
  const options=el('section',undefined,'learning-section');options.append(el('h3',tr("Explanation of each option")));q.rationales.forEach((r,i)=>{const b=el('div',undefined,'explain'+(i===q.correct_index?' correct':q.selected===i?' wrong':''));b.append(el('strong',letter(i)+'. '+q.options[i]+' — '+(i===q.correct_index?tr("Correct"):tr("Incorrect"))),el('p',r));options.append(b);});f.append(options);
  if(Array.isArray(fb.mindset)&&fb.mindset.length){const s=el('section',undefined,'learning-section');s.append(el('h3',tr("PMP Mindset Alignment")),el('p',tr("Based on the 23 Mindset Principles study guide; educational heuristics, not official PMI rules."),'muted'));fb.mindset.slice(0,3).forEach(m=>{const b=el('div',undefined,'mindset-row');const n=el('span',String(m.number).padStart(2,'0'),'mindset-number'),t=el('div');t.append(el('strong',m.title),el('p',m.explanation));b.append(n,t);s.append(b);});f.append(s);}
  section(tr("Think Like a PMP"),fb.thinking);section(tr("Exam Trap"),fb.trap);if(q.lesson){const rule=el('section',undefined,'mind-rule');rule.append(el('h3',tr("PMP Mindset Rule")),el('p',q.lesson));f.append(rule);}
