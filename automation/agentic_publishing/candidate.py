@@ -201,6 +201,9 @@ def verify_in_worktree(spec,report,mode="synthetic_no_publish"):
             result={"mode":mode,"technical_result":"PASS","candidate_sha":subprocess.check_output(["git","rev-parse","HEAD"],cwd=w,text=True).strip(),
                     "files":files,"bundle_sha":digest(files),"mobile":mobile,
                     "editorial":"NOT VERIFIED","sources":"NOT VERIFIED","audio":"NOT VERIFIED","publication":"NOT APPLICABLE"}
+            if mode=="synthetic_no_publish":
+                from .release_rehearsal import rehearse
+                result["release_rehearsal"]=rehearse(w,Path(tmp)/"release.git",base,result["candidate_sha"],files)
             report.parent.mkdir(parents=True,exist_ok=True)
             report.write_text(json.dumps(result,indent=2)+"\n")
             return result
