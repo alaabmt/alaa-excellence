@@ -1,0 +1,49 @@
+name: PMP shared interface QA
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'pmp/**'
+      - 'pmp-*.html'
+      - 'assets/js/pmp-*.js'
+      - 'assets/css/pmp-*.css'
+      - 'assets/css/cphq.css'
+      - 'assets/js/assessment-auth-client.js'
+      - 'assets/js/auth-config.js'
+      - 'assets/js/unified-navigation.js'
+      - 'supabase/migrations/*pmp*'
+      - 'scripts/check_pmp_shared_ui.py'
+      - '.github/workflows/pmp-shared-interface.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'pmp/**'
+      - 'pmp-*.html'
+      - 'assets/js/pmp-*.js'
+      - 'assets/css/pmp-*.css'
+      - 'assets/css/cphq.css'
+      - 'assets/js/assessment-auth-client.js'
+      - 'assets/js/auth-config.js'
+      - 'assets/js/unified-navigation.js'
+      - 'supabase/migrations/*pmp*'
+      - 'scripts/check_pmp_shared_ui.py'
+      - '.github/workflows/pmp-shared-interface.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  shared-ui:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - run: |
+          python3 -m pip install playwright
+          python3 -m playwright install --with-deps chromium
+      - run: python3 scripts/check_pmp_shared_ui.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: pmp-shared-ui-evidence
+          path: editorial-qa/pmp-shared-ui/
+          if-no-files-found: warn

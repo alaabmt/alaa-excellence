@@ -1,0 +1,80 @@
+import functools, hashlib, http.server, json, pathlib, threading
+from playwright.sync_api import sync_playwright, expect
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+FILES = ["pmp-free.html","pmp-guest.html","pmp-registered.html","assets/js/pmp-mock.js","assets/css/pmp-mock.css","assets/css/cphq.css","assets/js/assessment-auth-client.js","assets/js/auth-config.js","assets/js/unified-navigation.js"]
+OUT = ROOT / "editorial-qa" / "pmp-shared-ui"
+OUT.mkdir(parents=True, exist_ok=True)
+fingerprint = {f:hashlib.sha256((ROOT/f).read_bytes()).hexdigest() for f in FILES}
+# Entirely synthetic fixture. Do not access production data or credentials.
+MOCK = r"""
+const make = (ar) => ({question:ar?'هذا سؤال تجريبي لاختبار عرض النص العربي على الشاشة. كيف نختار البديل الأنسب؟':'Synthetic layout test: Which alternative should the team select?', options:ar?['الخيار الأول لاختبار العرض','الخيار الثاني لاختبار العرض','الخيار الثالث لاختبار العرض','الخيار الرابع لاختبار العرض']:['First test option','Second test option','Third test option','Fourth test option']});
+const feedback = ar => ({rationales:Array.from({length:4},(_,i)=>(ar?'تفسير تجريبي للخيار ':'Synthetic rationale ')+(i+1)),lesson:ar?'قاعدة تعليمية تجريبية':'Synthetic learning rule',feedback:{topic:ar?'موضوع تجريبي':'Synthetic topic',domain:ar?'العمليات':'Process',difficulty:ar?'سهل':'Easy',justification:ar?'تفسير عام تجريبي للنص العربي واختبار اتجاه العرض.':'Synthetic overall explanation.',mindset:[{number:1,title:ar?'مبدأ تجريبي':'Synthetic principle',explanation:ar?'شرح المبدأ للتأكد من سلامة العرض.':'Synthetic mindset explanation.'}],thinking:ar?'طريقة التفكير التجريبية':'Synthetic thinking',trap:ar?'خطأ تجريبي':'Synthetic trap'}});
+function item(pos,selected,reveal){const q={...make(false),position:pos,selected,ar:make(true)};if(reveal){Object.assign(q,{correct_index:1,...feedback(false)});Object.assign(q.ar,feedback(true));}return q;}
+export async function createAuthClient(){let a=null;return {auth:{getUser:async()=>({data:{user:{id:'synthetic-test-user',is_anonymous:false}},error:null})},rpc:async(name,args={})=>{let data;if(name==='pmp_mock_catalog')data={available:180,target:180,preview:5,minutes:240};else if(name==='pmp_mock_preview')data=item(args.p_position,args.p_choice,args.p_choice!==null);else if(name==='pmp_mock_session'){const action=args.p_action;if(action==='start')a={id:'fixture-'+args.p_mode,mode:args.p_mode,total:180,answers:{},flags:{},finished:false,deadline:args.p_mode==='exam'?new Date(Date.now()+14400000).toISOString():null};if(action==='answer')a.answers[args.p_position]=args.p_choice;if(action==='finish'){a.finished=true;a.score=Object.values(a.answers).filter(i=>i===1).length;}if(action==='flag')a.flags[args.p_position]=args.p_flag;data={...a,server_now:new Date().toISOString()};if(args.p_position){const selected=a.answers[args.p_position]??null;Object.assign(data,item(args.p_position,selected,a.finished||(a.mode==='practice'&&selected!==null)));}}else throw Error('Unexpected RPC');return {data,error:null};}};}
+"""
+class Quiet(http.server.SimpleHTTPRequestHandler):
+    def log_message(self,*args): pass
+server=http.server.ThreadingHTTPServer(("127.0.0.1",0),functools.partial(Quiet,directory=str(ROOT)))
+threading.Thread(target=server.serve_forever,daemon=True).start()
+base=f"http://127.0.0.1:{server.server_port}"
+def layout(page,lang):
+    expect(page.locator("html")).to_have_attribute("dir","rtl" if lang=="ar" else "ltr")
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 2"), "horizontal page overflow"
+    if page.locator("#question legend").count():
+        assert page.locator("#question legend").evaluate("(e)=>e.getBoundingClientRect().width <= innerWidth"), "question overflow"
+        if lang=="ar": assert page.locator("#question legend").evaluate("(e)=>getComputedStyle(e).textAlign")== "right"
+def clean(page):
+    expect(page.locator(".answer-star")).to_have_count(0)
+    expect(page.locator("#feedback .mind-rule")).to_have_count(0)
+def revealed(page,wrong=False):
+    expect(page.locator(".option-correct .answer-star")).to_have_text("★")
+    expect(page.locator(".option-wrong")).to_have_count(1 if wrong else 0)
+    expect(page.locator("#feedback .explain")).to_have_count(4)
+    expect(page.locator("#feedback .mindset-row")).to_have_count(1)
+    expect(page.locator("#feedback .mind-rule")).to_be_visible()
+    expect(page.locator("#feedback .answer-coaching" if wrong else "#feedback .answer-success")).to_be_visible()
+with sync_playwright() as pw:
+    browser=pw.chromium.launch(headless=True)
+    for width in (390,768,1280):
+        context=browser.new_context(viewport={"width":width,"height":900})
+        page=context.new_page()
+        page.route("**/assets/js/assessment-auth-client.js",lambda route:route.fulfill(status=200,content_type="text/javascript",body=MOCK))
+        page.route("**/*",lambda route:route.continue_() if route.request.url.startswith(base) else route.abort())
+        page.on("dialog",lambda d:d.accept())
+        page.goto(base+"/pmp-free.html?lang=ar")
+        expect(page.locator("#availability")).to_contain_text("180")
+        layout(page,"ar")
+        page.goto(base+"/pmp-guest.html?lang=en")
+        expect(page.locator("#question input")).to_have_count(4);clean(page);layout(page,"en")
+        page.locator("#question input").nth(0).check()
+        page.locator("#lang-ar").click()
+        expect(page.locator("#question input").nth(0)).to_be_checked();layout(page,"ar")
+        page.locator("#question button[type=submit]").click()
+        revealed(page,True);layout(page,"ar")
+        page.screenshot(path=str(OUT/f"guest-wrong-ar-{width}.png"),full_page=True)
+        page.locator("#lang-en").click();revealed(page,True);layout(page,"en")
+        page.get_by_role("button",name="Try this question again").click()
+        clean(page)
+        page.locator("#question input").nth(1).check()
+        page.locator("#question button[type=submit]").click();revealed(page)
+        page.screenshot(path=str(OUT/f"guest-correct-en-{width}.png"),full_page=True)
+        page.goto(base+"/pmp-registered.html?mode=practice&lang=ar")
+        expect(page.locator("#question input")).to_have_count(4);clean(page)
+        page.locator("#question input").nth(1).check()
+        page.locator("#question button[type=submit]").click();revealed(page);layout(page,"ar")
+        page.goto(base+"/pmp-registered.html?mode=exam&lang=en")
+        expect(page.locator("#question input")).to_have_count(4);clean(page)
+        page.locator("#question input").nth(1).check()
+        expect(page.locator("#status")).to_have_text("Answer saved.");clean(page)
+        expect(page.locator("#timer")).not_to_be_empty()
+        page.locator("#lang-ar").click()
+        expect(page.locator("#question input").nth(1)).to_be_checked();clean(page);layout(page,"ar")
+        page.locator("#finish").click()
+        revealed(page);expect(page.locator("#result")).to_be_visible();layout(page,"ar")
+        page.screenshot(path=str(OUT/f"exam-review-ar-{width}.png"),full_page=True)
+        context.close()
+    browser.close()
+server.shutdown()
+(OUT/"result.json").write_text(json.dumps({"status":"PASS","scope":"Actual Chromium on repository checkout, synthetic RPC only; not live production integration","widths":[390,768,1280],"sha256":fingerprint},indent=2))
+print("PMP shared UI baseline PASS",json.dumps(fingerprint))
