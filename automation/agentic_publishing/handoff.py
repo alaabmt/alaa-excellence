@@ -282,6 +282,36 @@ def release_request(req,token):
             require(r.status==200 and (slug+".html").encode() in r.read(3_000_001),"public index missing case")
     print(json.dumps({"status":"public_verified","release_sha":release,"slug":slug,"audio":"NOT VERIFIED","social":"NOT VERIFIED"}),flush=True)
 
+def native_rehearsal(req,run_id,token):
+    """Exercise real runner Git permissions without creating any public site content."""
+    require(req=={"action":"rehearse","date":date_now()},"invalid rehearsal request")
+    from .candidate import fixture_spec
+    base=textgit(ROOT,"rev-parse","HEAD")
+    require(remote_ref(ROOT,"refs/heads/main")==base,"main moved before rehearsal")
+    with tempfile.TemporaryDirectory(prefix="tenx-native-rehearsal-") as temp:
+        def retain(w,original,result,mobile):
+            require(original==base and result["mode"]=="synthetic_no_publish","rehearsal identity invalid")
+            # Publish ONLY a technical receipt to a dedicated branch based on the
+            # original main, never the synthetic article or its candidate tree.
+            receipt=Path(temp)/"receipt"
+            git(ROOT,"worktree","add","--detach",str(receipt),base)
+            try:
+                name="automation/10x-handoff/native-rehearsal.json"
+                writejson(receipt/name,{"mode":"rehearsal_only","base_sha":base,"run_id":run_id,
+                    "technical":result,"publication":"NOT APPLICABLE"})
+                git(receipt,"add","--",name)
+                git(receipt,"-c","commit.gpgsign=false","commit","-qm","Native handoff permissions rehearsal; no article")
+                sha=textgit(receipt,"rev-parse","HEAD")
+                require(textgit(receipt,"diff","--name-only",base,sha)==name,"unexpected rehearsal paths")
+                ref="refs/heads/tenx-rehearsal/"+str(run_id)
+                authenticated_push(receipt,sha,ref,None,token)
+                authenticated_push(receipt,sha,ref,None,token)
+                print(json.dumps({"status":"native_rehearsal_passed","receipt_sha":sha,"ref":ref,
+                    "main_unchanged":remote_ref(ROOT,"refs/heads/main")==base,"publication":"NOT APPLICABLE"}))
+            finally:
+                git(ROOT,"worktree","remove","--force",str(receipt))
+        verify_in_worktree(fixture_spec(),Path(temp)/"report.json","synthetic_no_publish",on_verified=retain)
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--execute",action="store_true",required=True);p.parse_args()
@@ -292,6 +322,7 @@ def main():
     try:
         if req.get("action")=="build":build_request(req,int(os.environ["GITHUB_RUN_ID"]),token)
         elif req.get("action")=="release":release_request(req,token)
+        elif req.get("action")=="rehearse":native_rehearsal(req,int(os.environ["GITHUB_RUN_ID"]),token)
         else:raise Invalid("unknown handoff action")
         return 0
     except Exception as e:
