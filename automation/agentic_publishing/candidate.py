@@ -29,6 +29,7 @@ EN_DISCLAIMER = "The views and analysis represent the author's professional inte
 
 def run(root, *args, timeout=180):
     return subprocess.run(args, cwd=root, check=True, timeout=timeout,
+                          capture_output=os.environ.get("TENX_PRIVATE_QA")=="1",
                           env={**os.environ, "TZ":"Asia/Dubai", "GIT_AUTHOR_NAME":"Offline QA",
                           "GIT_AUTHOR_EMAIL":"qa@invalid.example","GIT_COMMITTER_NAME":"Offline QA",
                           "GIT_COMMITTER_EMAIL":"qa@invalid.example"})
@@ -148,7 +149,7 @@ def build(root,spec):
     require(not any((root/route(slug,l).lstrip("/")).exists() for l in LANGS) and slug+".html" not in dates,"duplicate candidate slug")
     manifest=json.loads(read(root,"data/article-covers.json"))
     require(not any(c["slug"]==slug for c in manifest["cards"]),"duplicate cover slug")
-    card={"slug":slug,"category":"case","procedural_scene":"community-primary-care"}
+    card={"slug":slug,"category":"case","procedural_scene":"abstract-transformation"}
     for l in LANGS:
         d=spec[l]
         card[l]={"title":d["cover_title"],"subtitle":d["cover_subtitle"],"alt":d["cover_alt"]}
@@ -182,13 +183,8 @@ def fixture_spec():
     return {"slug":"case-synthetic-release-fixture","date":datetime.now(ZoneInfo("Asia/Dubai")).date().isoformat(),
             "ar":edition(True),"en":edition(False),"references":[{"title":"Synthetic fixture, not a source","url":"https://example.invalid/fixture"}]}
 
-def main():
-    parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--fixture",action="store_true",required=True)
-    parser.add_argument("--report",required=True)
-    args=parser.parse_args()
-    report=Path(args.report).resolve()
-    spec=fixture_spec()
+def verify_in_worktree(spec,report,mode="synthetic_no_publish"):
+    report=Path(report).resolve()
     with tempfile.TemporaryDirectory(prefix="tenx-candidate-") as tmp:
         w=Path(tmp)/"site"
         base=subprocess.check_output(["git","rev-parse","HEAD"],cwd=ROOT,text=True).strip()
@@ -196,19 +192,27 @@ def main():
         try:
             paths=build(w,spec)
             changed=set(subprocess.check_output(["git","diff","--name-only",base,"HEAD"],cwd=w,text=True).splitlines())
-            require(changed==paths,"unexpected candidate paths: "+str(changed^paths))
+            require(changed==paths,"unexpected candidate paths")
             for script in ("check_story_covers.py","check_article_dates.py","site_health_audit.py","audit_unified_navigation.py","check_editorial_collections.py","enforce_language_runtime_isolation.py"):
                 run(w,sys.executable,"scripts/"+script)
             from .mobile import check
             mobile=check(w,spec["slug"],report.parent/"candidate-mobile")
             files={p:hashlib.sha256((w/p).read_bytes()).hexdigest() for p in sorted(paths)}
-            result={"mode":"synthetic_no_publish","technical_result":"PASS","candidate_sha":subprocess.check_output(["git","rev-parse","HEAD"],cwd=w,text=True).strip(),
+            result={"mode":mode,"technical_result":"PASS","candidate_sha":subprocess.check_output(["git","rev-parse","HEAD"],cwd=w,text=True).strip(),
                     "files":files,"bundle_sha":digest(files),"mobile":mobile,
                     "editorial":"NOT VERIFIED","sources":"NOT VERIFIED","audio":"NOT VERIFIED","publication":"NOT APPLICABLE"}
             report.parent.mkdir(parents=True,exist_ok=True)
             report.write_text(json.dumps(result,indent=2)+"\n")
-            print(json.dumps({k:v for k,v in result.items() if k not in ("files","mobile")},indent=2))
+            return result
         finally:
             run(ROOT,"git","worktree","remove","--force",str(w))
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--fixture",action="store_true",required=True)
+    parser.add_argument("--report",required=True)
+    args=parser.parse_args()
+    result=verify_in_worktree(fixture_spec(),args.report)
+    print(json.dumps({k:v for k,v in result.items() if k not in ("files","mobile")},indent=2))
 
 if __name__=="__main__": main()

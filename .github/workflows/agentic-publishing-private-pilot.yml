@@ -1,0 +1,36 @@
+name: Tamayuz 10X — private draft pilot (manual only)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: tenx-private-draft-pilot
+  cancel-in-progress: false
+jobs:
+  pilot:
+    if: github.ref == 'refs/heads/main'
+    environment: tenx-pilot
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - name: Install renderer and browser
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libraqm0
+          python -m pip install pillow==12.3.0 beautifulsoup4==4.13.5 playwright
+          python -m playwright install --with-deps chromium
+      - name: Run private draft pilot; never publish
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          TENX_CHECKPOINT_TOKEN: ${{ secrets.TENX_CHECKPOINT_TOKEN }}
+          TENX_CHECKPOINT_REPO: ${{ vars.TENX_CHECKPOINT_REPO }}
+          TENX_PILOT_APPROVED: ${{ vars.TENX_PILOT_APPROVED }}
+          TENX_PILOT_BUDGET_MICROUSD: ${{ vars.TENX_PILOT_BUDGET_MICROUSD }}
+        run: python -m automation.agentic_publishing.pilot

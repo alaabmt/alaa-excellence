@@ -132,7 +132,7 @@ class DraftAdapter:
                  "input":encoded(prompt).decode(),
                  "text":{"format":{"type":"json_schema","name":stage,"strict":True,"schema":SCHEMAS[stage]}}}
         if stage=="research":
-            payload.update(tools=[{"type":"web_search"}],max_tool_calls=4,include=["web_search_call.action.sources"])
+            payload.update(tools=[{"type":"web_search"}],max_tool_calls=4,tool_choice="required",include=["web_search_call.action.sources"])
         require(len(encoded(payload))<=500_000,"request size limit")
         d,urls,usage=parse_response(self.transport(payload),stage)
         if stage=="research":
