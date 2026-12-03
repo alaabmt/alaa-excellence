@@ -21,3 +21,6 @@ A completed model response is not a completed workflow. Success requires verifie
 
 ## Open prerequisites
 API credentials, approved budget, repository audit, implementation and tests. This ADR does not activate a workflow or authorize spending beyond an approved budget.
+
+## Owner cost constraint — 2026-12-03
+The owner explicitly rejects additional monetary expenditure. This supersedes the paid API pilot and budget recommendation: approved incremental spend is USD 0. Do not create billing arrangements, provision paid API credentials, dispatch the paid pilot, or enable any paid service. Retain the tested controller, deterministic QA, rendering and release rehearsal. Evaluate a zero-incremental-cost model adapter (existing authorized ChatGPT allowance, or local inference on existing hardware) and demonstrate its quality, reliable execution, privacy and permitted use before activating it. Do not assume GitHub can invoke a ChatGPT subscription as an API. If no supported autonomous inference path meets these constraints, document that limitation rather than promise unattended publication. Keep existing schedules unchanged during evaluation; no parallel schedule, no reduction of quality gates. This is a cost constraint, not approval of an untested replacement architecture.
