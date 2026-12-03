@@ -51,7 +51,8 @@ def caption(spec, article):
     ref = re.sub(r"[0-9٠-٩]+(?:\s*[–-]\s*[0-9٠-٩]+)?", lambda m: "\u2066" + m.group(0) + "\u2069", ar.get("verse_ref", ""))
     verse = f"﴿{ar['verse']}﴾ — {ref}\n\n" if ar.get("verse") else ""
     if ar.get("teaser"):
-        return f"{verse}{ar['teaser']}\n\n{SITE}/{article}"
+        # Owner decision 3 Dec 2026: the link comes FIRST.
+        return f"{verse}👉 لقراءة المقال كاملًا، اضغط الرابط:\n{SITE}/{article}\n\n{ar['teaser']}"
     card = "\n\n".join(x for x in (ar.get("hook"), ar.get("value")) if x) or ar["wisdom"]
     return f"{verse}{card}\n\nمن مقال: {ar['title']}\n{SITE}/{article}"
 

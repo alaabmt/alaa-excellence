@@ -66,7 +66,9 @@ def card_text(d):
 def commentary(spec, article):
     ar, en = spec["ar"], spec["en"]
     if ar.get("teaser") and en.get("teaser"):
-        return escape("\n".join([ar["teaser"], f"{SITE}/{article}", "", en["teaser"], f"{SITE}/en/{article}"]))
+        # Owner decision 3 Dec 2026: the link comes FIRST (few readers tap it, so many think the image is the whole message).
+        return escape("\n".join(["👉 لقراءة المقال كاملًا، اضغط الرابط:", f"{SITE}/{article}", "", ar["teaser"], "", "—", "",
+                                  "👉 To read the full article, tap the link:", f"{SITE}/en/{article}", "", en["teaser"]]))
     lines = [
         card_text(ar), "",
         card_text(en), "",

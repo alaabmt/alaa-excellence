@@ -97,10 +97,14 @@ English (Publication Translation mode):
 - Read-aloud test: if the sentence is hard to say naturally, rewrite it. Ask: if the Arabic disappeared, would this read as an original English line by a senior editor? If not, rewrite.
 
 ### Post caption (teaser) — required
-The caption is where the call to read lives. Write `ar.teaser` (Arabic, 35–75 words) and `en.teaser` (English, 35–75 words, original editorial English), in this order, separated by blank lines:
-1. **A first line that names the target reader and why the article concerns them** (owner decision 11 Nov 2026), then the card's scene told in other words (the same story, never a different one).
-2. **One line** saying what the article answers, without giving the full answer (for example «تروي الحالة كيف … وأين …»).
-3. **The call to read**, tied to the article: «📖 اقرأ المقال كاملًا: «<article H1>»» / "Read the full article: <English H1>" (for a case: «اقرأ الحالة كاملة» / "Read the full case"). The scripts add the link line after it.
+> **Owner decision, 3 December 2026 (overrides the older caption rules above and below):**
+> 1. **The link comes first.** The post scripts now put «👉 لقراءة المقال كاملًا، اضغط الرابط:» + the link at the START of the post (English: "To read the full article, tap the link:"), because few readers tap the link and many think the image is the whole message. Do NOT write a call-to-read line or a link inside `teaser`.
+> 2. **Never state the study's weakness on the card, in the hook, the read line or the caption.** Do not write that the study did not implement actions, did not measure the effect, has no proof, or that no one knows whether it worked. The reader finds the limits in the article's own section and reaches that conclusion alone. The goal is to encourage reading. (Honesty is kept by not claiming results the article lacks, not by advertising the gaps.)
+> 3. **The caption is a fuller, attractive explanation; length is not a problem** (Arabic 90–160 words, English 90–170 words), but it must show the article's value: **why the reader should read it**, **how they will benefit** (what they will be able to do or understand), **why it matters now**, and **where else the idea can be applied** (another sector, team or system, stated as an application and never as a result the article reports).
+Write `ar.teaser` and `en.teaser` (original editorial English), separated as two fields, in this order:
+1. A first line naming the target reader and why the article concerns them, then the card's scene in other words.
+2. Why it matters and what the article lets the reader do.
+3. Where else it can be applied.
 No internal labels (The 10X Move, عدسة 10X, دليل الأثر), no clichés, no exaggeration, no claim or number that is not in the article. Everything in the caption is checked by the fidelity checker.
 
 ### Independent review gate — required (owner decision, 25 October 2026; updated 31 October 2026)
