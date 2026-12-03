@@ -8,3 +8,6 @@ Migration 20261203161346 exposes only ar.question and ar.options before answer r
 
 ## Optional visual feedback (UI v5)
 `audit.feedback.visual` and `audit.ar.feedback.visual` may contain the data-only `fishbone-scatter-v1` template, separately localized. Fields: kind, title, intro, causeTitle, effect, causes (four short labels), causeCaption, scatterTitle, xLabel, yLabel, scatterCaption, takeaway, sampleLabel. SVG is generated from a fixed allowlisted template with textContent; no arbitrary markup, external images, or per-item mappings in public source. Only render inside the existing revealed-feedback branch. Scatter points are illustrative, not measured data. Optional absent/invalid visuals do not affect other items. Preserve existing attempt snapshots; new attempts use revised feedback. Renew shared-interface baseline before activating new visual content.
+
+## Concise feedback (UI v6)
+The numbered PMP Mindset Alignment section is removed in both languages. New items omit feedback.mindset and ar.feedback.mindset; the renderer ignores legacy values. The scenario-specific lesson (PMP Mindset Rule) and all other explanations/optional visuals are unchanged. Historical attempt snapshots remain immutable.
