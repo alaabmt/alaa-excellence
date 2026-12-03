@@ -45,8 +45,8 @@ def require(condition, message):
 def hex_value(value, length):
     return isinstance(value, str) and re.fullmatch("[0-9a-f]{" + str(length) + "}", value) is not None
 
-def initial(day):
-    return {"schema": 1, "mode": "fixture", "date": day, "revision": 0,
+def initial(day, mode="fixture"):
+    return {"schema": 1, "mode": mode, "date": day, "revision": 0,
             "status": "ready", "next_stage": STAGES[0], "artifacts": {},
             "attempts": {}, "reserved_microusd": 0, "calls": 0,
             "lease": None, "intent": None, "reason": None, "followups": []}
@@ -93,9 +93,16 @@ class GitStore:
         return payload, head
 
 class Controller:
+    mode = "fixture"
+    stages = STAGES
+    terminal = TERMINAL
+    completed_status = "fixture_completed"
+
     def __init__(self, store, adapter, *, clock=None, max_attempts=3,
                  max_calls=30, budget_microusd=0, max_minutes=90):
-        require(getattr(adapter, "fixture_only", False) is True, "only fixture adapters allowed")
+        require(self.mode == "fixture" and getattr(adapter, "fixture_only", False) is True or
+                self.mode == "draft" and getattr(adapter, "draft_only", False) is True,
+                "adapter mode not permitted")
         require(1 <= max_attempts <= 5 and 1 <= max_calls <= 100, "invalid retry limits")
         require(type(budget_microusd) is int and budget_microusd >= 0, "invalid budget")
         require(1 <= max_minutes < 110, "runtime must be shorter than lease")
@@ -122,10 +129,10 @@ class Controller:
         return self._save(state, head, owner)[0]
 
     def _verify_history(self, state):
-        require(state.get("mode") == "fixture" and state.get("schema") == 1, "state schema mismatch")
+        require(state.get("mode") == self.mode and state.get("schema") == 1, "state schema mismatch")
         nxt = state["next_stage"]
-        require(nxt in STAGES or nxt is None, "unknown checkpoint stage")
-        prior = STAGES if nxt is None else STAGES[:STAGES.index(nxt)]
+        require(nxt in self.stages or nxt is None, "unknown checkpoint stage")
+        prior = self.stages if nxt is None else self.stages[:self.stages.index(nxt)]
         require(set(state["artifacts"]) == set(prior), "checkpoint stage gap")
         for stage in prior:
             item = state["artifacts"][stage]
@@ -138,8 +145,8 @@ class Controller:
     def _record(self, state, stage, data):
         self._validate(state, stage, data)
         state["artifacts"][stage] = {"data": data, "sha256": digest(data)}
-        n = STAGES.index(stage) + 1
-        state["next_stage"] = STAGES[n] if n < len(STAGES) else None
+        n = self.stages.index(stage) + 1
+        state["next_stage"] = self.stages[n] if n < len(self.stages) else None
         state["intent"] = None
         state["status"] = "running"
         state["reason"] = None
@@ -194,9 +201,9 @@ class Controller:
             raise Conflict("active lease")
         if state:
             self._verify_history(state)
-        if state is None or (state["date"] != day and state["status"] in TERMINAL):
-            state = initial(day)
-        elif state["status"] in TERMINAL:
+        if state is None or (state["date"] != day and state["status"] in self.terminal):
+            state = initial(day, self.mode)
+        elif state["status"] in self.terminal:
             return state
         elif state["status"] == "blocked":
             return state
@@ -244,7 +251,7 @@ class Controller:
             state, head = self._save(state, head, owner)
             try:
                 result = self.adapter.execute(stage, copy.deepcopy(state))
-                if stage == "research" and result == {"mode": "fixture", "no_eligible_case": True}:
+                if stage == "research" and result == {"mode": self.mode, "no_eligible_case": True}:
                     return self._finish(state, head, owner, "no_eligible_case", "no case meets evidence threshold")
                 self._record(state, stage, result)
             except (Invalid, Transient, Uncertain) as exc:
@@ -256,4 +263,4 @@ class Controller:
             state, head = self._save(state, head, owner)
             if stage == stop_after and state["next_stage"] is not None:
                 return self._finish(state, head, owner, "retry_waiting", "fixture interruption")
-        return self._finish(state, head, owner, "fixture_completed")
+        return self._finish(state, head, owner, self.completed_status)
