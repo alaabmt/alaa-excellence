@@ -1,2 +1,5 @@
 # PMP Mock Exam 1 (2026-12-03)
 Supersedes initial daily domain practice. Existing PMP bank and CPHQ preserved. Public client calls pmp_mock_catalog, pmp_mock_preview (only positions 1–5), pmp_mock_session (registered non-anonymous users only; auth.uid ownership). Practice locks first answer and reveals feedback; timed exam allows changes and hides keys until finish. Server deadline 240 minutes; no official section/break rules. Snapshots private. Old domain RPC grants retired. Practice opens with partial bank; exam needs exactly 180 published mapped questions. Map approved items to contiguous positions in pmp_private.mock_items. No questions seeded.
+
+## Structured feedback
+Migration 20261203160038 adds audit.feedback to the answer-bearing payload and attempt snapshots only. No audit metadata or feedback is returned before the permitted reveal. UI v2 renders full justification, four rationales, mindset, thinking, trap, lesson and labels. Question content stays in Supabase.
