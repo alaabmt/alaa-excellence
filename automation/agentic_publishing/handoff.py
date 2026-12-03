@@ -56,6 +56,11 @@ def writejson(path,data):
 def substantive(s):
     return isinstance(s,str) and len(s.strip())>=20 and len(s)<=30000
 
+def standards_hash(root):
+    from .editorial import STANDARDS
+    load_standards(root)
+    return digest({p:hashlib.sha256((root/p).read_bytes()).hexdigest() for p in STANDARDS})
+
 def date_now():
     return datetime.now(ZoneInfo("Asia/Dubai")).date().isoformat()
 
@@ -72,7 +77,7 @@ def artifact_root(slug):
 def validate_build(req,root=ROOT,fixture=False):
     require(isinstance(req,dict) and set(req)=={"action","spec","editorial","standards_sha","video"},
             "unexpected handoff fields")
-    require(req["action"]=="build" and req["standards_sha"]==digest(load_standards(root)),"stale standards")
+    require(req["action"]=="build" and req["standards_sha"]==standards_hash(root),"stale standards")
     slug=validate_spec(req["spec"])
     require(fixture or ("synthetic" not in slug and "fixture" not in slug),"fixture cannot publish")
     e=req["editorial"]; require(isinstance(e,dict) and set(e)=={"review_type","reviewed_at","claims","insider_critique","gates","review_ar","review_en"},"missing editorial review")
@@ -177,7 +182,7 @@ def build_request(req,run_id):
 def release_request(req,token):
     slug=validate_release(req); day=req["date"]
     require(os.environ.get("GITHUB_REF")=="refs/heads/main","main-only release")
-    require(req["standards_sha"]==digest(load_standards(ROOT)),"standards changed")
+    require(req["standards_sha"]==standards_hash(ROOT),"standards changed")
     base=textgit(ROOT,"rev-parse","HEAD")
     require(remote_ref(ROOT,"refs/heads/main")==base,"main moved")
     confirm_no_duplicate(ROOT,slug,day)
