@@ -4,9 +4,9 @@
   "branch": "main",
   "website": "https://tamayuz10x.com",
   "timezone": "Asia/Dubai",
-  "updated_at": "2026-10-20T16:18:00+04:00",
+  "updated_at": "2026-12-02",
   "coordinator": {
-    "automation_id": "6ad7006c273481919e068147bdc00b05",
+    "automation_id": "Automation_cacced3948c481918f73ff76b779965d",
     "title": "استئناف مهام التميّز 10X",
     "cadence": "hourly",
     "role": "Resume unfinished work without duplicating primary scheduled starts."
@@ -17,22 +17,24 @@
       "title": "التأمل القرآني اليومي 10X",
       "state_path": "automation/quran-reflections-state.json",
       "artifact_root": "automation/quran-reflections/",
-      "primary_automation_id": "6ad7006c273481919e068147bdc00b05",
-      "primary_schedule": "hourly coordinator; daily start at or after 17:00 Asia/Dubai",
-      "recovery_enabled": true,
+      "primary_automation_id": "6b0a4d5461008191b09f0e3589d9253a",
+      "primary_schedule": "daily 17:00 Asia/Dubai; dedicated Chat task",
+      "recovery_enabled": false,
       "priority": 1,
-      "prompt_path": "automation/prompts/quran-reflections.md"
+      "prompt_path": "automation/prompts/quran-reflections.md",
+      "recovery_note": "Dedicated task handles its own recovery; do not select this workflow in the general coordinator or start a parallel Quran cycle."
     },
     {
       "workflow_id": "tenx_cases",
       "title": "إنشاء ونشر حالات التميّز 10X",
       "state_path": "automation/10x-cases-state.json",
       "artifact_root": "automation/10x-cases/",
-      "primary_automation_id": "6a9e7dc6a760819184c17d82463be4a5",
-      "primary_schedule": "daily 07:30 Asia/Dubai",
-      "recovery_enabled": true,
+      "primary_automation_id": "6b079e0cb3e88191a576ae1e1bcfd9a0",
+      "primary_schedule": "daily 08:00 Asia/Dubai; Chat only",
+      "recovery_enabled": false,
       "priority": 2,
-      "prompt_path": "automation/prompts/10x-cases.md"
+      "prompt_path": "automation/prompts/10x-cases.md",
+      "recovery_note": "Owner decision 25-27 Nov and 2 Dec 2026: no hourly or parallel recovery. Resume pending cases, publication followups and quality reviews in the existing daily 08:00 Asia/Dubai Chat task only. A published prior case with noncritical unverified postrelease tests does not block today's new eligible case. Preserve lease/CAS and substantive quality gates."
     },
     {
       "workflow_id": "agentic_ai",

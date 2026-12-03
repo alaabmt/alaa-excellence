@@ -665,19 +665,19 @@
       "category": "prevention",
       "ar": {
         "title": [
-          "حين لا تكفي",
-          "زاوية واحدة للفشل"
+          "مقارنة أدوات",
+          "تحليل الفشل"
         ],
-        "subtitle": "منهجية هندسة الوقاية (FMEA) مع AFMEA وFTA في نظام واحد",
-        "alt": "غلاف منهجية هندسة الوقاية (FMEA) بالكحلي والذهبي بعنوان «حين لا تكفي زاوية واحدة للفشل»، عن التكامل مع AFMEA وFTA."
+        "subtitle": "تكامل منهجية هندسة الوقاية (FMEA) مع AFMEA وFTA",
+        "alt": "غلاف يعبّر عن مقارنة أدوات تحليل مآتي الفشل وآثارها ودمجها بتحليل شجرة الأعطال."
       },
       "en": {
         "title": [
-          "When One View",
-          "Is Not Enough"
+          "Comparing FMEA,",
+          "AFMEA and FTA"
         ],
-        "subtitle": "Connecting FMEA, AFMEA and fault-tree logic.",
-        "alt": "Navy and gold FMEA · Failure Mode & Effects Analysis cover titled “When One View Is Not Enough,” focused on FMEA, AFMEA and Fault Tree Analysis."
+        "subtitle": "Connecting system behaviour, component analysis and fault trees.",
+        "alt": "Illustrative cover comparing FMEA, AFMEA and fault-tree analysis."
       }
     },
     {
@@ -1745,6 +1745,48 @@
       }
     },
     {
+      "slug": "article-oe-evidence-barcode-medication-scanning",
+      "background": "assets/previews/story-backgrounds/article-oe-evidence-barcode-medication-scanning.jpg",
+      "category": "article",
+      "ar": {
+        "title": [
+          "تحقق قبل",
+          "إعطاء الدواء"
+        ],
+        "subtitle": "ماذا تقول خمس دراسات؟",
+        "alt": "غلاف توضيحي بالكحلي والذهبي لمقال عن التحقق من الأدوية بالماسح الضوئي في المستشفيات، يظهر فيه ماسح ورمز شريطي على علبة دواء."
+      },
+      "en": {
+        "title": [
+          "A Scan Before",
+          "Giving Medicine"
+        ],
+        "subtitle": "What five studies show",
+        "alt": "Navy and gold editorial cover for an article about barcode medication scanning in hospitals, showing a scanner and a barcode on a medicine box."
+      }
+    },
+    {
+      "slug": "article-oe-evidence-rapid-response-teams",
+      "background": "assets/previews/story-backgrounds/article-oe-evidence-rapid-response-teams.jpg",
+      "category": "article",
+      "ar": {
+        "title": [
+          "فريق للاستجابة",
+          "حين تسوء الحالة"
+        ],
+        "subtitle": "ماذا تقول خمس دراسات؟",
+        "alt": "غلاف توضيحي بالكحلي والذهبي لمقال عن فرق الاستجابة السريعة في المستشفيات، يظهر فيه سرير ومنحنى نبض."
+      },
+      "en": {
+        "title": [
+          "A Team to Call",
+          "When a Patient Worsens"
+        ],
+        "subtitle": "What five studies show",
+        "alt": "Navy and gold editorial cover for an article about rapid response teams in hospitals, showing a hospital bed and a pulse line."
+      }
+    },
+    {
       "slug": "article-oe-evidence-surgical-safety-checklist",
       "background": "assets/previews/story-backgrounds/article-oe-evidence-surgical-safety-checklist.jpg",
       "category": "article",
@@ -2428,6 +2470,363 @@
         ],
         "subtitle": "A child brain-imaging study in Dhaka.",
         "alt": "Navy and gold FMEA · Failure Mode & Effects Analysis cover titled “What Threatens the Data?” about a child brain-imaging study in Dhaka."
+      }
+    },
+    {
+      "slug": "article-preventive-engineering-carpet-production-fmea",
+      "background": "assets/previews/story-backgrounds/article-preventive-engineering-carpet-production-fmea.jpg",
+      "category": "prevention",
+      "ar": {
+        "title": [
+          "هل نصدّق",
+          "الأرقام؟"
+        ],
+        "subtitle": "قصة مصنع سجاد وعيوبه",
+        "alt": "غلاف سلسلة منهجية هندسة الوقاية (FMEA) بالكحلي والذهبي بعنوان «هل نصدّق الأرقام؟»، عن مصنع سجاد."
+      },
+      "en": {
+        "title": [
+          "Can We Trust",
+          "the Numbers?"
+        ],
+        "subtitle": "A carpet mill after applying FMEA.",
+        "alt": "Navy and gold FMEA · Failure Mode & Effects Analysis cover titled “Can We Trust the Numbers?” about a carpet mill."
+      }
+    },
+    {
+      "slug": "reflection-al-hashr-what-have-we-sent-ahead",
+      "background": "assets/previews/story-backgrounds/reflection-al-baqarah-write-it-down.jpg",
+      "category": "reflection",
+      "ar": {
+        "title": [
+          "ماذا أرسلنا أمامنا",
+          "قبل أن يصل الغد؟"
+        ],
+        "subtitle": "محاسبة صادقة تقود إلى التوبة وإصلاح الأثر.",
+        "alt": "غلاف رمزي بالكحلي والذهبي لتأمل الحشر 59:18، يظهر مسارًا يمتد نحو أفق الغد وتدعونا الآية إلى النظر فيما نرسله أمامنا."
+      },
+      "en": {
+        "title": [
+          "What Have We Sent Ahead",
+          "Before Tomorrow Arrives?"
+        ],
+        "subtitle": "Honest self-accounting leads to repentance and repair.",
+        "alt": "Navy and gold symbolic cover for a reflection on Al-Hashr 59:18, showing a path toward tomorrow and the call to examine what we send ahead."
+      }
+    },
+    {
+      "slug": "article-preventive-engineering-frozen-section-pathway-fmea",
+      "background": "assets/previews/story-backgrounds/article-preventive-engineering-frozen-section-pathway-fmea.jpg",
+      "category": "prevention",
+      "ar": {
+        "title": [
+          "ما الذي",
+          "تحسّن فعلًا؟"
+        ],
+        "subtitle": "عينات الفحص السريع أثناء الجراحة",
+        "alt": "غلاف سلسلة منهجية هندسة الوقاية (FMEA) بالكحلي والذهبي بعنوان «ما الذي تحسّن فعلًا؟»، عن عينات الفحص السريع أثناء الجراحة."
+      },
+      "en": {
+        "title": [
+          "What Actually",
+          "Improved?"
+        ],
+        "subtitle": "Frozen-section specimens during surgery.",
+        "alt": "Navy and gold FMEA · Failure Mode & Effects Analysis cover titled “What Actually Improved?” about frozen-section specimens during surgery."
+      }
+    },
+    {
+      "slug": "article-preventive-engineering-olive-haccp-fmea",
+      "background": "assets/previews/story-backgrounds/article-preventive-engineering-olive-haccp-fmea.jpg",
+      "category": "prevention",
+      "ar": {
+        "title": [
+          "هل تضيف",
+          "الدرجة الثالثة شيئًا؟"
+        ],
+        "subtitle": "أداتان لتقدير الخطر في مصنع زيتون إسباني",
+        "alt": "غلاف سلسلة منهجية هندسة الوقاية (FMEA) بالكحلي والذهبي بعنوان «هل تضيف الدرجة الثالثة شيئًا؟»، عن مقارنة أداتين لتقدير الخطر في مصنع زيتون."
+      },
+      "en": {
+        "title": [
+          "Does the Third",
+          "Score Add Anything?"
+        ],
+        "subtitle": "Two risk tools at a Spanish olive plant.",
+        "alt": "Navy and gold FMEA · Failure Mode & Effects Analysis cover titled “Does the Third Score Add Anything?” about comparing two risk tools at an olive plant."
+      }
+    },
+    {
+      "slug": "article-preventive-engineering-ced-coating-charger-fmea",
+      "background": "assets/previews/story-backgrounds/article-preventive-engineering-ced-coating-charger-fmea.jpg",
+      "category": "prevention",
+      "ar": {
+        "title": [
+          "مستقرة،",
+          "لكن هل هي قادرة؟"
+        ],
+        "subtitle": "طلاء أغلفة محطات الشحن",
+        "alt": "غلاف سلسلة منهجية هندسة الوقاية (FMEA) بالكحلي والذهبي بعنوان «مستقرة، لكن هل هي قادرة؟»، عن طلاء أغلفة محطات الشحن."
+      },
+      "en": {
+        "title": [
+          "Stable,",
+          "But Capable?"
+        ],
+        "subtitle": "Coating charger enclosures.",
+        "alt": "Navy and gold FMEA · Failure Mode & Effects Analysis cover titled “Stable, But Capable?” about coating charger enclosures."
+      }
+    },
+    {
+      "slug": "article-preventive-engineering-airline-maintenance-delays-fmea",
+      "background": "assets/previews/story-backgrounds/article-preventive-engineering-airline-maintenance-delays-fmea.jpg",
+      "category": "prevention",
+      "ar": {
+        "title": [
+          "هل قيس",
+          "الأثر؟"
+        ],
+        "subtitle": "تأخر صيانة طائرات شركة طيران",
+        "alt": "غلاف سلسلة منهجية هندسة الوقاية (FMEA) بالكحلي والذهبي بعنوان «هل قيس الأثر؟»، عن تأخر صيانة طائرات شركة طيران."
+      },
+      "en": {
+        "title": [
+          "Was the Effect",
+          "Measured?"
+        ],
+        "subtitle": "Maintenance delays at an airline.",
+        "alt": "Navy and gold FMEA · Failure Mode & Effects Analysis cover titled “Was the Effect Measured?” about aircraft maintenance delays at an airline."
+      }
+    },
+    {
+      "slug": "case-copenhagen-heat-flexibility",
+      "background": "assets/previews/story-backgrounds/case-copenhagen-heat-flexibility.png",
+      "category": "case",
+      "ar": {
+        "title": [
+          "مبانٍ تختزن",
+          "الحرارة"
+        ],
+        "subtitle": "تغيير توقيت طلب التدفئة في كوبنهاغن",
+        "alt": "رسم توضيحي أصلي لمبانٍ متصلة بشبكة تدفئة في كوبنهاغن"
+      },
+      "en": {
+        "title": [
+          "Buildings as",
+          "Heat Buffers"
+        ],
+        "subtitle": "Shifting heating demand in Copenhagen",
+        "alt": "Original illustration of buildings connected to a district heating network in Copenhagen"
+      }
+    },
+    {
+      "slug": "case-japan-shinkansen-safety-system",
+      "background": "assets/previews/story-backgrounds/case-japan-shinkansen-safety-system.png",
+      "category": "case",
+      "ar": {
+        "title": [
+          "سلامة الشينكانسن",
+          "حين يُصمَّم النظام للوقاية"
+        ],
+        "subtitle": "الإنذار المبكر والتحكم والحواجز الهندسية",
+        "alt": "رسم توضيحي أصلي لقطار ياباني فائق السرعة على مساره"
+      },
+      "en": {
+        "title": [
+          "Shinkansen",
+          "Safety by Design"
+        ],
+        "subtitle": "Early warnings, controls and physical safeguards",
+        "alt": "Original illustration of a Japanese high-speed train on railway tracks"
+      }
+    },
+    {
+      "slug": "article-preventive-engineering-ceramic-stove-transport-fmea",
+      "background": "assets/previews/story-backgrounds/article-preventive-engineering-ceramic-stove-transport-fmea.jpg",
+      "category": "prevention",
+      "ar": {
+        "title": [
+          "ما الذي",
+          "خفّض الكسر؟"
+        ],
+        "subtitle": "نقل المواقد الفخارية",
+        "alt": "غلاف سلسلة منهجية هندسة الوقاية (FMEA) بالكحلي والذهبي بعنوان «ما الذي خفّض الكسر؟»، عن نقل المواقد الفخارية."
+      },
+      "en": {
+        "title": [
+          "What Cut",
+          "the Breakage?"
+        ],
+        "subtitle": "Shipping ceramic stoves.",
+        "alt": "Navy and gold FMEA · Failure Mode & Effects Analysis cover titled “What Cut the Breakage?” about shipping ceramic stoves."
+      }
+    },
+    {
+      "slug": "reflection-al-hadid-loss-gain-and-gratitude",
+      "background": "assets/previews/story-backgrounds/reflection-al-baqarah-write-it-down.jpg",
+      "category": "reflection",
+      "ar": {
+        "title": [
+          "كيف نستقبل الخسارة",
+          "والنجاح دون غرور؟"
+        ],
+        "subtitle": "الصبر على ما فات، والشكر دون تكبّر.",
+        "alt": "غلاف رمزي بالكحلي والذهبي لتأمل الحديد 57:22–23 عن استقبال الخسارة بالصبر والنجاح بالشكر دون غرور."
+      },
+      "en": {
+        "title": [
+          "Meeting Loss and Success",
+          "Without Losing Balance"
+        ],
+        "subtitle": "Patience after loss; gratitude without pride.",
+        "alt": "Navy and gold cover for a reflection on Al-Hadid 57:22–23, meeting loss with patience and success with gratitude, without pride."
+      }
+    },
+    {
+      "slug": "article-preventive-engineering-galvanized-steel-oee-fmea",
+      "background": "assets/previews/story-backgrounds/article-preventive-engineering-galvanized-steel-oee-fmea.jpg",
+      "category": "prevention",
+      "ar": {
+        "title": [
+          "أي رقم",
+          "نصدّق؟"
+        ],
+        "subtitle": "خط جلفنة الصلب",
+        "alt": "غلاف سلسلة منهجية هندسة الوقاية (FMEA) بالكحلي والذهبي بعنوان «أي رقم نصدّق؟»، عن خط جلفنة الصلب."
+      },
+      "en": {
+        "title": [
+          "Which Number",
+          "Counts?"
+        ],
+        "subtitle": "A galvanized steel line.",
+        "alt": "Navy and gold FMEA · Failure Mode & Effects Analysis cover titled “Which Number Counts?” about a galvanized steel line."
+      }
+    },
+    {
+      "slug": "case-barcelona-superblocks-measured-local-benefits",
+      "category": "case",
+      "procedural_scene": "street",
+      "ar": {
+        "title": [
+          "برشلونة أعادت",
+          "وظيفة الشارع"
+        ],
+        "subtitle": "تحسن موضعي في الهواء، ونتائج متفاوتة بين الأحياء.",
+        "alt": "رسم توضيحي أصلي لمسار مشاة وأشجار وشوارع حضرية في إطار تجربة برشلونة، دون الادعاء بأنه صورة لموقع حقيقي."
+      },
+      "en": {
+        "title": [
+          "Barcelona Changed",
+          "What Streets Do"
+        ],
+        "subtitle": "Local air gains, but uneven neighbourhood results.",
+        "alt": "Original illustrative streetscape with walking space and trees for the Barcelona case, not a photograph of a real site."
+      }
+    },
+    {
+      "slug": "article-newsweek-01-beyond-ranking",
+      "category": "article",
+      "procedural_scene": "community-primary-care",
+      "ar": {
+        "title": [
+          "ما وراء تصنيف",
+          "أفضل المستشفيات"
+        ],
+        "subtitle": "ما الذي تقيسه القوائم الدولية، وما الذي لا تقيسه؟",
+        "alt": "غلاف توضيحي أصلي عن تقييم جودة المستشفيات، دون استخدام شعارات أو صور رسمية لنيوزويك وستاتيستا."
+      },
+      "en": {
+        "title": [
+          "Beyond Hospital",
+          "Rankings"
+        ],
+        "subtitle": "What global league tables measure—and miss.",
+        "alt": "Original illustrative hospital-quality cover without Newsweek or Statista branding or endorsement."
+      }
+    },
+    {
+      "slug": "article-preventive-engineering-lung-sbrt-fmea",
+      "background": "assets/previews/story-backgrounds/article-preventive-engineering-lung-sbrt-fmea.jpg",
+      "category": "prevention",
+      "ar": {
+        "title": [
+          "ما الذي",
+          "قيس فعلًا؟"
+        ],
+        "subtitle": "علاج الرئة بالأشعة",
+        "alt": "غلاف سلسلة منهجية هندسة الوقاية (FMEA) بالكحلي والذهبي بعنوان «ما الذي قيس فعلًا؟»، عن العلاج الإشعاعي لسرطان الرئة."
+      },
+      "en": {
+        "title": [
+          "What Was",
+          "Actually Measured?"
+        ],
+        "subtitle": "Lung cancer radiotherapy.",
+        "alt": "Navy and gold FMEA · Failure Mode & Effects Analysis cover titled “What Was Actually Measured?” about lung cancer radiotherapy."
+      }
+    },
+    {
+      "slug": "article-preventive-engineering-oil-gas-digital-twin-fmmea",
+      "background": "assets/previews/story-backgrounds/article-preventive-engineering-oil-gas-digital-twin-fmmea.jpg",
+      "category": "prevention",
+      "ar": {
+        "title": [
+          "أي الأعطال",
+          "نرصد أولًا؟"
+        ],
+        "subtitle": "نظام الإكمال الذكي",
+        "alt": "غلاف سلسلة منهجية هندسة الوقاية (FMEA) بالكحلي والذهبي بعنوان «أي الأعطال نرصد أولًا؟»، عن نظام الإكمال الذكي في آبار النفط."
+      },
+      "en": {
+        "title": [
+          "Which Failures",
+          "Do We Watch First?"
+        ],
+        "subtitle": "Intelligent completion in oil wells.",
+        "alt": "Navy and gold FMEA · Failure Mode & Effects Analysis cover titled “Which Failures Do We Watch First?” about an intelligent completion system in oil wells."
+      }
+    },
+    {
+      "slug": "case-new-zealand-bowel-screening-early-detection",
+      "category": "case",
+      "procedural_scene": "community-primary-care",
+      "ar": {
+        "title": [
+          "نيوزيلندا",
+          "الكشف يبدأ في المنزل"
+        ],
+        "subtitle": "3,415 سرطانًا مكتشفًا، وفجوات في المشاركة.",
+        "alt": "رسم توضيحي أصلي رمزي لفريق رعاية أولية داخل حي سكني، للتعبير عن انتقال فحص سرطان الأمعاء إلى المنازل؛ ليس صورة لبرنامج نيوزيلندا الحقيقي."
+      },
+      "en": {
+        "title": [
+          "New Zealand",
+          "Screening Starts at Home"
+        ],
+        "subtitle": "3,415 cancers detected, with uneven participation.",
+        "alt": "Original symbolic illustration of community health outreach and homes for New Zealand bowel screening; not a photograph of the actual program."
+      }
+    },
+    {
+      "slug": "article-agentic-ai-weekly-radar-nov-14",
+      "background": "assets/previews/story-backgrounds/article-agentic-ai-weekly-radar-nov-14.jpg",
+      "category": "article",
+      "ar": {
+        "title": [
+          "ماذا أعلنت الشركات",
+          "لمن يبني المساعدين؟"
+        ],
+        "subtitle": "منصة وأداتان وتقرير عن عمل المستقلين في أسبوع واحد.",
+        "alt": "غلاف توضيحي بالكحلي والذهبي لمقال رصد أسبوعي، تظهر فيه شاشة رادار عليها خمس نقاط وإحداها محاطة بدائرة مراجعة."
+      },
+      "en": {
+        "title": [
+          "What Did Companies Announce",
+          "for Building AI Agents?"
+        ],
+        "subtitle": "A platform, two tools, and a report on freelance work in one week.",
+        "alt": "Navy and gold illustrative cover for a weekly radar article, showing a radar screen with five blips, one of them circled for review."
       }
     }
   ]
