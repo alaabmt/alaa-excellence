@@ -3,3 +3,5 @@ Supersedes initial daily domain practice. Existing PMP bank and CPHQ preserved. 
 
 ## Structured feedback
 Migration 20261203160038 adds audit.feedback to the answer-bearing payload and attempt snapshots only. No audit metadata or feedback is returned before the permitted reveal. UI v2 renders full justification, four rationales, mindset, thinking, trap, lesson and labels. Question content stays in Supabase.
+## Bilingual delivery
+Migration 20261203161346 exposes only ar.question and ar.options before answer reveal, and complete ar feedback afterward. Store translated content in audit.ar with question, options, rationales, lesson and feedback (same shape as English). Snapshot the translation with the item; preserve identical option order and correct index. The shared UI uses a language toggle with RTL and persists the chosen language locally and in the URL; question and attempt identity are unchanged. Missing translations fall back to English with a notice. No question content in GitHub.
