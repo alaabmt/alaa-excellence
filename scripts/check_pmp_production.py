@@ -20,7 +20,7 @@ FILES = ("pmp-profile.html", "assets/js/pmp-profile.js", "pmp-free.html",
          "pmp-guest.html", "pmp-registered.html", "assets/js/pmp-mock.js",
          "assets/css/pmp-mock.css", "assets/css/cphq.css",
          "assets/js/assessment-auth-client.js", "assets/js/auth-config.js",
-         "assets/js/unified-navigation.js", "pmp-draft-review.html", "assets/js/pmp-draft-review.js", "assets/css/pmp-draft-review.css")
+         "assets/js/unified-navigation.js", "pmp-draft-review.html", "assets/js/pmp-draft-review.js", "assets/css/pmp-draft-review-v4.css")
 FORBIDDEN = {"correct_index", "correct", "rationales", "lesson", "feedback",
              "audit", "classification", "source_note", "answer", "explanation",
              "mindset", "dashboard", "score"}
