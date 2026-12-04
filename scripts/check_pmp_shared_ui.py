@@ -19,7 +19,7 @@ function caseFixture(pos,ar){
 }
 function item(pos,selected,reveal){const isCase=new URLSearchParams(location.search).get('fixture')==='case'&&pos<=3;const q={...(isCase?caseFixture(pos,false):make(false)),position:pos,selected,ar:isCase?caseFixture(pos,true):make(true)};if(reveal){Object.assign(q,{correct_index:1,...feedback(false)});Object.assign(q.ar,feedback(true));if(pos===1){q.feedback.visual=visual(false);q.ar.feedback.visual=visual(true);}}return q;}
 const profileComplete={id:'profile-full',state:'ended',started_at:'2026-12-01T09:00:00Z',finished_at:'2026-12-01T12:00:00Z',total:180,answered:180,eligible:true,correct:124,dashboard:{total:180,correct:124,incorrect:56,classified_tasks:180,breakdown:[{level:'domain',domain_code:'D1',code:'D1',en:'People',ar:'الأفراد',total:59,correct:48},{level:'domain',domain_code:'D2',code:'D2',en:'Process',ar:'العمليات',total:74,correct:51},{level:'domain',domain_code:'D3',code:'D3',en:'Business Environment',ar:'بيئة الأعمال',total:47,correct:25},{level:'task',domain_code:'D2',parent:'D2',code:'D2-T07',en:'Deliverable quality',ar:'جودة المخرجات',total:10,correct:4},{level:'topic',domain_code:'D2',parent:'D2-T07',code:'TOP-synthetic',en:'Synthetic topic',ar:'موضوع تجريبي',total:3,correct:1}]}};const profilePartial={id:'profile-partial',state:'ended',started_at:'2026-12-02T09:00:00Z',finished_at:'2026-12-02T12:00:00Z',total:180,answered:179,eligible:false};function profile(args){const full=args.p_mode==='exam';return {mode:args.p_mode,offset:0,limit:20,stats:{attempts:full?2:1,completed:full?1:0,best_correct:full?124:null,latest_correct:full?124:null,first_correct:full?124:null,trend:full?[{id:'profile-full',correct:124,date:profileComplete.finished_at}]:[]},history:full?[profilePartial,profileComplete]:[profilePartial],selected:args.p_attempt==='profile-partial'?profilePartial:full?profileComplete:null};}
-export async function createAuthClient(){let a=null;return {auth:{getUser:async()=>({data:{user:{id:'synthetic-test-user',is_anonymous:false}},error:null})},rpc:async(name,args={})=>{let data;if(name==='pmp_mock_profile')data=profile(args);else if(name==='pmp_mock_catalog')data={available:180,target:180,preview:5,minutes:240};else if(name==='pmp_mock_preview')data=item(args.p_position,args.p_choice,args.p_choice!==null);else if(name==='pmp_mock_session'){const action=args.p_action;if(action==='start'){const fixture=new URLSearchParams(location.search).get('fixture');a={id:'fixture-'+args.p_mode,mode:args.p_mode,total:fixture==='short'?5:180,answers:Object.fromEntries(Array.from({length:fixture==='full'||fixture==='expired'||fixture==='partial'?179:0},(_,i)=>[i+1,i<124?1:0])),flags:{},finished:false,deadline:args.p_mode==='exam'?new Date(Date.now()+(fixture==='expired'?-1000:14400000)).toISOString():null};}if(action==='answer')a.answers[args.p_position]=args.p_choice;if(action==='finish'){a.finished=true;if(a.total===180&&Object.keys(a.answers).length===180){a.score=Object.values(a.answers).filter(i=>i===1).length;a.dashboard={total:180,correct:a.score,incorrect:180-a.score,classified_tasks:180,breakdown:[{level:'domain',domain_code:'D1',code:'D1',en:'People',ar:'الأفراد',total:59,correct:59},{level:'domain',domain_code:'D2',code:'D2',en:'Process',ar:'العمليات',total:74,correct:65},{level:'domain',domain_code:'D3',code:'D3',en:'Business Environment',ar:'بيئة الأعمال',total:47,correct:0},{level:'task',domain_code:'D3',parent:'D3',code:'D3-T01',en:'Project governance',ar:'حوكمة المشروع',total:47,correct:0},{level:'enabler',domain_code:'D3',parent:'D3-T01',code:'D3-T01-E01',en:'Governance framework',ar:'إطار الحوكمة',total:20,correct:0},{level:'topic',domain_code:'D3',parent:'D3-T01',code:'TOP-synthetic',en:'Synthetic topic',ar:'موضوع تجريبي',total:5,correct:0}]};}}if(action==='flag')a.flags[args.p_position]=args.p_flag;data={...a,server_now:new Date().toISOString()};if(args.p_position){const selected=a.answers[args.p_position]??null;Object.assign(data,item(args.p_position,selected,a.finished||(a.mode==='practice'&&selected!==null)));}}else throw Error('Unexpected RPC');return {data,error:null};}};}
+export async function createAuthClient(){let a=null;return {auth:{getUser:async()=>({data:{user:{id:'synthetic-test-user',is_anonymous:false}},error:null})},rpc:async(name,args={})=>{let data;if(name==='pmp_mock_profile')data=profile(args);else if(name==='pmp_mock_catalog')data={available:180,target:180,preview:5,minutes:240};else if(name==='pmp_mock_preview')data=item(args.p_position,args.p_choice,args.p_choice!==null);else if(name==='pmp_mock_session'){const action=args.p_action;if(action==='start'){const fixture=new URLSearchParams(location.search).get('fixture');a={id:'fixture-'+args.p_mode,mode:args.p_mode,total:fixture==='short'?5:180,answers:Object.fromEntries(Array.from({length:fixture==='full'||fixture==='expired'||fixture==='partial'?179:0},(_,i)=>[i+1,i<124?1:0])),flags:{},finished:false,deadline:args.p_mode==='exam'?new Date(Date.now()+(fixture==='expired'?-1000:14400000)).toISOString():null};}if(action==='answer'&&!a.finished)a.answers[args.p_position]=args.p_choice;if(action==='finish'){a.finished=true;if(a.total===180&&Object.keys(a.answers).length===180){a.score=Object.values(a.answers).filter(i=>i===1).length;a.dashboard={total:180,correct:a.score,incorrect:180-a.score,classified_tasks:180,breakdown:[{level:'domain',domain_code:'D1',code:'D1',en:'People',ar:'الأفراد',total:59,correct:59},{level:'domain',domain_code:'D2',code:'D2',en:'Process',ar:'العمليات',total:74,correct:65},{level:'domain',domain_code:'D3',code:'D3',en:'Business Environment',ar:'بيئة الأعمال',total:47,correct:0},{level:'task',domain_code:'D3',parent:'D3',code:'D3-T01',en:'Project governance',ar:'حوكمة المشروع',total:47,correct:0},{level:'enabler',domain_code:'D3',parent:'D3-T01',code:'D3-T01-E01',en:'Governance framework',ar:'إطار الحوكمة',total:20,correct:0},{level:'topic',domain_code:'D3',parent:'D3-T01',code:'TOP-synthetic',en:'Synthetic topic',ar:'موضوع تجريبي',total:5,correct:0}]};}}if(action==='flag'&&!a.finished)a.flags[args.p_position]=args.p_flag;data={...a,server_now:new Date().toISOString()};if(a.finished){const n=Object.keys(a.answers).length,good=Object.values(a.answers).filter(i=>i===1).length;data.review_summary={answered:n,unanswered:a.total-n,correct:good,incorrect:n-good};}if(args.p_position){const selected=a.answers[args.p_position]??null;if(a.finished&&selected===null)Object.assign(data,{position:args.p_position,selected:null,review_locked:true});else Object.assign(data,item(args.p_position,selected,selected!==null&&(a.finished||a.mode==='practice')));}}else throw Error('Unexpected RPC');return {data,error:null};}};}
 """
 class Quiet(http.server.SimpleHTTPRequestHandler):
     def log_message(self,*args): pass
@@ -134,9 +134,48 @@ with sync_playwright() as pw:
         page.locator("#lang-ar").click()
         expect(page.locator("#question input").nth(1)).to_be_checked();clean(page);layout(page,"ar")
         page.locator("#finish").click()
-        revealed(page);expect(page.locator("#result")).to_be_visible();layout(page,"ar")
+        expect(page.locator(".pmp-finish-dialog")).to_be_visible()
+        page.locator("#finish-confirm").click()
+        expect(page.locator("#result")).to_be_visible()
+        expect(page.locator("#result")).to_contain_text("مركز مراجعة الاختبار")
+        expect(page.locator("#result")).to_contain_text("179")
+        expect(page.locator("#question input")).to_have_count(0)
+        expect(page.locator("#feedback")).to_be_empty()
+        page.locator("#lang-en").click()
+        expect(page.locator("#result")).to_contain_text("Post-Exam Review Center")
+        page.locator("#review-start").click()
+        revealed(page)
+        expect(page.locator("#next")).to_be_disabled()
+        expect(page.locator("#back")).to_be_disabled()
+        if page.locator("#see-all").get_attribute("aria-expanded") != "true":
+            page.locator("#see-all").click()
+        expect(page.locator("#navigator button").nth(1)).to_be_disabled()
+        page.locator("#lang-ar").click()
+        revealed(page);layout(page,"ar")
+        page.locator("#review-home").click()
+        expect(page.locator("#result")).to_be_visible()
+        expect(page.locator("#question input")).to_have_count(0)
         expect(page.locator(".pmp-dashboard")).to_have_count(0)
         page.screenshot(path=str(OUT/f"exam-review-ar-{width}.png"),full_page=True)
+
+        # Cancel must leave an unanswered question concealed and the attempt active.
+        page.evaluate("localStorage.clear()")
+        page.goto(base+"/pmp-registered.html?mode=exam&lang=en")
+        expect(page.locator("#question input")).to_have_count(4)
+        page.locator("#finish").click()
+        expect(page.locator(".pmp-finish-dialog")).to_contain_text("Unanswered: 180")
+        page.locator("#finish-cancel").click()
+        expect(page.locator("#finish")).to_be_visible()
+        clean(page)
+        page.locator("#finish").click()
+        page.locator("#finish-confirm").click()
+        expect(page.locator("#review-start")).to_be_disabled()
+        expect(page.locator("#question input")).to_have_count(0)
+        expect(page.locator("#feedback")).to_be_empty()
+        expect(page.locator("#result")).to_contain_text("180")
+        page.locator("#review-new").click()
+        expect(page.locator("#finish")).to_be_visible()
+        clean(page)
         # Use new browser storage for each independent synthetic attempt.
         for mode in ("practice","exam"):
             for fixture in ("partial","full"):
@@ -154,6 +193,8 @@ with sync_playwright() as pw:
                     expect(page.locator("#counter")).to_contain_text("180 answered")
                     expect(page.locator(".pmp-dashboard")).to_have_count(0)
                 page.locator("#finish").click()
+                expect(page.locator(".pmp-finish-dialog")).to_be_visible()
+                page.locator("#finish-confirm").click()
                 expect(page.locator("#result")).to_be_visible()
                 if fixture=="partial":
                     expect(page.locator(".pmp-dashboard")).to_have_count(0)
@@ -176,6 +217,8 @@ with sync_playwright() as pw:
         page.goto(base+"/pmp-registered.html?mode=practice&lang=en&fixture=short")
         expect(page.locator("#question input")).to_have_count(4)
         page.locator("#finish").click()
+        expect(page.locator(".pmp-finish-dialog")).to_be_visible()
+        page.locator("#finish-confirm").click()
         expect(page.locator("#result")).to_be_visible()
         expect(page.locator(".pmp-dashboard")).to_have_count(0)
         page.evaluate("localStorage.clear()")
@@ -241,6 +284,10 @@ with sync_playwright() as pw:
         page.locator("#back").click()
         expect(page.locator("#question input").nth(1)).to_be_checked();clean(page)
         page.locator("#finish").click()
+        expect(page.locator(".pmp-finish-dialog")).to_be_visible()
+        page.locator("#finish-confirm").click()
+        expect(page.locator("#result")).to_be_visible()
+        page.locator("#review-start").click()
         revealed(page);expect(page.locator(".pmp-case-study")).to_be_visible();layout(page,"ar")
 
         # Smart Time Coach: entirely synthetic time and answers; no live learner data.
