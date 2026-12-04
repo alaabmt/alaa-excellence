@@ -142,3 +142,23 @@ progress{accent-color:#0b2545;width:100%;height:10px}.modes article{border:1px s
  .pmp-workspace footer.wrap{padding:16px}
 }
 @media(max-height:520px){.pmp-session-bar,.pmp-side{position:static}}
+
+/* Assessment integrity: dedicated review center and deliberate finish dialog. */
+.pmp-workspace #test.pmp-review-home,.pmp-workspace #test.pmp-review-home.map-open{grid-template-columns:minmax(0,1fr);grid-template-areas:"bar" "status" "result";max-width:960px;margin-inline:auto}
+.pmp-review-home .pmp-side,.pmp-review-home .pmp-workarea{display:none!important}
+.pmp-review-active #result{display:none!important}
+.pmp-workspace #result:not([hidden]){background:#fff;border:1px solid #dce4ed;border-radius:14px;padding:clamp(16px,3vw,32px);min-width:0}
+.pmp-review-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,142px),1fr));gap:12px;margin-block:18px}
+.pmp-review-metric{display:flex;flex-direction:column;gap:5px;padding:14px;border-radius:10px;background:#f3f6fa;border:1px solid #dce4ed}
+.pmp-review-metric strong{font-size:1.8rem;line-height:1.3;color:#0b2545;font-variant-numeric:tabular-nums}
+.pmp-review-metric span{font-size:.95rem}
+.pmp-review-options{border-block:1px solid #dce4ed;padding-block:16px;margin-block:16px}
+.pmp-review-options button,#review-home{min-height:44px;white-space:normal}
+#review-home{margin-block-end:16px}
+.pmp-workspace #navigator button.review-locked{background:#eef1f5;color:#657589;border-color:#dce4ed;opacity:.8}
+.pmp-finish-dialog{color:#172b40;background:#fff;border:1px solid #c7d4e2;border-block-start:4px solid #b28643;border-radius:14px;width:min(92vw,520px);max-height:85vh;overflow:auto;padding:24px;box-sizing:border-box;line-height:1.7}
+.pmp-finish-dialog::backdrop{background:rgba(11,37,69,.65)}
+.pmp-finish-dialog h2{font-size:1.25rem;color:#0b2545;margin-block-start:0}
+.pmp-finish-dialog .actions{display:flex;flex-wrap:wrap;gap:10px;margin-block-start:20px}
+.pmp-finish-dialog button{min-height:44px;flex:1 1 180px;white-space:normal}
+.pmp-finish-dialog button:focus-visible{outline:3px solid #b28643;outline-offset:3px}
