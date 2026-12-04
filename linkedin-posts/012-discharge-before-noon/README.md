@@ -1,9 +1,9 @@
 # LinkedIn Post 012 — الخروج قبل الظهر / Discharge before noon
 
 **Format:** LinkedIn document (carousel), 8 slides, 1080×1350, two separate posts: Arabic (`carousel-ar.pdf`) and English (`carousel-en.pdf`). The English version is written as original English, not a translation.
-**Website article (draft):** https://tamayuz10x.com/article-oe-evidence-discharge-before-noon.html and https://tamayuz10x.com/en/article-oe-evidence-discharge-before-noon.html (draft PR #296 on branch `claude/oe-evidence-articles`; the links work only after approval and merge).
+**Website article:** https://tamayuz10x.com/article-oe-evidence-discharge-before-noon.html and https://tamayuz10x.com/en/article-oe-evidence-discharge-before-noon.html (PR #296, squash merge 7a7284b, live 2026-12-04).
 **Editorial review:** article, slides and captions reviewed with the owner's `arabic-editorial-reviewer` and `english-editorial-reviewer` agents; all BLOCK/FIX findings fixed before delivery (final: Arabic OVERALL PASS after 3 rounds, English OVERALL PASS after 3 rounds).
-**Status:** Draft — waiting for the owner's approval.
+**Status:** Approved by the owner on 2026-12-04 (article and both posts). Article live; Arabic post published; English post scheduled.
 
 | File | Purpose |
 |---|---|
@@ -38,6 +38,6 @@ Checked on 1 Dec 2026 against the PubMed abstracts (efetch); DOIs checked with C
 
 | Item | Status | Link |
 |---|---|---|
-| Website article | Draft — waiting for approval | — |
-| Arabic post | Draft — waiting for approval | — |
-| English post | Draft — waiting for approval | — |
+| Website article | Live 2026-12-04 (PR #296) | https://tamayuz10x.com/article-oe-evidence-discharge-before-noon.html |
+| Arabic post | Published 2026-12-04 (urn:li:ugcPost:7534511598389092353) | https://www.linkedin.com/feed/update/urn:li:ugcPost:7534511598389092353/ |
+| English post | Scheduled for about 2 hours after the Arabic post (4 Dec) | — |
