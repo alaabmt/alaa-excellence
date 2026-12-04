@@ -20,7 +20,7 @@ FILES = ("pmp-profile.html", "assets/js/pmp-profile.js", "pmp-free.html",
          "pmp-guest.html", "pmp-registered.html", "assets/js/pmp-mock.js",
          "assets/css/pmp-mock.css", "assets/css/cphq.css",
          "assets/js/assessment-auth-client.js", "assets/js/auth-config.js",
-         "assets/js/unified-navigation.js", "pmp-draft-review.html", "assets/js/pmp-draft-review.js", "assets/css/pmp-draft-review.css")
+         "assets/js/unified-navigation.js", "pmp-draft-review.html", "assets/js/pmp-draft-review.js", "assets/css/pmp-draft-review-v4.css")
 FORBIDDEN = {"correct_index", "correct", "rationales", "lesson", "feedback",
              "audit", "classification", "source_note", "answer", "explanation",
              "mindset", "dashboard", "score"}
@@ -210,6 +210,7 @@ def production(report, expected, fingerprints_only=False):
     checks["preview_1_to_5_concealed_bilingual"] = "PASS"
     # No user identity or attempts. Only read-only action, no start/answer/finish.
     for name, args in (
+        ("pmp_mock2_draft_review_v2", {"p_position": 57, "p_choice": None}),
         ("pmp_mock_profile", {"p_mode": "practice", "p_offset": 0, "p_attempt": None}),
         ("pmp_mock_session", {"p_action": "get", "p_mode": "practice", "p_attempt": None,
                               "p_position": 1, "p_choice": None, "p_flag": False}),
