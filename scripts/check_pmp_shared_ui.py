@@ -62,14 +62,19 @@ with sync_playwright() as pw:
         expect(page.locator("html")).to_have_attribute("lang","ar")
         expect(page.locator("#library-title")).to_have_text("مركز التميّز 10X لإدارة المشاريع")
         expect(page.locator(".pmp-million-ambition")).to_contain_text("مليون مدير مشروع عربي")
-        expect(page.locator(".pmp-million-ambition")).to_contain_text("هدف نسعى إليه، وليس عددًا تحقق بالفعل.")
+        expect(page.locator(".pmp-million-label")).to_have_text("طموحنا المستقبلي")
+        expect(page.locator(".pmp-million-ambition small")).to_have_count(0)
         expect(page.locator("#mission-title")).to_have_text("عن مبادرة مليون مدير مشروع عربي")
+        expect(page.locator(".pmp-initiative-hero")).to_contain_text("عربي الهوية، عالمي الطموح، مبتكر في التعلّم.")
+        expect(page.locator("#initiative-vision")).to_contain_text("مرجعية عربية عالمية")
+        expect(page.locator("#initiative-mission")).to_contain_text("الذكاء الاصطناعي")
+        expect(page.locator("#initiative-strategy")).to_contain_text("الإسهام في إنتاجها وتطويرها")
         assert page.locator("main").evaluate("(e)=>Boolean(e.querySelector('#exam-library').compareDocumentPosition(e.querySelector('#initiative')) & Node.DOCUMENT_POSITION_FOLLOWING)")
         expect(page.locator(".pmp-initiative-hero a[href='#exam-library']")).to_be_visible()
         expect(page.locator(".pmp-learning-start a[href*='pmp-profile']")).to_have_attribute("href","/pmp-profile.html?lang=ar")
         expect(page.locator(".pmp-future-learning article")).to_have_count(4)
         expect(page.locator(".pmp-future-learning a,.pmp-future-learning button")).to_have_count(0)
-        for key in ("vision","mission","founder","roadmap"):
+        for key in ("vision","mission","strategy","founder","roadmap"):
             disclosure=page.locator(f"#initiative-{key}")
             assert disclosure.get_attribute("open") is None
             disclosure.locator("summary").click()
@@ -104,11 +109,16 @@ with sync_playwright() as pw:
         expect(page.locator("html")).to_have_attribute("lang","en")
         expect(page.locator("#library-title")).to_have_text("Tamayuz 10X Project Management Center")
         expect(page.locator(".pmp-million-ambition")).to_contain_text("One million Arab project managers")
-        expect(page.locator(".pmp-million-ambition")).to_contain_text("not a count of people already reached")
+        expect(page.locator(".pmp-million-label")).to_have_text("Our long-term ambition")
+        expect(page.locator(".pmp-initiative-hero")).to_contain_text("Arab in identity, global in ambition, innovative in learning.")
+        expect(page.locator("#initiative-vision")).to_contain_text("global Arab center of excellence")
+        expect(page.locator("#initiative-mission")).to_contain_text("artificial intelligence")
+        expect(page.locator("#initiative-strategy")).to_contain_text("helping create and advance it")
+        expect(page.locator(".pmp-million-ambition small")).to_have_count(0)
         expect(page.locator("#initiative-contact")).to_have_attribute("href","/en/contact.html#contact-form")
         assert page.request.get(base+"/en/contact.html").ok
         assert 'id="contact-form"' in page.request.get(base+"/en/contact.html").text()
-        for key in ("vision","mission","founder","roadmap"):
+        for key in ("vision","mission","strategy","founder","roadmap"):
             disclosure=page.locator(f"#initiative-{key}")
             assert disclosure.get_attribute("open") is None
             disclosure.locator("summary").click()
