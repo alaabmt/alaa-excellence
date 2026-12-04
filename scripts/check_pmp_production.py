@@ -230,7 +230,19 @@ def self_test():
             pass
         else:
             raise AssertionError("bad preview accepted")
-    assert verify_catalog({"target": 180, "minutes": 240, "preview": 5, "available": 78}) == 78
+    fixture = {"target": 180, "minutes": 240, "preview": 5, "available": 78,
+               "exams": [{"number": i, "target": 180, "minutes": 240,
+                          "available": 78 if i == 1 else 0, "preview": 5 if i == 1 else 0,
+                          "launch_supported": i == 1} for i in range(1, 6)]}
+    assert verify_catalog(fixture) == 78
+    for bad in ({**fixture, "exams": fixture["exams"][:1]},
+                {**fixture, "exams": [fixture["exams"][0], {**fixture["exams"][1], "launch_supported": True}, *fixture["exams"][2:]]}):
+        try:
+            verify_catalog(bad)
+        except ValueError:
+            pass
+        else:
+            raise AssertionError("invalid library metadata accepted")
     assert public_key("sb_publishable_synthetic") == "sb_publishable_synthetic"
     try:
         public_key("sb_secret_synthetic")
