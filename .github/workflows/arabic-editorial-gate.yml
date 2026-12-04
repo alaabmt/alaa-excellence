@@ -43,6 +43,14 @@ jobs:
         run: python3 scripts/check_arabic_mobile.py
       - name: Render current or preceding published Qur'anic reflection at actual mobile widths
         run: python3 scripts/check_quran_reflection_mobile.py
+      - name: Render the OE evidence discharge before noon article at actual mobile widths
+        env:
+          ARABIC_ARTICLE: article-oe-evidence-discharge-before-noon.html
+          EDITORIAL_REPORT: editorial-qa/oe-dbn.json
+          MOBILE_ARTIFACT_PREFIX: oe-dbn
+        run: python3 scripts/check_arabic_mobile.py
+      - name: Check OE evidence discharge before noon editorial gates
+        run: python3 scripts/check_arabic_editorial.py article-oe-evidence-discharge-before-noon.html editorial-qa/oe-dbn.json
       - name: Render the OE evidence barcode scanning article at actual mobile widths
         env:
           ARABIC_ARTICLE: article-oe-evidence-barcode-medication-scanning.html
@@ -129,4 +137,5 @@ jobs:
             editorial-qa/oe-checklist.json
             editorial-qa/oe-rrt.json
             editorial-qa/oe-barcode.json
+            editorial-qa/oe-dbn.json
           if-no-files-found: error
