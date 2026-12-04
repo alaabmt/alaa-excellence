@@ -270,13 +270,42 @@ with sync_playwright() as pw:
         layout(page,"ar")
         page.screenshot(path=str(OUT/f"smart-time-coach-ar-{width}.png"),full_page=True)
         page.locator("#back").click()
-        revealed(page)
+        expect(page.locator(".option-correct .answer-star")).to_have_text("★")
+        expect(page.locator("#feedback .explain")).to_have_count(4)
+        expect(page.locator("#feedback .pmp-visual svg")).to_have_count(0)
         assert page.evaluate("JSON.parse(localStorage.getItem('pmp-time-coach-v1:synthetic-test-user')).history.length") == 5
         page.locator("#coach-clear").click()
         assert page.evaluate("localStorage.getItem('pmp-time-coach-v1:synthetic-test-user') === null")
         expect(page.locator("#counter")).to_contain_text("5 إجابة")
-        revealed(page)
+        expect(page.locator(".option-correct .answer-star")).to_have_text("★")
+        expect(page.locator("#feedback .explain")).to_have_count(4)
+        expect(page.locator("#feedback .pmp-visual svg")).to_have_count(0)
         page.locator("#coach-retain").check()
+
+        # Restore an explicitly opted-in synthetic prior-attempt history on reload.
+        page.evaluate("""() => {
+            const k='pmp-time-coach-v1:synthetic-test-user';
+            localStorage.setItem(k,JSON.stringify({v:1,mode:'adaptive',seconds:80,visible:true,alert:true,history:Array.from({length:5},(_,i)=>({attempt:'previous-fixture',position:i+1,sec:75,target:80,correct:true}))}));
+            localStorage.setItem('pmp-time-coach-v1:other-fixture-user','untouched');
+            localStorage.removeItem('pmp-mock-1:synthetic-test-user:practice');
+        }""")
+        page.goto(base+"/pmp-registered.html?mode=practice&lang=en&fixture=case")
+        expect(page.locator("#coach-clock")).to_contain_text(" / 1:25")
+        page.locator("#pmp-coach summary").click()
+        expect(page.locator("#coach-mode")).to_have_value("adaptive")
+        expect(page.locator("#coach-retain")).to_be_checked()
+        page.clock.fast_forward(3000)
+        page.evaluate("""() => {Object.defineProperty(document,'hidden',{configurable:true,value:true});document.dispatchEvent(new Event('visibilitychange'));}""")
+        hidden_clock=page.locator("#coach-clock").inner_text()
+        page.clock.fast_forward(10000)
+        expect(page.locator("#coach-clock")).to_have_text(hidden_clock)
+        page.evaluate("""() => {delete document.hidden;document.dispatchEvent(new Event('visibilitychange'));}""")
+        page.clock.fast_forward(3000)
+        page.locator("#question input[name=answer]").nth(1).check()
+        page.locator("#question button[type=submit]").click()
+        expect(page.locator(".pmp-coach-analysis")).to_contain_text("Previous recorded attempt")
+        expect(page.locator(".pmp-coach-analysis")).to_contain_text("5/5")
+        assert page.evaluate("localStorage.getItem('pmp-time-coach-v1:other-fixture-user')==='untouched'")
         page.evaluate("localStorage.removeItem('pmp-mock-1:synthetic-test-user:exam')")
         page.goto(base+"/pmp-registered.html?mode=exam&lang=en&fixture=case")
         expect(page.locator("#question input[name=answer]")).to_have_count(4)
