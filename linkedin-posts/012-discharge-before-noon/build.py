@@ -125,7 +125,7 @@ en.append(('',f"""<div class="kicker">Length of stay</div>
   <p class="small" style="margin-top:16px">Both studies show links, not causes. In the first, the researchers could not tell whether some discharges were delayed to the next morning.</p>""",C34))
 en.append(('',f"""<div class="kicker">Another large hospital</div>
   <h2>The before-noon rate rose from 5% to 11.4% after the initiative</h2>
-  <p class="lead" style="margin-top:18px">The hospital built early discharge into its daily rounds on patients, sped up lab results and consultations, and arranged car transport for some patients.</p>
+  <p class="lead" style="margin-top:18px">The hospital built early discharge into its daily patient rounds, sped up lab results and consultations, and arranged car transport for some patients.</p>
   <div class="box"><p>Discharge before noon was not linked to length of stay or to readmissions within 30 days.</p></div>""",C5))
 en.append(('amber',f"""<div class="kicker">Emergency patients at the same hospital</div>
   <div class="stat" style="margin-top:14px"><span class="n" {SL}>41</span><p>more minutes: the statistically significant rise in the median time emergency patients waited to be moved to a ward bed after the initiative.</p></div>
@@ -158,7 +158,8 @@ AR_CSS = ''':root{--serif:'Amiri',serif;--sans:'IBM Plex Sans Arabic',sans-serif
 h1{font-size:88px;line-height:1.35}
 h2{font-size:68px;line-height:1.4}
 p,li{line-height:1.7}
-.stat .n{direction:ltr;text-align:right}'''
+.stat .n{direction:ltr;text-align:right}
+h1 .ltr,h2 .ltr{font-family:var(--sans);font-weight:600}'''
 EN_CSS = ''':root{--serif:'Source Serif 4',Georgia,serif;--sans:'Inter',Arial,sans-serif}'''
 open('slides-ar.html','w').write(page('ar','ماذا حدث حين حدّدت مستشفيات هدفًا لخروج المرضى قبل الظهر؟','family=Amiri:wght@700&family=IBM+Plex+Sans+Arabic:wght@400;600',AR_CSS,ar))
 open('slides-en.html','w').write(page('en','What Happened When Hospitals Set Targets to Discharge Patients Before Noon?','family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Inter:wght@400;600',EN_CSS,en))
