@@ -22,8 +22,8 @@
 .dr-option{display:flex;align-items:flex-start;gap:10px;padding:12px;border:1px solid #c8d5e1;border-radius:9px;cursor:pointer;min-height:48px;margin-block-end:8px;overflow-wrap:anywhere;background:#fff}
 .dr-option input{flex:none;accent-color:#0b2545;margin-block-start:5px;width:18px;height:18px}
 .dr-option:has(input:checked){border:2px solid #0b2545;background:#edf4fa}
-.dr-option.dr-right{border:2px solid #237b56;background:#dcfce7;color:#166534}
-.dr-option.dr-wrong{border:2px solid #b43c38;background:#fee2e2;color:#991b1b}
+.dr-option.dr-right,.dr-option.dr-right:has(input:checked){border:2px solid #237b56;background:#dcfce7;color:#166534}
+.dr-option.dr-wrong,.dr-option.dr-wrong:has(input:checked){border:2px solid #b43c38;background:#fee2e2;color:#991b1b}
 .dr-option-label{font-weight:700;flex:none}
 .draft-review button,.draft-review .btn{min-height:44px}
 #dr-reveal{width:100%;margin-block-start:8px;background:#0b2545;color:#fff}
