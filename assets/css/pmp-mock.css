@@ -237,3 +237,41 @@ progress{accent-color:#0b2545;width:100%;height:10px}.modes article{border:1px s
  .pmp-library-access-actions{width:100%}
  .pmp-library-page .pmp-library-footer{padding:16px}
 }
+
+/* Learning-first initiative, scoped to the existing bilingual catalog. */
+.pmp-library .pmp-initiative-hero h1{max-width:760px}
+.pmp-million-ambition{border-inline-start:3px solid #d8b675;margin-block:20px;padding:4px 16px;display:grid;gap:4px}
+.pmp-million-ambition .pmp-million-label{color:#edcd91;font-size:.85rem;font-weight:700}
+.pmp-million-ambition strong{color:#f0d39a;font-size:clamp(1.35rem,2.7vw,2rem);line-height:1.5}
+.pmp-million-ambition p{margin:0;font-weight:650}
+.pmp-million-ambition small{color:#dce6f0;font-size:.85rem;line-height:1.6}
+.pmp-learning-start,.pmp-future-learning,.pmp-initiative-contribute{margin-block:24px}
+.pmp-learning-start h2,.pmp-future-learning h2,.pmp-initiative-contribute h2{font-size:1.35rem;margin:0 0 12px;color:#0b2545}
+.pmp-learning-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pmp-learning-grid article{background:#fff;border:1px solid #dce4ed;border-radius:12px;padding:18px;display:flex;flex-direction:column;min-width:0}
+.pmp-learning-grid h3{font-size:1.08rem;margin:0 0 8px;color:#0b2545}
+.pmp-learning-grid p{margin:0 0 10px;line-height:1.75;color:#506477;flex:1}
+.pmp-learning-grid article p:last-child{margin:0}
+.pmp-learning-link{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:#0b2545;align-self:flex-start}
+.pmp-future-label{color:#506477;font-size:.8rem;font-weight:650;margin-block-end:8px}
+.pmp-initiative{scroll-margin-block-start:16px}
+.pmp-initiative-disclosures{margin-top:18px;border-top:1px solid #dce4ed}
+.pmp-initiative-disclosures details{border-bottom:1px solid #dce4ed}
+.pmp-initiative-disclosures summary{list-style:none;display:flex;align-items:center;justify-content:space-between;min-height:48px;gap:12px;cursor:pointer;font-weight:700;color:#0b2545}
+.pmp-initiative-disclosures summary::-webkit-details-marker{display:none}
+.pmp-initiative-disclosures summary:after{content:"+";font-size:1.25rem;font-weight:400;color:#506477}
+.pmp-initiative-disclosures details[open] summary:after{content:"−"}
+.pmp-initiative-detail{padding:4px 0 16px}
+.pmp-founder-signature{font-weight:700;color:#0b2545}
+.pmp-roadmap{padding-inline-start:24px;margin:8px 0 12px}
+.pmp-roadmap li{padding-inline-start:6px;margin-block:10px}
+.pmp-roadmap li p{margin:3px 0 0}
+.pmp-initiative-contribute{background:#fff;border:1px solid #dce4ed;border-radius:12px;padding:22px}
+.pmp-initiative-contribute p{line-height:1.8;max-width:780px}
+.pmp-initiative-contribute .btn{min-height:44px}
+@media(max-width:600px){
+ .pmp-learning-grid{grid-template-columns:1fr}
+ .pmp-learning-grid article,.pmp-initiative-contribute{padding:16px}
+ .pmp-million-ambition{padding-inline-start:12px}
+ .pmp-library .pmp-initiative-hero .pmp-library-hero-actions{gap:8px 14px}
+}
