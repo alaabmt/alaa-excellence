@@ -85,9 +85,39 @@ function renderVisual(v){
  grid.append(cause,scatter);block.append(grid,el('p',v.takeaway,'pmp-visual-takeaway'));return block;
 }
 
+/* Case studies use the existing bilingual question payload. Only the heading,
+ * shared scenario and prompt are parsed; no key or feedback is read here. */
+function parseCaseQuestion(text,language){
+ if(typeof text!=='string')return null;
+ const blocks=text.replace(/\r\n/g,'\n').split(/\n[ \t]*\n/);
+ const header=blocks.shift()?.trim()||'';
+ const match=(language==='ar'?/^دراسة الحالة ([1-9]\d{0,2}) — السؤال ([1-9]\d{0,2}) من ([1-9]\d{0,2})$/:/^Case Study ([1-9]\d{0,2}) — Question ([1-9]\d{0,2}) of ([1-9]\d{0,2})$/).exec(header);
+ if(!match||blocks.length<2)return null;
+ const [id,number,total]=match.slice(1).map(Number),prompt=blocks.pop().trim(),scenario=blocks.join('\n\n').trim();
+ if(total<2||number>total||!scenario||!prompt)return null;
+ return {id,number,total,scenario,prompt};
+}
+function caseForQuestion(original,translated){
+ const en=parseCaseQuestion(original?.question,'en'),ar=parseCaseQuestion(original?.ar?.question,'ar');
+ if(!en||!ar||en.id!==ar.id||en.number!==ar.number||en.total!==ar.total)return null;
+ return translated?ar:en;
+}
+function renderCaseStudy(c){
+ const section=el('section',undefined,'pmp-case-study');
+ const title=el('h2',choose('Case Study '+c.id,'دراسة الحالة '+c.id));
+ title.id='pmp-case-title';section.setAttribute('aria-labelledby',title.id);
+ const meta=el('p',choose('Question '+c.number+' of '+c.total+' in this case','السؤال '+c.number+' من '+c.total+' في هذه الحالة'),'pmp-case-progress');
+ const details=el('details',undefined,'pmp-case-context');details.open=true;
+ details.append(el('summary',choose('Shared scenario','السيناريو المشترك')));
+ for(const paragraph of c.scenario.split(/\n[ \t]*\n/))details.append(el('p',paragraph,'pmp-case-paragraph'));
+ section.append(title,meta,details);
+ return section;
+}
+
 function render(q,focus=false){
  current=q;const original=q;const translated=lang==='ar'&&q?.ar?.question&&Array.isArray(q.ar.options);if(translated)q={...q,...q.ar};view();$('question-number').textContent=(lang==='ar'?'السؤال ':'Question ')+pos;$('question').replaceChildren();$('feedback').replaceChildren();if(!q?.question)return;if(lang==='ar'&&!translated)$('feedback').append(el('p','الترجمة غير متاحة لهذا السؤال؛ يُعرض النص الإنجليزي.','muted'));
- const revealed=Number.isInteger(q.correct_index),form=el('form'),fs=el('fieldset');fs.append(el('legend',q.question));
+ const caseItem=caseForQuestion(original,translated);if(caseItem)$('question').append(renderCaseStudy(caseItem));
+  const revealed=Number.isInteger(q.correct_index),form=el('form'),fs=el('fieldset');fs.append(el('legend',caseItem?caseItem.prompt:q.question));
  q.options.forEach((t,i)=>{const l=el('label',undefined,'choice'),r=el('input');r.type='radio';r.name='answer';r.value=String(i);r.required=true;r.checked=q.selected===i;r.disabled=busy||!!attempt.finished||revealed;const body=el('span',undefined,'option-body');if(revealed&&i===q.correct_index){l.classList.add('option-correct');body.append(el('strong',q.selected===i?tr("Correct — well done!"):tr("Correct answer"),'option-label'));}else if(revealed&&q.selected===i){l.classList.add('option-wrong');body.append(el('strong',tr("Your choice — keep learning"),'option-label'));}const line=el('span',undefined,'option-line');if(revealed&&i===q.correct_index){const star=el('span','★','answer-star');star.setAttribute('aria-hidden','true');line.append(star);}line.append(el('span',letter(i)+'. '+t));body.append(line);l.append(r,body);fs.append(l);if(!guest&&attempt.mode==='exam')r.onchange=()=>save(i);});
  form.append(fs);if((guest||attempt.mode==='practice')&&!attempt.finished&&!revealed){const b=el('button',tr("Submit answer"));b.type='submit';b.disabled=busy;form.append(b);}form.onsubmit=e=>{e.preventDefault();const r=form.querySelector('input:checked');if(r)save(Number(r.value));};$('question').append(form);
  if(revealed){
