@@ -25,6 +25,8 @@ jobs:
         run: |
           python3 -m pip install playwright
           python3 -m playwright install --with-deps chromium
+      - name: Verify bilingual capability gateway and homepage on actual browsers
+        run: python3 scripts/check_capability_gateway.py
       - name: Render actual mobile layouts and create evidence
         run: python3 scripts/check_arabic_mobile.py
       - name: Render the SWE-Lancer Arabic article at actual mobile widths
