@@ -1051,7 +1051,7 @@ function sessionCard(s,all,status,cls,primary,share,report,menu,cardClass){
  return '<article class="'+cardClass+'"><div class="live-session-head"><div><strong>'+esc(votingSessionName(s,all))+'</strong><span class="sc-status '+cls+'">'+status+'</span></div>'+moreMenu(menu)+'</div><div class="live-session-meta"><span>'+t("Join code","رمز الانضمام")+' <code>'+esc(s.join_code)+'</code></span><small>'+esc(s.created_at?new Date(s.created_at).toLocaleDateString(lang==="ar"?"ar":"en"):"")+'</small></div><div class="live-session-primary">'+primary+'<p class="live-session-caption">'+t("Present questions and manage voting live.","اعرض الأسئلة وأدر التصويت مباشرة.")+'</p></div><div class="live-session-secondary">'+share+report+'</div></article>';
 }
 function projectDialog(title,fields,saveLabel,onSave,focusId){
- const dialog=document.createElement("dialog");dialog.className="live-project-dialog";dialog.innerHTML='<form><h2>'+esc(title)+'</h2>'+fields+'<p class="dialog-error" role="alert"></p><div class="dialog-actions"><button type="button" class="secondary" data-cancel>'+t("Cancel","إلغاء")+'</button><button type="submit">'+esc(saveLabel)+'</button></div></form>';document.body.append(dialog);
+ const dialog=document.createElement("dialog");dialog.className="live-project-dialog";dialog.dir=document.documentElement.dir||"ltr";dialog.innerHTML='<form><h2>'+esc(title)+'</h2>'+fields+'<p class="dialog-error" role="alert"></p><div class="dialog-actions"><button type="button" class="secondary" data-cancel>'+t("Cancel","إلغاء")+'</button><button type="submit">'+esc(saveLabel)+'</button></div></form>';document.body.append(dialog);
  dialog.addEventListener("close",()=>dialog.remove(),{once:true});dialog.querySelector("[data-cancel]").onclick=()=>dialog.close();
  dialog.querySelector("form").onsubmit=async e=>{e.preventDefault();const btn=dialog.querySelector('[type="submit"]');btn.disabled=true;try{await onSave(dialog);if(dialog.open)dialog.close()}catch(err){dialog.querySelector(".dialog-error").textContent=err.message;btn.disabled=false}};
  dialog.showModal();if(focusId)dialog.querySelector("#"+focusId)?.focus();
@@ -1220,8 +1220,8 @@ async function dashboard(){
    try{await api("delete_session",{key:admin,session_id:btn.dataset.deleteSession});await dashboard()}catch(e){notice(e.message,true)}
   });
   $("presentations").querySelectorAll("[data-expand]").forEach(btn=>btn.onclick=()=>{const panel=document.querySelector('[data-body="'+btn.dataset.expand+'"]');panel.hidden=!panel.hidden;btn.setAttribute("aria-expanded",String(!panel.hidden));btn.querySelector("span").textContent=panel.hidden?"⌄":"⌃"});
-  $("presentations").querySelectorAll("[data-manage]").forEach(btn=>btn.onclick=()=>{sessionStorage.setItem("live-selected",btn.dataset.manage);params.set("tab","questions");manage(btn.dataset.manage)});
-  $("presentations").querySelectorAll("[data-workspace]").forEach(btn=>btn.onclick=()=>{params.set("tab","sessions");manage(btn.dataset.workspace)});
+  $("presentations").querySelectorAll("[data-manage]").forEach(btn=>btn.onclick=()=>{sessionStorage.setItem("live-selected",btn.dataset.manage);params.set("tab","questions");params.delete("report_session");manage(btn.dataset.manage)});
+  $("presentations").querySelectorAll("[data-workspace]").forEach(btn=>btn.onclick=()=>{params.set("tab","sessions");params.delete("report_session");manage(btn.dataset.workspace)});
   $("presentations").querySelectorAll("[data-new]").forEach(btn=>btn.onclick=()=>newVotingDialog(btn.dataset.new,sessions.filter(s=>s.presentation_id===btn.dataset.new)));
   wireLiveHelp($("presentations"));
   $("presentations").querySelectorAll("[data-present]").forEach(btn=>btn.onclick=()=>location.href="?session="+encodeURIComponent(btn.dataset.present));
@@ -1311,7 +1311,7 @@ async function manage(pid){
   $("qm-sessions").querySelectorAll("[data-resume]").forEach(btn=>btn.onclick=()=>{const token=sessionStorage.getItem("live-presenter");location.href="?session="+encodeURIComponent(btn.dataset.resume)+"#presenter="+encodeURIComponent(token)});
   $("qm-sessions").querySelectorAll("[data-open]").forEach(btn=>btn.onclick=()=>location.href="?session="+encodeURIComponent(btn.dataset.open));
   $("qm-sessions").querySelectorAll("[data-share]").forEach(btn=>btn.onclick=()=>shareVotingDialog(btn.dataset.share));
-  $("qm-sessions").querySelectorAll("[data-report]").forEach(btn=>btn.onclick=()=>{switchTab("analytics");$("qm-analytics-select").value=btn.dataset.report;loadAnalytics(btn.dataset.report)});
+  $("qm-sessions").querySelectorAll("[data-report]").forEach(btn=>btn.onclick=()=>{$("qm-analytics-select").value=btn.dataset.report;switchTab("analytics")});
   $("qm-sessions").querySelectorAll("[data-reset]").forEach(btn=>btn.onclick=async()=>{
    const code=btn.dataset.code;
    if(!confirm(t("Reset all votes and participants for session "+code+"? This permanently removes its voting history and cannot be undone.","هل تريد مسح جميع الأصوات والمشاركين للجلسة "+code+"؟ سيُحذف سجل التصويت نهائيًا ولا يمكن التراجع.")))return;
@@ -1374,7 +1374,7 @@ async function manage(pid){
   try{analytics=await api("session_analytics",{presentation_id:pid,session_id:sid});renderReport()}catch(e){el.textContent=e.message}
  }
  function switchTab(name){
-  tab=name;params.set("tab",name);history.replaceState(null,"",location.pathname+"?"+params.toString());rememberOwnerView("manage",pid,name,params.get("report_session"));
+  closeLiveHelp();tab=name;params.set("tab",name);history.replaceState(null,"",location.pathname+"?"+params.toString());rememberOwnerView("manage",pid,name,params.get("report_session"));
   ["questions","sessions","analytics"].forEach(x=>{$("qm-"+x+"-tab").hidden=x!==name;document.querySelector('[data-tab="'+x+'"]').classList.toggle("is-active",x===name)});
   if(name==="analytics")loadAnalytics($("qm-analytics-select").value);
  }

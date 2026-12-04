@@ -77,9 +77,9 @@ try{
   await startButton.click();await p.locator("#voting-name").waitFor();await p.locator("dialog [data-cancel]").click();
   await p.locator("#qm-settings").click();await p.locator("#project-locale").selectOption("ar");await p.locator("dialog [type=submit]").click();await p.locator("dialog").waitFor({state:"detached"});
   const ws=await ok(token,"presentation_workspace",{presentation_id:id});assert.equal(ws.presentation.locale,"ar");assert.equal(ws.total_sessions,1);assert.equal(ws.total_votes,0);
-  await p.locator("#language").click();assert.equal(await p.locator("html").getAttribute("dir"),"rtl");await p.locator("#qm-sessions .sc-card").first().waitFor();assert.match(await p.locator("#qm-sessions").innerText(),/عرض الأسئلة والتصويت/);
+  await p.locator("#language").click();await p.waitForFunction(()=>document.documentElement.dir==="rtl");await p.locator("#qm-sessions .sc-card").first().waitFor();assert.match(await p.locator("#qm-sessions").innerText(),/عرض الأسئلة والتصويت/);
   assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
-  await p.locator("#language").click();
+  await p.locator("#language").click();await p.waitForFunction(()=>document.documentElement.dir==="ltr");
   await ok(token,"control",{session_id:sess.session.id,question_id:ranking.question.id,state:"open"});
   const locked=await api(token,"update_question",{presentation_id:id,question_id:ranking.question.id,prompt:converted.prompt,kind:"rating",options:[]});
   assert.equal(locked.status,409,"active question format protected");
