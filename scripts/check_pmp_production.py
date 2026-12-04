@@ -210,6 +210,7 @@ def production(report, expected, fingerprints_only=False):
     checks["preview_1_to_5_concealed_bilingual"] = "PASS"
     # No user identity or attempts. Only read-only action, no start/answer/finish.
     for name, args in (
+        ("pmp_mock2_draft_review_v2", {"p_position": 57, "p_choice": None}),
         ("pmp_mock_profile", {"p_mode": "practice", "p_offset": 0, "p_attempt": None}),
         ("pmp_mock_session", {"p_action": "get", "p_mode": "practice", "p_attempt": None,
                               "p_position": 1, "p_choice": None, "p_flag": False}),
