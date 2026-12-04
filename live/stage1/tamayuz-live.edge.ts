@@ -82,7 +82,8 @@ Deno.serve(async(req)=>{
    if(action==="rename_presentation"){
     const title=safe(b.title,140);
     if(!title)return reply({error:"Presentation title is required"},400);
-    const {data,error}=await db.from("live_presentations").update({title}).eq("id",id).select("id,title").maybeSingle();
+    if(b.locale!==undefined&&!["en","ar"].includes(b.locale))return reply({error:"Invalid project language"},400);
+    const {data,error}=await db.from("live_presentations").update({title,...(b.locale===undefined?{}:{locale:b.locale})}).eq("id",id).select("id,title,locale").maybeSingle();
     return error||!data?reply({error:"Could not rename presentation"},400):reply({presentation:data});
    }
    if(action==="rename_session"){
@@ -199,7 +200,13 @@ Deno.serve(async(req)=>{
    if(!p)return reply({error:"Presentation not found"},404);
    const {data:sessions,error}=await db.from("live_sessions").select("id,join_code,state,created_at,active_question_id,show_results,label").eq("presentation_id",pid).order("created_at",{ascending:false}).limit(50);
    if(error)return reply({error:"Could not load sessions"},500);
-   return reply({presentation:p,sessions:sessions||[]});
+   const [sessionCount,voteCount,afterCount]=await Promise.all([
+    db.from("live_sessions").select("id",{count:"exact",head:true}).eq("presentation_id",pid),
+    db.from("live_votes").select("id,live_sessions!inner(presentation_id)",{count:"exact",head:true}).eq("live_sessions.presentation_id",pid),
+    db.from("live_after_votes").select("id,live_sessions!inner(presentation_id)",{count:"exact",head:true}).eq("live_sessions.presentation_id",pid)
+   ]);
+   const totalVotes=voteCount.error||afterCount.error?null:(voteCount.count||0)+(afterCount.count||0);
+   return reply({presentation:p,sessions:sessions||[],total_sessions:sessionCount.error?null:sessionCount.count,total_votes:totalVotes});
   }
   if(action==="track_interaction"){
    const code=safe(b.code,20).toUpperCase(),token=safe(b.participant_token,128),event=safe(b.event_type,30),qid=safe(b.question_id,40);
@@ -268,8 +275,8 @@ Deno.serve(async(req)=>{
   if(action==="new_session"){
    if(!(await owner(req)))return reply({error:"Owner authorization required"},403);
    
-   const pid=safe(b.presentation_id,40);const token=random();
-   for(let i=0;i<4;i++){const code=random(5).toUpperCase();const {data,error}=await db.from("live_sessions").insert({presentation_id:pid,join_code:code,presenter_token_hash:await hash(token)}).select("id,join_code").single();if(!error)return reply({session:data,presenter_token:token});}
+   const pid=safe(b.presentation_id,40);const token=random(),label=safe(b.label,100)||null;
+   for(let i=0;i<4;i++){const code=random(5).toUpperCase();const {data,error}=await db.from("live_sessions").insert({presentation_id:pid,join_code:code,presenter_token_hash:await hash(token),label}).select("id,join_code").single();if(!error)return reply({session:data,presenter_token:token});}
    return reply({error:"Cannot start session"},400);
   }
   if(action==="reactivate_session"){

@@ -58,7 +58,27 @@ try{
    converted=(await ok(token,"list_questions",{presentation_id:id})).questions.find(q=>q.id===ranking.question.id);
    assert.equal(converted.kind,kind);assert.deepEqual(converted.options,options);assert.equal(converted.correct_answer,null);
   }
-  const sess=await ok(token,"new_session",{presentation_id:id});sessions.push(sess);
+  const sess=await ok(token,"new_session",{presentation_id:id,label:"QA voting session "+i});sessions.push(sess);
+  await p.goto(base+"?admin=1&presentation="+id+"&tab=sessions",{waitUntil:"domcontentloaded"});
+  await p.locator("#qm-sessions .sc-card").first().waitFor();
+  assert.match(await p.locator("#qm-sessions").innerText(),/QA voting session/);
+  assert.equal(await p.locator("#qm-sessions [data-open]").count()+await p.locator("#qm-sessions [data-resume]").count(),1);
+  assert.equal(await p.locator("#qm-sessions [data-remove-session]").isVisible(),false);
+  await p.locator("#qm-sessions summary").click();
+  assert.equal(await p.locator("#qm-sessions [data-remove-session]").isVisible(),true);
+  await p.locator("#qm-sessions summary").click();
+  const startButton=p.locator("#start");
+  await startButton.hover();assert.equal(await p.locator("#live-tooltip").isVisible(),false);
+  await p.waitForTimeout(2100);assert.equal(await p.locator("#live-tooltip").isVisible(),true);
+  await p.keyboard.press("Escape");assert.equal(await p.locator("#live-tooltip").isVisible(),false);
+  await startButton.locator("..").locator(".live-help-info").click();assert.equal(await p.locator("#live-tooltip").isVisible(),true);
+  await p.keyboard.press("Escape");
+  await startButton.click();await p.locator("#voting-name").waitFor();await p.locator("dialog [data-cancel]").click();
+  await p.locator("#qm-settings").click();await p.locator("#project-locale").selectOption("ar");await p.locator("dialog [type=submit]").click();await p.locator("dialog").waitFor({state:"detached"});
+  const ws=await ok(token,"presentation_workspace",{presentation_id:id});assert.equal(ws.presentation.locale,"ar");assert.equal(ws.total_sessions,1);
+  await p.locator("#language").click();assert.equal(await p.locator("html").getAttribute("dir"),"rtl");await p.locator("#qm-sessions .sc-card").first().waitFor();assert.match(await p.locator("#qm-sessions").innerText(),/عرض الأسئلة والتصويت/);
+  assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
+  await p.locator("#language").click();
   await ok(token,"control",{session_id:sess.session.id,question_id:ranking.question.id,state:"open"});
   const locked=await api(token,"update_question",{presentation_id:id,question_id:ranking.question.id,prompt:converted.prompt,kind:"rating",options:[]});
   assert.equal(locked.status,409,"active question format protected");
