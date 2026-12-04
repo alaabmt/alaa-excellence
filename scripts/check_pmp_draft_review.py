@@ -1,0 +1,84 @@
+"""Private Mock 2 draft review browser checks; synthetic data only."""
+import functools
+import http.server
+import json
+import pathlib
+import threading
+from playwright.sync_api import sync_playwright, expect
+
+ROOT=pathlib.Path(__file__).resolve().parents[1]
+OUT=ROOT/"editorial-qa"/"pmp-shared-ui"
+OUT.mkdir(parents=True,exist_ok=True)
+MOCK=r"""
+const fixture=new URLSearchParams(location.search).get('fixture');
+const stems={ar:'يطوّر الفريق تطبيقًا رقميًا. يتأخر التسليم. توجد فجوة في المهارات. ما الإجراء المناسب؟',en:'The team builds a digital app. Delivery is delayed. A skills gap exists. What action is appropriate?'};
+const q=(lang,pos)=>({question:pos<=12?(lang==='ar'?'دراسة الحالة 1 — السؤال '+pos+'\n\n':'Case study 1 — Question '+pos+'\n\n')+stems[lang].repeat(4):stems[lang],options:lang==='ar'?['التدريب المتخصص','زيادة التقارير','تأجيل العمل','تغيير النطاق']:['Focused training','More reporting','Defer work','Change scope']});
+const explanation=(lang,pos)=>({rationales:lang==='ar'?['يعالج السبب','يعرض المشكلة','يؤجل المشكلة','لا يعالج السبب']:['Addresses the cause','Reports the issue','Defers the issue','Does not address the cause'],lesson:lang==='ar'?'عالج السبب المثبت.':'Address the established cause.',feedback:{justification:lang==='ar'?'التدريب يعالج فجوة المهارات.':'Training addresses the skills gap.',thinking:lang==='ar'?'حدّد السبب.':'Identify the cause.',trap:lang==='ar'?'لا تخلط بين العَرَض والسبب.':'Do not confuse symptoms and causes.'},visual_analysis:pos<=12?null:{version:1,highlights:(lang==='ar'?['تطبيقًا رقميًا','يتأخر التسليم','فجوة في المهارات','ما الإجراء المناسب؟']:['digital app','Delivery is delayed','skills gap','What action is appropriate?']).map((quote,i)=>({role:['context','problem','cause','ask'][i],quote})),breakdown:[{role:'problem',text:lang==='ar'?'يتأخر التسليم':'Delivery is delayed'}],reasoning:[{role:'problem',text:lang==='ar'?'التأخير':'Delay'},{role:'analysis',text:lang==='ar'?'فجوة المهارات':'Skills gap'},{role:'solution',text:lang==='ar'?'التدريب':'Training'}]}});
+export async function createAuthClient(){return {auth:{getUser:async()=>({data:{user:fixture==='signedout'?null:{id:'fixture',is_anonymous:fixture==='anonymous'}},error:null})},rpc:async(name,args)=>{if(name!=='pmp_mock2_draft_review')throw Error('Unexpected RPC');window.__reviewCalls=(window.__reviewCalls||[]).concat([{name,...args}]);if(fixture==='denied')return {data:{error:'review_access_required'},error:null};const pos=args.p_position,selected=args.p_choice;let a={position:pos,total:27,...q('en',pos),ar:q('ar',pos)};if(selected!==null){a={...a,selected,correct_index:0,...explanation('en',pos),ar:{...a.ar,...explanation('ar',pos)}}}if(fixture==='unsafe')a.correct_index=0;return {data:a,error:null};}}}
+"""
+def main():
+    records=[]
+    handler=functools.partial(http.server.SimpleHTTPRequestHandler,directory=str(ROOT))
+    with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
+        threading.Thread(target=server.serve_forever,daemon=True).start()
+        base=f"http://127.0.0.1:{server.server_port}"
+        with sync_playwright() as p:
+            browser=p.chromium.launch()
+            for width in (320,390,768,1280):
+                page=browser.new_page(viewport={"width":width,"height":844})
+                page.route("**/assets/js/assessment-auth-client.js",lambda route:route.fulfill(status=200,content_type="text/javascript",body=MOCK))
+                page.route("**/*",lambda route:route.fallback() if route.request.url.startswith(base+"/") else route.abort())
+                page.goto(base+"/pmp-draft-review.html?lang=ar")
+                expect(page.locator("#dr-review")).to_be_visible()
+                expect(page.locator("html")).to_have_attribute("dir","rtl")
+                expect(page.locator("#dr-counter")).to_have_text("السؤال 1 من 27")
+                expect(page.locator("#dr-feedback")).to_be_hidden()
+                expect(page.locator("mark")).to_have_count(0)
+                page.locator("#dr-position").select_option("13")
+                expect(page.locator("#dr-counter")).to_have_text("السؤال 13 من 27")
+                expect(page.locator("#dr-reveal")).to_be_disabled()
+                page.locator('#dr-options input').nth(1).check()
+                page.locator("#lang-en").click()
+                expect(page.locator("html")).to_have_attribute("dir","ltr")
+                expect(page.locator('#dr-options input').nth(1)).to_be_checked()
+                expect(page.locator("#dr-feedback")).to_be_hidden()
+                expect(page.locator("mark")).to_have_count(0)
+                page.locator("#dr-reveal").click()
+                expect(page.locator("#dr-feedback")).to_be_visible()
+                expect(page.locator("mark")).to_have_count(4)
+                expect(page.locator(".dr-rationale")).to_have_count(4)
+                expect(page.locator(".dr-best")).to_have_count(1)
+                expect(page.locator(".dr-wrong")).to_have_count(1)
+                expect(page.locator(".dr-rule")).to_contain_text("Address the established cause.")
+                assert page.evaluate("document.documentElement.scrollWidth <= document.documentElement.clientWidth+2")
+                page.screenshot(path=str(OUT/f"draft-review-en-{width}.png"),full_page=True)
+                page.locator("#lang-ar").click()
+                expect(page.locator("#dr-counter")).to_have_text("السؤال 13 من 27")
+                expect(page.locator("mark")).to_have_count(4)
+                expect(page.locator(".dr-rule")).to_contain_text("عالج السبب المثبت.")
+                assert page.evaluate("document.documentElement.scrollWidth <= document.documentElement.clientWidth+2")
+                page.screenshot(path=str(OUT/f"draft-review-ar-{width}.png"),full_page=True)
+                page.locator("#dr-reset").click()
+                expect(page.locator("#dr-feedback")).to_be_hidden()
+                expect(page.locator("mark")).to_have_count(0)
+                expect(page.locator("#dr-reveal")).to_be_disabled()
+                page.locator("#dr-next").click()
+                expect(page.locator("#dr-counter")).to_have_text("السؤال 14 من 27")
+                page.locator("#dr-position").select_option("27")
+                expect(page.locator("#dr-counter")).to_have_text("السؤال 27 من 27")
+                expect(page.locator("#dr-next")).to_be_disabled()
+                assert page.evaluate("window.__reviewCalls.every(x=>x.name==='pmp_mock2_draft_review')")
+                for fixture in ("signedout","anonymous","denied","unsafe"):
+                    page.goto(base+"/pmp-draft-review.html?lang=en&fixture="+fixture)
+                    expect(page.locator("#dr-login")).to_be_visible()
+                    expect(page.locator("#dr-review")).to_be_hidden()
+                    expect(page.locator("mark")).to_have_count(0)
+                    expect(page.locator("#dr-feedback")).to_be_hidden()
+                    expect(page.locator("#dr-login")).to_have_attribute("href","/account/login.html?lang=en&next=%2Fpmp-draft-review.html%3Flang%3Den")
+                records.append({"width":width,"languages":["ar","en"],"visual_marks":4,"access_checks":"PASS"})
+                page.close()
+            browser.close()
+    (OUT/"draft-review-result.json").write_text(json.dumps(records,indent=2))
+    print("Private draft review synthetic browser tests PASS",json.dumps(records))
+if __name__=="__main__":
+    main()
