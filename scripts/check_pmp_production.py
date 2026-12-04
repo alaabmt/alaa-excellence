@@ -86,6 +86,14 @@ def verify_catalog(catalog):
             catalog.get("preview") == 5, "catalog_contract")
     count = catalog.get("available")
     require(type(count) is int and 5 <= count <= 180, "catalog_count")
+    exams = catalog.get("exams")
+    require(isinstance(exams, list) and len(exams) == 5, "library_shape")
+    for i, exam in enumerate(exams, 1):
+        require(isinstance(exam, dict) and set(exam) == {"number", "target", "minutes", "available", "preview", "launch_supported"}, "library_metadata_only")
+        require(exam["number"] == i and exam["target"] == 180 and exam["minutes"] == 240, "library_contract")
+        require(type(exam["available"]) is int and 0 <= exam["available"] <= 180 and type(exam["preview"]) is int and 0 <= exam["preview"] <= min(5, exam["available"]), "library_count")
+        require(exam["launch_supported"] is (i == 1), "library_launch_gate")
+    require(exams[0]["available"] == count and exams[0]["preview"] == catalog["preview"], "library_legacy_parity")
     return count
 
 def read_json(status, data, label):
