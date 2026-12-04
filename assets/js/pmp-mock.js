@@ -371,7 +371,7 @@ const catalogNodes=page==='catalog'?[...document.querySelectorAll('[data-en]')].
 const staticNodes=[];
 for(const root of [document.querySelector('.pmp-workspace-header')||document.querySelector('header'),$('main'),document.querySelector('footer'),document.querySelector('.skip')]){if(!root)continue;for(const n of [root,...root.querySelectorAll('*')]){if(n.children.length===0&&translations[n.textContent.trim()]&&!['auth-status','availability','status','question-number','mode-label','counter','timer'].includes(n.id)){staticNodes.push([n,n.textContent.trim()]);}}}
 function applyLanguage(){
- document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';document.title=(page==='catalog'?choose('Free PMP Exam Preparation','مركز التدريب المجاني لاختبار إدارة المشاريع (PMP)'):tr('PMP Mock Exam 1'))+' | '+tr('Tamayuz 10X');
+ document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';document.title=(page==='catalog'?choose('Project Management Center — Free Learning','مركز إدارة المشاريع — التعلّم المجاني'):tr('PMP Mock Exam 1'))+' | '+tr('Tamayuz 10X');
  for(const [n,t] of staticNodes)n.textContent=tr(t);
  if(page==='catalog'){
   for(const [n,a,e] of catalogNodes)n.textContent=choose(e,a);
@@ -380,7 +380,8 @@ function applyLanguage(){
   $('library-training').href=choose('/en/training.html','/training.html');
   $('library-privacy').href=choose('/en/privacy-data-use.html','/privacy-data-use.html');
   $('library-terms').href=choose('/en/terms-of-use.html','/terms-of-use.html');
-  const desc=document.querySelector('meta[name="description"]');if(desc)desc.content=choose('Free Arabic and English PMP exam preparation from Tamayuz 10X.','منصة تدريب مجانية باللغة العربية والإنجليزية لاختبار شهادة محترف إدارة المشاريع، من التميّز 10X.');
+  const contribution=$('initiative-contact');if(contribution)contribution.href=choose('/en/contact.html#contact-form','/contact.html#contact-form');
+  const desc=document.querySelector('meta[name="description"]');if(desc)desc.content=choose('Free project management learning in Arabic and English through the One Million Arab Project Managers Initiative.','مركز مجاني لتعلّم إدارة المشاريع بالعربية والإنجليزية، ضمن مبادرة مليون مدير مشروع عربي من التميّز 10X.');
  }if($('pmp-map-body'))$('see-all').textContent=$('pmp-map-body').hidden?choose('Show question map','عرض خريطة الأسئلة'):choose('Hide question map','إخفاء خريطة الأسئلة');
  for(const n of [$('lang-en'),$('lang-ar')])n.setAttribute('aria-pressed',String(n.id==='lang-'+lang));
  for(const a of document.querySelectorAll('main a[href*="/pmp-"],main a[href*="/account/"],footer a[href*="/pmp-"],.pmp-workspace-header a[href*="/pmp-"]')){const u=new URL(a.href,location.origin);u.searchParams.set('lang',lang);if(u.searchParams.has('next')){const v=new URL(u.searchParams.get('next'),location.origin);v.searchParams.set('lang',lang);u.searchParams.set('next',v.pathname+v.search);}a.href=u.pathname+u.search;}
