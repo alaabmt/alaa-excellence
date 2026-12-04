@@ -964,7 +964,7 @@ let liveAuthClient=null;
 async function websiteSession(){if(!liveAuthClient){const mod=await import("/assets/js/assessment-auth-client.js");liveAuthClient=await mod.createAuthClient()}const {data,error}=await liveAuthClient.auth.getSession();if(error)throw error;return data.session}
 async function requireLiveOwner(){
  try{const session=await websiteSession();if(!session){const next=location.pathname+location.search;location.href="/account/login.html?lang="+lang+"&next="+encodeURIComponent(next);return false}
- const check=await api("owner_status");if(!check.owner){layout('<div class="panel"><h2>'+t("Owner access required","مطلوب صلاحية المالك")+'</h2><p>'+t("Owner verification failed (","فشل التحقق من المالك (")+esc(check.reason||"unknown")+")"+'</p><a href="/account/">'+t("My account","حسابي")+'</a></div>');return false}return true
+ const check=await api("owner_status");if(!check.owner){layout('<div class="panel"><h2>'+t("Sign-in required","يجب تسجيل الدخول")+'</h2><p>'+t("Account verification failed (","تعذر التحقق من الحساب (")+esc(check.reason||"unknown")+")"+'</p><a href="/account/">'+t("My account","حسابي")+'</a></div>');return false}return true
  }catch(e){layout('<div class="panel"><h2>'+t("Sign-in check failed","تعذر التحقق من تسجيل الدخول")+'</h2><p>'+esc(e.message)+'</p><button id="live-auth-retry">'+t("Retry","إعادة المحاولة")+'</button></div>');$("live-auth-retry").onclick=render;return false}
 }
 async function api(action,data={}){
