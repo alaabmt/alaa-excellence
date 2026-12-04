@@ -1,6 +1,13 @@
 /* Tamayuz 10X unified bilingual navigation — single source of truth. */
 (()=>{if(window.__tamayuzUnifiedNav)return;window.__tamayuzUnifiedNav=true;
-const ar=(document.documentElement.lang||'ar').toLowerCase().startsWith('ar');
+// The bilingual PMP library uses the same navigation as the rest of the site.
+ // Resolve its explicit or saved language before constructing any navigation labels.
+ if(document.querySelector('main[data-page="catalog"]')){
+  let lang=new URLSearchParams(location.search).get('lang');
+  if(!['ar','en'].includes(lang)){try{const saved=localStorage.getItem('pmp-language');lang=['ar','en'].includes(saved)?saved:'ar';}catch{lang='ar';}}
+  document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+ }
+ const ar=(document.documentElement.lang||'ar').toLowerCase().startsWith('ar');
 const base=ar?'':'/en';
 const items=ar?[
 ['/','الرئيسية'],['/vision-mission-values.html','الرؤية والرسالة والقيم'],['/about.html','عن الدكتور علاء محمد أحمد'],['/#tenx-10x','التميّز 10X'],['/articles.html','بوابة المعرفة التطبيقية'],['/books.html','الكتب'],['/research.html','الأبحاث والمنشورات'],['/personality.html','مختبر اكتشاف الذات'],['/training.html','بناء القدرات'],['/live/','◉ تميّز لايف']
