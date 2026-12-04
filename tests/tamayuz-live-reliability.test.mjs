@@ -21,6 +21,6 @@ test("owner presentation-list database errors cannot masquerade as an empty libr
   const section=backend.slice(start,end);
   assert.match(section,/await owner\(req\)/);
   assert.match(section,/const query=db\.from\("live_presentations"\)/);
-  assert.match(section,/const \{data,error\}=await \(actor\.admin\?query:query\.eq\("owner_user_id",actor\.id\)\)/);
+  assert.match(section,/const \{data,error\}=await query\.eq\("owner_user_id",actor\.id\)/);
   assert.match(section,/if\(error\)return reply\(\{error:"Could not list presentations"\},500\)/);
 });

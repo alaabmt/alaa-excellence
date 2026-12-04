@@ -7,7 +7,7 @@
 - GitHub Pages and Supabase Edge Functions deploy **independently**. Check both versions after each release.
 
 ## Roles and access
-1. **Creator:** Every authenticated non-anonymous account may manage only its own presentations, sessions and results. The sole administrator in `live_owner_accounts` retains global access. The verified user ID is matched to `live_presentations.owner_user_id`. Apply `live/backend/sql/live_account_isolation.sql` before deploying; verify two-account isolation before production release.
+1. **Creator:** Every authenticated non-anonymous account, including the platform owner, may manage only its own presentations, sessions and results. No account has global content access via the Live application. The verified user ID is matched to `live_presentations.owner_user_id`. The legacy `live_owner_accounts` list is used only to assign the pre-existing presentations to their original sole owner during migration. Apply `live/backend/sql/live_account_isolation.sql` before deploying; verify two-account isolation before production release. Private presenter links remain voluntary, session-specific delegation. Infrastructure access by authorized database operators is separate from application permissions.
 2. **Presenter:** The owner creates a session and privately sends its presenter link (the fragment contains a bearer token). Open **Presenter mode** and paste that full private link. It is **not** a public session directory.
 3. **Audience:** Open the public QR link or type the join code. No account is needed. The join code is not a presenter credential.
 
