@@ -2,7 +2,7 @@
 (()=>{if(window.__tamayuzUnifiedNav)return;window.__tamayuzUnifiedNav=true;
 // The bilingual PMP library uses the same navigation as the rest of the site.
  // Resolve its explicit or saved language before constructing any navigation labels.
- if(document.querySelector('main[data-page="catalog"]')){
+ if(document.querySelector('main.pmp-library[data-page="catalog"]')){
   let lang=new URLSearchParams(location.search).get('lang');
   if(!['ar','en'].includes(lang)){try{const saved=localStorage.getItem('pmp-language');lang=['ar','en'].includes(saved)?saved:'ar';}catch{lang='ar';}}
   document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
