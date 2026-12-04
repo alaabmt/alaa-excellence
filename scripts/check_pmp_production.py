@@ -5,6 +5,8 @@ import datetime as dt
 import hashlib
 import json
 import os
+import re
+from html.parser import HTMLParser
 from pathlib import Path
 import time
 import urllib.error
@@ -93,16 +95,86 @@ def read_json(status, data, label):
     except (ValueError, UnicodeError):
         raise ValueError(label + "_invalid_json") from None
 
-def production(report, expected):
+
+class BeaconTag(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.tags = []
+    def handle_starttag(self, tag, attrs):
+        self.tags.append((tag, attrs))
+
+def is_cloudflare_beacon(tag):
+    # Only the documented Cloudflare analytics script, not arbitrary scripts,
+    # attributes, inline JavaScript, or modified application markup.
+    parser = BeaconTag()
+    try:
+        parser.feed(tag.decode("utf-8"))
+        if len(parser.tags) != 1 or parser.tags[0][0] != "script":
+            return False
+        attrs = parser.tags[0][1]
+        values = dict(attrs)
+        if len(attrs) != len(values) or set(values) - {
+                "src", "data-cf-beacon", "defer", "async", "type",
+                "integrity", "crossorigin"}:
+            return False
+        if not re.fullmatch(r"https://static\.cloudflareinsights\.com/beacon\.min\.js(?:/v[a-zA-Z0-9_-]+)?",
+                            values.get("src") or ""):
+            return False
+        if values.get("type") not in (None, "module", "text/javascript"):
+            return False
+        if values.get("crossorigin") not in (None, "", "anonymous"):
+            return False
+        for name in ("defer", "async"):
+            if name in values and values[name] not in (None, "", name):
+                return False
+        if "integrity" in values and not re.fullmatch(r"sha(?:256|384|512)-[A-Za-z0-9+/=]+",
+                                                        values["integrity"] or ""):
+            return False
+        data = json.loads(values.get("data-cf-beacon") or "")
+        return isinstance(data, dict) and isinstance(data.get("token"), str) and bool(
+            re.fullmatch(r"[A-Za-z0-9_-]{16,128}", data["token"]))
+    except (ValueError, TypeError, UnicodeError):
+        return False
+
+def compare_file(path, live, expected_digest):
+    digest = hashlib.sha256(live).hexdigest()
+    result = {"expected_sha256": expected_digest, "live_sha256": digest,
+              "match": digest == expected_digest, "comparison": "exact"}
+    if result["match"] or not path.endswith(".html"):
+        return result
+    result["comparison"] = "unexplained_html_difference"
+    source = (ROOT / path).read_bytes()
+    # A match is allowed ONLY if deleting one recognized analytics insertion
+    # (and at most its adjacent line break) recovers every original byte.
+    matches = [m for m in re.finditer(rb"<script\b[^>]*>\s*</script\s*>", live, re.I)
+               if is_cloudflare_beacon(m.group())]
+    result["recognized_beacons"] = len(matches)
+    result["source_bytes"] = len(source)
+    result["live_bytes"] = len(live)
+    if len(matches) != 1:
+        return result
+    m = matches[0]
+    for left in (b"", b"\n", b"\r\n"):
+        for right in (b"", b"\n", b"\r\n"):
+            before, after = live[:m.start()], live[m.end():]
+            if not before.endswith(left) or not after.startswith(right):
+                continue
+            recovered = (before[:-len(left)] if left else before) + after[len(right):]
+            if recovered == source and hashlib.sha256(recovered).hexdigest() == expected_digest:
+                result.update(match=True, comparison="exact_after_single_cloudflare_analytics_insertion",
+                              recovered_sha256=expected_digest)
+                return result
+    return result
+
+def production(report, expected, fingerprints_only=False):
     # Retry only the read-only deployed-file comparisons to allow Pages/cache propagation.
     for attempt in range(4):
         files = {}
         for path in FILES:
             try:
                 status, body = request(SITE + "/" + path + "?pmpqa=" + report["commit"])
-                digest = hashlib.sha256(body).hexdigest() if status == 200 else None
-                files[path] = {"http": status, "expected_sha256": expected[path],
-                               "live_sha256": digest, "match": digest == expected[path]}
+                files[path] = ({"http": status, **compare_file(path, body, expected[path])}
+                               if status == 200 else {"http": status, "expected_sha256": expected[path], "match": False})
             except (OSError, ValueError) as exc:
                 files[path] = {"expected_sha256": expected[path], "match": False,
                                "error_type": type(exc).__name__}
@@ -112,6 +184,9 @@ def production(report, expected):
         if attempt < 3:
             time.sleep(20)
     require(all(v["match"] for v in report["files"].values()), "deployed_fingerprint_mismatch")
+    if fingerprints_only:
+        report["status"] = "FINGERPRINTS_PASS"
+        return
     status, body = request(API + "/functions/v1/public-auth-config")
     cfg = read_json(status, body, "public_config")
     require(cfg.get("supabaseUrl", "").rstrip("/") == API, "unexpected_api_origin")
@@ -155,15 +230,29 @@ def self_test():
         pass
     else:
         raise AssertionError("secret accepted")
+    beacon = b'<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v123" data-cf-beacon=\'{"token":"synthetic-token-0123456789"}\' crossorigin="anonymous"></script>'
+    assert is_cloudflare_beacon(beacon)
+    assert not is_cloudflare_beacon(beacon.replace(b" crossorigin=", b" onload='bad()' crossorigin="))
+    assert not is_cloudflare_beacon(beacon.replace(b"static.cloudflareinsights.com", b"example.invalid"))
+    path = "pmp-free.html"
+    source = (ROOT / path).read_bytes()
+    expected = hashlib.sha256(source).hexdigest()
+    injected = source.replace(b"</body>", beacon + b"</body>", 1)
+    assert compare_file(path, injected, expected)["match"]
+    assert not compare_file(path, injected.replace(b"<title>", b"<title>changed ", 1), expected)["match"]
+    assert not compare_file(path, injected.replace(beacon, beacon + beacon), expected)["match"]
+    assert not compare_file(path, injected.replace(beacon, beacon.replace(b" crossorigin=", b" onload='bad()' crossorigin=")), expected)["match"]
     print("PMP production verification self-test PASS")
 
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--self-test", action="store_true")
-    if parser.parse_args().self_test:
+    parser.add_argument("--fingerprints-only", action="store_true")
+    args = parser.parse_args()
+    if args.self_test:
         self_test()
         return
-    report = {"status": "FAIL", "commit": os.environ.get("GITHUB_SHA", ""),
+    report = {"status": "FAIL", "fingerprints_only": args.fingerprints_only, "commit": os.environ.get("GITHUB_SHA", ""),
               "checked_at_utc": dt.datetime.now(dt.timezone.utc).isoformat(),
               "site": SITE, "scope": "Live deployed bytes, public catalog, five unrevealed bilingual previews, anonymous denial of protected RPCs. No authenticated attempt or reveal tested.",
               "rpc": {}, "files": {}}
@@ -177,7 +266,7 @@ def main():
                     for f in FILES), "checkout_fingerprint_mismatch")
         require(len(report["commit"]) == 40 and all(c in "0123456789abcdef" for c in report["commit"]),
                 "missing_commit")
-        production(report, expected)
+        production(report, expected, args.fingerprints_only)
     except ValueError as exc:
         # Only internal fixed check labels; never print external response data.
         report["error"] = str(exc) if type(exc) is ValueError and str(exc).replace("_", "").isalnum() and len(str(exc)) < 120 else type(exc).__name__
@@ -187,7 +276,7 @@ def main():
         report["finished_at_utc"] = dt.datetime.now(dt.timezone.utc).isoformat()
         (OUT / "production-result.json").write_text(json.dumps(report, indent=2) + "\n")
         print("PMP production verification", json.dumps(report, separators=(",", ":")))
-    if report["status"] != "PASS":
+    if report["status"] != ("FINGERPRINTS_PASS" if args.fingerprints_only else "PASS"):
         raise SystemExit(1)
 
 if __name__ == "__main__":
