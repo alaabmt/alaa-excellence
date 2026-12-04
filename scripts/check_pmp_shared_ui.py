@@ -83,7 +83,50 @@ with sync_playwright() as pw:
         expect(page.locator("#question input")).to_have_count(4);clean(page)
         page.locator("#question input").nth(1).check()
         page.locator("#question button[type=submit]").click();revealed(page);layout(page,"ar")
+        # Focused workspace: bilingual compact header and responsive map.
         page.goto(base+"/pmp-registered.html?mode=exam&lang=en")
+        expect(page.locator("#question input[name=answer]")).to_have_count(4)
+        expect(page.locator(".pmp-workspace-header h1")).to_have_text("Mock Exam 1")
+        expect(page.locator("body")).to_have_class("pmp-workspace pmp-in-session")
+        expect(page.locator("#pmp-time-block")).to_be_visible()
+        expect(page.locator("#pmp-time-label")).to_have_text("Time remaining")
+        expect(page.locator("#pmp-count-left")).to_have_text("180")
+        expect(page.locator("#pmp-progress-pct")).to_have_text("0%")
+        expect(page.locator("#see-all")).to_have_attribute("aria-expanded","true" if width>=1000 else "false")
+        assert page.locator("#question legend").evaluate("(e)=>parseFloat(getComputedStyle(e).fontSize)")>=17
+        if width>=1000:
+            expect(page.locator("#navigator button")).to_have_count(180)
+            work=page.locator(".pmp-workarea").bounding_box()
+            side=page.locator(".pmp-side").bounding_box()
+            assert work["x"]+work["width"]<=side["x"]+1 and abs(work["y"]-side["y"])<3
+        else:
+            expect(page.locator("#pmp-map-body")).to_be_hidden()
+            page.locator("#see-all").click()
+            expect(page.locator("#navigator button")).to_have_count(180)
+            page.locator("#navigator button").nth(1).click()
+            expect(page.locator("#pmp-map-body")).to_be_hidden()
+            page.locator("#back").click()
+            expect(page.locator("#question-number")).to_have_text("Question 1")
+        page.locator("#flag").click()
+        expect(page.locator("#pmp-count-flagged")).to_have_text("1")
+        expect(page.locator("#flag")).to_have_attribute("aria-pressed","true")
+        page.locator("#flag").click()
+        expect(page.locator("#pmp-count-flagged")).to_have_text("0")
+        page.locator("#lang-ar").click()
+        expect(page.locator(".pmp-workspace-header h1")).to_have_text("الاختبار التجريبي الأول")
+        expect(page.locator("#pmp-time-label")).to_have_text("الوقت المتبقي")
+        expect(page.locator("#pmp-map-title")).to_have_text("خريطة الأسئلة")
+        if width>=1000:
+            work=page.locator(".pmp-workarea").bounding_box()
+            side=page.locator(".pmp-side").bounding_box()
+            assert side["x"]+side["width"]<=work["x"]+1, "RTL sidebar must mirror"
+        layout(page,"ar")
+        clean(page)
+        page.screenshot(path=str(OUT/f"exam-workspace-ar-{width}.png"),full_page=True)
+        page.locator("#lang-en").click()
+        layout(page,"en")
+        page.screenshot(path=str(OUT/f"exam-workspace-en-{width}.png"),full_page=True)
+
         expect(page.locator("#question input")).to_have_count(4);clean(page)
         page.locator("#question input").nth(1).check()
         expect(page.locator("#status")).to_have_text("Answer saved.");clean(page)
@@ -102,7 +145,8 @@ with sync_playwright() as pw:
                 expect(page.locator("#question input")).to_have_count(4)
                 expect(page.locator(".pmp-dashboard")).to_have_count(0)
                 if fixture=="full":
-                    page.locator("#see-all").click()
+                    if page.locator("#see-all").get_attribute("aria-expanded") != "true":
+                        page.locator("#see-all").click()
                     page.locator("#navigator button").nth(179).click()
                     expect(page.locator("#question-number")).to_have_text("Question 180")
                     page.locator("#question input").nth(0).check()
@@ -175,7 +219,8 @@ with sync_playwright() as pw:
         expect(page.locator("#question legend")).to_contain_text("Synthetic layout test")
         page.locator("#back").click()
         expect(page.locator(".pmp-case-progress")).to_have_text("Question 3 of 3 in this case")
-        page.locator("#see-all").click()
+        if page.locator("#see-all").get_attribute("aria-expanded") != "true":
+            page.locator("#see-all").click()
         page.locator("#navigator button").first.click()
         expect(page.locator("#question input").nth(1)).to_be_checked();revealed(page)
         # Exam: preserve selected answer and timer, never reveal feedback early.
