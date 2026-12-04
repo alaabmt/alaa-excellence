@@ -12,10 +12,24 @@ OUT.mkdir(parents=True,exist_ok=True)
 MOCK=r"""
 const fixture=new URLSearchParams(location.search).get('fixture');
 const stems={ar:'يطوّر الفريق تطبيقًا رقميًا. يتأخر التسليم. توجد فجوة في المهارات. ما الإجراء المناسب؟',en:'The team builds a digital app. Delivery is delayed. A skills gap exists. What action is appropriate?'};
-const q=(lang,pos)=>({question:pos<=12?(lang==='ar'?'دراسة الحالة 1 — السؤال '+pos+'\n\n':'Case study 1 — Question '+pos+'\n\n')+stems[lang].repeat(4):stems[lang],options:lang==='ar'?['التدريب المتخصص','زيادة التقارير','تأجيل العمل','تغيير النطاق']:['Focused training','More reporting','Defer work','Change scope']});
-const explanation=(lang,pos)=>({rationales:lang==='ar'?['يعالج السبب','يعرض المشكلة','يؤجل المشكلة','لا يعالج السبب']:['Addresses the cause','Reports the issue','Defers the issue','Does not address the cause'],lesson:lang==='ar'?'عالج السبب المثبت.':'Address the established cause.',feedback:{justification:lang==='ar'?'التدريب يعالج فجوة المهارات.':'Training addresses the skills gap.',thinking:lang==='ar'?'حدّد السبب.':'Identify the cause.',trap:lang==='ar'?'لا تخلط بين العَرَض والسبب.':'Do not confuse symptoms and causes.'},visual_analysis:pos<=12?null:{version:1,highlights:(lang==='ar'?['تطبيقًا رقميًا','يتأخر التسليم','فجوة في المهارات','ما الإجراء المناسب؟']:['digital app','Delivery is delayed','skills gap','What action is appropriate?']).map((quote,i)=>({role:['context','problem','cause','ask'][i],quote})),breakdown:[{role:'problem',text:lang==='ar'?'يتأخر التسليم':'Delivery is delayed'}],reasoning:[{role:'problem',text:lang==='ar'?'التأخير':'Delay'},{role:'analysis',text:lang==='ar'?'فجوة المهارات':'Skills gap'},{role:'solution',text:lang==='ar'?'التدريب':'Training'}]}});
+const q=(lang,pos)=>({question:pos<=12?(lang==='ar'?'دراسة الحالة 1 — السؤال '+pos+'\n\n':'Case study 1 — Question '+pos+'\n\n')+stems[lang]:stems[lang],options:lang==='ar'?['التدريب المتخصص','زيادة التقارير','تأجيل العمل','تغيير النطاق']:['Focused training','More reporting','Defer work','Change scope']});
+const explanation=(lang,pos)=>({rationales:lang==='ar'?['يعالج السبب','يعرض المشكلة','يؤجل المشكلة','لا يعالج السبب']:['Addresses the cause','Reports the issue','Defers the issue','Does not address the cause'],lesson:lang==='ar'?'عالج السبب المثبت.':'Address the established cause.',feedback:{justification:lang==='ar'?'التدريب يعالج فجوة المهارات.':'Training addresses the skills gap.',thinking:lang==='ar'?'حدّد السبب.':'Identify the cause.',trap:lang==='ar'?'لا تخلط بين العَرَض والسبب.':'Do not confuse symptoms and causes.'},visual_analysis:{version:1,highlights:(lang==='ar'?['تطبيقًا رقميًا','يتأخر التسليم','فجوة في المهارات','ما الإجراء المناسب؟']:['digital app','Delivery is delayed','skills gap','What action is appropriate?']).map((quote,i)=>({role:['context','problem','cause','ask'][i],quote})),breakdown:[{role:'problem',text:lang==='ar'?'يتأخر التسليم':'Delivery is delayed'}],reasoning:[{role:'problem',text:lang==='ar'?'التأخير':'Delay'},{role:'analysis',text:lang==='ar'?'فجوة المهارات':'Skills gap'},{role:'solution',text:lang==='ar'?'التدريب':'Training'}]}});
 export async function createAuthClient(){return {auth:{getUser:async()=>({data:{user:fixture==='signedout'?null:{id:'fixture',is_anonymous:fixture==='anonymous'}},error:null})},rpc:async(name,args)=>{if(name!=='pmp_mock2_draft_review')throw Error('Unexpected RPC');window.__reviewCalls=(window.__reviewCalls||[]).concat([{name,...args}]);if(fixture==='denied')return {data:{error:'review_access_required'},error:null};const pos=args.p_position,selected=args.p_choice;let a={position:pos,total:27,...q('en',pos),ar:q('ar',pos)};if(selected!==null){a={...a,selected,correct_index:0,...explanation('en',pos),ar:{...a.ar,...explanation('ar',pos)}}}if(fixture==='unsafe')a.correct_index=0;return {data:a,error:null};}}}
 """
+
+def assert_semantic_colors(page):
+    for role, fg, bg in (
+        ("context", "rgb(21, 61, 120)", "rgb(219, 234, 254)"),
+        ("problem", "rgb(153, 27, 27)", "rgb(254, 226, 226)"),
+        ("cause", "rgb(133, 77, 14)", "rgb(254, 243, 199)"),
+        ("ask", "rgb(91, 33, 182)", "rgb(237, 233, 254)"),
+    ):
+        mark = page.locator("mark.dr-"+role)
+        expect(mark).to_have_count(1)
+        expect(mark).to_have_css("color", fg)
+        expect(mark).to_have_css("background-color", bg)
+        expect(mark).to_have_css("font-weight", "700")
+
 def main():
     records=[]
     handler=functools.partial(http.server.SimpleHTTPRequestHandler,directory=str(ROOT))
@@ -34,6 +48,9 @@ def main():
                 expect(page.locator("#dr-counter")).to_have_text("السؤال 1 من 27")
                 expect(page.locator("#dr-feedback")).to_be_hidden()
                 expect(page.locator("mark")).to_have_count(0)
+                page.locator('#dr-options input').nth(0).check()
+                page.locator("#dr-reveal").click()
+                assert_semantic_colors(page)
                 page.locator("#dr-position").select_option("13")
                 expect(page.locator("#dr-counter")).to_have_text("السؤال 13 من 27")
                 expect(page.locator("#dr-reveal")).to_be_disabled()
@@ -46,6 +63,7 @@ def main():
                 page.locator("#dr-reveal").click()
                 expect(page.locator("#dr-feedback")).to_be_visible()
                 expect(page.locator("mark")).to_have_count(4)
+                assert_semantic_colors(page)
                 expect(page.locator(".dr-rationale")).to_have_count(4)
                 expect(page.locator(".dr-best")).to_have_count(1)
                 expect(page.locator(".dr-wrong")).to_have_count(1)
@@ -63,6 +81,7 @@ def main():
                 page.locator("#lang-ar").click()
                 expect(page.locator("#dr-counter")).to_have_text("السؤال 13 من 27")
                 expect(page.locator("mark")).to_have_count(4)
+                assert_semantic_colors(page)
                 expect(page.locator("#dr-feedback > section > h2")).to_have_text(["نص السؤال بعد التحليل","1. تفكيك السؤال","2. تحليل الخيارات","3. فكّر كمحترف في إدارة المشاريع","4. مصيدة الاختبار | (Exam Trap)","5. قاعدة التفكير المهني | (PMP Mindset)"])
                 expect(page.locator(".dr-thinking .dr-reason-arrow")).to_have_count(2)
                 expect(page.locator(".dr-rule-primary")).to_have_text("عالج السبب المثبت.")
