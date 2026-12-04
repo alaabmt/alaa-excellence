@@ -91,3 +91,14 @@
 #dr-feedback .dr-rule-primary{font-weight:700;font-size:1.12rem;line-height:1.8}
 #dr-feedback .dr-rule-secondary{font-size:.87rem;color:#dce7f3;line-height:1.6;margin-block-start:10px}
 .dr-unavailable{color:#526273;font-size:.9rem}
+
+/* Semantic meaning must be evident in the words themselves, not only in dots. */
+#dr-feedback .dr-highlighted mark.dr-mark{font-weight:700;padding:1px 2px;border-radius:3px}
+#dr-feedback .dr-highlighted mark.dr-context{color:#153d78;background-color:#dbeafe}
+#dr-feedback .dr-highlighted mark.dr-problem{color:#991b1b;background-color:#fee2e2}
+#dr-feedback .dr-highlighted mark.dr-cause,#dr-feedback .dr-highlighted mark.dr-constraint{color:#854d0e;background-color:#fef3c7}
+#dr-feedback .dr-highlighted mark.dr-ask{color:#5b21b6;background-color:#ede9fe}
+#dr-feedback .dr-breakdown-row:has(.dr-dot-context) strong{color:#153d78}
+#dr-feedback .dr-breakdown-row:has(.dr-dot-problem) strong{color:#991b1b}
+#dr-feedback .dr-breakdown-row:has(.dr-dot-cause) strong,#dr-feedback .dr-breakdown-row:has(.dr-dot-constraint) strong{color:#854d0e}
+#dr-feedback .dr-breakdown-row:has(.dr-dot-ask) strong{color:#5b21b6}
