@@ -1,0 +1,67 @@
+name: Tamayuz LIVE independent accounts integration
+on:
+  pull_request:
+    paths:
+      - 'live/**'
+      - 'tests/tamayuz-live-account-isolation*'
+      - '.github/workflows/tamayuz-live-account-isolation.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  isolated-accounts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: isolated-ci-only
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 12
+    env:
+      PGHOST: 127.0.0.1
+      PGPORT: 5432
+      PGUSER: postgres
+      PGPASSWORD: isolated-ci-only
+      PGDATABASE: live_isolation
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+      - name: Real disposable database and migration
+        run: |
+          set -euo pipefail
+          psql -d postgres -v ON_ERROR_STOP=1 -c "CREATE ROLE anon NOLOGIN; CREATE ROLE authenticated NOLOGIN; CREATE ROLE service_role NOLOGIN BYPASSRLS; CREATE ROLE authenticator LOGIN NOINHERIT PASSWORD 'isolated-ci-only'; GRANT anon,authenticated,service_role TO authenticator;"
+          createdb "$PGDATABASE"
+          psql -v ON_ERROR_STOP=1 -f live/qa/recovery/schema.sql
+          psql -v ON_ERROR_STOP=1 -c "INSERT INTO auth.users VALUES ('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa'),('bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb'); INSERT INTO live_owner_accounts(user_id) VALUES ('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa'); INSERT INTO live_presentations(title,owner_token_hash) VALUES ('Legacy fixture',repeat('a',64)); ALTER TABLE live_presentations ADD COLUMN default_show_explanation_on_reveal boolean DEFAULT true; ALTER TABLE live_questions ADD COLUMN show_explanation_on_reveal boolean, ADD COLUMN media_type text, ADD COLUMN media_path text, ADD COLUMN media_video_url text; ALTER TABLE live_sessions ADD COLUMN before_after_question_id uuid, ADD COLUMN before_after_mode text;"
+          psql -v ON_ERROR_STOP=1 -f live/stage1/202611140001_live_qna_timer.sql
+          psql -v ON_ERROR_STOP=1 -f live/backend/sql/live_account_isolation.sql
+          test "$(psql -Atc "select count(*) from live_presentations where owner_user_id='aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa'")" = 1
+          psql -v ON_ERROR_STOP=1 -c "GRANT USAGE ON SCHEMA public TO anon,authenticated,service_role; GRANT ALL ON ALL TABLES IN SCHEMA public TO service_role; GRANT USAGE ON ALL SEQUENCES IN SCHEMA public TO service_role;"
+      - name: Real PostgREST and Edge runtime with synthetic loopback authentication
+        run: |
+          set -euo pipefail
+          SECRET="$(openssl rand -hex 32)"
+          KEY="$(node -e 'const c=require("crypto"),b=x=>Buffer.from(JSON.stringify(x)).toString("base64url");const h=b({alg:"HS256",typ:"JWT"})+"."+b({role:"service_role",exp:Math.floor(Date.now()/1000)+3600});console.log(h+"."+c.createHmac("sha256",process.argv[1]).update(h).digest("base64url"))' "$SECRET")"
+          echo "::add-mask::$KEY"
+          docker run -d --name live-postgrest --network host -e PGRST_DB_URI="postgres://authenticator:isolated-ci-only@127.0.0.1:5432/$PGDATABASE" -e PGRST_DB_SCHEMAS=public -e PGRST_DB_ANON_ROLE=anon -e PGRST_JWT_SECRET="$SECRET" -e PGRST_SERVER_PORT=3000 postgrest/postgrest:v12.2.3
+          npm install --no-save --package-lock=false deno@2.9.6 playwright@1.51.1
+          npx playwright install --with-deps chromium
+          nohup node tests/tamayuz-live-account-isolation-gateway.mjs > /tmp/live-qa-gateway.log 2>&1 &
+          SUPABASE_URL=http://127.0.0.1:54320 SUPABASE_SERVICE_ROLE_KEY="$KEY" nohup node_modules/.bin/deno run --allow-net --allow-env live/stage1/tamayuz-live.edge.ts > /tmp/live-qa-edge.log 2>&1 &
+          for i in $(seq 1 60); do
+            if curl -fsS -X POST -H 'Content-Type: application/json' -d '{"action":"owner_status"}' http://127.0.0.1:8000/; then break; fi
+            sleep 1
+          done
+          curl -fsS -X POST -H 'Content-Type: application/json' -d '{"action":"owner_status"}' http://127.0.0.1:8000/
+          node tests/tamayuz-live-account-isolation-browser.mjs
+      - name: Diagnostic logs
+        if: failure()
+        run: |
+          tail -100 /tmp/live-qa-edge.log /tmp/live-qa-gateway.log || true
+          docker logs --tail 30 live-postgrest || true
