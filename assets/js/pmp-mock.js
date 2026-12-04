@@ -378,6 +378,8 @@ function applyLanguage(){
   $('library-language').setAttribute('aria-label',choose('Language','اللغة'));
   $('library-crumb').setAttribute('aria-label',choose('Breadcrumb','المسار الملاحي'));
   $('library-training').href=choose('/en/training.html','/training.html');
+  $('library-privacy').href=choose('/en/privacy-data-use.html','/privacy-data-use.html');
+  $('library-terms').href=choose('/en/terms-of-use.html','/terms-of-use.html');
   const desc=document.querySelector('meta[name="description"]');if(desc)desc.content=choose('Free Arabic and English PMP exam preparation from Tamayuz 10X.','منصة تدريب مجانية باللغة العربية والإنجليزية لاختبار شهادة محترف إدارة المشاريع، من التميّز 10X.');
  }if($('pmp-map-body'))$('see-all').textContent=$('pmp-map-body').hidden?choose('Show question map','عرض خريطة الأسئلة'):choose('Hide question map','إخفاء خريطة الأسئلة');
  for(const n of [$('lang-en'),$('lang-ar')])n.setAttribute('aria-pressed',String(n.id==='lang-'+lang));
