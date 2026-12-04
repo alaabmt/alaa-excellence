@@ -39,6 +39,7 @@ jobs:
           createdb "$PGDATABASE"
           psql -v ON_ERROR_STOP=1 -f live/qa/recovery/schema.sql
           psql -v ON_ERROR_STOP=1 -c "INSERT INTO auth.users VALUES ('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa'),('bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb'); INSERT INTO live_owner_accounts(user_id) VALUES ('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa'); INSERT INTO live_presentations(title,owner_token_hash) VALUES ('Legacy fixture',repeat('a',64)); ALTER TABLE live_presentations ADD COLUMN default_show_explanation_on_reveal boolean DEFAULT true; ALTER TABLE live_questions ADD COLUMN show_explanation_on_reveal boolean, ADD COLUMN media_type text, ADD COLUMN media_path text, ADD COLUMN media_video_url text; ALTER TABLE live_sessions ADD COLUMN before_after_question_id uuid, ADD COLUMN before_after_mode text;"
+          psql -v ON_ERROR_STOP=1 -c "CREATE TABLE public.live_after_votes (LIKE public.live_votes INCLUDING ALL);"
           psql -v ON_ERROR_STOP=1 -f live/stage1/202611140001_live_qna_timer.sql
           psql -v ON_ERROR_STOP=1 -f live/backend/sql/live_account_isolation.sql
           test "$(psql -Atc "select count(*) from live_presentations where owner_user_id='aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa'")" = 1
