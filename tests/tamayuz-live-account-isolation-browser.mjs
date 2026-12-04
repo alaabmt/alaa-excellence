@@ -73,9 +73,10 @@ try{
   await p.keyboard.press("Escape");assert.equal(await p.locator("#live-tooltip").isVisible(),false);
   await startButton.locator("..").locator(".live-help-info").click();assert.equal(await p.locator("#live-tooltip").isVisible(),true);
   await p.keyboard.press("Escape");
+  await p.locator("#qm-sessions [data-share]").click();await p.locator("#share-voting-url").waitFor();assert.match(await p.locator("#share-voting-url").inputValue(),/code=/);await p.locator("dialog [data-cancel]").click();
   await startButton.click();await p.locator("#voting-name").waitFor();await p.locator("dialog [data-cancel]").click();
   await p.locator("#qm-settings").click();await p.locator("#project-locale").selectOption("ar");await p.locator("dialog [type=submit]").click();await p.locator("dialog").waitFor({state:"detached"});
-  const ws=await ok(token,"presentation_workspace",{presentation_id:id});assert.equal(ws.presentation.locale,"ar");assert.equal(ws.total_sessions,1);
+  const ws=await ok(token,"presentation_workspace",{presentation_id:id});assert.equal(ws.presentation.locale,"ar");assert.equal(ws.total_sessions,1);assert.equal(ws.total_votes,0);
   await p.locator("#language").click();assert.equal(await p.locator("html").getAttribute("dir"),"rtl");await p.locator("#qm-sessions .sc-card").first().waitFor();assert.match(await p.locator("#qm-sessions").innerText(),/عرض الأسئلة والتصويت/);
   assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
   await p.locator("#language").click();

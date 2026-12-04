@@ -1022,6 +1022,7 @@ function wireLiveHelp(root=document){
  ["[data-present],[data-open],[data-resume]",t("Present questions, open or close voting, and show results live.","اعرض الأسئلة للمشاركين، وافتح التصويت أو أغلقه، وأظهر النتائج مباشرة.")],
  ["[data-copy],[data-share]",t("Copy the voting link and show the join code or QR code to participants.","انسخ رابط التصويت واعرض رمز الانضمام أو رمز QR للمشاركين.")],
  ["[data-report]",t("Review answers and statistics for this voting session.","راجع الإجابات والإحصائيات الخاصة بجلسة التصويت.")],
+ ["[data-workspace]",t("Open the project workspace with questions, voting sessions and results.","افتح مساحة المشروع التي تجمع الأسئلة وجلسات التصويت والنتائج.")],
  ["[data-manage],#qm-add-toggle",t("Add questions, edit their content and type, and arrange their order.","أضف الأسئلة وعدّل محتواها ونوعها ورتّبها.")],
  ["#qm-settings",t("Change the project name and language.","غيّر اسم المشروع ولغته.")],
  ["[data-edit]",t("Edit the saved question, including its type and answer choices.","عدّل السؤال المحفوظ، بما في ذلك نوعه وخيارات الإجابة.")],
@@ -1054,6 +1055,12 @@ function projectDialog(title,fields,saveLabel,onSave,focusId){
  dialog.addEventListener("close",()=>dialog.remove(),{once:true});dialog.querySelector("[data-cancel]").onclick=()=>dialog.close();
  dialog.querySelector("form").onsubmit=async e=>{e.preventDefault();const btn=dialog.querySelector('[type="submit"]');btn.disabled=true;try{await onSave(dialog);if(dialog.open)dialog.close()}catch(err){dialog.querySelector(".dialog-error").textContent=err.message;btn.disabled=false}};
  dialog.showModal();if(focusId)dialog.querySelector("#"+focusId)?.focus();
+}
+function shareVotingDialog(code){
+ const url=location.origin+"/live/?code="+encodeURIComponent(code);
+ const fields='<p class="muted">'+t("Share this public link or QR code with participants. It does not give them presenter access.","شارك رابط التصويت العام أو رمز QR مع المشاركين؛ لا يمنحهم صلاحية مقدم العرض.")+'</p><div id="share-voting-qr" style="display:grid;place-items:center;margin:8px auto"></div><label>'+t("Join code","رمز الانضمام")+'<input readonly value="'+esc(code)+'"></label><label>'+t("Voting link","رابط التصويت")+'<input id="share-voting-url" readonly dir="ltr" value="'+esc(url)+'"></label>';
+ projectDialog(t("Share Voting Link","مشاركة رابط التصويت"),fields,t("Copy link","نسخ الرابط"),async d=>{try{await navigator.clipboard.writeText(url);notice(t("Voting link copied.","تم نسخ رابط التصويت."))}catch{d.querySelector("#share-voting-url").select();throw Error(t("Select and copy the link manually.","حدّد الرابط وانسخه يدويًا."))}});
+ const host=$("share-voting-qr");if(window.QRCode){new QRCode(host,{text:url,width:180,height:180,correctLevel:QRCode.CorrectLevel.M})}else host.textContent=t("QR unavailable; share the link.","تعذّر عرض رمز QR؛ شارك الرابط.");
 }
 function newVotingDialog(pid,sessions){
  projectDialog(t("Start New Voting Session","بدء تصويت جديد"),'<label>'+t("Voting session name (optional)","اسم جلسة التصويت (اختياري)")+'<input id="voting-name" maxlength="100" placeholder="'+esc(t("Voting Session ","جلسة التصويت ")+(sessions.length+1))+'"></label><p class="muted">'+t("Uses the saved questions. Previous votes stay in their original sessions.","تُستخدم الأسئلة المحفوظة، وتبقى الأصوات السابقة في جلساتها الأصلية.")+'</p>',t("Start New Voting Session","بدء تصويت جديد"),async dialog=>{
@@ -1184,7 +1191,7 @@ async function dashboard(){
   const presentations=v.presentations||[],sessions=sv.sessions||[];
   $("presentations").innerHTML=presentations.length?presentations.map((p,index)=>{
    const own=sessions.filter(s=>s.presentation_id===p.id),open=own.filter(s=>s.state==="open").length;
-   return '<section class="pd-presentation"><div class="pd-presentation-head"><div class="pd-title"><span class="pd-folder">▣</span><div><h2>'+esc(p.title)+'</h2><p>'+own.length+' '+t("Voting sessions","جلسات التصويت")+(open?' · '+open+' '+t("live","مباشرة"):'')+'</p></div></div><div class="pd-owner-actions"><button class="secondary pd-expand" data-expand="'+esc(p.id)+'" aria-expanded="'+(index===0)+'">'+t("Voting sessions","جلسات التصويت")+' <span aria-hidden="true">'+(index===0?'⌃':'⌄')+'</span></button>'+moreMenu('<button class="secondary" data-edit-presentation="'+esc(p.id)+'" data-title="'+esc(p.title)+'">'+t("Rename","تغيير الاسم")+'</button><button class="pd-delete" data-delete-presentation="'+esc(p.id)+'" data-title="'+esc(p.title)+'">'+t("Delete project","حذف المشروع")+'</button>')+'</div></div><div class="pd-presentation-body" data-body="'+esc(p.id)+'" '+(index===0?'':'hidden')+'><div class="pd-presentation-actions"><button data-new="'+esc(p.id)+'">'+t("＋ Start New Voting Session","＋ بدء تصويت جديد")+'</button><button class="secondary" data-manage="'+esc(p.id)+'">'+t("Prepare Questions","إعداد الأسئلة")+'</button></div><div class="pd-session-list">'+(own.length?own.map(s=>{
+   return '<section class="pd-presentation"><div class="pd-presentation-head"><div class="pd-title"><span class="pd-folder">▣</span><div><h2>'+esc(p.title)+'</h2><p>'+own.length+' '+t("Voting sessions","جلسات التصويت")+(open?' · '+open+' '+t("live","مباشرة"):'')+'</p></div></div><div class="pd-owner-actions"><button class="secondary pd-expand" data-expand="'+esc(p.id)+'" aria-expanded="'+(index===0)+'">'+t("Voting sessions","جلسات التصويت")+' <span aria-hidden="true">'+(index===0?'⌃':'⌄')+'</span></button>'+moreMenu('<button class="secondary" data-edit-presentation="'+esc(p.id)+'" data-title="'+esc(p.title)+'">'+t("Rename","تغيير الاسم")+'</button><button class="pd-delete" data-delete-presentation="'+esc(p.id)+'" data-title="'+esc(p.title)+'">'+t("Delete project","حذف المشروع")+'</button>')+'</div></div><div class="pd-presentation-body" data-body="'+esc(p.id)+'" '+(index===0?'':'hidden')+'><div class="pd-presentation-actions"><button data-new="'+esc(p.id)+'">'+t("＋ Start New Voting Session","＋ بدء تصويت جديد")+'</button><button class="secondary" data-manage="'+esc(p.id)+'">'+t("Prepare Questions","إعداد الأسئلة")+'</button><button class="secondary" data-workspace="'+esc(p.id)+'">'+t("Open Project Workspace","فتح مساحة المشروع")+'</button></div><div class="pd-session-list">'+(own.length?own.map(s=>{
     const status=s.state==="open"?t("Voting open","التصويت مفتوح"):s.state==="closed"?t("Voting closed","التصويت مغلق"):s.state==="ended"?t("Ended","منتهية"):t("Waiting","بانتظار البدء");
     const cls=s.state==="open"?"is-open":s.state==="ended"?"is-ended":"is-waiting";
     return sessionCard(s,own,status,cls,'<button data-present="'+esc(s.id)+'">'+t("Present & Vote","عرض الأسئلة والتصويت")+'</button>','<button class="secondary" data-copy="'+esc(s.join_code)+'">'+t("Share Voting Link","مشاركة رابط التصويت")+'</button>','<button class="secondary" data-report="'+esc(p.id)+'" data-session="'+esc(s.id)+'">'+t("Voting Results","نتائج التصويت")+'</button>','<button class="secondary" data-edit-session="'+esc(s.id)+'" data-label="'+esc(votingSessionName(s,own))+'">'+t("Rename","تغيير الاسم")+'</button><button class="pd-delete" data-delete-session="'+esc(s.id)+'" data-code="'+esc(s.join_code)+'">'+t("Delete voting session","حذف جلسة التصويت")+'</button>',"pd-session");
@@ -1213,12 +1220,13 @@ async function dashboard(){
    try{await api("delete_session",{key:admin,session_id:btn.dataset.deleteSession});await dashboard()}catch(e){notice(e.message,true)}
   });
   $("presentations").querySelectorAll("[data-expand]").forEach(btn=>btn.onclick=()=>{const panel=document.querySelector('[data-body="'+btn.dataset.expand+'"]');panel.hidden=!panel.hidden;btn.setAttribute("aria-expanded",String(!panel.hidden));btn.querySelector("span").textContent=panel.hidden?"⌄":"⌃"});
-  $("presentations").querySelectorAll("[data-manage]").forEach(btn=>btn.onclick=()=>{sessionStorage.setItem("live-selected",btn.dataset.manage);manage(btn.dataset.manage)});
+  $("presentations").querySelectorAll("[data-manage]").forEach(btn=>btn.onclick=()=>{sessionStorage.setItem("live-selected",btn.dataset.manage);params.set("tab","questions");manage(btn.dataset.manage)});
+  $("presentations").querySelectorAll("[data-workspace]").forEach(btn=>btn.onclick=()=>{params.set("tab","sessions");manage(btn.dataset.workspace)});
   $("presentations").querySelectorAll("[data-new]").forEach(btn=>btn.onclick=()=>newVotingDialog(btn.dataset.new,sessions.filter(s=>s.presentation_id===btn.dataset.new)));
   wireLiveHelp($("presentations"));
   $("presentations").querySelectorAll("[data-present]").forEach(btn=>btn.onclick=()=>location.href="?session="+encodeURIComponent(btn.dataset.present));
   $("presentations").querySelectorAll("[data-report]").forEach(btn=>btn.onclick=()=>{params.set("tab","analytics");params.set("report_session",btn.dataset.session);manage(btn.dataset.report)});
-  $("presentations").querySelectorAll("[data-copy]").forEach(btn=>btn.onclick=async()=>{const url=location.origin+"/live/?code="+encodeURIComponent(btn.dataset.copy);try{await navigator.clipboard.writeText(url);notice(t("Join link copied.","تم نسخ رابط الانضمام."))}catch(_){notice(url)}});
+  $("presentations").querySelectorAll("[data-copy]").forEach(btn=>btn.onclick=()=>shareVotingDialog(btn.dataset.copy));
  }catch(e){notice(e.message,true)}
 }
 async function manage(pid){
@@ -1246,7 +1254,7 @@ async function manage(pid){
   const filtered=questions.map((q,i)=>({q,i})).filter(({q,i})=>!needle||String(i+1)===needle||("question "+(i+1)).includes(needle)||String(q.prompt||"").toLocaleLowerCase().includes(needle)||choices(q).some(o=>String(o).toLocaleLowerCase().includes(needle)));
   $("qm-summary").innerHTML='<div><strong>'+questions.length+'</strong><span>'+t("Questions","أسئلة")+'</span></div><div><strong>'+(projectSessionCount??sessions.length)+'</strong><span>'+t("Voting sessions","جلسات التصويت")+'</span></div><div><strong>'+(projectVotes??"—")+'</strong><span>'+t("Total votes","إجمالي الأصوات")+'</span></div>';
   $("qm-count").textContent=filtered.length+" / "+questions.length;
-  const target=$("saved-questions");
+  closeLiveHelp();const target=$("saved-questions");
   target.innerHTML=filtered.length?filtered.map(({q,i})=>card(q,i)).join(""):'<div class="qm-empty">'+t("No matching questions.","لا توجد أسئلة مطابقة.")+'</div>';
   target.querySelectorAll("[data-expand]").forEach(btn=>btn.onclick=()=>{expandedId=expandedId===btn.dataset.expand?null:btn.dataset.expand;mode="preview";renderCards()});
   target.querySelectorAll("[data-edit]").forEach(btn=>btn.onclick=()=>{expandedId=btn.dataset.edit;mode="edit";renderCards()});
@@ -1289,6 +1297,7 @@ async function manage(pid){
  async function uploadLiveImage(file){if(!file||!["image/jpeg","image/png","image/webp"].includes(file.type)||file.size>3145728)throw Error(t("Choose a JPG, PNG or WebP image under 3 MB.","اختر صورة بصيغة مناسبة أقل من ٣ ميجابايت."));const base64=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(String(reader.result).split(",")[1]);reader.onerror=reject;reader.readAsDataURL(file)});const v=await api("upload_question_image",{presentation_id:pid,mime:file.type,base64});return v.media_path}
  async function loadQuestions(){const v=await api("list_questions",{presentation_id:pid});questions=v.questions||[];defaultReveal=v.default_show_explanation_on_reveal!==false;if($("presentation-reveal-default"))$("presentation-reveal-default").value=defaultReveal?"explanation":"answer";renderCards()}
  function renderSessions(){
+  closeLiveHelp();
   const live=sessions.filter(s=>s.state==="open").length,waiting=sessions.filter(s=>s.state==="waiting").length;
   $("qm-sessions").innerHTML='<p class="sc-note">'+t("Each new voting session has a new join code and separate results.","لكل جلسة تصويت جديدة رمز انضمام ونتائج مستقلة.")+'</p>'+ (sessions.length?sessions.map(s=>{
    const canResume=sessionStorage.getItem("live-presenter-session")===s.id&&!!sessionStorage.getItem("live-presenter");
@@ -1301,7 +1310,7 @@ async function manage(pid){
   $("qm-sessions").querySelectorAll("[data-remove-session]").forEach(btn=>btn.onclick=async()=>{const code=btn.dataset.code;if(!confirm(t("Delete this session and all its votes permanently?","هل تريد حذف جلسة التصويت وجميع أصواتها نهائيًا؟")))return;if(prompt(t("Type the session code to confirm: ","اكتب رمز الجلسة للتأكيد: ")+code)!==code)return;try{await api("delete_session",{session_id:btn.dataset.removeSession});await refreshWorkspace();notice(t("Voting session deleted.","تم حذف جلسة التصويت."))}catch(e){notice(e.message,true)}});
   $("qm-sessions").querySelectorAll("[data-resume]").forEach(btn=>btn.onclick=()=>{const token=sessionStorage.getItem("live-presenter");location.href="?session="+encodeURIComponent(btn.dataset.resume)+"#presenter="+encodeURIComponent(token)});
   $("qm-sessions").querySelectorAll("[data-open]").forEach(btn=>btn.onclick=()=>location.href="?session="+encodeURIComponent(btn.dataset.open));
-  $("qm-sessions").querySelectorAll("[data-share]").forEach(btn=>btn.onclick=async()=>{const link=location.origin+"/live/?code="+encodeURIComponent(btn.dataset.share);try{await navigator.clipboard.writeText(link);notice(t("Join link copied.","تم نسخ رابط الانضمام."))}catch(e){notice(link)}});
+  $("qm-sessions").querySelectorAll("[data-share]").forEach(btn=>btn.onclick=()=>shareVotingDialog(btn.dataset.share));
   $("qm-sessions").querySelectorAll("[data-report]").forEach(btn=>btn.onclick=()=>{switchTab("analytics");$("qm-analytics-select").value=btn.dataset.report;loadAnalytics(btn.dataset.report)});
   $("qm-sessions").querySelectorAll("[data-reset]").forEach(btn=>btn.onclick=async()=>{
    const code=btn.dataset.code;
