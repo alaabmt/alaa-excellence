@@ -2,7 +2,7 @@ import functools, hashlib, http.server, json, pathlib, threading
 from playwright.sync_api import sync_playwright, expect
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-FILES = ["pmp-profile.html","assets/js/pmp-profile.js","pmp-free.html","pmp-guest.html","pmp-registered.html","assets/js/pmp-mock.js","assets/css/pmp-mock.css","assets/css/cphq.css","assets/js/assessment-auth-client.js","assets/js/auth-config.js","assets/js/unified-navigation.js"]
+FILES = ["pmp-profile.html","assets/js/pmp-profile.js","pmp-free.html","pmp-guest.html","pmp-registered.html","assets/js/pmp-mock.js","assets/css/pmp-mock.css","assets/css/cphq.css","assets/js/assessment-auth-client.js","assets/js/auth-config.js","assets/js/unified-navigation.js", "pmp-draft-review.html", "assets/js/pmp-draft-review.js", "assets/css/pmp-draft-review.css"]
 OUT = ROOT / "editorial-qa" / "pmp-shared-ui"
 OUT.mkdir(parents=True, exist_ok=True)
 fingerprint = {f:hashlib.sha256((ROOT/f).read_bytes()).hexdigest() for f in FILES}
