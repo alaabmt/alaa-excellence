@@ -7,7 +7,7 @@
 - GitHub Pages and Supabase Edge Functions deploy **independently**. Check both versions after each release.
 
 ## Roles and access
-1. **Owner:** Sign into the website using an existing Supabase Auth account listed in `live_owner_accounts`. Open **Manage my presentations**. The server checks the JWT and membership before giving access. The `?admin=1` URL is a route only; it never grants authorization.
+1. **Creator:** Every authenticated non-anonymous account may manage only its own presentations, sessions and results. The sole administrator in `live_owner_accounts` retains global access. The verified user ID is matched to `live_presentations.owner_user_id`. Apply `live/backend/sql/live_account_isolation.sql` before deploying; verify two-account isolation before production release.
 2. **Presenter:** The owner creates a session and privately sends its presenter link (the fragment contains a bearer token). Open **Presenter mode** and paste that full private link. It is **not** a public session directory.
 3. **Audience:** Open the public QR link or type the join code. No account is needed. The join code is not a presenter credential.
 

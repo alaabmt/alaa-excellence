@@ -22,25 +22,61 @@ async function tally(sessionId:string,questionId:string){
  for(let offset=0;offset<60000;offset+=1000){const {data:v,error}=await db.from("live_votes").select("answer").eq("session_id",sessionId).eq("question_id",questionId).order("id").range(offset,offset+999);if(error)throw error;for(const x of v||[]){count++;map.set(x.answer,(map.get(x.answer)||0)+1)}if(!v||v.length<1000)break;}
  return {aggregate:[...map].map(([answer,votes])=>({answer,votes})),count};
 }
-async function owner(req:Request){const match=/^Bearer\s+(.+)$/i.exec(req.headers.get("authorization")||"");if(!match)return false;const {data,error}=await db.auth.getUser(match[1]);if(error||!data.user)return false;const {data:allowed}=await db.from("live_owner_accounts").select("user_id").eq("user_id",data.user.id).maybeSingle();return !!allowed}
+// The allowlist is for global administrators only.
+async function currentActor(req:Request){
+ const match=/^Bearer\s+(.+)$/i.exec(req.headers.get("authorization")||"");
+ if(!match)return null;
+ const {data,error}=await db.auth.getUser(match[1]);
+ if(error||!data.user||data.user.is_anonymous)return null;
+ const {data:allowed,error:lookupError}=await db.from("live_owner_accounts").select("user_id").eq("user_id",data.user.id).maybeSingle();
+ if(lookupError)return null;
+ return {id:data.user.id,admin:!!allowed};
+}
+async function scopeAllows(actor:any,action:string,b:any,ownsPresentation:(id:string)=>Promise<boolean>,ownsSession:(id:string)=>Promise<boolean>){
+ if(!actor)return false;
+ if(actor.admin)return true;
+ if(["create","list","list_sessions"].includes(action))return true;
+ if(["rename_presentation","delete_presentation"].includes(action))return ownsPresentation(safe(b.presentation_id||b.session_id,40));
+ if(["rename_session","delete_session"].includes(action))return ownsSession(safe(b.presentation_id||b.session_id,40));
+ if(["set_reveal_defaults","upload_question_image","add_question","list_questions","update_question","reorder_questions","presentation_workspace","new_session","session_analytics"].includes(action))return ownsPresentation(safe(b.presentation_id,40));
+ if(["review_results","reset_session_votes","reactivate_session","control","before_after","present","timer_start","timer_reset","qna_presenter_list","qna_toggle","qna_moderate"].includes(action))return ownsSession(safe(b.session_id,40));
+ return false;
+}
+const validResourceId=(id:string)=>/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id);
+async function ownsPresentation(actor:any,id:string){
+ if(!actor||!validResourceId(id))return false;
+ const {data,error}=await db.from("live_presentations").select("id").eq("id",id).eq("owner_user_id",actor.id).maybeSingle();
+ return !error&&!!data;
+}
+async function ownsSession(actor:any,id:string){
+ if(!actor||!validResourceId(id))return false;
+ const {data,error}=await db.from("live_sessions").select("presentation_id").eq("id",id).maybeSingle();
+ return !error&&!!data&&await ownsPresentation(actor,data.presentation_id);
+}
+const validMediaPath=(path:string,pid:string)=>validResourceId(pid)&&path.startsWith("questions/"+pid+"/")&&/^[a-f0-9]{32}\.(png|jpg|webp)$/.test(path.slice(("questions/"+pid+"/").length));
 async function sessionByToken(id:string,token:string){if(!/^[a-f0-9]{48}$/.test(token))return null;const {data}=await db.from("live_sessions").select("*").eq("id",id).eq("presenter_token_hash",await hash(token)).maybeSingle();return data}
 async function state(s:any,results=false){const [{data:q},t]=await Promise.all([db.from("live_questions").select("id,prompt,kind,options,position,correct_answer,answer_justification,answer_effect").eq("presentation_id",s.presentation_id).order("position"),results&&s.active_question_id?tally(s.id,s.active_question_id):Promise.resolve({aggregate:[] as any[],count:0})]);return {session:{id:s.id,code:s.join_code,state:s.state,active_question_id:s.active_question_id,show_results:s.show_results,reveal_correct_answer:s.reveal_correct_answer,revision:s.revision},questions:q||[],aggregate:t.aggregate,count:t.count}}
 Deno.serve(async(req)=>{
  if(req.method==="OPTIONS")return new Response(null,{headers});
  if(req.method!=="POST")return reply({error:"Method not allowed"},405);
  try{
-  const b=await req.json();const action=safe(b.action,40);const k=safe(b.key,128);
-  if(action==="owner_status"){const auth=req.headers.get("authorization")||"";const match=/^Bearer\s+(.+)$/i.exec(auth);if(!match)return reply({owner:false,reason:"missing_login_token"});const {data,error}=await db.auth.getUser(match[1]);if(error||!data.user)return reply({owner:false,reason:"login_token_invalid"});const {data:allowed,error:lookupError}=await db.from("live_owner_accounts").select("user_id").eq("user_id",data.user.id).maybeSingle();return reply({owner:!!allowed,reason:lookupError?"owner_check_failed":allowed?"authorized":"account_not_on_owner_list"});}
+   const b=await req.json();const action=safe(b.action,40);const k=safe(b.key,128);
+   let actorPromise:ReturnType<typeof currentActor>|undefined;
+   const actorFor=(request:Request)=>actorPromise??=currentActor(request);
+   const owner=async(request:Request)=>{const actor=await actorFor(request);return scopeAllows(actor,action,b,id=>ownsPresentation(actor,id),id=>ownsSession(actor,id))};
+   if(action==="owner_status"){const actor=await actorFor(req);return reply({owner:!!actor,admin:actor?.admin===true,role:actor?(actor.admin?"admin":"creator"):null,reason:actor?"authorized":"login_token_invalid"});}
   if(action==="create"){
    if(!(await owner(req)))return reply({error:"Owner authorization required"},403);
    
    const title=safe(b.title,180);if(!title)return reply({error:"Title required"},400);
-   const token=random();const {data,error}=await db.from("live_presentations").insert({title,locale:b.locale==="ar"?"ar":"en",owner_token_hash:await hash(token)}).select("id,title,locale").single();
+   const token=random();const {data,error}=await db.from("live_presentations").insert({title,locale:b.locale==="ar"?"ar":"en",owner_token_hash:await hash(token),owner_user_id:(await actorFor(req))!.id}).select("id,title,locale").single();
    return error?reply({error:"Could not create presentation"},500):reply({presentation:data});
   }
   if(action==="list"){
    if(!(await owner(req)))return reply({error:"Owner authorization required"},403);
-   const {data,error}=await db.from("live_presentations").select("id,title,locale,created_at").order("created_at",{ascending:false}).limit(100);
+    const actor=(await actorFor(req))!;
+    const query=db.from("live_presentations").select("id,title,locale,created_at");
+    const {data,error}=await (actor.admin?query:query.eq("owner_user_id",actor.id)).order("created_at",{ascending:false}).limit(100);
    if(error)return reply({error:"Could not list presentations"},500);
    return reply({presentations:data||[]});
   }
@@ -81,8 +117,11 @@ Deno.serve(async(req)=>{
   }
   if(action==="list_sessions"){
    if(!(await owner(req)))return reply({error:"Owner authorization required"},403);
-   const {data,error}=await db.from("live_sessions").select("id,join_code,state,presentation_id,created_at,label").order("created_at",{ascending:false}).limit(100);
-   return error?reply({error:"Could not list sessions"},500):reply({sessions:data||[]});
+    const actor=(await actorFor(req))!;
+    const fields="id,join_code,state,presentation_id,created_at,label";
+    const query=db.from("live_sessions").select(actor.admin?fields:fields+",live_presentations!inner(owner_user_id)");
+    const {data,error}=await (actor.admin?query:query.eq("live_presentations.owner_user_id",actor.id)).order("created_at",{ascending:false}).limit(100);
+   return error?reply({error:"Could not list sessions"},500):reply({sessions:(data||[]).map(({live_presentations,...session}:any)=>session)});
   }
   if(action==="add_question"){
    if(!(await owner(req)))return reply({error:"Owner authorization required"},403);
