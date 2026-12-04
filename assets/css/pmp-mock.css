@@ -24,3 +24,21 @@ progress{accent-color:#0b2545;width:100%;height:10px}.modes article{border:1px s
 .pmp-case-paragraph{margin:0 0 10px;line-height:1.8;white-space:pre-line}
 .pmp-case-paragraph:last-child{margin-bottom:0}
 @media(max-width:600px){.pmp-case-study{padding:12px;margin-block-end:16px}}
+
+/* Optional practice timing panel; logical directions and native controls. */
+.pmp-coach{min-width:0;max-width:100%;background:#f5f8fb;border:1px solid #bdcbd9;border-radius:12px;padding:14px;overflow-wrap:anywhere;text-align:start}
+.pmp-coach[hidden],.pmp-coach [hidden]{display:none!important}
+.pmp-coach summary{font-weight:700;cursor:pointer;min-height:44px;padding-block:10px;color:#0b2545}
+.pmp-coach select{display:block;width:100%;max-width:100%;min-height:44px;padding:8px;margin-block:8px;font:inherit;color:#172b40;background:#fff;border:1px solid #94a6b8;border-radius:8px}
+.pmp-coach-check{display:flex;align-items:center;gap:8px;min-height:44px;line-height:1.5}
+.pmp-coach-check input{flex:0 0 auto;width:20px;height:20px;accent-color:#0b2545}
+.pmp-coach-clockline{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-block:8px}
+#coach-clock{font-size:1.5rem;font-weight:700;font-variant-numeric:tabular-nums;unicode-bidi:isolate;color:#0b2545}
+.pmp-coach button{min-height:44px;max-width:100%;white-space:normal}
+.pmp-coach :focus-visible{outline:3px solid #b28643;outline-offset:2px}
+.pmp-coach-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));gap:8px}
+.pmp-coach-metric{display:flex;flex-direction:column;min-width:0;background:#fff;border:1px solid #dce4ed;border-radius:8px;padding:10px;gap:4px}
+.pmp-coach-metric strong{font-size:1.2rem;font-variant-numeric:tabular-nums;color:#0b2545}
+.pmp-coach-metric span{font-size:.88rem}
+.pmp-coach-analysis h3,.pmp-coach-analysis h4{margin-block:10px}
+.pmp-coach p{margin-block:8px}
