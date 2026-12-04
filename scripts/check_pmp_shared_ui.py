@@ -11,7 +11,13 @@ MOCK = r"""
 const make = (ar) => ({question:ar?'هذا سؤال تجريبي لاختبار عرض النص العربي على الشاشة. كيف نختار البديل الأنسب؟':'Synthetic layout test: Which alternative should the team select?', options:ar?['الخيار الأول لاختبار العرض','الخيار الثاني لاختبار العرض','الخيار الثالث لاختبار العرض','الخيار الرابع لاختبار العرض']:['First test option','Second test option','Third test option','Fourth test option']});
 const feedback = ar => ({rationales:Array.from({length:4},(_,i)=>(ar?'تفسير تجريبي للخيار ':'Synthetic rationale ')+(i+1)),lesson:ar?'قاعدة تعليمية تجريبية':'Synthetic learning rule',feedback:{topic:ar?'موضوع تجريبي':'Synthetic topic',domain:ar?'العمليات':'Process',difficulty:ar?'سهل':'Easy',justification:ar?'تفسير عام تجريبي للنص العربي واختبار اتجاه العرض.':'Synthetic overall explanation.',mindset:[{number:1,title:ar?'مبدأ تجريبي':'Synthetic principle',explanation:ar?'شرح المبدأ للتأكد من سلامة العرض.':'Synthetic mindset explanation.'}],thinking:ar?'طريقة التفكير التجريبية':'Synthetic thinking',trap:ar?'خطأ تجريبي':'Synthetic trap'}});
 const visual = ar => ({kind:'fishbone-scatter-v1',title:ar?'تفسير مرئي':'Visual explanation',intro:ar?'مثال تعليمي':'Educational example',causeTitle:ar?'مخطط الأسباب':'Cause diagram',effect:ar?'مشكلة':'Problem',causes:ar?['عامل أول','عامل ثان','عامل ثالث','عامل رابع']:['Factor one','Factor two','Factor three','Factor four'],causeCaption:ar?'أسباب محتملة':'Possible causes',scatterTitle:ar?'مخطط التشتت':'Scatter diagram',xLabel:ar?'متغير أول':'First variable',yLabel:ar?'متغير ثان':'Second variable',scatterCaption:ar?'علاقة محتملة':'Potential association',takeaway:ar?'الارتباط لا يثبت السببية':'Association is not causation',sampleLabel:ar?'بيانات افتراضية':'Illustrative data'});
-function item(pos,selected,reveal){const q={...make(false),position:pos,selected,ar:make(true)};if(reveal){Object.assign(q,{correct_index:1,...feedback(false)});Object.assign(q.ar,feedback(true));if(pos===1){q.feedback.visual=visual(false);q.ar.feedback.visual=visual(true);}}return q;}
+function caseFixture(pos,ar){
+ const scenario=ar?'هذا سيناريو اصطناعي مشترك لاختبار عرض حالة دراسية طويلة في الواجهة العربية. '.repeat(7)+'\n\nفقرة ثانية لفحص اتجاه النص والتفافه.':'This is a synthetic shared scenario for testing a long case study on responsive screens. '.repeat(7)+'\n\nA second paragraph tests wrapping and direction.';
+ const header=ar?'دراسة الحالة 1 — السؤال '+pos+' من 3':'Case Study 1 — Question '+pos+' of 3';
+ const prompt=ar?'سؤال الحالة التجريبي رقم '+pos+'؟':'Synthetic case prompt '+pos+'?';
+ return {...make(ar),question:header+'\n\n'+scenario+'\n\n'+prompt};
+}
+function item(pos,selected,reveal){const isCase=new URLSearchParams(location.search).get('fixture')==='case'&&pos<=3;const q={...(isCase?caseFixture(pos,false):make(false)),position:pos,selected,ar:isCase?caseFixture(pos,true):make(true)};if(reveal){Object.assign(q,{correct_index:1,...feedback(false)});Object.assign(q.ar,feedback(true));if(pos===1){q.feedback.visual=visual(false);q.ar.feedback.visual=visual(true);}}return q;}
 const profileComplete={id:'profile-full',state:'ended',started_at:'2026-12-01T09:00:00Z',finished_at:'2026-12-01T12:00:00Z',total:180,answered:180,eligible:true,correct:124,dashboard:{total:180,correct:124,incorrect:56,classified_tasks:180,breakdown:[{level:'domain',domain_code:'D1',code:'D1',en:'People',ar:'الأفراد',total:59,correct:48},{level:'domain',domain_code:'D2',code:'D2',en:'Process',ar:'العمليات',total:74,correct:51},{level:'domain',domain_code:'D3',code:'D3',en:'Business Environment',ar:'بيئة الأعمال',total:47,correct:25},{level:'task',domain_code:'D2',parent:'D2',code:'D2-T07',en:'Deliverable quality',ar:'جودة المخرجات',total:10,correct:4},{level:'topic',domain_code:'D2',parent:'D2-T07',code:'TOP-synthetic',en:'Synthetic topic',ar:'موضوع تجريبي',total:3,correct:1}]}};const profilePartial={id:'profile-partial',state:'ended',started_at:'2026-12-02T09:00:00Z',finished_at:'2026-12-02T12:00:00Z',total:180,answered:179,eligible:false};function profile(args){const full=args.p_mode==='exam';return {mode:args.p_mode,offset:0,limit:20,stats:{attempts:full?2:1,completed:full?1:0,best_correct:full?124:null,latest_correct:full?124:null,first_correct:full?124:null,trend:full?[{id:'profile-full',correct:124,date:profileComplete.finished_at}]:[]},history:full?[profilePartial,profileComplete]:[profilePartial],selected:args.p_attempt==='profile-partial'?profilePartial:full?profileComplete:null};}
 export async function createAuthClient(){let a=null;return {auth:{getUser:async()=>({data:{user:{id:'synthetic-test-user',is_anonymous:false}},error:null})},rpc:async(name,args={})=>{let data;if(name==='pmp_mock_profile')data=profile(args);else if(name==='pmp_mock_catalog')data={available:180,target:180,preview:5,minutes:240};else if(name==='pmp_mock_preview')data=item(args.p_position,args.p_choice,args.p_choice!==null);else if(name==='pmp_mock_session'){const action=args.p_action;if(action==='start'){const fixture=new URLSearchParams(location.search).get('fixture');a={id:'fixture-'+args.p_mode,mode:args.p_mode,total:fixture==='short'?5:180,answers:Object.fromEntries(Array.from({length:fixture==='full'||fixture==='expired'||fixture==='partial'?179:0},(_,i)=>[i+1,i<124?1:0])),flags:{},finished:false,deadline:args.p_mode==='exam'?new Date(Date.now()+(fixture==='expired'?-1000:14400000)).toISOString():null};}if(action==='answer')a.answers[args.p_position]=args.p_choice;if(action==='finish'){a.finished=true;if(a.total===180&&Object.keys(a.answers).length===180){a.score=Object.values(a.answers).filter(i=>i===1).length;a.dashboard={total:180,correct:a.score,incorrect:180-a.score,classified_tasks:180,breakdown:[{level:'domain',domain_code:'D1',code:'D1',en:'People',ar:'الأفراد',total:59,correct:59},{level:'domain',domain_code:'D2',code:'D2',en:'Process',ar:'العمليات',total:74,correct:65},{level:'domain',domain_code:'D3',code:'D3',en:'Business Environment',ar:'بيئة الأعمال',total:47,correct:0},{level:'task',domain_code:'D3',parent:'D3',code:'D3-T01',en:'Project governance',ar:'حوكمة المشروع',total:47,correct:0},{level:'enabler',domain_code:'D3',parent:'D3-T01',code:'D3-T01-E01',en:'Governance framework',ar:'إطار الحوكمة',total:20,correct:0},{level:'topic',domain_code:'D3',parent:'D3-T01',code:'TOP-synthetic',en:'Synthetic topic',ar:'موضوع تجريبي',total:5,correct:0}]};}}if(action==='flag')a.flags[args.p_position]=args.p_flag;data={...a,server_now:new Date().toISOString()};if(args.p_position){const selected=a.answers[args.p_position]??null;Object.assign(data,item(args.p_position,selected,a.finished||(a.mode==='practice'&&selected!==null)));}}else throw Error('Unexpected RPC');return {data,error:null};}};}
 """
@@ -132,6 +138,65 @@ with sync_playwright() as pw:
         page.goto(base+"/pmp-registered.html?mode=exam&lang=en&fixture=expired")
         expect(page.locator("#result")).to_be_visible(timeout=10000)
         expect(page.locator(".pmp-dashboard")).to_have_count(0)
+
+        # Case grouping in practice: shared narrative, question-specific prompt,
+        # pending selection and revealed feedback survive language switching.
+        page.evaluate("localStorage.clear()")
+        page.goto(base+"/pmp-registered.html?mode=practice&lang=en&fixture=case")
+        expect(page.locator(".pmp-case-study h2")).to_have_text("Case Study 1")
+        expect(page.locator(".pmp-case-progress")).to_have_text("Question 1 of 3 in this case")
+        expect(page.locator("#question legend")).to_have_text("Synthetic case prompt 1?")
+        expect(page.locator(".pmp-case-paragraph")).to_have_count(2)
+        shared=page.locator(".pmp-case-context").inner_text()
+        clean(page);layout(page,"en")
+        page.locator(".pmp-case-context summary").click()
+        expect(page.locator(".pmp-case-context")).not_to_have_attribute("open","")
+        page.locator(".pmp-case-context summary").click()
+        page.locator("#question input").nth(1).check()
+        page.locator("#lang-ar").click()
+        expect(page.locator(".pmp-case-study h2")).to_have_text("دراسة الحالة 1")
+        expect(page.locator("#question legend")).to_have_text("سؤال الحالة التجريبي رقم 1؟")
+        expect(page.locator("#question input").nth(1)).to_be_checked()
+        assert page.locator(".pmp-case-study").evaluate("(e)=>getComputedStyle(e).direction")== "rtl"
+        assert page.locator(".pmp-case-study").evaluate("(e)=>e.getBoundingClientRect().right<=innerWidth+1 && e.getBoundingClientRect().left>=-1")
+        clean(page);layout(page,"ar")
+        page.screenshot(path=str(OUT/f"case-practice-ar-{width}.png"),full_page=True)
+        page.locator("#question button[type=submit]").click();revealed(page)
+        page.locator("#lang-en").click();revealed(page)
+        page.locator("#next").click()
+        expect(page.locator(".pmp-case-progress")).to_have_text("Question 2 of 3 in this case")
+        expect(page.locator("#question legend")).to_have_text("Synthetic case prompt 2?")
+        assert page.locator(".pmp-case-context").inner_text()==shared
+        clean(page)
+        page.locator("#next").click()
+        expect(page.locator(".pmp-case-progress")).to_have_text("Question 3 of 3 in this case")
+        page.locator("#next").click()
+        expect(page.locator(".pmp-case-study")).to_have_count(0)
+        expect(page.locator("#question legend")).to_contain_text("Synthetic layout test")
+        page.locator("#back").click()
+        expect(page.locator(".pmp-case-progress")).to_have_text("Question 3 of 3 in this case")
+        page.locator("#see-all").click()
+        page.locator("#navigator button").first.click()
+        expect(page.locator("#question input").nth(1)).to_be_checked();revealed(page)
+        # Exam: preserve selected answer and timer, never reveal feedback early.
+        page.evaluate("localStorage.clear()")
+        page.goto(base+"/pmp-registered.html?mode=exam&lang=en&fixture=case")
+        expect(page.locator(".pmp-case-study")).to_be_visible()
+        clean(page)
+        page.locator("#question input").nth(1).check()
+        expect(page.locator("#status")).to_have_text("Answer saved.")
+        clean(page)
+        expect(page.locator("#timer")).not_to_be_empty()
+        page.locator("#lang-ar").click()
+        expect(page.locator("#question input").nth(1)).to_be_checked();clean(page);layout(page,"ar")
+        expect(page.locator("#timer")).not_to_be_empty()
+        page.locator("#next").click()
+        expect(page.locator(".pmp-case-progress")).to_have_text("السؤال 2 من 3 في هذه الحالة")
+        clean(page)
+        page.locator("#back").click()
+        expect(page.locator("#question input").nth(1)).to_be_checked();clean(page)
+        page.locator("#finish").click()
+        revealed(page);expect(page.locator(".pmp-case-study")).to_be_visible();layout(page,"ar")
         page.goto(base+"/pmp-profile.html?lang=en")
         expect(page.locator(".pmp-profile-diagnosis")).to_be_visible()
         expect(page.locator(".pmp-profile-priorities")).to_contain_text("Deliverable quality")
