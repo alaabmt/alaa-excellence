@@ -42,7 +42,28 @@ try{
   const list=await ok(token,"list");
   const id=list.presentations.find(x=>x.title===titles[i]).id;ids.push(id);
   await ok(token,"add_question",{presentation_id:id,prompt:"Private question "+i,kind:"choice",options:["A","B"],correct_answer:"A"});
+  const ranking=await ok(token,"add_question",{presentation_id:id,prompt:"QA convert ranking "+i,kind:"ranking",options:["First","Second"]});
+  await p.goto(base+"?admin=1&presentation="+id,{waitUntil:"domcontentloaded"});
+  await p.locator('[data-expand="'+ranking.question.id+'"]').click();
+  await p.locator('[data-edit="'+ranking.question.id+'"]').click();
+  await p.locator('[data-edit-kind="'+ranking.question.id+'"]').selectOption("choice");
+  assert.equal(await p.locator('[data-edit-options="'+ranking.question.id+'"]').inputValue(),"First\nSecond");
+  await p.locator('[data-edit-correct="'+ranking.question.id+'"]').selectOption("First");
+  await p.locator('[data-save="'+ranking.question.id+'"]').click();
+  await p.locator('[data-edit="'+ranking.question.id+'"]').waitFor();
+  let converted=(await ok(token,"list_questions",{presentation_id:id})).questions.find(q=>q.id===ranking.question.id);
+  assert.equal(converted.kind,"choice");assert.deepEqual(converted.options,["First","Second"]);assert.equal(converted.correct_answer,"First");
+  for(const [kind,options] of [["rating",[]],["text",[]],["text",["__wordcloud__"]],["ranking",["X","Y"]],["choice",["X","Y"]]]){
+   await ok(token,"update_question",{presentation_id:id,question_id:ranking.question.id,prompt:converted.prompt,kind,options,correct_answer:""});
+   converted=(await ok(token,"list_questions",{presentation_id:id})).questions.find(q=>q.id===ranking.question.id);
+   assert.equal(converted.kind,kind);assert.deepEqual(converted.options,options);assert.equal(converted.correct_answer,null);
+  }
   const sess=await ok(token,"new_session",{presentation_id:id});sessions.push(sess);
+  await ok(token,"control",{session_id:sess.session.id,question_id:ranking.question.id,state:"open"});
+  const locked=await api(token,"update_question",{presentation_id:id,question_id:ranking.question.id,prompt:converted.prompt,kind:"rating",options:[]});
+  assert.equal(locked.status,409,"active question format protected");
+  await ok(token,"control",{session_id:sess.session.id,state:"closed"});
+  await p.goto(base+"?admin=1",{waitUntil:"domcontentloaded"});
  }
  for(let i=0;i<2;i++){
   const token=accounts[i],other=1-i,p=pages[i];

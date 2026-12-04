@@ -143,23 +143,28 @@ Deno.serve(async(req)=>{
    const {data:old}=await db.from("live_questions").select("id,kind,options,correct_answer").eq("id",id).eq("presentation_id",pid).maybeSingle();
    if(!old)return reply({error:"Question not found"},404);
    const patch:any={prompt};
-   if(b.options!==undefined){
-    if(old.kind!=="choice"||!Array.isArray(b.options))return reply({error:"Options not supported for this question"},400);
-    const options=b.options.slice(0,8).map((x:any)=>safe(x,400)).filter(Boolean);
-    if(options.length<2||new Set(options).size!==options.length)return reply({error:"At least two distinct options required"},400);
-    const {count,error:voteError}=await db.from("live_votes").select("id",{count:"exact",head:true}).eq("question_id",id);
-    if(voteError)return reply({error:"Cannot check existing votes"},500);
-    if((count||0)>0&&JSON.stringify(options)!==JSON.stringify(old.options||[]))return reply({error:"Options cannot change after votes have been recorded"},409);
-    patch.options=options;
+   const kind=b.kind===undefined?old.kind:b.kind;
+   if(!["choice","ranking","rating","text"].includes(kind))return reply({error:"Invalid question type"},400);
+   const priorOptions=Array.isArray(old.options)?old.options:[];
+   const rawOptions=b.options===undefined?priorOptions:b.options;
+   if(!Array.isArray(rawOptions))return reply({error:"Invalid options"},400);
+   const options=["choice","ranking"].includes(kind)?rawOptions.map((x:any)=>safe(x,400)).filter(Boolean):kind==="text"&&rawOptions.length===1&&rawOptions[0]==="__wordcloud__"?["__wordcloud__"]:[];
+   if(["choice","ranking"].includes(kind)&&(options.length<2||options.length>8||new Set(options).size!==options.length))return reply({error:"At least two and at most eight distinct options required"},400);
+   const formatChanged=kind!==old.kind||JSON.stringify(options)!==JSON.stringify(priorOptions);
+   if(formatChanged){
+    const checks=[db.from("live_votes").select("id",{count:"exact",head:true}).eq("question_id",id),db.from("live_sessions").select("id",{count:"exact",head:true}).eq("active_question_id",id),db.from("live_sessions").select("id",{count:"exact",head:true}).eq("presentation_id",pid).eq("state","open")];
+    const results=await Promise.all(checks);
+    if(results.some(r=>r.error))return reply({error:"Cannot check existing votes"},500);
+    if(results.some(r=>(r.count||0)>0))return reply({error:"Question format cannot change after voting or while in use"},409);
    }
-   if(b.correct_answer!==undefined){
-    const answer=safe(b.correct_answer,400);
-    if(answer&&!(patch.options||old.options||[]).includes(answer))return reply({error:"Correct answer must match an option"},400);
-    patch.correct_answer=answer||null;
-   }else if(patch.options&&old.correct_answer&&!patch.options.includes(old.correct_answer))return reply({error:"Select a correct answer from the updated options"},400);
+   if(b.kind!==undefined||formatChanged)patch.kind=kind;
+   if(b.options!==undefined||formatChanged)patch.options=options;
+   const answer=kind==="choice"?(b.correct_answer===undefined?(old.kind==="choice"?old.correct_answer||"":""):safe(b.correct_answer,400)):"";
+   if(answer&&!options.includes(answer))return reply({error:"Correct answer must match an option"},400);
+   if(b.correct_answer!==undefined||formatChanged)patch.correct_answer=answer||null;
    if(b.answer_justification!==undefined)patch.answer_justification=safe(b.answer_justification,6000);
    if(b.answer_effect!==undefined)patch.answer_effect=safe(b.answer_effect,6000);
-   const {data,error}=await db.from("live_questions").update(patch).eq("id",id).eq("presentation_id",pid).select("id").maybeSingle();
+   const {data,error}=await db.from("live_questions").update(patch).eq("id",id).eq("presentation_id",pid).eq("kind",old.kind).eq("options",JSON.stringify(priorOptions)).select("id").maybeSingle();
    return error?reply({error:"Cannot update question"},400):!data?reply({error:"Question not found"},404):reply({question:data});
   }
   if(action==="reorder_questions"){
