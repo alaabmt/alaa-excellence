@@ -2,7 +2,7 @@ import functools, hashlib, http.server, json, pathlib, threading
 from playwright.sync_api import sync_playwright, expect
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-FILES = ["pmp-profile.html","assets/js/pmp-profile.js","pmp-free.html","pmp-guest.html","pmp-registered.html","assets/js/pmp-mock.js","assets/css/pmp-mock.css","assets/css/cphq.css","assets/js/assessment-auth-client.js","assets/js/auth-config.js","assets/js/unified-navigation.js","pmp-draft-review.html","assets/js/pmp-draft-review.js","assets/css/pmp-draft-review-v4.css","pmp-mock3-draft-review.html","assets/js/pmp-mock3-draft-review.js","assets/js/pmp-concept-evm.js","assets/css/pmp-concept-evm.css","assets/js/pmp-concept-monte-carlo.js","assets/js/pmp-evm-interactive.js","assets/css/pmp-evm-interactive.css","article-pmp-monte-carlo.html","en/article-pmp-monte-carlo.html","assets/css/pmp-article-risk.css","assets/js/pmp-article-risk-lab.js","assets/js/pmp-cpm-interactive.js","assets/css/pmp-cpm-interactive.css","assets/js/pmp-pert-interactive.js","assets/css/pmp-pert-interactive.css","assets/js/pmp-emv-interactive.js","assets/css/pmp-emv-interactive.css","assets/js/pmp-sensitivity-interactive.js","assets/css/pmp-sensitivity-interactive.css","assets/js/pmp-contract-interactive.js","assets/css/pmp-contract-interactive.css","assets/js/pmp-stakeholder-interactive.js","assets/css/pmp-stakeholder-interactive.css"]
+FILES = ["pmp-profile.html","assets/js/pmp-profile.js","pmp-free.html","pmp-guest.html","pmp-registered.html","assets/js/pmp-mock.js","assets/css/pmp-mock.css","assets/css/cphq.css","assets/js/assessment-auth-client.js","assets/js/auth-config.js","assets/js/unified-navigation.js","pmp-draft-review.html","assets/js/pmp-draft-review.js","assets/css/pmp-draft-review-v4.css","pmp-mock3-draft-review.html","assets/js/pmp-mock3-draft-review.js","assets/js/pmp-concept-evm.js","assets/css/pmp-concept-evm.css","assets/js/pmp-concept-monte-carlo.js","assets/js/pmp-evm-interactive.js","assets/css/pmp-evm-interactive.css","article-pmp-monte-carlo.html","en/article-pmp-monte-carlo.html","assets/css/pmp-article-risk.css","assets/js/pmp-article-risk-lab.js","assets/js/pmp-cpm-interactive.js","assets/css/pmp-cpm-interactive.css","assets/js/pmp-pert-interactive.js","assets/css/pmp-pert-interactive.css","assets/js/pmp-emv-interactive.js","assets/css/pmp-emv-interactive.css","assets/js/pmp-sensitivity-interactive.js","assets/css/pmp-sensitivity-interactive.css","assets/js/pmp-contract-interactive.js","assets/css/pmp-contract-interactive.css","assets/js/pmp-stakeholder-interactive.js","assets/css/pmp-stakeholder-interactive.css","assets/js/pmp-agile-interactive.js","assets/css/pmp-agile-interactive.css"]
 OUT = ROOT / "editorial-qa" / "pmp-shared-ui"
 OUT.mkdir(parents=True, exist_ok=True)
 fingerprint = {f:hashlib.sha256((ROOT/f).read_bytes()).hexdigest() for f in FILES}
@@ -196,7 +196,7 @@ with sync_playwright() as pw:
         page.screenshot(path=str(OUT/f"knowledge-ar-{width}.png"),full_page=True)
         page.locator("#concept-library a").click()
         expect(page.locator("#concept-catalog")).to_be_visible()
-        expect(page.locator("#concept-catalog article")).to_have_count(8)
+        expect(page.locator("#concept-catalog article")).to_have_count(9)
         page.locator("#concept-evm-link").click()
         expect(page.locator(".evm-learning")).to_be_visible()
         expect(page.locator("#evm-beginner h2")).to_have_text("ما إدارة القيمة المكتسبة؟")
@@ -325,7 +325,7 @@ with sync_playwright() as pw:
             if lesson_lang=="ar":
                 page.locator("#lang-en").click()
         page.locator("#concept-detail .pmp-center-back").click()
-        expect(page.locator("#concept-catalog article")).to_have_count(8)
+        expect(page.locator("#concept-catalog article")).to_have_count(9)
         expect(page.locator("#concept-cpm-link")).to_have_attribute("href","/pmp-free.html?view=cpm&lang=en")
         page.goto(base+"/pmp-free.html?view=concepts&lang=ar")
         expect(page.locator("#concept-pert-link")).to_have_attribute("href","/pmp-free.html?view=pert&lang=ar")
@@ -382,7 +382,7 @@ with sync_playwright() as pw:
             if lesson_lang=="ar":
                 page.locator("#lang-en").click()
         page.locator("#concept-detail .pmp-center-back").click()
-        expect(page.locator("#concept-catalog article")).to_have_count(8)
+        expect(page.locator("#concept-catalog article")).to_have_count(9)
         expect(page.locator("#concept-pert-link")).to_have_attribute("href","/pmp-free.html?view=pert&lang=en")
         page.goto(base+"/pmp-free.html?view=concepts&lang=ar")
         expect(page.locator("#concept-emv-link")).to_have_attribute("href","/pmp-free.html?view=emv&lang=ar")
@@ -442,7 +442,7 @@ with sync_playwright() as pw:
             if lesson_lang=="ar":
                 page.locator("#lang-en").click()
         page.locator("#concept-detail .pmp-center-back").click()
-        expect(page.locator("#concept-catalog article")).to_have_count(8)
+        expect(page.locator("#concept-catalog article")).to_have_count(9)
         expect(page.locator("#concept-emv-link")).to_have_attribute("href","/pmp-free.html?view=emv&lang=en")
         page.goto(base+"/pmp-free.html?view=concepts&lang=ar")
         expect(page.locator("#concept-sensitivity-link")).to_have_attribute("href","/pmp-free.html?view=sensitivity&lang=ar")
@@ -501,7 +501,7 @@ with sync_playwright() as pw:
             if lesson_lang=="ar":
                 page.locator("#lang-en").click()
         page.locator("#concept-detail .pmp-center-back").click()
-        expect(page.locator("#concept-catalog article")).to_have_count(8)
+        expect(page.locator("#concept-catalog article")).to_have_count(9)
         expect(page.locator("#concept-sensitivity-link")).to_have_attribute("href","/pmp-free.html?view=sensitivity&lang=en")
         page.goto(base+"/pmp-free.html?view=concepts&lang=ar")
         expect(page.locator("#concept-contracts-link")).to_have_attribute("href","/pmp-free.html?view=contracts&lang=ar")
@@ -564,7 +564,7 @@ with sync_playwright() as pw:
             if lesson_lang=="ar":
                 page.locator("#lang-en").click()
         page.locator("#concept-detail .pmp-center-back").click()
-        expect(page.locator("#concept-catalog article")).to_have_count(8)
+        expect(page.locator("#concept-catalog article")).to_have_count(9)
         expect(page.locator("#concept-contracts-link")).to_have_attribute("href","/pmp-free.html?view=contracts&lang=en")
         page.goto(base+"/pmp-free.html?view=concepts&lang=ar")
         expect(page.locator("#concept-stakeholders-link")).to_have_attribute("href","/pmp-free.html?view=stakeholders&lang=ar")
@@ -624,8 +624,65 @@ with sync_playwright() as pw:
             if lesson_lang=="ar":
                 page.locator("#lang-en").click()
         page.locator("#concept-detail .pmp-center-back").click()
-        expect(page.locator("#concept-catalog article")).to_have_count(8)
+        expect(page.locator("#concept-catalog article")).to_have_count(9)
         expect(page.locator("#concept-stakeholders-link")).to_have_attribute("href","/pmp-free.html?view=stakeholders&lang=en")
+        page.goto(base+"/pmp-free.html?view=concepts&lang=ar")
+        expect(page.locator("#concept-agile-link")).to_have_attribute("href","/pmp-free.html?view=agile-metrics&lang=ar")
+        page.locator("#concept-agile-link").click()
+        for lesson_lang in ("ar","en"):
+            expect(page.locator(".agile-learning")).to_be_visible()
+            expect(page.locator("#concept-detail-title")).to_have_text("مؤشرات الأداء في المشاريع الرشيقة" if lesson_lang=="ar" else "Agile Performance Metrics")
+            expect(page.locator(".agile-level")).to_have_count(3)
+            assert page.locator(".agile-learning").evaluate("(e)=>Boolean(e.querySelector('#agile-beginner').compareDocumentPosition(e.querySelector('.agile-nav')) & Node.DOCUMENT_POSITION_FOLLOWING)")
+            expect(page.locator(".agile-feedback").first).to_be_hidden()
+            page.locator("input[name='agile-quiz-1'][value='0']").check()
+            expect(page.locator(".agile-feedback").first).to_have_attribute("data-state","retry")
+            page.locator("input[name='agile-quiz-1'][value='1']").check()
+            expect(page.locator(".agile-feedback").first).to_have_attribute("data-state","correct")
+            expect(page.locator("#agile-left strong")).to_have_text("26")
+            expect(page.locator("#agile-mean strong")).to_have_text("15.33")
+            expect(page.locator("#agile-forecast strong")).to_have_text("3")
+            expect(page.locator("#agile-live svg")).to_have_count(3)
+            assert page.evaluate("""async()=>{const {calculateAgile:f,forecastIterations:g}=await import('/assets/js/pmp-agile-interactive.js?v=1');return f(12,18,44).left.join(',')==='80,60,36,44,26'&&f(0,32,0).left[4]===0&&f(0,40,44)===null&&f(0,1,29).forecast===3&&g(29,[24,4,1]).iterations===3&&g(44,[0,0,0]).iterations===null&&g(0,[0,0,0]).iterations===0&&[f(-1,0,0),f(41,0,0),f(0,NaN,0),f(0,0,161),g(44,[]),g(44,[Infinity]),g(44,[-1])].every(x=>x===null)}""")
+            def agile_slide(k,v):
+                page.locator("#agile-"+k).evaluate("(e,v)=>{e.value=String(v);e.dispatchEvent(new Event('input',{bubbles:true}));}",v)
+            agile_slide("added",0)
+            expect(page.locator("#agile-left strong")).to_have_text("14")
+            agile_slide("last",40)
+            expect(page.locator("#agile-lab")).to_have_attribute("data-valid","false")
+            expect(page.locator("#agile-left strong")).to_have_text("—")
+            expect(page.locator("#agile-live svg")).to_have_count(0)
+            agile_slide("last",32)
+            expect(page.locator("#agile-lab")).to_have_attribute("data-valid","true")
+            expect(page.locator("#agile-left strong")).to_have_text("0")
+            agile_slide("remaining",0)
+            expect(page.locator("#agile-forecast strong")).to_have_text("0")
+            page.locator(".agile-reset").click()
+            expect(page.locator("#agile-left strong")).to_have_text("26")
+            expect(page.locator("#agile-forecast strong")).to_have_text("3")
+            expect(page.locator("#agile-live svg")).to_have_count(3)
+            for i,key in enumerate(("2","5","unknown")):
+                page.locator(f"input[name='agile-scenario'][value='{i}']").check()
+                expect(page.locator("#agile-scenario-result")).to_have_attribute("data-forecast",key)
+            for q,k in ((2,2),(3,1),(4,1)):
+                page.locator(f"input[name='agile-quiz-{q}'][value='{k}']").check()
+                expect(page.locator(".agile-feedback").nth(q-1)).to_have_attribute("data-state","correct")
+            page.locator(".agile-revision summary").click()
+            expect(page.locator(".agile-revision")).to_have_attribute("open","")
+            page.locator(".agile-nav button").nth(1).click()
+            expect(page.locator("#agile-level-apply h2")).to_be_focused()
+            layout(page,lesson_lang)
+            if width==390:
+                page.set_viewport_size({"width":320,"height":844})
+                layout(page,lesson_lang)
+                page.screenshot(path=str(OUT/f"agile-{lesson_lang}-320.png"),full_page=True)
+                page.set_viewport_size({"width":width,"height":900})
+            page.screenshot(path=str(OUT/f"agile-{lesson_lang}-{width}.png"),full_page=True)
+            if lesson_lang=="ar":
+                page.locator("#lang-en").click()
+        page.locator("#concept-detail .pmp-center-back").click()
+        expect(page.locator("#concept-catalog article")).to_have_count(9)
+        expect(page.locator("#concept-agile-link")).to_have_attribute("href","/pmp-free.html?view=agile-metrics&lang=en")
         page.goto(base+"/pmp-free.html?view=knowledge&lang=en")
         page.locator("#articles-case-studies a").click()
         expect(page.locator("#articles-catalog-title")).to_have_text("Articles and case studies")
