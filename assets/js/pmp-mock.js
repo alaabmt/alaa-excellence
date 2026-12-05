@@ -1,4 +1,5 @@
-import {renderEvmConcept} from '/assets/js/pmp-concept-evm.js?v=1';
+import {renderEvmConcept,renderEvmLesson} from '/assets/js/pmp-concept-evm.js?v=2';
+import {renderMonteCarloConcept} from '/assets/js/pmp-concept-monte-carlo.js?v=1';
 import { createAuthClient } from '/assets/js/assessment-auth-client.js';
 const $=id=>document.getElementById(id),page=$('main').dataset.page,guest=page==='guest';
 const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;};
@@ -318,7 +319,20 @@ function libraryData(){
  const first=a.find(x=>x.number===1);
  return first.available===catalog.available&&first.preview===catalog.preview?a:null;
 }
-let librarySelected=1,libraryFailed=false;
+const centerParams=new URLSearchParams(location.search);
+const centerView=['exams','exam','knowledge','concepts','evm','monte-carlo','articles'].includes(centerParams.get('view'))?centerParams.get('view'):'home';
+const librarySelected=centerParams.has('mock')&&/^[1-5]$/.test(centerParams.get('mock'))?Number(centerParams.get('mock')):1;
+let libraryFailed=false;
+function renderCenter(){
+ if(page!=='catalog')return;
+ const home=centerView==='home',isExam=centerView==='exams'||centerView==='exam',detail=centerView==='exam';
+ for(const n of ['.pmp-initiative-hero','#center-destinations','#initiative','.pmp-initiative-contribute']){const el=document.querySelector(n);if(el)el.hidden=!home;}
+ for(const [id,visible] of [['exam-catalog',isExam],['knowledge-catalog',centerView==='knowledge'],['concept-catalog',centerView==='concepts'],['concept-detail',['evm','monte-carlo'].includes(centerView)],['articles-catalog',centerView==='articles'],['exam-list-heading',isExam&&!detail],['exam-list-intro',isExam&&!detail],['exam-list',isExam&&!detail],['exam-detail-back',detail]]){const n=$(id);if(n)n.hidden=!visible;}
+ const content=$('concept-content');if(content&&['evm','monte-carlo'].includes(centerView)){
+  const lesson=centerView==='evm'?renderEvmLesson(lang):renderMonteCarloConcept(lang);content.replaceChildren(lesson);
+ }
+ if(detail&&$('exam-catalog-title'))$('exam-catalog-title').textContent=choose('Mock Exam '+librarySelected,'الاختبار التجريبي '+librarySelected);
+}
 function renderLibrary(){
  const entries=libraryData(),list=$('exam-list'),mode=$('library-mode');
  if(!list||!mode)return;
@@ -330,19 +344,20 @@ function renderLibrary(){
  $('availability').textContent=entries?choose('Choose an exam from the list below.','اختر الاختبار من القائمة أدناه.'):libraryFailed||catalog?choose('Availability could not be verified. Please reload the page.','تعذّر التحقق من حالة الإتاحة. يرجى إعادة تحميل الصفحة.'):choose('Checking question availability…','جارٍ التحقق من الأسئلة المتاحة…');
  for(const n of libraryNumbers){
   const x=entries?.find(v=>v.number===n),ready=supported(x),li=el('li',undefined,'pmp-library-row');
-  li.dataset.exam=String(n);li.classList.toggle('library-selected',ready&&n===librarySelected);
+  li.dataset.exam=String(n);li.classList.toggle('library-selected',false);
   const index=el('span',String(n).padStart(2,'0'),'pmp-library-number');index.setAttribute('aria-hidden','true');
   const desc=el('div',undefined,'pmp-library-desc'),label=el('h3',title(n));
   const detail=x?choose(x.available+' / '+x.target+' questions published',x.available+' / '+x.target+' سؤالًا منشورًا'):choose('Availability not verified','لم يُتحقق من الإتاحة');
   desc.append(label,el('p',detail));
-  const state=el('span',!x?choose('Checking availability','التحقق من الإتاحة'):ready?x.available===x.target?choose('Available','متاح'):choose('Practice available','التدريب متاح'):x.available?choose('Awaiting launch approval','بانتظار اعتماد التشغيل'):choose('Not published yet','لم يُنشر بعد'),'pmp-library-state');
+  const state=el('span',!x?choose('Checking availability','التحقق من الإتاحة'):ready?x.available===x.target?choose('Available','متاح'):choose('Practice available','التدريب متاح'):x.available?choose('Awaiting launch approval','بانتظار اعتماد التشغيل'):(n===2||n===3)?choose('Under review — not public','قيد المراجعة — غير متاح للعامة'):choose('Not published yet','لم يُنشر بعد'),'pmp-library-state');
   state.classList.toggle('library-ready',ready);
   li.append(index,desc,state);
-  if(ready){const select=el('button',n===librarySelected?choose('Selected','محدد'):choose('Choose','اختر'),'secondary pmp-library-select');select.type='button';select.setAttribute('aria-pressed',String(n===librarySelected));select.setAttribute('aria-label',choose('Select Mock Exam '+n,'اختيار الاختبار التجريبي '+n));select.onclick=()=>{librarySelected=n;renderLibrary();list.querySelector('[data-exam="'+n+'"] button')?.focus();};li.append(select);}
+  if(ready){const link=el('a',choose('Open exam','افتح الاختبار'),'pmp-library-select pmp-exam-open');const u=new URL('/pmp-free.html',location.origin);u.searchParams.set('view','exam');u.searchParams.set('mock',String(n));u.searchParams.set('lang',lang);const fixture=centerParams.get('fixture');if(fixture)u.searchParams.set('fixture',fixture);link.href=u.pathname+u.search;link.setAttribute('aria-label',choose('Open Mock Exam '+n,'فتح الاختبار التجريبي '+n));li.append(link);}
   list.append(li);
  }
- const selected=entries?.find(x=>x.number===librarySelected),ready=supported(selected),routes=ready?libraryRoutes[librarySelected]:null;
+ const selected=entries?.find(x=>x.number===librarySelected),ready=centerView==='exam'&&supported(selected),routes=ready?libraryRoutes[librarySelected]:null;
  mode.hidden=!ready;
+ if(centerView==='exam'){ $('availability').textContent=ready?'':entries?choose('This exam is not publicly available yet.','هذا الاختبار غير متاح للعامة بعد.'):$('availability').textContent; }
  $('library-sample').hidden=!(ready&&selected.preview===5);
  $('library-practice').hidden=!ready;
  $('library-exam').hidden=!(ready&&selected.available===selected.target);
@@ -356,7 +371,7 @@ function renderLibrary(){
  }
 }
 
-async function init(){try{client=await createAuthClient();catalog=await rpc('pmp_mock_catalog');if(page==='catalog'){renderLibrary();return;}
+async function init(){if(page==='catalog'&&!['exams','exam'].includes(centerView))return;try{client=await createAuthClient();catalog=await rpc('pmp_mock_catalog');if(page==='catalog'){renderLibrary();return;}
 $('back').onclick=()=>go(attempt.finished?reviewNeighbor(-1):pos-1);$('next').onclick=()=>go(attempt.finished?reviewNeighbor(1):pos+1);$('see-all').onclick=()=>mapOpen($('pmp-map-body').hidden);desktopMap.addEventListener('change',e=>{if(attempt&&!$('test').hidden)mapOpen(e.matches);});$('finish').onclick=()=>finish();$('flag').onclick=async()=>{if(busy)return;lock(true);try{const q=await session('flag',{p_position:pos,p_flag:!attempt.flags?.[pos]});if(attempt.finished){reviewing=false;lock(false);reviewHome();remember();status(tr('Time expired. Test ended.'));return;}lock(false);render(q);}catch(e){lock(false);status(message(e));coachSync();}};
 if(guest){if(!catalog.preview){$('auth-status').textContent=tr("Sample questions will appear when published.");return;}attempt={mode:'practice',total:catalog.preview,answers:guestAnswers,flags:{},finished:false};show();await go(1);return;}
 const {data,error}=await client.auth.getUser();const m=new URLSearchParams(location.search).get('mode');if(error||!data?.user||data.user.is_anonymous){$('auth-status').textContent=tr("Sign in or register free for unlimited mock exam attempts.");$('auth-links').hidden=false;if(['practice','exam'].includes(m))for(const a of $('auth-links').querySelectorAll('a[href*="next="]'))a.href=a.href.split('next=')[0]+'next='+encodeURIComponent('/pmp-registered.html?mode='+m+'&lang='+lang);return;}
@@ -388,7 +403,7 @@ function applyLanguage(){
  for(const n of [$('lang-en'),$('lang-ar')])n.setAttribute('aria-pressed',String(n.id==='lang-'+lang));
  for(const a of document.querySelectorAll('main a[href*="/pmp-"],main a[href*="/account/"],footer a[href*="/pmp-"],.pmp-workspace-header a[href*="/pmp-"]')){const u=new URL(a.href,location.origin);u.searchParams.set('lang',lang);if(u.searchParams.has('next')){const v=new URL(u.searchParams.get('next'),location.origin);v.searchParams.set('lang',lang);u.searchParams.set('next',v.pathname+v.search);}a.href=u.pathname+u.search;}
  for(const [id,en,ar] of [['progress','Answered questions','الأسئلة المجاب عنها'],['bank-progress','Published questions','الأسئلة المنشورة'],['navigator','Question navigator','قائمة الأسئلة'],['feedback','Answer explanations','تفسير الإجابات']])if($(id))$(id).setAttribute('aria-label',lang==='ar'?ar:en);
- if(page==='catalog')renderLibrary();
+ if(page==='catalog'){renderCenter();renderLibrary();}
  if($('auth-status')){const n=$('auth-status');if(user&&catalog)n.textContent=catalog.available+(lang==='ar'?' / 180 سؤال منشور. ':' / 180 questions published. ')+tr(catalog.available===180?'Both modes available.':'Exam Mode opens when all 180 questions are published.');else n.textContent=tr(n.textContent);}
  if(attempt?.finished&&!reviewing)view();
  if(current){const pending=$('question').querySelector('input:checked')?.value;render(current);if(pending!==undefined&&!Number.isInteger(current.correct_index)){const input=$('question').querySelector('input[value="'+pending+'"]');if(input)input.checked=true;}}
