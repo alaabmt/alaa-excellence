@@ -10,7 +10,9 @@ export function isEvmConcept(q){
  ||/cost variance|انحراف التكلفة/i.test(topic);
 }
 export function renderEvmConcept(q,lang){
- if(!isEvmConcept(q))return null;
+ return isEvmConcept(q)?renderEvmLesson(lang):null;
+}
+export function renderEvmLesson(lang){
  const ar=lang==='ar',L=(a,e)=>ar?a:e;
  const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=String(text);if(cls)n.className=cls;return n;};
  const s=el('section',undefined,'pmp-concept pmp-evm-concept');
