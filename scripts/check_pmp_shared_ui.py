@@ -2,7 +2,7 @@ import functools, hashlib, http.server, json, pathlib, threading
 from playwright.sync_api import sync_playwright, expect
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-FILES = ["pmp-profile.html","assets/js/pmp-profile.js","pmp-free.html","pmp-guest.html","pmp-registered.html","assets/js/pmp-mock.js","assets/css/pmp-mock.css","assets/css/cphq.css","assets/js/assessment-auth-client.js","assets/js/auth-config.js","assets/js/unified-navigation.js","pmp-draft-review.html","assets/js/pmp-draft-review.js","assets/css/pmp-draft-review-v4.css","pmp-mock3-draft-review.html","assets/js/pmp-mock3-draft-review.js","assets/js/pmp-concept-evm.js","assets/css/pmp-concept-evm.css","assets/js/pmp-concept-monte-carlo.js","assets/js/pmp-evm-interactive.js","assets/css/pmp-evm-interactive.css","article-pmp-monte-carlo.html","en/article-pmp-monte-carlo.html","assets/css/pmp-article-risk.css","assets/js/pmp-article-risk-lab.js","assets/js/pmp-cpm-interactive.js","assets/css/pmp-cpm-interactive.css","assets/js/pmp-pert-interactive.js","assets/css/pmp-pert-interactive.css","assets/js/pmp-emv-interactive.js","assets/css/pmp-emv-interactive.css","assets/js/pmp-sensitivity-interactive.js","assets/css/pmp-sensitivity-interactive.css","assets/js/pmp-contract-interactive.js","assets/css/pmp-contract-interactive.css","assets/js/pmp-stakeholder-interactive.js","assets/css/pmp-stakeholder-interactive.css","assets/js/pmp-agile-interactive.js","assets/css/pmp-agile-interactive.css","assets/js/pmp-rca-interactive.js","assets/css/pmp-rca-interactive.css"]
+FILES = ["pmp-profile.html","assets/js/pmp-profile.js","pmp-free.html","pmp-guest.html","pmp-registered.html","assets/js/pmp-mock.js","assets/css/pmp-mock.css","assets/css/cphq.css","assets/js/assessment-auth-client.js","assets/js/auth-config.js","assets/js/unified-navigation.js","pmp-draft-review.html","assets/js/pmp-draft-review.js","assets/css/pmp-draft-review-v4.css","pmp-mock3-draft-review.html","assets/js/pmp-mock3-draft-review.js","assets/js/pmp-concept-evm.js","assets/css/pmp-concept-evm.css","assets/js/pmp-concept-monte-carlo.js","assets/js/pmp-evm-interactive.js","assets/css/pmp-evm-interactive.css","article-pmp-monte-carlo.html","en/article-pmp-monte-carlo.html","assets/css/pmp-article-risk.css","assets/js/pmp-article-risk-lab.js","assets/js/pmp-cpm-interactive.js","assets/css/pmp-cpm-interactive.css","assets/js/pmp-pert-interactive.js","assets/css/pmp-pert-interactive.css","assets/js/pmp-emv-interactive.js","assets/css/pmp-emv-interactive.css","assets/js/pmp-sensitivity-interactive.js","assets/css/pmp-sensitivity-interactive.css","assets/js/pmp-contract-interactive.js","assets/css/pmp-contract-interactive.css","assets/js/pmp-stakeholder-interactive.js","assets/css/pmp-stakeholder-interactive.css","assets/js/pmp-agile-interactive.js","assets/css/pmp-agile-interactive.css","assets/js/pmp-rca-interactive.js","assets/css/pmp-rca-interactive.css","pmp-mindset.html","en/pmp-mindset.html","pmp-mindset-01.html","en/pmp-mindset-01.html","assets/css/pmp-mindset.css","assets/js/pmp-mindset-lab.js"]
 OUT = ROOT / "editorial-qa" / "pmp-shared-ui"
 OUT.mkdir(parents=True, exist_ok=True)
 fingerprint = {f:hashlib.sha256((ROOT/f).read_bytes()).hexdigest() for f in FILES}
@@ -192,7 +192,7 @@ with sync_playwright() as pw:
         page.goto(base+"/pmp-free.html?lang=ar")
         page.locator("#knowledge-library-link").click()
         expect(page.locator("#knowledge-catalog")).to_be_visible()
-        expect(page.locator("#knowledge-catalog article h2")).to_have_text(["مكتبة المفاهيم","المقالات ودراسات الحالة"])
+        expect(page.locator("#knowledge-catalog article h2")).to_have_text(["مكتبة المفاهيم","المقالات ودراسات الحالة","عقلية مدير المشروع المحترف"])
         page.screenshot(path=str(OUT/f"knowledge-ar-{width}.png"),full_page=True)
         page.locator("#concept-library a").click()
         expect(page.locator("#concept-catalog")).to_be_visible()
@@ -788,6 +788,47 @@ with sync_playwright() as pw:
             if article_lang=="ar": page.locator("header .lang-switch a[href='/en/article-pmp-monte-carlo.html']").first.click()
         page.locator("main .pmp-risk-back").click()
         expect(page.locator("#articles-catalog-title")).to_have_text("Articles and case studies")
+        # Independent public mindset pilot, distinct from exams and case-study catalog.
+        page.goto(base+"/pmp-free.html?view=knowledge&lang=ar")
+        expect(page.locator("#pmp-mindset-link")).to_have_attribute("href","/pmp-mindset.html")
+        page.locator("#pmp-mindset-link").click()
+        for mindset_lang in ("ar","en"):
+            expect(page.locator("html")).to_have_attribute("lang",mindset_lang)
+            expect(page.locator("main h1")).to_have_count(1)
+            expect(page.locator(".mindset-topics li")).to_have_count(23)
+            expect(page.locator(".mindset-topics li a")).to_have_count(1)
+            expect(page.locator(".mindset-topics li small")).to_have_count(22)
+            expect(page.locator("#mindset-inspiration a")).to_have_attribute("href","https://www.certifywithease.com/")
+            layout(page,mindset_lang)
+            page.screenshot(path=str(OUT/f"mindset-hub-{mindset_lang}-{width}.png"),full_page=True)
+            page.locator("#mindset-first").click()
+            expect(page.locator("main h1")).to_have_count(1)
+            expect(page.locator("#mindset-inspiration a")).to_have_attribute("href","https://www.certifywithease.com/")
+            expect(page.locator(".mindset-case")).to_have_count(3)
+            for case_index in range(3):
+                case=page.locator(".mindset-case").nth(case_index)
+                feedback=case.locator(".mindset-feedback")
+                for choice_index in range(3):
+                    expect(feedback).to_be_hidden()
+                    case.locator('input[name="choice"]').nth(choice_index).check()
+                    case.locator('button[type="submit"]').click()
+                    expect(feedback).to_have_text(case.locator(f'[data-feedback="{choice_index}"]').text_content())
+                    expect(feedback).to_be_visible()
+                    case.locator('button[type="reset"]').click()
+                    expect(feedback).to_be_hidden()
+                    expect(case.locator('input:checked')).to_have_count(0)
+            layout(page,mindset_lang)
+            if width==390:
+                page.set_viewport_size({"width":320,"height":844})
+                layout(page,mindset_lang)
+                page.screenshot(path=str(OUT/f"mindset-article-{mindset_lang}-320.png"),full_page=True)
+                page.set_viewport_size({"width":width,"height":900})
+            page.screenshot(path=str(OUT/f"mindset-article-{mindset_lang}-{width}.png"),full_page=True)
+            page.locator("main .mindset-nav a").first.click()
+            if mindset_lang=="ar":
+                page.locator("main .mindset-nav a[hreflang='en']").click()
+        page.locator("main .mindset-nav a").first.click()
+        expect(page.locator("#pmp-mindset-link")).to_have_attribute("href","/en/pmp-mindset.html")
         page.goto(base+"/pmp-guest.html?lang=en")
         expect(page.locator("#question input")).to_have_count(4);clean(page);layout(page,"en")
         page.locator("#question input").nth(0).check()
