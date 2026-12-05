@@ -1,0 +1,41 @@
+.contract-learning{color:#172d43;line-height:1.75;min-width:0;overflow-wrap:anywhere}
+.contract-learning *{box-sizing:border-box}
+.contract-learning h2{font-size:clamp(1.35rem,3vw,1.8rem);line-height:1.45;color:#0b2545;margin:0 0 10px}
+.contract-learning h3{font-size:clamp(1.05rem,2vw,1.25rem);line-height:1.5;color:#0b2545;margin:20px 0 10px}
+.contract-learning h4{color:#0b2545;margin:14px 0 8px}
+.contract-learning p{margin:9px 0;line-height:1.8}
+.contract-card{background:#fff;border:1px solid #dce4ed;border-radius:13px;padding:clamp(12px,2.5vw,22px);margin-block:14px;min-width:0}
+.contract-card>h3:first-child{margin-top:0}
+.contract-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+.contract-metric{background:#f4f7fb;border:1px solid #dce4ed;border-radius:10px;padding:12px;min-width:0}
+.contract-metric span{display:block;font-size:.9rem;color:#506477;font-weight:650}
+.contract-metric strong{display:block;font-size:clamp(1.1rem,2.5vw,1.6rem);color:#0b2545;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.contract-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:22px 0}
+.contract-learning button{min-height:44px;background:white;color:#0b2545;border:1px solid #c5d2df;border-radius:8px;padding:8px 10px;font:inherit;font-weight:700;cursor:pointer}
+.contract-learning button:hover{background:#edf4fa}
+.contract-level{margin-block:28px;scroll-margin-top:88px}
+.contract-learning fieldset{padding:0;border:0;min-width:0;margin:0}
+.contract-learning legend{font-weight:700;max-width:100%}
+.contract-choice{display:flex;gap:10px;align-items:flex-start;min-height:44px;border:1px solid #dce4ed;border-radius:9px;padding:10px 12px;margin:8px 0;cursor:pointer}
+.contract-choice input{flex:0 0 auto;width:19px;height:19px;accent-color:#153d78;margin:4px 0 0}
+.contract-choice:has(input:checked){background:#edf4fa;border-color:#153d78}
+.contract-feedback,.contract-scenario-result,.contract-insight{background:#f4f7fb;border-inline-start:4px solid #b28643;border-radius:8px;padding:12px;margin:12px 0}
+.contract-feedback[data-state=correct]{border-inline-start-color:#16805d}
+.contract-feedback[hidden]{display:none}
+.contract-equation{background:#edf4fa;color:#0b2545;border-radius:7px;text-align:center;font-weight:650;padding:8px;overflow-wrap:anywhere;font-size:clamp(.85rem,1.8vw,1rem)}
+.contract-slider{margin:15px 0}
+.contract-slider-head{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-weight:650}
+.contract-learning input[type=range]{width:100%;height:32px;accent-color:#153d78;margin:4px 0 0;cursor:pointer}
+.contract-reset{width:100%;margin-top:12px}
+.contract-scenario-result strong{color:#0b2545;font-size:1.4rem}
+.contract-revision{border:1px solid #dce4ed;border-radius:12px;padding:14px;background:white;margin:20px 0}
+.contract-revision summary{min-height:44px;padding-block:9px;cursor:pointer;font-weight:700;color:#0b2545}
+.contract-final{background:#0b2545;color:white;border:0}
+.contract-final h3{color:#e9ca8b}
+.contract-learning a{overflow-wrap:anywhere}
+.contract-learning button:focus-visible,.contract-learning input:focus-visible,.contract-learning summary:focus-visible,.contract-learning a:focus-visible{outline:3px solid #b28643;outline-offset:3px}
+
+
+.contract-type .contract-risk{border-inline-start:4px solid #b28643;background:#f4f7fb;padding:10px;border-radius:7px;font-weight:700}
+.contract-comparison{margin:16px 0}.contract-result{border-bottom:1px solid #dce4ed;padding:12px 0}.contract-result:last-child{border-bottom:0}.contract-row-head{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 12px;align-items:center}.contract-row-head span{font-size:.92rem;color:#506477}.contract-track{height:24px;background:#e2e8f0;border-radius:5px;overflow:hidden;direction:ltr;margin:8px 0}.contract-fill{display:block;height:100%;background:#153d78}.contract-result[data-type=cpff] .contract-fill{background:#16805d}.contract-result[data-type=tm] .contract-fill{background:#b28643}.contract-learning .contract-loss{color:#a42b29;font-weight:700}.contract-learning .contract-margin{color:#166346;font-weight:650}.contract-learning #contract-status[data-ceiling=over]{border-inline-start-color:#a42b29}.contract-learning #contract-status[data-ceiling=at]{border-inline-start-color:#b28643}.contract-learning #contract-status[data-ceiling=under]{border-inline-start-color:#16805d}
+@media(max-width:600px){.contract-nav{gap:5px}.contract-nav button{font-size:.85rem;padding:7px 4px}.contract-metric{padding:9px}.contract-metric strong{font-size:1rem}.contract-row-head span{font-size:.85rem}}

@@ -2,7 +2,7 @@ import functools, hashlib, http.server, json, pathlib, threading
 from playwright.sync_api import sync_playwright, expect
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-FILES = ["pmp-profile.html","assets/js/pmp-profile.js","pmp-free.html","pmp-guest.html","pmp-registered.html","assets/js/pmp-mock.js","assets/css/pmp-mock.css","assets/css/cphq.css","assets/js/assessment-auth-client.js","assets/js/auth-config.js","assets/js/unified-navigation.js","pmp-draft-review.html","assets/js/pmp-draft-review.js","assets/css/pmp-draft-review-v4.css","pmp-mock3-draft-review.html","assets/js/pmp-mock3-draft-review.js","assets/js/pmp-concept-evm.js","assets/css/pmp-concept-evm.css","assets/js/pmp-concept-monte-carlo.js","assets/js/pmp-evm-interactive.js","assets/css/pmp-evm-interactive.css","article-pmp-monte-carlo.html","en/article-pmp-monte-carlo.html","assets/css/pmp-article-risk.css","assets/js/pmp-article-risk-lab.js","assets/js/pmp-cpm-interactive.js","assets/css/pmp-cpm-interactive.css","assets/js/pmp-pert-interactive.js","assets/css/pmp-pert-interactive.css","assets/js/pmp-emv-interactive.js","assets/css/pmp-emv-interactive.css","assets/js/pmp-sensitivity-interactive.js","assets/css/pmp-sensitivity-interactive.css"]
+FILES = ["pmp-profile.html","assets/js/pmp-profile.js","pmp-free.html","pmp-guest.html","pmp-registered.html","assets/js/pmp-mock.js","assets/css/pmp-mock.css","assets/css/cphq.css","assets/js/assessment-auth-client.js","assets/js/auth-config.js","assets/js/unified-navigation.js","pmp-draft-review.html","assets/js/pmp-draft-review.js","assets/css/pmp-draft-review-v4.css","pmp-mock3-draft-review.html","assets/js/pmp-mock3-draft-review.js","assets/js/pmp-concept-evm.js","assets/css/pmp-concept-evm.css","assets/js/pmp-concept-monte-carlo.js","assets/js/pmp-evm-interactive.js","assets/css/pmp-evm-interactive.css","article-pmp-monte-carlo.html","en/article-pmp-monte-carlo.html","assets/css/pmp-article-risk.css","assets/js/pmp-article-risk-lab.js","assets/js/pmp-cpm-interactive.js","assets/css/pmp-cpm-interactive.css","assets/js/pmp-pert-interactive.js","assets/css/pmp-pert-interactive.css","assets/js/pmp-emv-interactive.js","assets/css/pmp-emv-interactive.css","assets/js/pmp-sensitivity-interactive.js","assets/css/pmp-sensitivity-interactive.css","assets/js/pmp-contract-interactive.js","assets/css/pmp-contract-interactive.css"]
 OUT = ROOT / "editorial-qa" / "pmp-shared-ui"
 OUT.mkdir(parents=True, exist_ok=True)
 fingerprint = {f:hashlib.sha256((ROOT/f).read_bytes()).hexdigest() for f in FILES}
@@ -196,7 +196,7 @@ with sync_playwright() as pw:
         page.screenshot(path=str(OUT/f"knowledge-ar-{width}.png"),full_page=True)
         page.locator("#concept-library a").click()
         expect(page.locator("#concept-catalog")).to_be_visible()
-        expect(page.locator("#concept-catalog article")).to_have_count(6)
+        expect(page.locator("#concept-catalog article")).to_have_count(7)
         page.locator("#concept-evm-link").click()
         expect(page.locator(".evm-learning")).to_be_visible()
         expect(page.locator("#evm-beginner h2")).to_have_text("ما إدارة القيمة المكتسبة؟")
@@ -325,7 +325,7 @@ with sync_playwright() as pw:
             if lesson_lang=="ar":
                 page.locator("#lang-en").click()
         page.locator("#concept-detail .pmp-center-back").click()
-        expect(page.locator("#concept-catalog article")).to_have_count(6)
+        expect(page.locator("#concept-catalog article")).to_have_count(7)
         expect(page.locator("#concept-cpm-link")).to_have_attribute("href","/pmp-free.html?view=cpm&lang=en")
         page.goto(base+"/pmp-free.html?view=concepts&lang=ar")
         expect(page.locator("#concept-pert-link")).to_have_attribute("href","/pmp-free.html?view=pert&lang=ar")
@@ -382,7 +382,7 @@ with sync_playwright() as pw:
             if lesson_lang=="ar":
                 page.locator("#lang-en").click()
         page.locator("#concept-detail .pmp-center-back").click()
-        expect(page.locator("#concept-catalog article")).to_have_count(6)
+        expect(page.locator("#concept-catalog article")).to_have_count(7)
         expect(page.locator("#concept-pert-link")).to_have_attribute("href","/pmp-free.html?view=pert&lang=en")
         page.goto(base+"/pmp-free.html?view=concepts&lang=ar")
         expect(page.locator("#concept-emv-link")).to_have_attribute("href","/pmp-free.html?view=emv&lang=ar")
@@ -442,7 +442,7 @@ with sync_playwright() as pw:
             if lesson_lang=="ar":
                 page.locator("#lang-en").click()
         page.locator("#concept-detail .pmp-center-back").click()
-        expect(page.locator("#concept-catalog article")).to_have_count(6)
+        expect(page.locator("#concept-catalog article")).to_have_count(7)
         expect(page.locator("#concept-emv-link")).to_have_attribute("href","/pmp-free.html?view=emv&lang=en")
         page.goto(base+"/pmp-free.html?view=concepts&lang=ar")
         expect(page.locator("#concept-sensitivity-link")).to_have_attribute("href","/pmp-free.html?view=sensitivity&lang=ar")
@@ -501,8 +501,71 @@ with sync_playwright() as pw:
             if lesson_lang=="ar":
                 page.locator("#lang-en").click()
         page.locator("#concept-detail .pmp-center-back").click()
-        expect(page.locator("#concept-catalog article")).to_have_count(6)
+        expect(page.locator("#concept-catalog article")).to_have_count(7)
         expect(page.locator("#concept-sensitivity-link")).to_have_attribute("href","/pmp-free.html?view=sensitivity&lang=en")
+        page.goto(base+"/pmp-free.html?view=concepts&lang=ar")
+        expect(page.locator("#concept-contracts-link")).to_have_attribute("href","/pmp-free.html?view=contracts&lang=ar")
+        page.locator("#concept-contracts-link").click()
+        for lesson_lang in ("ar","en"):
+            expect(page.locator(".contract-learning")).to_be_visible()
+            expect(page.locator("#concept-detail-title")).to_have_text("أنواع العقود وتوزيع المخاطر" if lesson_lang=="ar" else "Contract Types and Risk Allocation")
+            expect(page.locator(".contract-level")).to_have_count(3)
+            expect(page.locator(".contract-type")).to_have_count(3)
+            assert page.locator(".contract-learning").evaluate("(e)=>Boolean(e.querySelector('#contract-beginner').compareDocumentPosition(e.querySelector('.contract-nav')) & Node.DOCUMENT_POSITION_FOLLOWING)")
+            expect(page.locator(".contract-feedback").first).to_be_hidden()
+            page.locator("input[name='contract-quiz-1'][value='0']").check()
+            expect(page.locator(".contract-feedback").first).to_have_attribute("data-state","retry")
+            page.locator("input[name='contract-quiz-1'][value='1']").check()
+            expect(page.locator(".contract-feedback").first).to_have_attribute("data-state","correct")
+            expect(page.locator("#contract-cost strong")).to_contain_text("50,000")
+            expect(page.locator("#contract-live .contract-result")).to_have_count(3)
+            for k,pay,margin in (("ffp",65000,15000),("cpff",60000,10000),("tm",70000,20000)):
+                expect(page.locator("#contract-result-"+k)).to_have_attribute("data-payment",str(pay))
+                expect(page.locator("#contract-result-"+k)).to_have_attribute("data-margin",str(margin))
+            expect(page.locator("#contract-status")).to_have_attribute("data-ceiling","under")
+            assert page.evaluate("""async()=>{const {calculateContracts:f}=await import('/assets/js/pmp-contract-interactive.js?v=1');return f(400,10000).cost===50000&&f(600,10000).margins.ffp===-5000&&f(500,15000).atCeiling&&f(0,0).payments.tm===0&&f(800,30000).payments.tm===150000&&[f(-1,0),f(801,0),f(0,-1),f(0,30001),f(NaN,0),f(0,Infinity),f(0.5,0),f(0,0.5)].every(x=>x===null)}""")
+            def contract_slide(k,v):
+                page.locator("#contract-"+k).evaluate("(e,v)=>{e.value=String(v);e.dispatchEvent(new Event('input',{bubbles:true}));}",v)
+            contract_slide("hours",600)
+            expect(page.locator("#contract-result-ffp")).to_have_attribute("data-payment","65000")
+            expect(page.locator("#contract-result-ffp")).to_have_attribute("data-margin","-5000")
+            expect(page.locator("#contract-result-cpff")).to_have_attribute("data-payment","80000")
+            expect(page.locator("#contract-result-tm")).to_have_attribute("data-payment","100000")
+            expect(page.locator("#contract-status")).to_have_attribute("data-ceiling","over")
+            contract_slide("hours",500)
+            contract_slide("materials",15000)
+            expect(page.locator("#contract-result-tm")).to_have_attribute("data-payment","90000")
+            expect(page.locator("#contract-status")).to_have_attribute("data-ceiling","at")
+            expect(page.locator("#contract-result-ffp")).to_have_attribute("data-margin","0")
+            contract_slide("hours",0)
+            contract_slide("materials",0)
+            expect(page.locator("#contract-result-tm")).to_have_attribute("data-payment","0")
+            expect(page.locator("#contract-status")).to_have_attribute("data-ceiling","under")
+            page.locator(".contract-reset").click()
+            expect(page.locator("#contract-cost strong")).to_contain_text("50,000")
+            expect(page.locator("#contract-result-tm")).to_have_attribute("data-payment","70000")
+            for i,typ in enumerate(("ffp","cpff","tm")):
+                page.locator(f"input[name='contract-scenario'][value='{i}']").check()
+                expect(page.locator("#contract-scenario-result")).to_have_attribute("data-type",typ)
+            for q,k in ((2,1),(3,0),(4,1)):
+                page.locator(f"input[name='contract-quiz-{q}'][value='{k}']").check()
+                expect(page.locator(".contract-feedback").nth(q-1)).to_have_attribute("data-state","correct")
+            page.locator(".contract-revision summary").click()
+            expect(page.locator(".contract-revision")).to_have_attribute("open","")
+            page.locator(".contract-nav button").nth(1).click()
+            expect(page.locator("#contract-level-apply h2")).to_be_focused()
+            layout(page,lesson_lang)
+            if width==390:
+                page.set_viewport_size({"width":320,"height":844})
+                layout(page,lesson_lang)
+                page.screenshot(path=str(OUT/f"contracts-{lesson_lang}-320.png"),full_page=True)
+                page.set_viewport_size({"width":width,"height":900})
+            page.screenshot(path=str(OUT/f"contracts-{lesson_lang}-{width}.png"),full_page=True)
+            if lesson_lang=="ar":
+                page.locator("#lang-en").click()
+        page.locator("#concept-detail .pmp-center-back").click()
+        expect(page.locator("#concept-catalog article")).to_have_count(7)
+        expect(page.locator("#concept-contracts-link")).to_have_attribute("href","/pmp-free.html?view=contracts&lang=en")
         page.goto(base+"/pmp-free.html?view=knowledge&lang=en")
         page.locator("#articles-case-studies a").click()
         expect(page.locator("#articles-catalog-title")).to_have_text("Articles and case studies")
