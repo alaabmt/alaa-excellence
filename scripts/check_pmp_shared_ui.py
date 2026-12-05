@@ -791,7 +791,7 @@ with sync_playwright() as pw:
         # Independent public mindset pilot, distinct from exams and case-study catalog.
         page.goto(base+"/pmp-free.html?view=knowledge&lang=ar")
         expect(page.locator("#pmp-mindset-link")).to_have_attribute("href","/pmp-mindset.html")
-        page.add_init_script("""() => {
+        page.add_init_script("""(() => {
           if (!location.pathname.endsWith('/pmp-mindset-01.html')) return;
           window.__mindsetSpeech = [];
           const synth = {
@@ -801,7 +801,7 @@ with sync_playwright() as pw:
           };
           Object.defineProperty(window, 'speechSynthesis', {configurable:true, value:synth});
           Object.defineProperty(window, 'SpeechSynthesisUtterance', {configurable:true, value:class {constructor(text){this.text=text;}}});
-        }""")
+        })();""")
         page.locator("#pmp-mindset-link").click()
         for mindset_lang in ("ar","en"):
             expect(page.locator("html")).to_have_attribute("lang",mindset_lang)
