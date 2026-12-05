@@ -1,3 +1,4 @@
+import {renderEvmConcept} from '/assets/js/pmp-concept-evm.js?v=1';
 import { createAuthClient } from '/assets/js/assessment-auth-client.js';
 const $=id=>document.getElementById(id),page=$('main').dataset.page,guest=page==='guest';
 const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;};
@@ -271,6 +272,7 @@ function render(q,focus=false){
  section(tr("Overall explanation"),fb.justification);
  const visual=renderVisual(fb.visual);if(visual)f.append(visual);
  const options=el('section',undefined,'learning-section');options.append(el('h3',tr("Explanation of each option")));q.rationales.forEach((r,i)=>{const b=el('div',undefined,'explain'+(i===q.correct_index?' correct':q.selected===i?' wrong':''));b.append(el('strong',letter(i)+'. '+q.options[i]+' — '+(i===q.correct_index?tr("Correct"):tr("Incorrect"))),el('p',r));options.append(b);});f.append(options);
+ const evm=renderEvmConcept(original,lang);if(evm)f.append(evm);
  section(tr("Think Like a PMP"),fb.thinking);section(tr("Exam Trap"),fb.trap);if(q.lesson){const rule=el('section',undefined,'mind-rule');rule.append(el('h3',tr("PMP Mindset Rule")),el('p',q.lesson));f.append(rule);}
  const meta=[fb.domain&&(lang==='ar'?'المجال: ':'Domain: ')+fb.domain,fb.topic&&(lang==='ar'?'الموضوع: ':'Topic: ')+fb.topic,fb.difficulty&&(lang==='ar'?'الصعوبة: ':'Difficulty: ')+fb.difficulty].filter(Boolean).join(' · ');if(meta)f.append(el('p',meta,'muted'));
  if(guest){const b=el('button',tr("Try this question again"),'secondary');b.type='button';b.onclick=()=>{if(busy)return;delete guestAnswers[pos];attempt.answers=guestAnswers;go(pos);};f.append(b);}
