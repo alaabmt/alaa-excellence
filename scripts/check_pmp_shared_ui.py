@@ -817,7 +817,7 @@ with sync_playwright() as pw:
                 page.screenshot(path=str(OUT/f"mindset-hub-{mindset_lang}-320.png"),full_page=True)
                 page.set_viewport_size({"width":width,"height":900})
             page.screenshot(path=str(OUT/f"mindset-hub-{mindset_lang}-{width}.png"),full_page=True)
-            for topic_link,topic_slug,ref_count in (("#mindset-first","pmp-mindset-01.html",4),("#mindset-second","pmp-mindset-02.html",3)):
+            for topic_link,topic_slug,ref_count in (("#mindset-first","pmp-mindset-01.html",4),("#mindset-second","pmp-mindset-02.html",4)):
                 page.locator(topic_link).click()
                 expect(page.locator("main h1")).to_have_count(1)
                 expect(page.locator("#mindset-inspiration a")).to_have_attribute("href","https://certifywithease.com/")
@@ -883,7 +883,7 @@ with sync_playwright() as pw:
                     layout(page,mindset_lang)
                     page.screenshot(path=str(OUT/f"mindset-{topic_slug[:-5]}-{mindset_lang}-320.png"),full_page=True)
                     page.set_viewport_size({"width":width,"height":900})
-                page.screenshot(path=str(OUT/f"mindset-article-{mindset_lang}-{width}.png"),full_page=True)
+                page.screenshot(path=str(OUT/f"mindset-{topic_slug[:-5]}-{mindset_lang}-{width}.png"),full_page=True)
                 page.locator("main .mindset-nav a").first.click()
             if mindset_lang=="ar":
                 page.locator("main .mindset-nav a[hreflang='en']").click()
