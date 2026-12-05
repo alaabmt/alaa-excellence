@@ -2,7 +2,7 @@ import functools, hashlib, http.server, json, pathlib, threading
 from playwright.sync_api import sync_playwright, expect
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-FILES = ["pmp-profile.html","assets/js/pmp-profile.js","pmp-free.html","pmp-guest.html","pmp-registered.html","assets/js/pmp-mock.js","assets/css/pmp-mock.css","assets/css/cphq.css","assets/js/assessment-auth-client.js","assets/js/auth-config.js","assets/js/unified-navigation.js","pmp-draft-review.html","assets/js/pmp-draft-review.js","assets/css/pmp-draft-review-v4.css","pmp-mock3-draft-review.html","assets/js/pmp-mock3-draft-review.js","assets/js/pmp-concept-evm.js","assets/css/pmp-concept-evm.css","assets/js/pmp-concept-monte-carlo.js","assets/js/pmp-evm-interactive.js","assets/css/pmp-evm-interactive.css"]
+FILES = ["pmp-profile.html","assets/js/pmp-profile.js","pmp-free.html","pmp-guest.html","pmp-registered.html","assets/js/pmp-mock.js","assets/css/pmp-mock.css","assets/css/cphq.css","assets/js/assessment-auth-client.js","assets/js/auth-config.js","assets/js/unified-navigation.js","pmp-draft-review.html","assets/js/pmp-draft-review.js","assets/css/pmp-draft-review-v4.css","pmp-mock3-draft-review.html","assets/js/pmp-mock3-draft-review.js","assets/js/pmp-concept-evm.js","assets/css/pmp-concept-evm.css","assets/js/pmp-concept-monte-carlo.js","assets/js/pmp-evm-interactive.js","assets/css/pmp-evm-interactive.css","article-pmp-monte-carlo.html","en/article-pmp-monte-carlo.html","assets/css/pmp-article-risk.css","assets/js/pmp-article-risk-lab.js"]
 OUT = ROOT / "editorial-qa" / "pmp-shared-ui"
 OUT.mkdir(parents=True, exist_ok=True)
 fingerprint = {f:hashlib.sha256((ROOT/f).read_bytes()).hexdigest() for f in FILES}
@@ -277,10 +277,40 @@ with sync_playwright() as pw:
         page.goto(base+"/pmp-free.html?view=knowledge&lang=en")
         page.locator("#articles-case-studies a").click()
         expect(page.locator("#articles-catalog-title")).to_have_text("Articles and case studies")
-        expect(page.locator(".pmp-collection-empty")).to_contain_text("No articles or case studies have been published")
+        expect(page.locator("#pmp-monte-carlo-article-link")).to_have_attribute("href","/en/article-pmp-monte-carlo.html")
         page.locator("#lang-ar").click()
         expect(page.locator("#articles-catalog-title")).to_have_text("المقالات ودراسات الحالة")
+        expect(page.locator("#pmp-monte-carlo-article-link")).to_have_attribute("href","/article-pmp-monte-carlo.html")
         layout(page,"ar")
+        page.locator("#pmp-monte-carlo-article-link").click()
+        for article_lang in ("ar","en"):
+            expect(page.locator("html")).to_have_attribute("lang",article_lang)
+            expect(page.locator("main h1")).to_have_count(1)
+            expect(page.locator("#risk-success")).to_have_text("64.00%")
+            expect(page.locator("#risk-late")).to_have_text("36.00%")
+            expect(page.locator(".risk-scenario")).to_have_count(3)
+            for key, number in (("a",95),("b",95)):
+                page.locator("#risk-"+key).evaluate("(e,v)=>{e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}));}",str(number))
+            expect(page.locator("#risk-success")).to_have_text("90.25%")
+            expect(page.locator("#risk-late")).to_have_text("9.75%")
+            expect(page.locator("#pmp-risk-lab")).to_have_attribute("data-met","true")
+            page.locator("#risk-a").evaluate("(e)=>{e.value='0';e.dispatchEvent(new Event('input',{bubbles:true}));}")
+            expect(page.locator("#risk-success")).to_have_text("0.00%")
+            page.locator("#risk-reset").click()
+            expect(page.locator("#risk-success")).to_have_text("64.00%")
+            expect(page.locator(".tenx-author-audio")).to_have_count(1)
+            expect(page.locator(".tenx-share-box")).to_have_count(1)
+            expect(page.locator("section.risk-refs ol > li")).to_have_count(2)
+            assert page.locator("meta[property='og:title']").get_attribute("content")==page.locator("main h1").inner_text()
+            assert page.locator("link[rel=canonical]").get_attribute("href").endswith(("/en/" if article_lang=="en" else "/")+"article-pmp-monte-carlo.html")
+            if article_lang=="ar":
+                assert page.locator("main article h1[data-tenx-speech]").count()==1
+                assert page.locator("main article h2:not([data-tenx-speech])").count()<=2
+            layout(page,article_lang)
+            page.screenshot(path=str(OUT/f"pmp-monte-carlo-article-{article_lang}-{width}.png"),full_page=True)
+            if article_lang=="ar": page.locator("header .lang-switch a[href='/en/article-pmp-monte-carlo.html']").first.click()
+        page.locator("main .pmp-risk-back").click()
+        expect(page.locator("#articles-catalog-title")).to_have_text("Articles and case studies")
         page.goto(base+"/pmp-guest.html?lang=en")
         expect(page.locator("#question input")).to_have_count(4);clean(page);layout(page,"en")
         page.locator("#question input").nth(0).check()
