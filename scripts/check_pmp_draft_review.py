@@ -40,6 +40,7 @@ def main(mock=2):
         mock_js=mock_js.replace("selected=args.p_choice", "selected=args.p_choices")
         mock_js=mock_js.replace("if(selected!==null){a={...a,selected,correct_index:0,...explanation('en',pos),ar:{...a.ar,...explanation('ar',pos)}}}", """const need=pos===74?3:pos===93?2:1;const multi=need>1;
 a.question_type=multi?'multiple_response':'single_answer';a.required_selections=need;
+if([22,54,55].includes(pos)){const j=pos===55?1:0;a.options[j]='Monte Carlo simulation';a.ar.options[j]='محاكاة مونت كارلو';}
 if(multi){a.options.push('Fifth test option');a.ar.options.push('الخيار الخامس');}
 if(selected!==null){if(!Array.isArray(selected)||selected.length!==need||new Set(selected).size!==need||selected.some(i=>!Number.isInteger(i)||i<0||i>=a.options.length))return {data:{error:'invalid_review_request'},error:null};
 a={...a,selected_indices:[...selected].sort((a,b)=>a-b),correct_indices:need===3?[0,2,4]:need===2?[0,4]:[0],...explanation('en',pos),ar:{...a.ar,...explanation('ar',pos)}};
@@ -112,6 +113,35 @@ if(multi){a.rationales.push('Fifth explanation');a.ar.rationales.push('تفسي�
                 page.locator("#dr-next").click()
                 expect(page.locator("#dr-counter")).to_have_text(f"السؤال 14 من {partial_total}")
                 if mock==3:
+                    for concept_pos in (22,54):
+                        page.locator("#dr-position").select_option(str(concept_pos))
+                        expect(page.locator(".dr-mc")).to_have_count(0)
+                        page.locator('#dr-options input').nth(1).check()
+                        expect(page.locator(".dr-mc")).to_have_count(0)
+                        page.locator("#dr-reveal").click()
+                        expect(page.locator(".dr-mc")).to_be_visible()
+                        expect(page.locator(".dr-mc h2")).to_have_text("افهم المفهوم: محاكاة مونت كارلو")
+                        expect(page.locator(".dr-mc-table")).to_have_count(2)
+                        expect(page.locator(".dr-mc progress")).to_have_count(13)
+                        expect(page.locator(".dr-mc-figure progress")).to_have_count(10)
+                        assert page.evaluate("Array.from(document.querySelectorAll('.dr-mc-figure progress')).reduce((a,p)=>a+p.value,0)===10000")
+                        assert page.evaluate("document.documentElement.scrollWidth <= document.documentElement.clientWidth+2")
+                        page.locator("#lang-en").click()
+                        expect(page.locator(".dr-mc h2")).to_have_text("Understand the Concept: Monte Carlo Simulation")
+                        expect(page.locator(".dr-mc")).to_contain_text("60.74%")
+                        expect(page.locator(".dr-mc")).to_contain_text("81.59%")
+                        expect(page.locator(".dr-mc")).to_contain_text("94.28%")
+                        assert page.evaluate("document.documentElement.scrollWidth <= document.documentElement.clientWidth+2")
+                        page.screenshot(path=str(OUT/f"mock3-concept-en-{width}.png"),full_page=True)
+                        page.locator("#lang-ar").click()
+                        page.screenshot(path=str(OUT/f"mock3-concept-ar-{width}.png"),full_page=True)
+                        page.locator("#dr-reset").click()
+                        expect(page.locator(".dr-mc")).to_have_count(0)
+                    page.locator("#dr-position").select_option("55")
+                    page.locator('#dr-options input').nth(1).check()
+                    page.locator("#dr-reveal").click()
+                    expect(page.locator("#dr-feedback")).to_be_visible()
+                    expect(page.locator(".dr-mc")).to_have_count(0)
                     page.locator("#dr-position").select_option("74")
                     expect(page.locator("#dr-counter")).to_have_text("السؤال 74 من 100")
                     expect(page.locator('#dr-options input[type="checkbox"]')).to_have_count(5)
