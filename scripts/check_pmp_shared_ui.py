@@ -300,13 +300,18 @@ with sync_playwright() as pw:
             expect(page.locator("#risk-success")).to_have_text("64.00%")
             expect(page.locator(".tenx-author-audio")).to_have_count(1)
             expect(page.locator(".tenx-share-box")).to_have_count(1)
-            expect(page.locator("section.risk-refs ol > li")).to_have_count(2)
+            expect(page.locator("section.risk-refs ol > li")).to_have_count(3)
             assert page.locator("meta[property='og:title']").get_attribute("content")==page.locator("main h1").inner_text()
             assert page.locator("link[rel=canonical]").get_attribute("href").endswith(("/en/" if article_lang=="en" else "/")+"article-pmp-monte-carlo.html")
             if article_lang=="ar":
                 assert page.locator("main article h1[data-tenx-speech]").count()==1
                 assert page.locator("main article h2:not([data-tenx-speech])").count()<=2
             layout(page,article_lang)
+            if width==390:
+                page.set_viewport_size({"width":320,"height":844})
+                layout(page,article_lang)
+                page.screenshot(path=str(OUT/f"pmp-monte-carlo-article-{article_lang}-320.png"),full_page=True)
+                page.set_viewport_size({"width":width,"height":900})
             page.screenshot(path=str(OUT/f"pmp-monte-carlo-article-{article_lang}-{width}.png"),full_page=True)
             if article_lang=="ar": page.locator("header .lang-switch a[href='/en/article-pmp-monte-carlo.html']").first.click()
         page.locator("main .pmp-risk-back").click()
