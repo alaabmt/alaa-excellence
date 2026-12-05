@@ -3,28 +3,30 @@
 Status: **HOLD — draft, not approved for production.** Scope: independent public learning library, topic 01 only, no exam-bank/RPC/auth/database changes.
 
 ## Evidence
-- User-supplied English guide: *The 23 PMP® Mindset Principles: Complete Reference Guide with Rules & Practical Exam Scenarios*, pp. 1–5, bearing Certify With Ease / PMP Exam Prep header; principle 1 p. 1. Arabic companion pp. 1–4. Both acknowledged on hub and pilot. Original PDF author/date/exact URL not verified; provider homepage https://www.certifywithease.com/ independently opened 2026-12-05. No reproduction of file, cases, or exam items; roadmap titles and classification newly formulated from topics.
+- User-supplied English guide: *The 23 PMP® Mindset Principles: Complete Reference Guide with Rules & Practical Exam Scenarios*, pp. 1–5, bearing Certify With Ease / PMP Exam Prep header; principle 1 p. 1. Arabic companion pp. 1–4. Both acknowledged on hub and pilot. Original PDF author/date/exact URL not verified; provider homepage https://certifywithease.com/ independently opened 2026-12-05. No reproduction of file, cases, or exam items; roadmap titles and classification newly formulated from topics.
 - Lev Virine, 2008-10-19, https://www.pmi.org/learning/library/project-manager-choices-decision-analysis-6977 — Decision Framing section: problem, objectives, alternatives, constraints and uncertainty; professional conference paper, not an outcome trial.
 - Frank R. Parth, 2013-04-24, https://www.pmi.org/learning/library/critical-decision-making-skills-project-managers-5798 — Introduction and Classical Decision-Making Approach: assumptions, time, decision alternatives and monitoring; professional conference paper, not official test rules.
 - OSHA, https://www.osha.gov/emergency-preparedness/getting-started — emergency planning, reporting, immediate protective action, authorized roles; U.S. guidance, not applicable law for every jurisdiction. All links opened and reviewed 2026-12-05.
+- PMI, https://www.pmi.org/about/what-is-project-management — Project Management Approaches section: predictive, adaptive, hybrid planning and delivery characteristics; professional overview, not comparative performance evidence. Opened and reviewed 2026-12-05.
 - New fictional laboratory case; no actual company, outcome or exam question. Recomputed independently: 10−(3+4)=3 days margin, 10−(2+4)=4 days margin, one day difference, AED 8,000 illustrative incremental price. No claim of actual saving. Assumes sequential work, excludes cancellation and unestimated costs.
 
 ## Internal critique (AI editorial simulation, not human reader testing)
 Challenge: a simplistic rule “always investigate first” fails during emergencies and when waiting destroys a reversible option. Revised to proportional investigation, authorized immediate protection, and preserving reversible options. Three distinct scenarios explain all nine choices. Distinguish evidence from assumption, clarify governance and review conditions. The approach is a teaching framework, not PMI's 23 official principles. Potential overlap with published root-cause, critical path and other concepts: future topics should link instead of duplicating.
 
-## Arabic clarity gates (preliminary)
-1. Title: REVIEW — meaningful contrast, final exact metadata/card consistency to confirm.
-2. Lead: PASS (editorial simulation only): missed equipment delivery, manager facing opening deadline, evaluating alternative rather than reacting to unsupported assumption. Fictional case identified explicitly.
+## Arabic clarity and bilingual checks (editorial simulation)
+1. Title: PASS in editorial review — directly contrasts analysis with intervention; final browser metadata assertion added.
+2. Lead: PASS — starts with the fictional laboratory-equipment delay ten days before opening, the manager, and the contemplated supplier switch; not an abstract or fabricated real case.
 3. One-sentence comprehension: PASS (editorial simulation): يواجه مدير مشروع تجهيز مختبر تأخرًا في تسليم الأجهزة، فيوازن بين التحقق والتدخل السريع بحسب أثر التأخير والضرر المحتمل والوقت المتاح والصلاحيات.
-4. Terms: REVIEW — final first-use terminology, directionality and source citations to verify.
-5. Numbers/evidence: PASS (scoped arithmetic and cited claim checks only).
-6. Mobile: NOT VERIFIED — added Playwright coverage at 390, 768, 1280 and article 320 px; actual results/screenshots need review.
-7. Language: REVIEW — independent final Arabic language pass and English fidelity/read-aloud still needed.
+4. Terms: PASS in editorial review — define decision analysis, PMI and OSHA, predictive/agile/hybrid, trade-offs, and bias in plain Arabic; Latin terms in parentheses. The English text matches substance and level of certainty.
+5. Numbers/evidence: PASS (scoped arithmetic and four reference checks); no measured benefit, attribution to PMI test rules, or real case claimed.
+6. Mobile: final candidate NOT VERIFIED until exact-head shared Playwright result and rendered evidence are checked. Earlier initial candidate passed shared QA (run 47558315373); later candidate before stricter audio checks passed shared QA (run 47558770047). Neither is proof of the final head.
+7. Language: PASS in editorial simulation — reread Arabic and English, revised opening and terminology and preserved scenario, assumptions, figures, nine feedback explanations, and references. No human learner test.
 
-## Technical / publication
-- Four paired HTML pages and dedicated CSS/JS. Knowledge hub card with localized link. Native radio/fieldset forms, local static feedback via textContent; no input persistence, network calls or exam access. Existing examination logic unchanged except a localized public navigation link in shared JS. Added existing shared UI and fingerprint coverage; no tests weakened other than intentional exact library card list change to reflect third entry.
-- Real browser, keyboard interaction, responsive screenshots, shared regression, security checks and exact-head CI NOT VERIFIED at time of this report.
-- Article listening layer with reviewed Arabic vocalization, shared audio controls and actual playback verification; site social/share and article SEO/JSON-LD and publication-date record remain to be completed and checked before release. Draft pages intentionally noindex; do not announce or merge as final publication.
-- No change to site or provider security configuration; no DB/auth changes.
-- Live URL check was inaccessible in current web session. Exact deployment and fingerprint verification NOT VERIFIED.
-- Finish author/audio/sharing/metadata and publication governance; run and review all required gates on exact head; only then merge and verify both live language editions. No claim of live publication.
+## Technical / publication gates
+- Arabic and English hub and article, dedicated CSS/JS; third bilingual entry in knowledge library. Native fieldset/radio controls with local feedback via textContent. No storage/network/assessment or database change. New public link is the only change to exam-shared JS; prior paths unchanged.
+- Reused the site's shared site-engagement author/audio/share component; manually composed 26 Arabic voiced text attributes; excludes the training lab, navigation, source acknowledgment, editorial disclaimer, and references. Scoped CSS for readability. Added article and hub metadata, reciprocal hreflang, schema, breadcrumbs, registry, and sitemap. Publication date 2026-12-05 is the candidate's proposed same-day first availability, **not an assertion of actual deployment**. Reconcile if first live date differs. No card in unrelated general article collection.
+- Expanded real Chromium shared tests: 320, 390, 768, 1280 widths; nine feedback choices, resets, language/back links, author/share count, title metadata, four refs, vocalized sections, title-first highlighting, pause/resume/speed/stop, and exclusions using a deterministic speech API fixture (not an audible voice test).
+- Prior head 7f69bbf had a failed assertion at run 47559035291: the speech-attribute selector incorrectly included the injected sharing section, which the shared reader explicitly excludes. Fixed selector to actual .mindset-section content, and added whole-reader traversal verifying no excluded nodes are spoken. Rerun all gates on final exact head; do not bypass a failed test.
+- Acoustic quality / genuine device audio playback NOT VERIFIED. Browser fixture cannot verify actual engine pronunciation. Document any unavailable device or native voices; never present fixture output as actual speech.
+- Final CI, live browser interaction, and exact production fingerprints NOT VERIFIED at time of this record. Initial public web direct URL inaccessible via web tool; attempt authorized Cloudflare Browser Run or other actual browser for live verification. No security, account, database or provider configuration changes.
+- Status remains HOLD until required final gates are verified; do not infer deployment from PR or commit. If release occurs on a later date, update candidate date before merge. Record actual results in PR with exact head and production evidence.
