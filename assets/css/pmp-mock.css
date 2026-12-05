@@ -275,3 +275,11 @@ progress{accent-color:#0b2545;width:100%;height:10px}.modes article{border:1px s
  .pmp-million-ambition{padding-inline-start:12px}
  .pmp-library .pmp-initiative-hero .pmp-library-hero-actions{gap:8px 14px}
 }
+
+/* Center landing page: one section per learning destination. */
+.pmp-library .pmp-knowledge-library .pmp-learning-grid,.pmp-library .pmp-personal-learning .pmp-learning-grid{margin-top:12px}
+.pmp-library .pmp-knowledge-library .pmp-future-label{margin:4px 0 0;color:#506477;font-weight:650;font-size:.85rem}
+.pmp-library .pmp-personal-learning .pmp-learning-grid{grid-template-columns:minmax(0,1fr)}
+.pmp-library .pmp-personal-features{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 24px;list-style:disc;margin:0 0 18px;padding-inline-start:1.25rem;color:#334155;line-height:1.7}
+.pmp-library .pmp-personal-learning .btn{align-self:flex-start;max-width:100%;white-space:normal;text-align:center}
+@media(max-width:600px){.pmp-library .pmp-personal-features{grid-template-columns:minmax(0,1fr);gap:8px}.pmp-library .pmp-personal-learning .btn{width:100%}}
