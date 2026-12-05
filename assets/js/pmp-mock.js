@@ -398,6 +398,7 @@ function applyLanguage(){
   $('library-language').setAttribute('aria-label',choose('Language','اللغة'));
   $('library-crumb').setAttribute('aria-label',choose('Breadcrumb','المسار الملاحي'));
   $('library-training').href=choose('/en/training.html','/training.html');
+  const articleLink=$('pmp-monte-carlo-article-link');if(articleLink)articleLink.href=choose('/en/article-pmp-monte-carlo.html','/article-pmp-monte-carlo.html');
   $('library-privacy').href=choose('/en/privacy-data-use.html','/privacy-data-use.html');
   $('library-terms').href=choose('/en/terms-of-use.html','/terms-of-use.html');
   const contribution=$('initiative-contact');if(contribution)contribution.href=choose('/en/contact.html#contact-form','/contact.html#contact-form');
