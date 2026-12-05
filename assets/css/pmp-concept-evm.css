@@ -1,0 +1,25 @@
+/* Shared original concept lessons, scoped to after-answer feedback. */
+.pmp-concept{margin:16px 0;padding:clamp(10px,2vw,20px);border:1px solid #dce4ed;border-radius:12px;background:#fff;color:#172d43;min-width:0;overflow-wrap:anywhere;line-height:1.7}
+.pmp-concept h2{font-size:1.15rem;color:#0b2545;margin:0 0 10px;line-height:1.5}
+.pmp-concept h3{font-size:1rem;color:#153d78;margin:18px 0 8px;line-height:1.5}
+.pmp-concept p{margin:8px 0;font-size:.95rem}
+.pmp-concept .evm-table{width:100%;table-layout:fixed;border-collapse:collapse;margin:12px 0;font-size:.82rem;line-height:1.5}
+.pmp-concept .evm-table th,.pmp-concept .evm-table td{padding:7px 5px;border:1px solid #dce4ed;vertical-align:top;text-align:start;white-space:normal;overflow-wrap:anywhere}
+.pmp-concept .evm-table thead th{background:#edf4fa;color:#0b2545}
+.pmp-concept .evm-table th[scope=row]{font-weight:600}
+.pmp-concept .evm-chart{margin:12px 0;padding:10px;background:#f4f7fb;border-radius:9px}
+.pmp-concept .evm-chart figcaption{font-weight:700;font-size:.85rem;margin-bottom:10px}
+.pmp-concept .evm-bar-row{display:grid;grid-template-columns:minmax(65px,auto) minmax(0,1fr) auto;gap:8px;align-items:center;margin:8px 0;font-size:.82rem}
+.pmp-concept .evm-bar-row progress{width:100%;min-width:0;height:15px;appearance:none;border:0;border-radius:5px;background:#e4ebf1}
+.pmp-concept progress::-webkit-progress-bar{background:#e4ebf1;border-radius:5px}
+.pmp-concept progress.evm-pv::-webkit-progress-value{background:#2563eb;border-radius:5px}
+.pmp-concept progress.evm-ev::-webkit-progress-value{background:#16805d;border-radius:5px}
+.pmp-concept progress.evm-ac::-webkit-progress-value{background:#b43c38;border-radius:5px}
+.pmp-concept progress.evm-pv::-moz-progress-bar{background:#2563eb}
+.pmp-concept progress.evm-ev::-moz-progress-bar{background:#16805d}
+.pmp-concept progress.evm-ac::-moz-progress-bar{background:#b43c38}
+.pmp-concept .evm-num{font-variant-numeric:tabular-nums;direction:ltr}
+.pmp-concept .evm-rule{background:#0b2545;color:#fff;padding:12px;border-radius:9px}
+.pmp-concept .evm-rule strong{color:#e9ca8b}
+.pmp-concept .evm-rule p{color:#fff}
+.pmp-concept .evm-reference{font-size:.8rem}
