@@ -62,3 +62,26 @@
 .evm-learning-references a{overflow-wrap:anywhere}
 .evm-learning button:focus-visible,.evm-learning input:focus-visible,.evm-learning summary:focus-visible{outline:3px solid #b28643;outline-offset:3px}
 @media(max-width:480px){.evm-learn-grid{gap:8px}.evm-input-cards,.evm-level>.evm-learn-grid:not(.evm-input-cards){grid-template-columns:minmax(0,1fr)}.evm-modules{grid-template-columns:repeat(5,minmax(0,1fr))}.evm-level-nav{gap:5px}.evm-level-nav button{font-size:.84rem;padding:7px 4px}.evm-metric{padding:10px}.evm-learning .evm-value{font-size:1.2rem}}
+
+/* Concept-first introduction: a visual everyday analogy before technical levels. */
+.evm-beginner{margin-block:8px 24px}
+.evm-beginner>p{font-size:1.04rem}
+.evm-room-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:18px 0}
+.evm-room{display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center;border:1px solid #dce4ed;border-radius:10px;background:#f7f9fc;padding:12px 6px;min-width:0;font-size:.86rem}
+.evm-room-graphic{display:grid;place-items:center;width:48px;height:43px;border:2px solid #a3b1c0;border-radius:4px 4px 0 0;position:relative;background:#fff;color:#166346;font-size:1.5rem;font-weight:800}
+.evm-room.complete{background:#edf7f1;border-color:#a7cdb8}
+.evm-room.complete .evm-room-graphic{background:#d8eee1;border-color:#16805d}
+.evm-room-state{font-size:.76rem;color:#506477}
+.evm-room.complete .evm-room-state{color:#166346;font-weight:700}
+.evm-simple-values{grid-template-columns:repeat(3,minmax(0,1fr))}
+.evm-simple-chart{background:#f7f9fc;border:1px solid #dce4ed;border-radius:10px;margin:16px 0;padding:14px}
+.evm-simple-chart figcaption{font-weight:700;margin-bottom:12px;font-size:.94rem}
+.evm-simple-bar{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,.75fr);align-items:center;gap:10px;margin:12px 0;font-size:.85rem}
+.evm-simple-bar strong{text-align:end;white-space:normal;font-variant-numeric:tabular-nums}
+.evm-simple-track{height:12px;background:#e0e7ee;border-radius:4px;overflow:hidden;direction:ltr}
+.evm-simple-track span{display:block;height:100%;background:#2563eb;border-radius:4px}
+.evm-simple-bar.ev .evm-simple-track span{background:#16805d}
+.evm-simple-bar.ac .evm-simple-track span{background:#b43c38}
+.evm-simple-verdict h4{margin:0}
+.evm-analogy-takeaway{background:#edf4fa;border-inline-start:4px solid #b28643}
+@media(max-width:600px){.evm-simple-values{grid-template-columns:minmax(0,1fr)}.evm-room-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.evm-simple-bar{grid-template-columns:minmax(0,1fr) auto;gap:5px}.evm-simple-track{grid-column:1/-1;grid-row:2}.evm-simple-verdict{grid-template-columns:minmax(0,1fr)}}

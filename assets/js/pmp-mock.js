@@ -1,4 +1,4 @@
-import {renderEvmInteractive} from '/assets/js/pmp-evm-interactive.js?v=1';
+import {renderEvmInteractive} from '/assets/js/pmp-evm-interactive.js?v=2';
 import {renderEvmConcept} from '/assets/js/pmp-concept-evm.js?v=2';
 import {renderMonteCarloConcept} from '/assets/js/pmp-concept-monte-carlo.js?v=1';
 import { createAuthClient } from '/assets/js/assessment-auth-client.js';
