@@ -2849,6 +2849,27 @@
         "subtitle": "A platform, two tools, and a report on freelance work in one week.",
         "alt": "Navy and gold illustrative cover for a weekly radar article, showing a radar screen with five blips, one of them circled for review."
       }
+    },
+    {
+      "slug": "article-pmp-monte-carlo",
+      "category": "article",
+      "procedural_scene": "abstract-transformation",
+      "ar": {
+        "title": [
+          "محاكاة مونت كارلو",
+          "هل الموعد واقعي؟"
+        ],
+        "subtitle": "احسب احتمال الإنجاز قبل الالتزام بالموعد.",
+        "alt": "غلاف توضيحي بالكحلي والذهبي عن محاكاة مونت كارلو، مع شبكة رمزية لمسارات العمل المتصلة."
+      },
+      "en": {
+        "title": [
+          "Monte Carlo Simulation",
+          "Is the Deadline Realistic?"
+        ],
+        "subtitle": "Assess the probability of completion before committing.",
+        "alt": "Navy and gold illustrative cover for Monte Carlo simulation, with a symbolic network of connected work paths."
+      }
     }
   ]
 }
