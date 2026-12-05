@@ -2,7 +2,7 @@ import functools, hashlib, http.server, json, pathlib, threading, re
 from playwright.sync_api import sync_playwright, expect
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-FILES = ["pmp-profile.html","assets/js/pmp-profile.js","pmp-free.html","pmp-guest.html","pmp-registered.html","assets/js/pmp-mock.js","assets/css/pmp-mock.css","assets/css/cphq.css","assets/js/assessment-auth-client.js","assets/js/auth-config.js","assets/js/unified-navigation.js","pmp-draft-review.html","assets/js/pmp-draft-review.js","assets/css/pmp-draft-review-v4.css","pmp-mock3-draft-review.html","assets/js/pmp-mock3-draft-review.js","assets/js/pmp-concept-evm.js","assets/css/pmp-concept-evm.css","assets/js/pmp-concept-monte-carlo.js","assets/js/pmp-evm-interactive.js","assets/css/pmp-evm-interactive.css","article-pmp-monte-carlo.html","en/article-pmp-monte-carlo.html","assets/css/pmp-article-risk.css","assets/js/pmp-article-risk-lab.js","assets/js/pmp-cpm-interactive.js","assets/css/pmp-cpm-interactive.css","assets/js/pmp-pert-interactive.js","assets/css/pmp-pert-interactive.css","assets/js/pmp-emv-interactive.js","assets/css/pmp-emv-interactive.css","assets/js/pmp-sensitivity-interactive.js","assets/css/pmp-sensitivity-interactive.css","assets/js/pmp-contract-interactive.js","assets/css/pmp-contract-interactive.css","assets/js/pmp-stakeholder-interactive.js","assets/css/pmp-stakeholder-interactive.css","assets/js/pmp-agile-interactive.js","assets/css/pmp-agile-interactive.css","assets/js/pmp-rca-interactive.js","assets/css/pmp-rca-interactive.css","pmp-mindset.html","en/pmp-mindset.html","pmp-mindset-01.html","en/pmp-mindset-01.html","assets/css/pmp-mindset.css","assets/js/pmp-mindset-lab.js"]
+FILES = ["pmp-profile.html","assets/js/pmp-profile.js","pmp-free.html","pmp-guest.html","pmp-registered.html","assets/js/pmp-mock.js","assets/css/pmp-mock.css","assets/css/cphq.css","assets/js/assessment-auth-client.js","assets/js/auth-config.js","assets/js/unified-navigation.js","pmp-draft-review.html","assets/js/pmp-draft-review.js","assets/css/pmp-draft-review-v4.css","pmp-mock3-draft-review.html","assets/js/pmp-mock3-draft-review.js","assets/js/pmp-concept-evm.js","assets/css/pmp-concept-evm.css","assets/js/pmp-concept-monte-carlo.js","assets/js/pmp-evm-interactive.js","assets/css/pmp-evm-interactive.css","article-pmp-monte-carlo.html","en/article-pmp-monte-carlo.html","assets/css/pmp-article-risk.css","assets/js/pmp-article-risk-lab.js","assets/js/pmp-cpm-interactive.js","assets/css/pmp-cpm-interactive.css","assets/js/pmp-pert-interactive.js","assets/css/pmp-pert-interactive.css","assets/js/pmp-emv-interactive.js","assets/css/pmp-emv-interactive.css","assets/js/pmp-sensitivity-interactive.js","assets/css/pmp-sensitivity-interactive.css","assets/js/pmp-contract-interactive.js","assets/css/pmp-contract-interactive.css","assets/js/pmp-stakeholder-interactive.js","assets/css/pmp-stakeholder-interactive.css","assets/js/pmp-agile-interactive.js","assets/css/pmp-agile-interactive.css","assets/js/pmp-rca-interactive.js","assets/css/pmp-rca-interactive.css","pmp-mindset.html","en/pmp-mindset.html","pmp-mindset-01.html","en/pmp-mindset-01.html","pmp-mindset-02.html","en/pmp-mindset-02.html","assets/css/pmp-mindset.css","assets/js/pmp-mindset-lab.js"]
 OUT = ROOT / "editorial-qa" / "pmp-shared-ui"
 OUT.mkdir(parents=True, exist_ok=True)
 fingerprint = {f:hashlib.sha256((ROOT/f).read_bytes()).hexdigest() for f in FILES}
@@ -792,7 +792,7 @@ with sync_playwright() as pw:
         page.goto(base+"/pmp-free.html?view=knowledge&lang=ar")
         expect(page.locator("#pmp-mindset-link")).to_have_attribute("href","/pmp-mindset.html")
         page.add_init_script("""(() => {
-          if (!location.pathname.endsWith('/pmp-mindset-01.html')) return;
+          if (!/\/pmp-mindset-0[12]\.html$/.test(location.pathname)) return;
           window.__mindsetSpeech = [];
           const synth = {
             getVoices: () => [],
@@ -807,8 +807,8 @@ with sync_playwright() as pw:
             expect(page.locator("html")).to_have_attribute("lang",mindset_lang)
             expect(page.locator("main h1")).to_have_count(1)
             expect(page.locator(".mindset-topics li")).to_have_count(23)
-            expect(page.locator(".mindset-topics li a")).to_have_count(1)
-            expect(page.locator(".mindset-topics li small")).to_have_count(22)
+            expect(page.locator(".mindset-topics li a")).to_have_count(2)
+            expect(page.locator(".mindset-topics li small")).to_have_count(21)
             expect(page.locator("#mindset-inspiration a")).to_have_attribute("href","https://certifywithease.com/")
             layout(page,mindset_lang)
             if width==390:
@@ -817,73 +817,90 @@ with sync_playwright() as pw:
                 page.screenshot(path=str(OUT/f"mindset-hub-{mindset_lang}-320.png"),full_page=True)
                 page.set_viewport_size({"width":width,"height":900})
             page.screenshot(path=str(OUT/f"mindset-hub-{mindset_lang}-{width}.png"),full_page=True)
-            page.locator("#mindset-first").click()
-            expect(page.locator("main h1")).to_have_count(1)
-            expect(page.locator("#mindset-inspiration a")).to_have_attribute("href","https://certifywithease.com/")
-            expect(page.locator(".tenx-author-audio")).to_have_count(1)
-            expect(page.locator(".tenx-share-box")).to_have_count(1)
-            expect(page.locator(".tenx-listen-btn")).to_be_visible()
-            assert page.locator(".article-lead + .tenx-author-audio").count()==1, "author and audio controls must follow title and lead"
-            assert page.locator("main h1").inner_text()==page.locator("meta[property='og:title']").get_attribute("content")
-            assert page.locator("main h1").inner_text()==page.locator("meta[name='twitter:title']").get_attribute("content")
-            assert page.locator("link[rel='canonical']").get_attribute("href").endswith(("/en/" if mindset_lang=="en" else "/")+"pmp-mindset-01.html")
-            if mindset_lang=="ar":
-                assert page.locator("main h1[data-tenx-speech]").count()==1
-                assert page.locator(".article-lead[data-tenx-speech]").count()==1
-                assert page.locator("main article > section.mindset-section:not([data-no-speech]) h2:not([data-tenx-speech])").count()==0
-            # Real Chromium controls with a deterministic Web Speech fixture; not an acoustic/voice quality test.
-            page.locator(".tenx-listen-btn").click()
-            expect(page.locator(".tenx-floating-audio")).to_have_class(re.compile(r"is-active"))
-            expect(page.locator("main h1")).to_have_class(re.compile(r"tenx-reading-now"))
-            expected_title=page.locator("main h1").get_attribute("data-tenx-speech") if mindset_lang=="ar" else page.locator("main h1").inner_text()
-            assert expected_title.startswith(page.evaluate("window.__mindsetSpeech[0].text"))
-            assert page.evaluate("window.__mindsetSpeech[0].lang").startswith(mindset_lang)
-            page.locator(".tenx-floating-pause").click()
-            expect(page.locator(".tenx-listen-btn")).to_have_class(re.compile(r"is-paused"))
-            page.locator(".tenx-floating-speed").select_option("1.15")
-            expect(page.locator(".tenx-speed")).to_have_value("1.15")
-            page.locator(".tenx-floating-pause").click()
-            assert page.evaluate("window.__mindsetSpeech.at(-1).rate")==1.15
-            page.locator(".tenx-floating-stop").click()
-            expect(page.locator(".tenx-floating-audio")).not_to_have_class(re.compile(r"is-active"))
-            expect(page.locator(".tenx-reading-now")).to_have_count(0)
-            page.locator(".tenx-listen-btn").click()
-            # Drive the speech fixture through the actual reader's segment callbacks and verify exclusions.
-            spoken_nodes=page.evaluate("""() => {
-              const seen=[];
-              for(let i=0;i<1000 && document.querySelector('.tenx-floating-audio.is-active');i++){
-                const node=document.querySelector('.tenx-reading-now');
-                if(!node) throw Error('Missing reading highlight');
-                seen.push({tag:node.tagName,text:node.textContent,excluded:!!node.closest('[data-no-speech],.references,.tenx-share-box,.tenx-author-audio,nav,footer')});
-                window.__mindsetUtterance.onend();
-              }
-              return seen;
-            }""")
-            assert spoken_nodes[0]["tag"]=="H1" and len(spoken_nodes)>5
-            assert not any(x["excluded"] for x in spoken_nodes)
-            expect(page.locator(".tenx-floating-audio")).not_to_have_class(re.compile(r"is-active"))
-            expect(page.locator(".references li")).to_have_count(4)
-            expect(page.locator(".mindset-case")).to_have_count(3)
-            for case_index in range(3):
-                case=page.locator(".mindset-case").nth(case_index)
-                feedback=case.locator(".mindset-feedback")
-                for choice_index in range(3):
-                    expect(feedback).to_be_hidden()
-                    case.locator('input[name="choice"]').nth(choice_index).check()
-                    case.locator('button[type="submit"]').click()
-                    expect(feedback).to_have_text(case.locator(f'[data-feedback="{choice_index}"]').text_content())
-                    expect(feedback).to_be_visible()
-                    case.locator('button[type="reset"]').click()
-                    expect(feedback).to_be_hidden()
-                    expect(case.locator('input:checked')).to_have_count(0)
-            layout(page,mindset_lang)
-            if width==390:
-                page.set_viewport_size({"width":320,"height":844})
+            for topic_link,topic_slug,ref_count in (("#mindset-first","pmp-mindset-01.html",4),("#mindset-second","pmp-mindset-02.html",4)):
+                page.locator(topic_link).click()
+                expect(page.locator("main h1")).to_have_count(1)
+                expect(page.locator("#mindset-inspiration a")).to_have_attribute("href","https://certifywithease.com/")
+                expect(page.locator(".tenx-author-audio")).to_have_count(1)
+                expect(page.locator(".tenx-share-box")).to_have_count(1)
+                expect(page.locator(".tenx-listen-btn")).to_be_visible()
+                assert page.locator(".article-lead + .tenx-author-audio").count()==1, "author and audio controls must follow title and lead"
+                assert page.locator("main h1").inner_text()==page.locator("meta[property='og:title']").get_attribute("content")
+                assert page.locator("main h1").inner_text()==page.locator("meta[name='twitter:title']").get_attribute("content")
+                assert page.locator("link[rel='canonical']").get_attribute("href").endswith(("/en/" if mindset_lang=="en" else "/")+topic_slug)
+                if mindset_lang=="ar":
+                    assert page.locator("main h1[data-tenx-speech]").count()==1
+                    assert page.locator(".article-lead[data-tenx-speech]").count()==1
+                    assert page.locator("main article > section.mindset-section:not([data-no-speech]) h2:not([data-tenx-speech])").count()==0
+                # Real Chromium controls with a deterministic Web Speech fixture; not an acoustic/voice quality test.
+                page.locator(".tenx-listen-btn").click()
+                expect(page.locator(".tenx-floating-audio")).to_have_class(re.compile(r"is-active"))
+                expect(page.locator("main h1")).to_have_class(re.compile(r"tenx-reading-now"))
+                expected_title=page.locator("main h1").get_attribute("data-tenx-speech") if mindset_lang=="ar" else page.locator("main h1").inner_text()
+                assert expected_title.startswith(page.evaluate("window.__mindsetSpeech[0].text"))
+                assert page.evaluate("window.__mindsetSpeech[0].lang").startswith(mindset_lang)
+                page.locator(".tenx-floating-pause").click()
+                expect(page.locator(".tenx-listen-btn")).to_have_class(re.compile(r"is-paused"))
+                page.locator(".tenx-floating-speed").select_option("1.15")
+                expect(page.locator(".tenx-speed")).to_have_value("1.15")
+                page.locator(".tenx-floating-pause").click()
+                assert page.evaluate("window.__mindsetSpeech.at(-1).rate")==1.15
+                page.locator(".tenx-floating-stop").click()
+                expect(page.locator(".tenx-floating-audio")).not_to_have_class(re.compile(r"is-active"))
+                expect(page.locator(".tenx-reading-now")).to_have_count(0)
+                page.locator(".tenx-listen-btn").click()
+                # Drive the speech fixture through the actual reader's segment callbacks and verify exclusions.
+                spoken_nodes=page.evaluate("""() => {
+                  const seen=[];
+                  for(let i=0;i<1000 && document.querySelector('.tenx-floating-audio.is-active');i++){
+                    const node=document.querySelector('.tenx-reading-now');
+                    if(!node) throw Error('Missing reading highlight');
+                    seen.push({tag:node.tagName,text:node.textContent,excluded:!!node.closest('[data-no-speech],.references,.tenx-share-box,.tenx-author-audio,nav,footer')});
+                    window.__mindsetUtterance.onend();
+                  }
+                  return seen;
+                }""")
+                assert spoken_nodes[0]["tag"]=="H1" and len(spoken_nodes)>5
+                assert not any(x["excluded"] for x in spoken_nodes)
+                expect(page.locator(".tenx-floating-audio")).not_to_have_class(re.compile(r"is-active"))
+                expect(page.locator(".references li")).to_have_count(ref_count)
+                expect(page.locator(".mindset-case")).to_have_count(3)
+                for case_index in range(3):
+                    case=page.locator(".mindset-case").nth(case_index)
+                    feedback=case.locator(".mindset-feedback")
+                    for choice_index in range(3):
+                        expect(feedback).to_be_hidden()
+                        case.locator('input[name="choice"]').nth(choice_index).check()
+                        case.locator('button[type="submit"]').click()
+                        expect(feedback).to_have_text(case.locator(f'[data-feedback="{choice_index}"]').text_content())
+                        expect(feedback).to_be_visible()
+                        case.locator('button[type="reset"]').click()
+                        expect(feedback).to_be_hidden()
+                        expect(case.locator('input:checked')).to_have_count(0)
                 layout(page,mindset_lang)
-                page.screenshot(path=str(OUT/f"mindset-article-{mindset_lang}-320.png"),full_page=True)
-                page.set_viewport_size({"width":width,"height":900})
-            page.screenshot(path=str(OUT/f"mindset-article-{mindset_lang}-{width}.png"),full_page=True)
-            page.locator("main .mindset-nav a").first.click()
+                assert page.locator(".mindset-option").evaluate_all("""labels => labels.every(label => {
+                    const input = label.querySelector('input[type=radio]'), text = label.querySelector('span');
+                    if (!input || !text) return false;
+                    const a = label.getBoundingClientRect(), b = input.getBoundingClientRect(), c = text.getBoundingClientRect();
+                    return b.width >= 12 && b.width <= 28 && b.height <= 28 &&
+                           c.width >= a.width * .60 && c.left >= a.left - 1 && c.right <= a.right + 1 &&
+                           a.height < 300;
+                })"""), "mindset_option_layout"
+                if width==390:
+                    page.set_viewport_size({"width":320,"height":844})
+                    layout(page,mindset_lang)
+                    assert page.locator(".mindset-option").evaluate_all("""labels => labels.every(label => {
+                        const input = label.querySelector('input[type=radio]'), text = label.querySelector('span');
+                        if (!input || !text) return false;
+                        const a = label.getBoundingClientRect(), b = input.getBoundingClientRect(), c = text.getBoundingClientRect();
+                        return b.width >= 12 && b.width <= 28 && b.height <= 28 &&
+                               c.width >= a.width * .60 && c.left >= a.left - 1 && c.right <= a.right + 1 &&
+                               a.height < 300;
+                    })"""), "mindset_option_layout"
+                    page.screenshot(path=str(OUT/f"mindset-{topic_slug[:-5]}-{mindset_lang}-320.png"),full_page=True)
+                    page.set_viewport_size({"width":width,"height":900})
+                page.screenshot(path=str(OUT/f"mindset-{topic_slug[:-5]}-{mindset_lang}-{width}.png"),full_page=True)
+                page.locator("main .mindset-nav a").first.click()
             if mindset_lang=="ar":
                 page.locator("main .mindset-nav a[hreflang='en']").click()
         page.locator("main .mindset-nav a").first.click()
