@@ -170,6 +170,102 @@ def compare_file(path, live, expected_digest):
                 return result
     return result
 
+def verify_live_mindset(report):
+    """Exercise only public learning pages in a real Chromium, without sign-in or RPCs."""
+    from playwright.sync_api import sync_playwright
+    from urllib.parse import urlsplit
+
+    slugs = sorted(p for p in FILES if re.fullmatch(r"pmp-mindset-\d{2}\.html", p))
+    require(bool(slugs), "mindset_topic_list_empty")
+    records = []
+    report["mindset_browser"] = {"status": "FAIL", "scope": "Public static learning pages only", "records": records}
+    allowed_host = urlsplit(SITE).netloc
+
+    def public_only(route):
+        parsed = urlsplit(route.request.url)
+        if (route.request.method in ("GET", "HEAD") and parsed.scheme == "https"
+                and parsed.netloc == allowed_host
+                and (parsed.path.startswith("/assets/") or
+                     re.fullmatch(r"/(?:en/)?pmp-mindset(?:-\d{2})?\.html", parsed.path))):
+            route.continue_()
+        else:
+            route.abort()
+
+    def layout_ok(page):
+        return page.evaluate("document.documentElement.scrollWidth <= innerWidth + 2")
+
+    with sync_playwright() as pw:
+        browser = pw.chromium.launch(headless=True)
+        try:
+            context = browser.new_context(service_workers="block")
+            context.route("**/*", public_only)
+            page = context.new_page()
+            for lang in ("ar", "en"):
+                prefix = "/en/" if lang == "en" else "/"
+                direction = "ltr" if lang == "en" else "rtl"
+                hub = SITE + prefix + "pmp-mindset.html"
+                for slug in slugs:
+                    # All existing topics at phone width; newest article at four widths.
+                    widths = (320, 390, 768, 1280) if slug == slugs[-1] else (390,)
+                    for width in widths:
+                        page.set_viewport_size({"width": width, "height": 844})
+                        res = page.goto(hub, wait_until="domcontentloaded")
+                        require(res is not None and res.status == 200, "mindset_hub_http")
+                        require(page.locator("html").get_attribute("lang") == lang, "mindset_hub_lang")
+                        require(page.locator("html").get_attribute("dir") == direction, "mindset_hub_dir")
+                        require(layout_ok(page), "mindset_hub_overflow")
+                        require(page.locator(".mindset-topics li").count() == 23, "mindset_hub_topics")
+                        require(page.locator(".mindset-topics li a").count() == len(slugs), "mindset_hub_links")
+                        require(page.locator(".mindset-topics li small").count() == 23-len(slugs), "mindset_hub_planned")
+                        link = page.locator(f'.mindset-topics a[href="{prefix}{slug}"]')
+                        require(link.count() == 1, "mindset_hub_article_link")
+                        title = link.inner_text().strip()
+                        if width == 390 and slug == slugs[-1]:
+                            page.screenshot(path=str(OUT / f"live-mindset-hub-{lang}-390.png"), full_page=True)
+                        link.click()
+                        page.locator(".tenx-author-audio").wait_for()
+                        require(page.url == SITE + prefix + slug, "mindset_article_route")
+                        require(page.locator("html").get_attribute("lang") == lang, "mindset_article_lang")
+                        require(page.locator("html").get_attribute("dir") == direction, "mindset_article_dir")
+                        require(page.locator("main h1").inner_text().strip() == title, "mindset_article_title")
+                        require(page.locator("link[rel=canonical]").get_attribute("href") == page.url, "mindset_article_canonical")
+                        require(page.locator("#mindset-inspiration a").get_attribute("href") == "https://certifywithease.com/", "mindset_attribution")
+                        require(page.locator(".article-lead + .tenx-author-audio").count() == 1, "mindset_audio_order")
+                        require(page.locator(".tenx-share-box").count() == 1, "mindset_share")
+                        require(layout_ok(page), "mindset_article_overflow")
+                        forms = page.locator(".mindset-case")
+                        require(forms.count() > 0, "mindset_lab_missing")
+                        choices = 0
+                        resets = 0
+                        for i in range(forms.count()):
+                            form = forms.nth(i)
+                            options = form.locator('input[name="choice"]')
+                            require(options.count() >= 2, "mindset_lab_options")
+                            for j in range(options.count()):
+                                option = options.nth(j)
+                                option.check()
+                                form.locator('button[type="submit"]').click()
+                                feedback = form.locator(".mindset-feedback")
+                                require(feedback.is_visible(), "mindset_feedback_hidden")
+                                require(feedback.text_content() == form.locator("[data-feedback]").nth(j).text_content(), "mindset_feedback_text")
+                                choices += 1
+                                form.locator('button[type="reset"]').click()
+                                require(not feedback.is_visible() and form.locator("input:checked").count() == 0, "mindset_lab_reset")
+                                resets += 1
+                        require(layout_ok(page), "mindset_feedback_overflow")
+                        if width == 390:
+                            page.screenshot(path=str(OUT / f"live-{slug[:-5]}-{lang}-390.png"), full_page=True)
+                        other = "/" if lang == "en" else "/en/"
+                        require(page.locator("main .mindset-nav a[hreflang]").get_attribute("href") == other + slug, "mindset_language_link")
+                        page.locator("main .mindset-nav a").first.click()
+                        require(page.url == hub, "mindset_back_link")
+                        records.append({"topic": slug, "lang": lang, "width": width, "choices": choices, "resets": resets, "layout": "PASS"})
+            context.close()
+        finally:
+            browser.close()
+    report["mindset_browser"]["status"] = "PASS"
+
+
 def production(report, expected, fingerprints_only=False):
     # Retry only the read-only deployed-file comparisons to allow Pages/cache propagation.
     for attempt in range(4):
@@ -214,6 +310,7 @@ def production(report, expected, fingerprints_only=False):
         status, _ = rpc(name, args)
         require(status in (401, 403), name + "_expected_denial_http_" + str(status))
         checks[name + "_anonymous_denied"] = {"status": "PASS", "http": status}
+    verify_live_mindset(report)
     report["status"] = "PASS"
 
 def self_test():
@@ -271,7 +368,7 @@ def main():
         return
     report = {"status": "FAIL", "fingerprints_only": args.fingerprints_only, "commit": os.environ.get("GITHUB_SHA", ""),
               "checked_at_utc": dt.datetime.now(dt.timezone.utc).isoformat(),
-              "site": SITE, "scope": "Live deployed bytes, public catalog, five unrevealed bilingual previews, anonymous denial of protected RPCs. No authenticated attempt or reveal tested.",
+              "site": SITE, "scope": "Live deployed bytes, public catalog, five unrevealed bilingual previews, anonymous denial of protected RPCs. Public mindset browser controls and layout. No authenticated attempt or reveal tested.",
               "rpc": {}, "files": {}}
     OUT.mkdir(parents=True, exist_ok=True)
     try:
