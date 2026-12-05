@@ -1,0 +1,48 @@
+/* Scoped styles for the independent mindset learning path. */
+.mindset-page{margin:0;background:#f5f8fb;color:#14263a;font:1rem/1.8 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.mindset-page *, .mindset-page *::before,.mindset-page *::after{box-sizing:border-box}
+.mindset-page a{color:#12568b;text-underline-offset:.2em;overflow-wrap:anywhere}
+.mindset-page a:focus-visible,.mindset-page button:focus-visible,.mindset-page input:focus-visible,.mindset-page summary:focus-visible{outline:3px solid #9a5a00;outline-offset:4px}
+.mindset-shell{max-width:1100px;margin-inline:auto;padding:clamp(16px,4vw,40px)}
+.mindset-nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-block:0 20px}
+.mindset-nav a{font-weight:650;display:inline-block;padding:8px 0}
+.mindset-hero{padding:clamp(20px,5vw,56px);background:#122c48;color:white;border-radius:20px}
+.mindset-hero h1{font-size:clamp(1.8rem,4vw,3rem);line-height:1.45;margin-block:12px 18px}
+.mindset-hero p{max-width:75ch;margin-block:10px}
+.mindset-kicker{color:#f3d18b;font-weight:700}
+.mindset-section{margin-block:24px;padding:clamp(18px,3vw,32px);background:#fff;border:1px solid #d9e4ed;border-radius:16px;overflow-wrap:anywhere}
+.mindset-section h2{font-size:clamp(1.3rem,3vw,1.8rem);line-height:1.45;margin-block:0 16px;color:#142f4a}
+.mindset-section p{margin-block:12px;max-width:80ch}
+.mindset-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,275px),1fr));gap:16px}
+.mindset-card{background:#f6f9fc;border:1px solid #d9e4ed;border-radius:12px;padding:16px;min-width:0}
+.mindset-card h3{margin-block:0 12px;color:#173f63}
+.mindset-topics{list-style:none;padding:0;margin:0}
+.mindset-topics li{display:flex;align-items:flex-start;gap:10px;border-top:1px solid #dde7ef;padding-block:12px}
+.mindset-number{font-variant-numeric:tabular-nums;flex:none;font-weight:700;color:#415e78}
+.mindset-topics small{display:block;color:#546474;font-size:.85rem}
+.mindset-article{max-width:860px;margin-inline:auto}
+.mindset-compare .mindset-card strong{font-size:1.5rem}
+.mindset-case{margin-block:20px;padding:16px;border:1px solid #c5d5e4;border-radius:12px}
+.mindset-case fieldset{border:0;padding:0;margin:0;min-inline-size:0}
+.mindset-case legend{font-weight:750;font-size:1.15rem;color:#173f63}
+.mindset-option{display:flex;gap:10px;align-items:flex-start;padding:12px;border:1px solid #d4e1eb;border-radius:8px;margin-block:8px;cursor:pointer;min-height:44px}
+.mindset-option input{margin-top:8px;flex:none;accent-color:#14568b}
+.mindset-actions{display:flex;flex-wrap:wrap;gap:10px;margin-block:12px}
+.mindset-actions button{font:inherit;font-weight:650;color:white;background:#194e7c;border:1px solid #194e7c;border-radius:8px;padding:8px 16px;min-height:44px;cursor:pointer}
+.mindset-actions button[type="reset"]{color:#194e7c;background:#fff}
+.mindset-feedback{padding:12px 16px;border-inline-start:4px solid #194e7c;background:#edf4fa;border-radius:6px}
+.mindset-page [hidden]{display:none!important}
+.mindset-page summary{cursor:pointer;font-weight:650;color:#194e7c}
+.mindset-footer{border-top:1px solid #d4e1eb;color:#45596e;font-size:.9rem}
+.mindset-skip{position:absolute;inset-block-start:0;inset-inline-start:0;transform:translateY(-200%);background:white;padding:12px;z-index:10}
+.mindset-skip:focus{transform:none}
+@media(max-width:390px){.mindset-shell{padding-inline:12px}.mindset-section,.mindset-case{padding:12px}.mindset-hero{padding:18px}}
+
+/* Publication date remains within the topic row on narrow screens. */
+.mindset-page .mindset-topics li[data-date]{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:start}
+.mindset-page .mindset-topics li[data-date] time{grid-column:2;color:#546474;font-size:.83rem;line-height:1.45}
+.mindset-page .article-hero.mindset-hero{color:#fff;background:#122c48}
+.mindset-page .article-hero.mindset-hero h1,.mindset-page .article-hero.mindset-hero .article-lead{color:#fff}
+.mindset-page .article-hero .tenx-author-audio{color:#14263a}
+.mindset-page .article-hero .tenx-author-audio a{color:#12568b}
+.mindset-page .article-hero .tenx-reading-now{color:#14263a!important}
