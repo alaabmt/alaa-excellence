@@ -1,0 +1,64 @@
+/* Standalone learning experience; no styles applied to exam feedback. */
+.evm-learning{color:#172d43;line-height:1.7;min-width:0;overflow-wrap:anywhere}
+.evm-learning *{box-sizing:border-box}
+.evm-learning h2{font-size:clamp(1.4rem,3vw,1.8rem);color:#0b2545;margin:0 0 5px;line-height:1.5}
+.evm-learning h3{font-size:clamp(1.05rem,2vw,1.25rem);color:#0b2545;margin:18px 0 8px;line-height:1.5}
+.evm-learning h4{font-size:1rem;color:#0b2545;margin:0 0 6px}
+.evm-learning p{margin:8px 0;line-height:1.75}
+.evm-learning .evm-intro,.evm-level-description{color:#506477}
+.evm-level{margin-block:28px;scroll-margin-top:85px}
+.evm-level-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0 18px}
+.evm-level-nav button,.evm-button{min-height:44px;padding:9px 12px;background:#fff;color:#0b2545;border:1px solid #c5d2df;border-radius:8px;font:inherit;font-weight:700;cursor:pointer;white-space:normal}
+.evm-level-nav button:hover,.evm-button:hover{background:#edf4fa}
+.evm-learn-card{background:#fff;border:1px solid #dce4ed;border-radius:13px;padding:clamp(12px,2.5vw,22px);margin-block:12px;min-width:0}
+.evm-learn-card>h3:first-child{margin-top:0}
+.evm-learn-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}
+.evm-learn-grid>.evm-learn-card{margin:0}
+.evm-metric{border:1px solid #dce4ed;border-radius:10px;background:#f7f9fc;padding:12px;min-width:0}
+.evm-label{display:block;font-size:.88rem;font-weight:650;color:#506477;line-height:1.5}
+.evm-value{display:block;font-size:clamp(1.25rem,3vw,1.8rem);font-weight:800;color:#0b2545;line-height:1.45;margin-top:4px;font-variant-numeric:tabular-nums}
+.evm-metric p{font-size:.89rem;margin-bottom:0}
+.evm-metric.pv,.evm-learn-card.pv{border-inline-start:4px solid #2563eb}
+.evm-metric.ev{border-inline-start:4px solid #16805d}
+.evm-metric.ac,.evm-learn-card.ac{border-inline-start:4px solid #b43c38}
+.evm-metric.total{border-inline-start:4px solid #b28643}
+.evm-learning fieldset{border:0;margin:0;padding:0;min-width:0}
+.evm-learning legend{font-weight:700;margin-bottom:10px;max-width:100%;font-size:1rem}
+.evm-choice{display:flex;align-items:flex-start;gap:10px;border:1px solid #dce4ed;border-radius:9px;padding:11px 12px;margin-block:8px;cursor:pointer;min-height:44px}
+.evm-choice:has(input:checked){border-color:#153d78;background:#edf4fa}
+.evm-choice input{flex:0 0 auto;width:19px;height:19px;margin:4px 0 0;accent-color:#153d78}
+.evm-choice span{min-width:0}
+.evm-quiz-result,.evm-scenario-result{background:#edf4fa;border-radius:9px;padding:12px;margin-top:12px;border-inline-start:4px solid #153d78}
+.evm-quiz-result[data-state=correct]{border-inline-start-color:#16805d}
+.evm-quiz-result[data-state=retry]{border-inline-start-color:#b28643}
+.evm-quiz-result p{margin-bottom:0}
+.evm-challenge .evm-quiz{padding:0;border:0;margin-bottom:0}
+.evm-modules{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px;direction:ltr;margin:7px 0 16px}
+.evm-module{display:grid;place-items:center;min-height:38px;border-radius:6px;font-size:.76rem;font-weight:700;background:#e3eaf0;color:#506477}
+.evm-module.total{background:#0b2545;color:white}
+.evm-module.pv{background:#2563eb;color:white}
+.evm-module.ev{background:#16805d;color:white}
+.evm-module-label{font-weight:650;font-size:.9rem}
+.evm-insight{border-inline-start:4px solid #b28643;background:#f4f7fb;padding:12px 14px;border-radius:8px}
+.evm-center-value{max-width:300px;margin:16px auto 20px;text-align:center}
+.evm-comparison-label{font-size:.82rem;font-weight:700;margin:0 0 8px;color:#153d78}
+.evm-equation{background:#f4f7fb;color:#0b2545;padding:8px;border-radius:7px;text-align:center;font-weight:650;font-size:clamp(.83rem,1.7vw,1rem);overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.evm-slider{margin-block:18px}
+.evm-slider-head{display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:650;flex-wrap:wrap}
+.evm-slider output{color:#0b2545;font-variant-numeric:tabular-nums}
+.evm-slider input[type=range]{width:100%;height:32px;cursor:pointer;accent-color:#2563eb;margin:5px 0 0}
+.evm-slider.ev input{accent-color:#16805d}.evm-slider.ac input{accent-color:#b43c38}
+.evm-metric[data-state=bad] .evm-value{color:#a42b29}
+.evm-metric[data-state=good] .evm-value{color:#166346}
+.evm-forecast-output{background:#f4f7fb}
+.evm-button{width:100%}
+.evm-revision{background:#fff;border:1px solid #dce4ed;border-radius:12px;padding:14px 18px;margin:20px 0}
+.evm-revision summary{cursor:pointer;min-height:44px;font-weight:700;color:#0b2545;padding-block:8px}
+.evm-revision-row{display:grid;grid-template-columns:minmax(70px,auto) minmax(0,1fr);gap:10px;padding:9px 0;border-top:1px solid #dce4ed}
+.evm-final-rule{background:#0b2545;color:#fff;border:0}
+.evm-final-rule h3{color:#e9ca8b}
+.evm-learning-references{padding:8px 0;font-size:.9rem}
+.evm-learning-references h2{font-size:1.1rem}
+.evm-learning-references a{overflow-wrap:anywhere}
+.evm-learning button:focus-visible,.evm-learning input:focus-visible,.evm-learning summary:focus-visible{outline:3px solid #b28643;outline-offset:3px}
+@media(max-width:480px){.evm-learn-grid{gap:8px}.evm-input-cards,.evm-level>.evm-learn-grid:not(.evm-input-cards){grid-template-columns:minmax(0,1fr)}.evm-modules{grid-template-columns:repeat(5,minmax(0,1fr))}.evm-level-nav{gap:5px}.evm-level-nav button{font-size:.84rem;padding:7px 4px}.evm-metric{padding:10px}.evm-learning .evm-value{font-size:1.2rem}}

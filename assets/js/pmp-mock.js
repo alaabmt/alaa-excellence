@@ -1,4 +1,5 @@
-import {renderEvmConcept,renderEvmLesson} from '/assets/js/pmp-concept-evm.js?v=2';
+import {renderEvmInteractive} from '/assets/js/pmp-evm-interactive.js?v=1';
+import {renderEvmConcept} from '/assets/js/pmp-concept-evm.js?v=2';
 import {renderMonteCarloConcept} from '/assets/js/pmp-concept-monte-carlo.js?v=1';
 import { createAuthClient } from '/assets/js/assessment-auth-client.js';
 const $=id=>document.getElementById(id),page=$('main').dataset.page,guest=page==='guest';
@@ -329,7 +330,8 @@ function renderCenter(){
  for(const n of ['.pmp-initiative-hero','#center-destinations','#initiative','.pmp-initiative-contribute']){const el=document.querySelector(n);if(el)el.hidden=!home;}
  for(const [id,visible] of [['exam-catalog',isExam],['knowledge-catalog',centerView==='knowledge'],['concept-catalog',centerView==='concepts'],['concept-detail',['evm','monte-carlo'].includes(centerView)],['articles-catalog',centerView==='articles'],['exam-list-heading',isExam],['library-count',isExam&&!detail],['exam-list-intro',isExam&&!detail],['exam-list',isExam&&!detail],['exam-detail-back',detail]]){const n=$(id);if(n)n.hidden=!visible;}
  const content=$('concept-content');if(content&&['evm','monte-carlo'].includes(centerView)){
-  const lesson=centerView==='evm'?renderEvmLesson(lang):renderMonteCarloConcept(lang);content.replaceChildren(lesson);
+  const lesson=centerView==='evm'?renderEvmInteractive(lang):renderMonteCarloConcept(lang);content.replaceChildren(lesson);
+  if(centerView==='evm'){$('concept-detail-title').textContent=choose('Earned Value Management (EVM)','إدارة القيمة المكتسبة (EVM)');document.title=$('concept-detail-title').textContent+' | Tamayuz 10X';}
  }
  if(detail&&$('exam-catalog-title'))$('exam-catalog-title').textContent=librarySelected?choose('Mock Exam '+librarySelected,'الاختبار التجريبي '+librarySelected):choose('Mock exam unavailable','الاختبار غير متاح');
 }
