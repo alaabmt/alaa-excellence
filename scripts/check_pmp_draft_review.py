@@ -1,4 +1,4 @@
-"""Private Mock 2 draft review browser checks; synthetic data only."""
+"""Private Mock 2 and Mock 3 draft review browser checks; synthetic data only."""
 import functools
 import http.server
 import json
@@ -30,8 +30,15 @@ def assert_semantic_colors(page):
         expect(mark).to_have_css("background-color", bg)
         expect(mark).to_have_css("font-weight", "700")
 
-def main():
+def main(mock=2):
     records=[]
+    route_path="/pmp-draft-review.html" if mock==2 else "/pmp-mock3-draft-review.html"
+    rpc_name="pmp_mock2_draft_review_v2" if mock==2 else "pmp_mock3_draft_review_v1"
+    partial_total=57 if mock==2 else 18
+    mock_js=MOCK.replace("pmp_mock2_draft_review_v2",rpc_name).replace("180:57",f"180:{partial_total}")
+    if mock==3:
+        mock_js=mock_js.replace("if(fixture==='unsafe')a.correct_index=0;", "if(fixture==='unsafe')a.correct_index=0;if(fixture==='unsafe-lesson')a.ar.lesson='hidden';")
+    prefix="draft-review" if mock==2 else "mock3-draft-review"
     handler=functools.partial(http.server.SimpleHTTPRequestHandler,directory=str(ROOT))
     with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
         threading.Thread(target=server.serve_forever,daemon=True).start()
@@ -40,19 +47,19 @@ def main():
             browser=p.chromium.launch()
             for width in (320,390,768,1280):
                 page=browser.new_page(viewport={"width":width,"height":844})
-                page.route("**/assets/js/assessment-auth-client.js",lambda route:route.fulfill(status=200,content_type="text/javascript",body=MOCK))
+                page.route("**/assets/js/assessment-auth-client.js",lambda route:route.fulfill(status=200,content_type="text/javascript",body=mock_js))
                 page.route("**/*",lambda route:route.fallback() if route.request.url.startswith(base+"/") else route.abort())
-                page.goto(base+"/pmp-draft-review.html?lang=ar")
+                page.goto(base+route_path+"?lang=ar")
                 expect(page.locator("#dr-review")).to_be_visible()
                 expect(page.locator("html")).to_have_attribute("dir","rtl")
-                expect(page.locator("#dr-counter")).to_have_text("السؤال 1 من 57")
+                expect(page.locator("#dr-counter")).to_have_text(f"السؤال 1 من {partial_total}")
                 expect(page.locator("#dr-feedback")).to_be_hidden()
                 expect(page.locator("mark")).to_have_count(0)
                 page.locator('#dr-options input').nth(0).check()
                 page.locator("#dr-reveal").click()
                 assert_semantic_colors(page)
                 page.locator("#dr-position").select_option("13")
-                expect(page.locator("#dr-counter")).to_have_text("السؤال 13 من 57")
+                expect(page.locator("#dr-counter")).to_have_text(f"السؤال 13 من {partial_total}")
                 expect(page.locator("#dr-reveal")).to_be_disabled()
                 page.locator('#dr-options input').nth(1).check()
                 page.locator("#lang-en").click()
@@ -77,9 +84,9 @@ def main():
                 expect(page.locator(".dr-rule-secondary")).to_have_text("عالج السبب المثبت.")
                 expect(page.locator(".dr-rule-secondary")).to_have_attribute("dir","rtl")
                 assert page.evaluate("document.documentElement.scrollWidth <= document.documentElement.clientWidth+2")
-                page.screenshot(path=str(OUT/f"draft-review-en-{width}.png"),full_page=True)
+                page.screenshot(path=str(OUT/f"{prefix}-en-{width}.png"),full_page=True)
                 page.locator("#lang-ar").click()
-                expect(page.locator("#dr-counter")).to_have_text("السؤال 13 من 57")
+                expect(page.locator("#dr-counter")).to_have_text(f"السؤال 13 من {partial_total}")
                 expect(page.locator("mark")).to_have_count(4)
                 assert_semantic_colors(page)
                 expect(page.locator("#dr-feedback > section > h2")).to_have_text(["نص السؤال بعد التحليل","1. تفكيك السؤال","2. تحليل الخيارات","3. فكّر كمحترف في إدارة المشاريع","4. مصيدة الاختبار | (Exam Trap)","5. قاعدة التفكير المهني | (PMP Mindset)"])
@@ -88,35 +95,36 @@ def main():
                 expect(page.locator(".dr-rule-secondary")).to_have_text("Address the established cause.")
                 expect(page.locator(".dr-rule-secondary")).to_have_attribute("dir","ltr")
                 assert page.evaluate("document.documentElement.scrollWidth <= document.documentElement.clientWidth+2")
-                page.screenshot(path=str(OUT/f"draft-review-ar-{width}.png"),full_page=True)
+                page.screenshot(path=str(OUT/f"{prefix}-ar-{width}.png"),full_page=True)
                 page.locator("#dr-reset").click()
                 expect(page.locator("#dr-feedback")).to_be_hidden()
                 expect(page.locator("mark")).to_have_count(0)
                 expect(page.locator("#dr-reveal")).to_be_disabled()
                 page.locator("#dr-next").click()
-                expect(page.locator("#dr-counter")).to_have_text("السؤال 14 من 57")
-                page.locator("#dr-position").select_option("57")
-                expect(page.locator("#dr-counter")).to_have_text("السؤال 57 من 57")
+                expect(page.locator("#dr-counter")).to_have_text(f"السؤال 14 من {partial_total}")
+                page.locator("#dr-position").select_option(str(partial_total))
+                expect(page.locator("#dr-counter")).to_have_text(f"السؤال {partial_total} من {partial_total}")
                 expect(page.locator("#dr-next")).to_be_disabled()
-                assert page.evaluate("window.__reviewCalls.every(x=>x.name==='pmp_mock2_draft_review_v2')")
-                expect(page.locator("#dr-position option")).to_have_count(57)
-                expect(page.locator("#dr-progress")).to_have_text("المسودات المتاحة: 57 / 180")
-                page.goto(base+"/pmp-draft-review.html?lang=en&fixture=full")
+                assert page.evaluate("(name)=>window.__reviewCalls.every(x=>x.name===name)",rpc_name)
+                expect(page.locator("#dr-position option")).to_have_count(partial_total)
+                expect(page.locator("#dr-progress")).to_have_text(f"المسودات المتاحة: {partial_total} / 180")
+                page.goto(base+route_path+"?lang=en&fixture=full")
                 expect(page.locator("#dr-position option")).to_have_count(180)
                 page.locator("#dr-position").select_option("180")
                 expect(page.locator("#dr-counter")).to_have_text("Question 180 of 180")
                 expect(page.locator("#dr-next")).to_be_disabled()
-                for fixture in ("signedout","anonymous","denied","unsafe"):
-                    page.goto(base+"/pmp-draft-review.html?lang=en&fixture="+fixture)
+                for fixture in (("signedout","anonymous","denied","unsafe","unsafe-lesson") if mock==3 else ("signedout","anonymous","denied","unsafe")):
+                    page.goto(base+route_path+"?lang=en&fixture="+fixture)
                     expect(page.locator("#dr-login")).to_be_visible()
                     expect(page.locator("#dr-review")).to_be_hidden()
                     expect(page.locator("mark")).to_have_count(0)
                     expect(page.locator("#dr-feedback")).to_be_hidden()
-                    expect(page.locator("#dr-login")).to_have_attribute("href","/account/login.html?lang=en&next=%2Fpmp-draft-review.html%3Flang%3Den")
+                    expect(page.locator("#dr-login")).to_have_attribute("href","/account/login.html?lang=en&next=%2F"+route_path[1:]+"%3Flang%3Den")
                 records.append({"width":width,"languages":["ar","en"],"visual_marks":4,"access_checks":"PASS"})
                 page.close()
             browser.close()
-    (OUT/"draft-review-result.json").write_text(json.dumps(records,indent=2))
+    (OUT/f"{prefix}-result.json").write_text(json.dumps(records,indent=2))
     print("Private draft review synthetic browser tests PASS",json.dumps(records))
 if __name__=="__main__":
-    main()
+    main(2)
+    main(3)
