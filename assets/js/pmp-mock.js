@@ -321,17 +321,17 @@ function libraryData(){
 }
 const centerParams=new URLSearchParams(location.search);
 const centerView=['exams','exam','knowledge','concepts','evm','monte-carlo','articles'].includes(centerParams.get('view'))?centerParams.get('view'):'home';
-const librarySelected=centerParams.has('mock')&&/^[1-5]$/.test(centerParams.get('mock'))?Number(centerParams.get('mock')):1;
+const librarySelected=/^[1-5]$/.test(centerParams.get('mock')||'')?Number(centerParams.get('mock')):null;
 let libraryFailed=false;
 function renderCenter(){
  if(page!=='catalog')return;
  const home=centerView==='home',isExam=centerView==='exams'||centerView==='exam',detail=centerView==='exam';
  for(const n of ['.pmp-initiative-hero','#center-destinations','#initiative','.pmp-initiative-contribute']){const el=document.querySelector(n);if(el)el.hidden=!home;}
- for(const [id,visible] of [['exam-catalog',isExam],['knowledge-catalog',centerView==='knowledge'],['concept-catalog',centerView==='concepts'],['concept-detail',['evm','monte-carlo'].includes(centerView)],['articles-catalog',centerView==='articles'],['exam-list-heading',isExam&&!detail],['exam-list-intro',isExam&&!detail],['exam-list',isExam&&!detail],['exam-detail-back',detail]]){const n=$(id);if(n)n.hidden=!visible;}
+ for(const [id,visible] of [['exam-catalog',isExam],['knowledge-catalog',centerView==='knowledge'],['concept-catalog',centerView==='concepts'],['concept-detail',['evm','monte-carlo'].includes(centerView)],['articles-catalog',centerView==='articles'],['exam-list-heading',isExam],['library-count',isExam&&!detail],['exam-list-intro',isExam&&!detail],['exam-list',isExam&&!detail],['exam-detail-back',detail]]){const n=$(id);if(n)n.hidden=!visible;}
  const content=$('concept-content');if(content&&['evm','monte-carlo'].includes(centerView)){
   const lesson=centerView==='evm'?renderEvmLesson(lang):renderMonteCarloConcept(lang);content.replaceChildren(lesson);
  }
- if(detail&&$('exam-catalog-title'))$('exam-catalog-title').textContent=choose('Mock Exam '+librarySelected,'الاختبار التجريبي '+librarySelected);
+ if(detail&&$('exam-catalog-title'))$('exam-catalog-title').textContent=librarySelected?choose('Mock Exam '+librarySelected,'الاختبار التجريبي '+librarySelected):choose('Mock exam unavailable','الاختبار غير متاح');
 }
 function renderLibrary(){
  const entries=libraryData(),list=$('exam-list'),mode=$('library-mode');
@@ -352,11 +352,12 @@ function renderLibrary(){
   const state=el('span',!x?choose('Checking availability','التحقق من الإتاحة'):ready?x.available===x.target?choose('Available','متاح'):choose('Practice available','التدريب متاح'):x.available?choose('Awaiting launch approval','بانتظار اعتماد التشغيل'):(n===2||n===3)?choose('Under review — not public','قيد المراجعة — غير متاح للعامة'):choose('Not published yet','لم يُنشر بعد'),'pmp-library-state');
   state.classList.toggle('library-ready',ready);
   li.append(index,desc,state);
-  if(ready){const link=el('a',choose('Open exam','افتح الاختبار'),'pmp-library-select pmp-exam-open');const u=new URL('/pmp-free.html',location.origin);u.searchParams.set('view','exam');u.searchParams.set('mock',String(n));u.searchParams.set('lang',lang);const fixture=centerParams.get('fixture');if(fixture)u.searchParams.set('fixture',fixture);link.href=u.pathname+u.search;link.setAttribute('aria-label',choose('Open Mock Exam '+n,'فتح الاختبار التجريبي '+n));li.append(link);}
+  if(ready){const link=el('a',choose('Open exam','افتح الاختبار'),'pmp-library-select pmp-exam-open');const u=new URL('/pmp-free.html',location.origin);u.searchParams.set('view','exam');u.searchParams.set('mock',String(n));u.searchParams.set('lang',lang);link.href=u.pathname+u.search;link.setAttribute('aria-label',choose('Open Mock Exam '+n,'فتح الاختبار التجريبي '+n));li.append(link);}
   list.append(li);
  }
  const selected=entries?.find(x=>x.number===librarySelected),ready=centerView==='exam'&&supported(selected),routes=ready?libraryRoutes[librarySelected]:null;
  mode.hidden=!ready;
+ const access=$('library-access');if(access)access.hidden=centerView==='exam'&&!ready;
  if(centerView==='exam'){ $('availability').textContent=ready?'':entries?choose('This exam is not publicly available yet.','هذا الاختبار غير متاح للعامة بعد.'):$('availability').textContent; }
  $('library-sample').hidden=!(ready&&selected.preview===5);
  $('library-practice').hidden=!ready;
