@@ -2,7 +2,7 @@ import functools, hashlib, http.server, json, pathlib, threading
 from playwright.sync_api import sync_playwright, expect
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-FILES = ["pmp-profile.html","assets/js/pmp-profile.js","pmp-free.html","pmp-guest.html","pmp-registered.html","assets/js/pmp-mock.js","assets/css/pmp-mock.css","assets/css/cphq.css","assets/js/assessment-auth-client.js","assets/js/auth-config.js","assets/js/unified-navigation.js", "pmp-draft-review.html", "assets/js/pmp-draft-review.js", "assets/css/pmp-draft-review.css"]
+FILES = ["pmp-profile.html","assets/js/pmp-profile.js","pmp-free.html","pmp-guest.html","pmp-registered.html","assets/js/pmp-mock.js","assets/css/pmp-mock.css","assets/css/cphq.css","assets/js/assessment-auth-client.js","assets/js/auth-config.js","assets/js/unified-navigation.js","pmp-draft-review.html","assets/js/pmp-draft-review.js","assets/css/pmp-draft-review-v4.css","pmp-mock3-draft-review.html","assets/js/pmp-mock3-draft-review.js","assets/js/pmp-concept-evm.js","assets/css/pmp-concept-evm.css"]
 OUT = ROOT / "editorial-qa" / "pmp-shared-ui"
 OUT.mkdir(parents=True, exist_ok=True)
 fingerprint = {f:hashlib.sha256((ROOT/f).read_bytes()).hexdigest() for f in FILES}
@@ -17,7 +17,7 @@ function caseFixture(pos,ar){
  const prompt=ar?'سؤال الحالة التجريبي رقم '+pos+'؟':'Synthetic case prompt '+pos+'?';
  return {...make(ar),question:header+'\n\n'+scenario+'\n\n'+prompt};
 }
-function item(pos,selected,reveal){const isCase=new URLSearchParams(location.search).get('fixture')==='case'&&pos<=3;const q={...(isCase?caseFixture(pos,false):make(false)),position:pos,selected,ar:isCase?caseFixture(pos,true):make(true)};if(reveal){Object.assign(q,{correct_index:1,...feedback(false)});Object.assign(q.ar,feedback(true));if(pos===1){q.feedback.visual=visual(false);q.ar.feedback.visual=visual(true);}}return q;}
+function item(pos,selected,reveal){const isCase=new URLSearchParams(location.search).get('fixture')==='case'&&pos<=3;const q={...(isCase?caseFixture(pos,false):make(false)),position:pos,selected,ar:isCase?caseFixture(pos,true):make(true)};if(reveal){Object.assign(q,{correct_index:1,...feedback(false)});Object.assign(q.ar,feedback(true));if(pos===1){q.feedback.visual=visual(false);q.ar.feedback.visual=visual(true);q.feedback.topic='Earned Value Management (EVM)';q.ar.feedback.topic='إدارة القيمة المكتسبة';}}return q;}
 const profileComplete={id:'profile-full',state:'ended',started_at:'2026-12-01T09:00:00Z',finished_at:'2026-12-01T12:00:00Z',total:180,answered:180,eligible:true,correct:124,dashboard:{total:180,correct:124,incorrect:56,classified_tasks:180,breakdown:[{level:'domain',domain_code:'D1',code:'D1',en:'People',ar:'الأفراد',total:59,correct:48},{level:'domain',domain_code:'D2',code:'D2',en:'Process',ar:'العمليات',total:74,correct:51},{level:'domain',domain_code:'D3',code:'D3',en:'Business Environment',ar:'بيئة الأعمال',total:47,correct:25},{level:'task',domain_code:'D2',parent:'D2',code:'D2-T07',en:'Deliverable quality',ar:'جودة المخرجات',total:10,correct:4},{level:'topic',domain_code:'D2',parent:'D2-T07',code:'TOP-synthetic',en:'Synthetic topic',ar:'موضوع تجريبي',total:3,correct:1}]}};const profilePartial={id:'profile-partial',state:'ended',started_at:'2026-12-02T09:00:00Z',finished_at:'2026-12-02T12:00:00Z',total:180,answered:179,eligible:false};function profile(args){const full=args.p_mode==='exam';return {mode:args.p_mode,offset:0,limit:20,stats:{attempts:full?2:1,completed:full?1:0,best_correct:full?124:null,latest_correct:full?124:null,first_correct:full?124:null,trend:full?[{id:'profile-full',correct:124,date:profileComplete.finished_at}]:[]},history:full?[profilePartial,profileComplete]:[profilePartial],selected:args.p_attempt==='profile-partial'?profilePartial:full?profileComplete:null};}
 export async function createAuthClient(){let a=null;return {auth:{getUser:async()=>({data:{user:{id:'synthetic-test-user',is_anonymous:false}},error:null})},rpc:async(name,args={})=>{let data;if(name==='pmp_mock_profile')data=profile(args);else if(name==='pmp_mock_catalog'){const fixture=new URLSearchParams(location.search).get('fixture');const available=fixture==='library-partial'?60:180;data={available,target:180,preview:5,minutes:240,exams:Array.from({length:5},(_,i)=>({number:i+1,target:180,minutes:240,available:i===0?available:fixture==='library-future'&&i===1?180:0,preview:i===0?5:fixture==='library-future'&&i===1?5:0,launch_supported:i===0}))};if(fixture==='library-invalid')delete data.exams;}else if(name==='pmp_mock_preview')data=item(args.p_position,args.p_choice,args.p_choice!==null);else if(name==='pmp_mock_session'){const action=args.p_action;if(action==='start'){const fixture=new URLSearchParams(location.search).get('fixture');a={id:'fixture-'+args.p_mode,mode:args.p_mode,total:fixture==='short'?5:180,answers:Object.fromEntries(Array.from({length:fixture==='full'||fixture==='expired'||fixture==='partial'?179:0},(_,i)=>[i+1,i<124?1:0])),flags:{},finished:false,deadline:args.p_mode==='exam'?new Date(Date.now()+(fixture==='expired'?-1000:14400000)).toISOString():null};}if(action==='answer'&&!a.finished)a.answers[args.p_position]=args.p_choice;if(action==='finish'){a.finished=true;if(a.total===180&&Object.keys(a.answers).length===180){a.score=Object.values(a.answers).filter(i=>i===1).length;a.dashboard={total:180,correct:a.score,incorrect:180-a.score,classified_tasks:180,breakdown:[{level:'domain',domain_code:'D1',code:'D1',en:'People',ar:'الأفراد',total:59,correct:59},{level:'domain',domain_code:'D2',code:'D2',en:'Process',ar:'العمليات',total:74,correct:65},{level:'domain',domain_code:'D3',code:'D3',en:'Business Environment',ar:'بيئة الأعمال',total:47,correct:0},{level:'task',domain_code:'D3',parent:'D3',code:'D3-T01',en:'Project governance',ar:'حوكمة المشروع',total:47,correct:0},{level:'enabler',domain_code:'D3',parent:'D3-T01',code:'D3-T01-E01',en:'Governance framework',ar:'إطار الحوكمة',total:20,correct:0},{level:'topic',domain_code:'D3',parent:'D3-T01',code:'TOP-synthetic',en:'Synthetic topic',ar:'موضوع تجريبي',total:5,correct:0}]};}}if(action==='flag'&&!a.finished)a.flags[args.p_position]=args.p_flag;data={...a,server_now:new Date().toISOString()};if(a.finished){const n=Object.keys(a.answers).length,good=Object.values(a.answers).filter(i=>i===1).length;data.review_summary={answered:n,unanswered:a.total-n,correct:good,incorrect:n-good};}if(args.p_position){const selected=a.answers[args.p_position]??null;if(a.finished&&selected===null)Object.assign(data,{position:args.p_position,selected:null,review_locked:true});else Object.assign(data,item(args.p_position,selected,selected!==null&&(a.finished||a.mode==='practice')));}}else throw Error('Unexpected RPC');return {data,error:null};}};}
 """
@@ -33,6 +33,7 @@ def layout(page,lang):
         assert page.locator("#question legend").evaluate("(e)=>e.getBoundingClientRect().width <= innerWidth"), "question overflow"
         if lang=="ar": assert page.locator("#question legend").evaluate("(e)=>getComputedStyle(e).textAlign")== "right"
 def clean(page):
+    expect(page.locator(".pmp-evm-concept")).to_have_count(0)
     expect(page.locator(".answer-star")).to_have_count(0)
     expect(page.locator("#feedback .mind-rule")).to_have_count(0)
     expect(page.locator("#feedback .pmp-visual")).to_have_count(0)
@@ -46,6 +47,12 @@ def revealed(page,wrong=False):
     expect(page.locator("#feedback .mind-rule")).to_be_visible()
     expect(page.locator("#feedback .pmp-visual svg")).to_have_count(2)
     lang=page.locator("html").get_attribute("lang")
+    expect(page.locator(".pmp-evm-concept")).to_be_visible()
+    expect(page.locator(".pmp-evm-concept h2")).to_have_text("افهم المفهوم: إدارة القيمة المكتسبة (EVM)" if lang=="ar" else "Understand the Concept: Earned Value Management (EVM)")
+    expect(page.locator(".pmp-evm-concept progress")).to_have_count(3)
+    expect(page.locator(".pmp-evm-concept")).to_contain_text("172,500")
+    expect(page.locator(".pmp-evm-concept")).to_contain_text("1.50")
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+2")
     expect(page.locator("#feedback .pmp-visual h3")).to_have_text("تفسير مرئي" if lang=="ar" else "Visual explanation")
     assert page.locator("#feedback .pmp-visual").evaluate("(e)=>Array.from(e.querySelectorAll(\"svg\")).every(s=>s.getBoundingClientRect().right<=innerWidth+1 && s.getBoundingClientRect().left>=-1)"), "visual overflow"
     expect(page.locator("#feedback .answer-coaching" if wrong else "#feedback .answer-success")).to_be_visible()
@@ -174,6 +181,7 @@ with sync_playwright() as pw:
         page.locator("#question input").nth(1).check();page.locator("#question button[type=submit]").click()
         expect(page.locator("#feedback .mind-rule")).to_be_visible()
         expect(page.locator("#feedback .pmp-visual")).to_have_count(0)
+        expect(page.locator(".pmp-evm-concept")).to_have_count(0)
         page.goto(base+"/pmp-registered.html?mode=practice&lang=ar")
         expect(page.locator("#question input")).to_have_count(4);clean(page)
         page.locator("#question input").nth(1).check()

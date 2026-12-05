@@ -1,3 +1,4 @@
+import {renderEvmConcept} from '/assets/js/pmp-concept-evm.js?v=1';
 import {createAuthClient} from '/assets/js/assessment-auth-client.js';
 const $=id=>document.getElementById(id),L=(ar,en)=>lang==='ar'?ar:en;
 const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;};
@@ -90,6 +91,7 @@ function feedback(local){
  n.append(h);
  if(best||selected)n.append(el('p',best?L('إجابة صحيحة','Correct answer'):L('اختيارك — واصل التعلّم','Your choice — keep learning'),'dr-answer-state'));
  n.append(el('p',local.rationales[i]));if(best&&f.justification&&f.justification!==local.rationales[i])n.append(el('p',f.justification,'dr-justification'));options.append(n);});
+ const evm=renderEvmConcept(item,lang);if(evm)root.append(evm);
  monteCarloConcept();
  const think=section(L('3. فكّر كمحترف في إدارة المشاريع','3. Think Like a PMP'),'dr-thinking');
  if(v?.version===1){let count=0;for(const x of v.reasoning||[]){const n=step(x);if(n){if(count++){const arrow=el('span','↓','dr-reason-arrow');arrow.setAttribute('aria-hidden','true');think.append(arrow);}think.append(n);}}}
