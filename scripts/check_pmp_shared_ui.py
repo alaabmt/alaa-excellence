@@ -1,4 +1,4 @@
-import functools, hashlib, http.server, json, pathlib, threading
+import functools, hashlib, http.server, json, pathlib, threading, re
 from playwright.sync_api import sync_playwright, expect
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -791,6 +791,17 @@ with sync_playwright() as pw:
         # Independent public mindset pilot, distinct from exams and case-study catalog.
         page.goto(base+"/pmp-free.html?view=knowledge&lang=ar")
         expect(page.locator("#pmp-mindset-link")).to_have_attribute("href","/pmp-mindset.html")
+        page.add_init_script("""() => {
+          if (!location.pathname.endsWith('/pmp-mindset-01.html')) return;
+          window.__mindsetSpeech = [];
+          const synth = {
+            getVoices: () => [],
+            cancel: () => {},
+            speak: (utterance) => window.__mindsetSpeech.push({text: utterance.text, rate: utterance.rate, lang: utterance.lang})
+          };
+          Object.defineProperty(window, 'speechSynthesis', {configurable:true, value:synth});
+          Object.defineProperty(window, 'SpeechSynthesisUtterance', {configurable:true, value:class {constructor(text){this.text=text;}}});
+        }""")
         page.locator("#pmp-mindset-link").click()
         for mindset_lang in ("ar","en"):
             expect(page.locator("html")).to_have_attribute("lang",mindset_lang)
@@ -800,10 +811,39 @@ with sync_playwright() as pw:
             expect(page.locator(".mindset-topics li small")).to_have_count(22)
             expect(page.locator("#mindset-inspiration a")).to_have_attribute("href","https://www.certifywithease.com/")
             layout(page,mindset_lang)
+            if width==390:
+                page.set_viewport_size({"width":320,"height":844})
+                layout(page,mindset_lang)
+                page.screenshot(path=str(OUT/f"mindset-hub-{mindset_lang}-320.png"),full_page=True)
+                page.set_viewport_size({"width":width,"height":900})
             page.screenshot(path=str(OUT/f"mindset-hub-{mindset_lang}-{width}.png"),full_page=True)
             page.locator("#mindset-first").click()
             expect(page.locator("main h1")).to_have_count(1)
             expect(page.locator("#mindset-inspiration a")).to_have_attribute("href","https://www.certifywithease.com/")
+            expect(page.locator(".tenx-author-audio")).to_have_count(1)
+            expect(page.locator(".tenx-share-box")).to_have_count(1)
+            expect(page.locator(".tenx-listen-btn")).to_be_visible()
+            assert page.locator("main h1").inner_text()==page.locator("meta[property='og:title']").get_attribute("content")
+            assert page.locator("main h1").inner_text()==page.locator("meta[name='twitter:title']").get_attribute("content")
+            assert page.locator("link[rel='canonical']").get_attribute("href").endswith(("/en/" if mindset_lang=="en" else "/")+"pmp-mindset-01.html")
+            if mindset_lang=="ar":
+                assert page.locator("main h1[data-tenx-speech]").count()==1
+                assert page.locator(".article-lead[data-tenx-speech]").count()==1
+                assert page.locator("main article > section:not([data-no-speech]) h2:not([data-tenx-speech])").count()==0
+            # Real Chromium controls with a deterministic Web Speech fixture; not an acoustic/voice quality test.
+            page.locator(".tenx-listen-btn").click()
+            expect(page.locator(".tenx-floating-audio")).to_have_class(re.compile(r"is-active"))
+            expect(page.locator("main h1")).to_have_class(re.compile(r"tenx-reading-now"))
+            assert page.evaluate("window.__mindsetSpeech[0].text.length>0")
+            page.locator(".tenx-floating-pause").click()
+            expect(page.locator(".tenx-listen-btn")).to_have_class(re.compile(r"is-paused"))
+            page.locator(".tenx-floating-speed").select_option("1.15")
+            expect(page.locator(".tenx-speed")).to_have_value("1.15")
+            page.locator(".tenx-floating-pause").click()
+            assert page.evaluate("window.__mindsetSpeech.at(-1).rate")==1.15
+            page.locator(".tenx-floating-stop").click()
+            expect(page.locator(".tenx-floating-audio")).not_to_have_class(re.compile(r"is-active"))
+            expect(page.locator(".tenx-reading-now")).to_have_count(0)
             expect(page.locator(".mindset-case")).to_have_count(3)
             for case_index in range(3):
                 case=page.locator(".mindset-case").nth(case_index)
