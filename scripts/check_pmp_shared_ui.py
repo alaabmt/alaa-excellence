@@ -809,7 +809,7 @@ with sync_playwright() as pw:
             expect(page.locator(".mindset-topics li")).to_have_count(23)
             expect(page.locator(".mindset-topics li a")).to_have_count(1)
             expect(page.locator(".mindset-topics li small")).to_have_count(22)
-            expect(page.locator("#mindset-inspiration a")).to_have_attribute("href","https://www.certifywithease.com/")
+            expect(page.locator("#mindset-inspiration a")).to_have_attribute("href","https://certifywithease.com/")
             layout(page,mindset_lang)
             if width==390:
                 page.set_viewport_size({"width":320,"height":844})
@@ -819,7 +819,7 @@ with sync_playwright() as pw:
             page.screenshot(path=str(OUT/f"mindset-hub-{mindset_lang}-{width}.png"),full_page=True)
             page.locator("#mindset-first").click()
             expect(page.locator("main h1")).to_have_count(1)
-            expect(page.locator("#mindset-inspiration a")).to_have_attribute("href","https://www.certifywithease.com/")
+            expect(page.locator("#mindset-inspiration a")).to_have_attribute("href","https://certifywithease.com/")
             expect(page.locator(".tenx-author-audio")).to_have_count(1)
             expect(page.locator(".tenx-share-box")).to_have_count(1)
             expect(page.locator(".tenx-listen-btn")).to_be_visible()
@@ -861,6 +861,7 @@ with sync_playwright() as pw:
             assert spoken_nodes[0]["tag"]=="H1" and len(spoken_nodes)>5
             assert not any(x["excluded"] for x in spoken_nodes)
             expect(page.locator(".tenx-floating-audio")).not_to_have_class(re.compile(r"is-active"))
+            expect(page.locator(".references li")).to_have_count(4)
             expect(page.locator(".mindset-case")).to_have_count(3)
             for case_index in range(3):
                 case=page.locator(".mindset-case").nth(case_index)
