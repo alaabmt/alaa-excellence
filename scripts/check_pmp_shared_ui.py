@@ -2,7 +2,7 @@ import functools, hashlib, http.server, json, pathlib, threading
 from playwright.sync_api import sync_playwright, expect
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-FILES = ["pmp-profile.html","assets/js/pmp-profile.js","pmp-free.html","pmp-guest.html","pmp-registered.html","assets/js/pmp-mock.js","assets/css/pmp-mock.css","assets/css/cphq.css","assets/js/assessment-auth-client.js","assets/js/auth-config.js","assets/js/unified-navigation.js","pmp-draft-review.html","assets/js/pmp-draft-review.js","assets/css/pmp-draft-review-v4.css","pmp-mock3-draft-review.html","assets/js/pmp-mock3-draft-review.js","assets/js/pmp-concept-evm.js","assets/css/pmp-concept-evm.css","assets/js/pmp-concept-monte-carlo.js","assets/js/pmp-evm-interactive.js","assets/css/pmp-evm-interactive.css","article-pmp-monte-carlo.html","en/article-pmp-monte-carlo.html","assets/css/pmp-article-risk.css","assets/js/pmp-article-risk-lab.js","assets/js/pmp-cpm-interactive.js","assets/css/pmp-cpm-interactive.css","assets/js/pmp-pert-interactive.js","assets/css/pmp-pert-interactive.css","assets/js/pmp-emv-interactive.js","assets/css/pmp-emv-interactive.css"]
+FILES = ["pmp-profile.html","assets/js/pmp-profile.js","pmp-free.html","pmp-guest.html","pmp-registered.html","assets/js/pmp-mock.js","assets/css/pmp-mock.css","assets/css/cphq.css","assets/js/assessment-auth-client.js","assets/js/auth-config.js","assets/js/unified-navigation.js","pmp-draft-review.html","assets/js/pmp-draft-review.js","assets/css/pmp-draft-review-v4.css","pmp-mock3-draft-review.html","assets/js/pmp-mock3-draft-review.js","assets/js/pmp-concept-evm.js","assets/css/pmp-concept-evm.css","assets/js/pmp-concept-monte-carlo.js","assets/js/pmp-evm-interactive.js","assets/css/pmp-evm-interactive.css","article-pmp-monte-carlo.html","en/article-pmp-monte-carlo.html","assets/css/pmp-article-risk.css","assets/js/pmp-article-risk-lab.js","assets/js/pmp-cpm-interactive.js","assets/css/pmp-cpm-interactive.css","assets/js/pmp-pert-interactive.js","assets/css/pmp-pert-interactive.css","assets/js/pmp-emv-interactive.js","assets/css/pmp-emv-interactive.css","assets/js/pmp-sensitivity-interactive.js","assets/css/pmp-sensitivity-interactive.css"]
 OUT = ROOT / "editorial-qa" / "pmp-shared-ui"
 OUT.mkdir(parents=True, exist_ok=True)
 fingerprint = {f:hashlib.sha256((ROOT/f).read_bytes()).hexdigest() for f in FILES}
@@ -196,7 +196,7 @@ with sync_playwright() as pw:
         page.screenshot(path=str(OUT/f"knowledge-ar-{width}.png"),full_page=True)
         page.locator("#concept-library a").click()
         expect(page.locator("#concept-catalog")).to_be_visible()
-        expect(page.locator("#concept-catalog article")).to_have_count(5)
+        expect(page.locator("#concept-catalog article")).to_have_count(6)
         page.locator("#concept-evm-link").click()
         expect(page.locator(".evm-learning")).to_be_visible()
         expect(page.locator("#evm-beginner h2")).to_have_text("ما إدارة القيمة المكتسبة؟")
@@ -325,7 +325,7 @@ with sync_playwright() as pw:
             if lesson_lang=="ar":
                 page.locator("#lang-en").click()
         page.locator("#concept-detail .pmp-center-back").click()
-        expect(page.locator("#concept-catalog article")).to_have_count(5)
+        expect(page.locator("#concept-catalog article")).to_have_count(6)
         expect(page.locator("#concept-cpm-link")).to_have_attribute("href","/pmp-free.html?view=cpm&lang=en")
         page.goto(base+"/pmp-free.html?view=concepts&lang=ar")
         expect(page.locator("#concept-pert-link")).to_have_attribute("href","/pmp-free.html?view=pert&lang=ar")
@@ -382,7 +382,7 @@ with sync_playwright() as pw:
             if lesson_lang=="ar":
                 page.locator("#lang-en").click()
         page.locator("#concept-detail .pmp-center-back").click()
-        expect(page.locator("#concept-catalog article")).to_have_count(5)
+        expect(page.locator("#concept-catalog article")).to_have_count(6)
         expect(page.locator("#concept-pert-link")).to_have_attribute("href","/pmp-free.html?view=pert&lang=en")
         page.goto(base+"/pmp-free.html?view=concepts&lang=ar")
         expect(page.locator("#concept-emv-link")).to_have_attribute("href","/pmp-free.html?view=emv&lang=ar")
@@ -442,8 +442,67 @@ with sync_playwright() as pw:
             if lesson_lang=="ar":
                 page.locator("#lang-en").click()
         page.locator("#concept-detail .pmp-center-back").click()
-        expect(page.locator("#concept-catalog article")).to_have_count(5)
+        expect(page.locator("#concept-catalog article")).to_have_count(6)
         expect(page.locator("#concept-emv-link")).to_have_attribute("href","/pmp-free.html?view=emv&lang=en")
+        page.goto(base+"/pmp-free.html?view=concepts&lang=ar")
+        expect(page.locator("#concept-sensitivity-link")).to_have_attribute("href","/pmp-free.html?view=sensitivity&lang=ar")
+        page.locator("#concept-sensitivity-link").click()
+        for lesson_lang in ("ar","en"):
+            expect(page.locator(".sens-learning")).to_be_visible()
+            expect(page.locator("#concept-detail-title")).to_have_text("تحليل الحساسية ومخطط الإعصار" if lesson_lang=="ar" else "Sensitivity Analysis and Tornado Diagram")
+            expect(page.locator(".sens-level")).to_have_count(3)
+            assert page.locator(".sens-learning").evaluate("(e)=>Boolean(e.querySelector('#sens-beginner').compareDocumentPosition(e.querySelector('.sens-nav')) & Node.DOCUMENT_POSITION_FOLLOWING)")
+            expect(page.locator(".sens-feedback").first).to_be_hidden()
+            page.locator("input[name='sens-quiz-1'][value='1']").check()
+            expect(page.locator(".sens-feedback").first).to_have_attribute("data-state","retry")
+            page.locator("input[name='sens-quiz-1'][value='0']").check()
+            expect(page.locator(".sens-feedback").first).to_have_attribute("data-state","correct")
+            expect(page.locator("#sens-status")).to_have_attribute("data-leaders","equipment")
+            expect(page.locator("#sens-live-chart .sens-tornado-row")).to_have_count(4)
+            expect(page.locator("#sens-live-chart .sens-tornado-row").first).to_have_attribute("data-span","16000")
+            expect(page.locator("#sens-combined-low strong")).to_contain_text("88,000")
+            expect(page.locator("#sens-combined-high strong")).to_contain_text("124,000")
+            assert page.evaluate("""async()=>{const {calculateSensitivity:f,SENS_FACTORS:fs}=await import('/assets/js/pmp-sensitivity-interactive.js?v=1');const make=()=>Object.fromEntries(fs.map(x=>[x.key,{down:x.down,up:x.up}]));const b=make(),r=f(b),z=Object.fromEntries(fs.map(x=>[x.key,{down:0,up:0}])),mx=Object.fromEntries(fs.map(x=>[x.key,{down:50,up:50}]));return r.rows[0].low===96000&&r.rows[0].high===112000&&r.rows.map(x=>x.key).join(',')==='equipment,labor,logistics,licenses'&&f(z).leaders.length===0&&f(z).combinedHigh===100000&&f(mx).combinedLow===50000&&f(mx).combinedHigh===150000&&[null,{},...[-1,51,0.5,NaN,Infinity].map(v=>({...b,equipment:{down:v,up:10}}))].every(x=>f(x)===null)}""")
+            def sens_slide(k,v):
+                page.locator("#sens-"+k).evaluate("(e,v)=>{e.value=String(v);e.dispatchEvent(new Event('input',{bubbles:true}));}",v)
+            sens_slide("equipment-up",10)
+            expect(page.locator("#sens-status")).to_have_attribute("data-leaders","labor")
+            expect(page.locator("#sens-live-chart .sens-tornado-row").first).to_have_attribute("data-span","12000")
+            expect(page.locator("#sens-combined-high strong")).to_contain_text("116,000")
+            sens_slide("equipment-up",20)
+            expect(page.locator("#sens-status")).to_have_attribute("data-leaders","equipment,labor")
+            for k in ("equipment","labor","licenses","logistics"):
+                for d in ("down","up"):
+                    sens_slide(k+"-"+d,0)
+            expect(page.locator("#sens-status")).to_have_attribute("data-leaders","none")
+            expect(page.locator("#sens-combined-low strong")).to_contain_text("100,000")
+            expect(page.locator("#sens-combined-high strong")).to_contain_text("100,000")
+            assert page.locator("#sens-live-chart .sens-tornado-row").evaluate_all("(rows)=>rows.every(e=>e.dataset.span==='0')")
+            page.locator(".sens-reset").click()
+            expect(page.locator("#sens-status")).to_have_attribute("data-leaders","equipment")
+            expect(page.locator("#sens-combined-high strong")).to_contain_text("124,000")
+            for i,best in enumerate(("equipment","labor","equipment,labor")):
+                page.locator(f"input[name='sens-scenario'][value='{i}']").check()
+                expect(page.locator("#sens-scenario-result")).to_have_attribute("data-leaders",best)
+            for q in (2,3,4):
+                page.locator(f"input[name='sens-quiz-{q}'][value='1']").check()
+                expect(page.locator(".sens-feedback").nth(q-1)).to_have_attribute("data-state","correct")
+            page.locator(".sens-revision summary").click()
+            expect(page.locator(".sens-revision")).to_have_attribute("open","")
+            page.locator(".sens-nav button").nth(1).click()
+            expect(page.locator("#sens-level-apply h2")).to_be_focused()
+            layout(page,lesson_lang)
+            if width==390:
+                page.set_viewport_size({"width":320,"height":844})
+                layout(page,lesson_lang)
+                page.screenshot(path=str(OUT/f"sensitivity-{lesson_lang}-320.png"),full_page=True)
+                page.set_viewport_size({"width":width,"height":900})
+            page.screenshot(path=str(OUT/f"sensitivity-{lesson_lang}-{width}.png"),full_page=True)
+            if lesson_lang=="ar":
+                page.locator("#lang-en").click()
+        page.locator("#concept-detail .pmp-center-back").click()
+        expect(page.locator("#concept-catalog article")).to_have_count(6)
+        expect(page.locator("#concept-sensitivity-link")).to_have_attribute("href","/pmp-free.html?view=sensitivity&lang=en")
         page.goto(base+"/pmp-free.html?view=knowledge&lang=en")
         page.locator("#articles-case-studies a").click()
         expect(page.locator("#articles-catalog-title")).to_have_text("Articles and case studies")
