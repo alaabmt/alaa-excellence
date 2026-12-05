@@ -6,7 +6,7 @@ export function calculatePert(o,m,p){
  return {mean,sd,variance:sd*sd,triangular:(o+m+p)/3};
 }
 export function renderPertInteractive(lang){
- const ar=lang==='ar',L=(a,e)=>ar?a:e,fmt=n=>Number(n.toFixed(2)).toLocaleString('en-US',{maximumFractionDigits:2}),days=n=>fmt(n)+' '+L('يوم','days');
+ const ar=lang==='ar',L=(a,e)=>ar?a:e,fmt=n=>Number(n.toFixed(2)).toLocaleString('en-US',{maximumFractionDigits:2}),days=n=>fmt(n)+' '+(ar?(Number.isInteger(n)&&n>=3&&n<=10?'أيام':'يوم'):(n===1?'day':'days'));
  const el=(tag,t,cls)=>{const n=document.createElement(tag);if(t!==undefined)n.textContent=t;if(cls)n.className=cls;return n;};
  const root=el('article',undefined,'pert-learning');root.lang=ar?'ar':'en';root.dir=ar?'rtl':'ltr';
  const h=(n,tag,a,e)=>n.append(el(tag,L(a,e))),p=(n,a,e,cls)=>n.append(el('p',L(a,e),cls));
@@ -47,7 +47,7 @@ export function renderPertInteractive(lang){
  eq(weights,'(10 + 20 + 20 + 20 + 20 + 42) / 6 = 22');
  const a=level('apply','02','طبّق','Apply');
  h(a,'h3','المدة المتوقعة ودرجة التشتت','Expected duration and spread');
- p(a,'المدة المتوقعة (Expected Duration — TE) في صيغة PERT التقليدية هي متوسط موزون. الانحراف المعياري (Standard Deviation — SD) تقدير لتشتت المدة حول المتوسط، ويُحسب هنا بالتقريب التقليدي بقسمة الفرق بين التقديرين المتشائم والمتفائل على ستة. التباين (Variance) مربع الانحراف المعياري.','Expected duration (TE) in the classic PERT formula is a weighted mean. Standard deviation (SD) describes spread around the mean; the traditional approximation used here divides the pessimistic–optimistic range by six. Variance is the square of standard deviation.');
+ p(a,'المدة المتوقعة (Expected Duration — TE) في صيغة (PERT) التقليدية هي متوسط موزون. الانحراف المعياري (Standard Deviation — SD) تقدير لتشتت المدة حول المتوسط، ويُحسب هنا بالتقريب التقليدي بقسمة الفرق بين التقديرين المتشائم والمتفائل على ستة. التباين (Variance) مربع الانحراف المعياري.','Expected duration (TE) in the classic PERT formula is a weighted mean. Standard deviation (SD) describes spread around the mean; the traditional approximation used here divides the pessimistic–optimistic range by six. Variance is the square of standard deviation.');
  eq(a,'TE = (O + 4 × M + P) / 6');eq(a,'SD ≈ (P − O) / 6');eq(a,'Variance ≈ SD²');
  const worked=card(a);h(worked,'h3','الحساب خطوة بخطوة','Worked calculation');
  eq(worked,'TE = (10 + 4 × 20 + 42) / 6 = 22');eq(worked,'SD ≈ (42 − 10) / 6 = 5.33');eq(worked,'Variance ≈ (32 / 6)² = 28.44');
@@ -63,7 +63,7 @@ export function renderPertInteractive(lang){
   const row=el('div',undefined,'pert-slider'),top=el('div',undefined,'pert-slider-head'),l=el('label',label),out=el('output'),input=el('input');input.id='pert-'+key;l.htmlFor=input.id;out.htmlFor=input.id;input.type='range';input.min='0';input.max='100';input.step='1';input.value=String(values[key]);input.dir='ltr';top.append(l,out);row.append(top,input);lab.append(row);controls[key]={input,out};input.addEventListener('input',()=>{values[key]=Number(input.value);update();});
  }
  const status=el('p',undefined,'pert-insight');status.id='pert-status';status.setAttribute('role','status');lab.append(status);
- const metrics=grid(lab);const outputs={};for(const [key,label] of [['mean',L('متوسط PERT','PERT mean')],['triangular',L('المتوسط المثلثي','Triangular mean')],['sd',L('الانحراف المعياري التقريبي','Approximate SD')],['variance',L('التباين التقريبي','Approximate variance')]])outputs[key]=metric(metrics,label,'—','pert-result-'+key).querySelector('strong');
+ const metrics=grid(lab);const outputs={};for(const [key,label] of [['mean',L('متوسط (PERT)','PERT mean')],['triangular',L('المتوسط المثلثي','Triangular mean')],['sd',L('الانحراف المعياري التقريبي','Approximate SD')],['variance',L('التباين التقريبي','Approximate variance')]])outputs[key]=metric(metrics,label,'—','pert-result-'+key).querySelector('strong');
  const chart=el('div',undefined,'pert-chart');chart.id='pert-chart';lab.append(chart);
  const reset=el('button',L('إعادة ضبط المثال','Reset example'),'pert-reset');reset.type='button';reset.addEventListener('click',()=>{Object.assign(values,PERT_BASE);for(const k of Object.keys(controls))controls[k].input.value=String(values[k]);update();});lab.append(reset);
  function update(){
