@@ -878,9 +878,25 @@ with sync_playwright() as pw:
                         expect(feedback).to_be_hidden()
                         expect(case.locator('input:checked')).to_have_count(0)
                 layout(page,mindset_lang)
+                assert page.locator(".mindset-option").evaluate_all("""labels => labels.every(label => {
+                    const input = label.querySelector('input[type=radio]'), text = label.querySelector('span');
+                    if (!input || !text) return false;
+                    const a = label.getBoundingClientRect(), b = input.getBoundingClientRect(), c = text.getBoundingClientRect();
+                    return b.width >= 12 && b.width <= 28 && b.height <= 28 &&
+                           c.width >= a.width * .60 && c.left >= a.left - 1 && c.right <= a.right + 1 &&
+                           a.height < 300;
+                })"""), "mindset_option_layout"
                 if width==390:
                     page.set_viewport_size({"width":320,"height":844})
                     layout(page,mindset_lang)
+                    assert page.locator(".mindset-option").evaluate_all("""labels => labels.every(label => {
+                        const input = label.querySelector('input[type=radio]'), text = label.querySelector('span');
+                        if (!input || !text) return false;
+                        const a = label.getBoundingClientRect(), b = input.getBoundingClientRect(), c = text.getBoundingClientRect();
+                        return b.width >= 12 && b.width <= 28 && b.height <= 28 &&
+                               c.width >= a.width * .60 && c.left >= a.left - 1 && c.right <= a.right + 1 &&
+                               a.height < 300;
+                    })"""), "mindset_option_layout"
                     page.screenshot(path=str(OUT/f"mindset-{topic_slug[:-5]}-{mindset_lang}-320.png"),full_page=True)
                     page.set_viewport_size({"width":width,"height":900})
                 page.screenshot(path=str(OUT/f"mindset-{topic_slug[:-5]}-{mindset_lang}-{width}.png"),full_page=True)
