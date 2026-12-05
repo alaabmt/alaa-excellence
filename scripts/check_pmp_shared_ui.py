@@ -797,7 +797,7 @@ with sync_playwright() as pw:
           const synth = {
             getVoices: () => [],
             cancel: () => {},
-            speak: (utterance) => window.__mindsetSpeech.push({text: utterance.text, rate: utterance.rate, lang: utterance.lang})
+            speak: (utterance) => { window.__mindsetUtterance=utterance; window.__mindsetSpeech.push({text: utterance.text, rate: utterance.rate, lang: utterance.lang}); }
           };
           Object.defineProperty(window, 'speechSynthesis', {configurable:true, value:synth});
           Object.defineProperty(window, 'SpeechSynthesisUtterance', {configurable:true, value:class {constructor(text){this.text=text;}}});
@@ -829,12 +829,14 @@ with sync_playwright() as pw:
             if mindset_lang=="ar":
                 assert page.locator("main h1[data-tenx-speech]").count()==1
                 assert page.locator(".article-lead[data-tenx-speech]").count()==1
-                assert page.locator("main article > section:not([data-no-speech]) h2:not([data-tenx-speech])").count()==0
+                assert page.locator("main article > section.mindset-section:not([data-no-speech]) h2:not([data-tenx-speech])").count()==0
             # Real Chromium controls with a deterministic Web Speech fixture; not an acoustic/voice quality test.
             page.locator(".tenx-listen-btn").click()
             expect(page.locator(".tenx-floating-audio")).to_have_class(re.compile(r"is-active"))
             expect(page.locator("main h1")).to_have_class(re.compile(r"tenx-reading-now"))
-            assert page.evaluate("window.__mindsetSpeech[0].text.length>0")
+            expected_title=page.locator("main h1").get_attribute("data-tenx-speech") if mindset_lang=="ar" else page.locator("main h1").inner_text()
+            assert expected_title.startswith(page.evaluate("window.__mindsetSpeech[0].text"))
+            assert page.evaluate("window.__mindsetSpeech[0].lang").startswith(mindset_lang)
             page.locator(".tenx-floating-pause").click()
             expect(page.locator(".tenx-listen-btn")).to_have_class(re.compile(r"is-paused"))
             page.locator(".tenx-floating-speed").select_option("1.15")
@@ -844,6 +846,21 @@ with sync_playwright() as pw:
             page.locator(".tenx-floating-stop").click()
             expect(page.locator(".tenx-floating-audio")).not_to_have_class(re.compile(r"is-active"))
             expect(page.locator(".tenx-reading-now")).to_have_count(0)
+            page.locator(".tenx-listen-btn").click()
+            # Drive the speech fixture through the actual reader's segment callbacks and verify exclusions.
+            spoken_nodes=page.evaluate("""() => {
+              const seen=[];
+              for(let i=0;i<1000 && document.querySelector('.tenx-floating-audio.is-active');i++){
+                const node=document.querySelector('.tenx-reading-now');
+                if(!node) throw Error('Missing reading highlight');
+                seen.push({tag:node.tagName,text:node.textContent,excluded:!!node.closest('[data-no-speech],.references,.tenx-share-box,.tenx-author-audio,nav,footer')});
+                window.__mindsetUtterance.onend();
+              }
+              return seen;
+            }""")
+            assert spoken_nodes[0]["tag"]=="H1" and len(spoken_nodes)>5
+            assert not any(x["excluded"] for x in spoken_nodes)
+            expect(page.locator(".tenx-floating-audio")).not_to_have_class(re.compile(r"is-active"))
             expect(page.locator(".mindset-case")).to_have_count(3)
             for case_index in range(3):
                 case=page.locator(".mindset-case").nth(case_index)
