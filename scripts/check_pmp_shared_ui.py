@@ -2,7 +2,7 @@ import functools, hashlib, http.server, json, pathlib, threading
 from playwright.sync_api import sync_playwright, expect
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-FILES = ["pmp-profile.html","assets/js/pmp-profile.js","pmp-free.html","pmp-guest.html","pmp-registered.html","assets/js/pmp-mock.js","assets/css/pmp-mock.css","assets/css/cphq.css","assets/js/assessment-auth-client.js","assets/js/auth-config.js","assets/js/unified-navigation.js","pmp-draft-review.html","assets/js/pmp-draft-review.js","assets/css/pmp-draft-review-v4.css","pmp-mock3-draft-review.html","assets/js/pmp-mock3-draft-review.js","assets/js/pmp-concept-evm.js","assets/css/pmp-concept-evm.css","assets/js/pmp-concept-monte-carlo.js","assets/js/pmp-evm-interactive.js","assets/css/pmp-evm-interactive.css","article-pmp-monte-carlo.html","en/article-pmp-monte-carlo.html","assets/css/pmp-article-risk.css","assets/js/pmp-article-risk-lab.js","assets/js/pmp-cpm-interactive.js","assets/css/pmp-cpm-interactive.css","assets/js/pmp-pert-interactive.js","assets/css/pmp-pert-interactive.css"]
+FILES = ["pmp-profile.html","assets/js/pmp-profile.js","pmp-free.html","pmp-guest.html","pmp-registered.html","assets/js/pmp-mock.js","assets/css/pmp-mock.css","assets/css/cphq.css","assets/js/assessment-auth-client.js","assets/js/auth-config.js","assets/js/unified-navigation.js","pmp-draft-review.html","assets/js/pmp-draft-review.js","assets/css/pmp-draft-review-v4.css","pmp-mock3-draft-review.html","assets/js/pmp-mock3-draft-review.js","assets/js/pmp-concept-evm.js","assets/css/pmp-concept-evm.css","assets/js/pmp-concept-monte-carlo.js","assets/js/pmp-evm-interactive.js","assets/css/pmp-evm-interactive.css","article-pmp-monte-carlo.html","en/article-pmp-monte-carlo.html","assets/css/pmp-article-risk.css","assets/js/pmp-article-risk-lab.js","assets/js/pmp-cpm-interactive.js","assets/css/pmp-cpm-interactive.css","assets/js/pmp-pert-interactive.js","assets/css/pmp-pert-interactive.css","assets/js/pmp-emv-interactive.js","assets/css/pmp-emv-interactive.css"]
 OUT = ROOT / "editorial-qa" / "pmp-shared-ui"
 OUT.mkdir(parents=True, exist_ok=True)
 fingerprint = {f:hashlib.sha256((ROOT/f).read_bytes()).hexdigest() for f in FILES}
@@ -196,7 +196,7 @@ with sync_playwright() as pw:
         page.screenshot(path=str(OUT/f"knowledge-ar-{width}.png"),full_page=True)
         page.locator("#concept-library a").click()
         expect(page.locator("#concept-catalog")).to_be_visible()
-        expect(page.locator("#concept-catalog article")).to_have_count(4)
+        expect(page.locator("#concept-catalog article")).to_have_count(5)
         page.locator("#concept-evm-link").click()
         expect(page.locator(".evm-learning")).to_be_visible()
         expect(page.locator("#evm-beginner h2")).to_have_text("ما إدارة القيمة المكتسبة؟")
@@ -325,7 +325,7 @@ with sync_playwright() as pw:
             if lesson_lang=="ar":
                 page.locator("#lang-en").click()
         page.locator("#concept-detail .pmp-center-back").click()
-        expect(page.locator("#concept-catalog article")).to_have_count(4)
+        expect(page.locator("#concept-catalog article")).to_have_count(5)
         expect(page.locator("#concept-cpm-link")).to_have_attribute("href","/pmp-free.html?view=cpm&lang=en")
         page.goto(base+"/pmp-free.html?view=concepts&lang=ar")
         expect(page.locator("#concept-pert-link")).to_have_attribute("href","/pmp-free.html?view=pert&lang=ar")
@@ -382,8 +382,68 @@ with sync_playwright() as pw:
             if lesson_lang=="ar":
                 page.locator("#lang-en").click()
         page.locator("#concept-detail .pmp-center-back").click()
-        expect(page.locator("#concept-catalog article")).to_have_count(4)
+        expect(page.locator("#concept-catalog article")).to_have_count(5)
         expect(page.locator("#concept-pert-link")).to_have_attribute("href","/pmp-free.html?view=pert&lang=en")
+        page.goto(base+"/pmp-free.html?view=concepts&lang=ar")
+        expect(page.locator("#concept-emv-link")).to_have_attribute("href","/pmp-free.html?view=emv&lang=ar")
+        page.locator("#concept-emv-link").click()
+        for lesson_lang in ("ar","en"):
+            expect(page.locator(".emv-learning")).to_be_visible()
+            expect(page.locator("#concept-detail-title")).to_have_text("القيمة النقدية المتوقعة (EMV) وشجرة القرار" if lesson_lang=="ar" else "Expected Monetary Value (EMV) and Decision Tree")
+            expect(page.locator(".emv-level")).to_have_count(3)
+            assert page.locator(".emv-learning").evaluate("(e)=>Boolean(e.querySelector('#emv-beginner').compareDocumentPosition(e.querySelector('.emv-nav')) & Node.DOCUMENT_POSITION_FOLLOWING)")
+            expect(page.locator(".emv-feedback").first).to_be_hidden()
+            page.locator("input[name='emv-quiz-1'][value='0']").check()
+            expect(page.locator(".emv-feedback").first).to_have_attribute("data-state","retry")
+            page.locator("input[name='emv-quiz-1'][value='1']").check()
+            expect(page.locator(".emv-feedback").first).to_have_attribute("data-state","correct")
+            expect(page.locator("#emv-result-A strong")).to_contain_text("58,000")
+            expect(page.locator("#emv-result-B strong")).to_contain_text("50,000")
+            expect(page.locator("#emv-verdict")).to_have_attribute("data-best","A")
+            expect(page.locator("#emv-live-tree .emv-leaf")).to_have_count(4)
+            assert page.evaluate("""async()=>{const {calculateEmv:f,compareEmv:g}=await import('/assets/js/pmp-emv-interactive.js?v=1');return f(70,100000,-40000).value===58000&&f(0,100000,-40000).worstLoss===40000&&f(100,100000,-40000).worstLoss===0&&f(100,-100,200).lossProbability===100&&f(50,0,0).value===0&&g(60,72,100000).best.join(',')==='A,B'&&g(70,80,5000).best.length===0&&[f(-1,1,2),f(101,1,2),f(0.5,1,2),f(NaN,1,2),f(50,Infinity,2),f(50,1,100000001),g(70,80,-1),g(70,80,Infinity)].every(x=>x===null)}""")
+            def emv_slide(k,v):
+                page.locator("#emv-"+k).evaluate("(e,v)=>{e.value=String(v);e.dispatchEvent(new Event('input',{bubbles:true}));}",v)
+            emv_slide("cap",20000)
+            expect(page.locator("#emv-verdict")).to_have_attribute("data-best","B")
+            expect(page.locator("#emv-result-A")).to_have_attribute("data-feasible","false")
+            emv_slide("cap",5000)
+            expect(page.locator("#emv-verdict")).to_have_attribute("data-best","none")
+            emv_slide("a",100)
+            expect(page.locator("#emv-verdict")).to_have_attribute("data-best","A")
+            expect(page.locator("#emv-result-A strong")).to_contain_text("100,000")
+            emv_slide("a",0)
+            expect(page.locator("#emv-result-A strong")).to_contain_text("-40,000")
+            emv_slide("cap",100000)
+            emv_slide("a",60)
+            emv_slide("b",72)
+            expect(page.locator("#emv-verdict")).to_have_attribute("data-best","A,B")
+            expect(page.locator("#emv-result-A strong")).to_contain_text("44,000")
+            page.locator(".emv-reset").click()
+            expect(page.locator("#emv-verdict")).to_have_attribute("data-best","A")
+            expect(page.locator("#emv-result-A strong")).to_contain_text("58,000")
+            for i,best in enumerate(("A","B","none")):
+                page.locator(f"input[name='emv-scenario'][value='{i}']").check()
+                expect(page.locator("#emv-scenario-result")).to_have_attribute("data-best",best)
+            for q,key in ((2,0),(3,0),(4,1)):
+                page.locator(f"input[name='emv-quiz-{q}'][value='{key}']").check()
+                expect(page.locator(".emv-feedback").nth(q-1)).to_have_attribute("data-state","correct")
+            page.locator(".emv-revision summary").click()
+            expect(page.locator(".emv-revision")).to_have_attribute("open","")
+            page.locator(".emv-nav button").nth(1).click()
+            expect(page.locator("#emv-level-apply h2")).to_be_focused()
+            layout(page,lesson_lang)
+            if width==390:
+                page.set_viewport_size({"width":320,"height":844})
+                layout(page,lesson_lang)
+                page.screenshot(path=str(OUT/f"emv-{lesson_lang}-320.png"),full_page=True)
+                page.set_viewport_size({"width":width,"height":900})
+            page.screenshot(path=str(OUT/f"emv-{lesson_lang}-{width}.png"),full_page=True)
+            if lesson_lang=="ar":
+                page.locator("#lang-en").click()
+        page.locator("#concept-detail .pmp-center-back").click()
+        expect(page.locator("#concept-catalog article")).to_have_count(5)
+        expect(page.locator("#concept-emv-link")).to_have_attribute("href","/pmp-free.html?view=emv&lang=en")
         page.goto(base+"/pmp-free.html?view=knowledge&lang=en")
         page.locator("#articles-case-studies a").click()
         expect(page.locator("#articles-catalog-title")).to_have_text("Articles and case studies")
