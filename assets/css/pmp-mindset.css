@@ -37,3 +37,12 @@
 .mindset-skip{position:absolute;inset-block-start:0;inset-inline-start:0;transform:translateY(-200%);background:white;padding:12px;z-index:10}
 .mindset-skip:focus{transform:none}
 @media(max-width:390px){.mindset-shell{padding-inline:12px}.mindset-section,.mindset-case{padding:12px}.mindset-hero{padding:18px}}
+
+/* Publication date remains within the topic row on narrow screens. */
+.mindset-page .mindset-topics li[data-date]{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:start}
+.mindset-page .mindset-topics li[data-date] time{grid-column:2;color:#546474;font-size:.83rem;line-height:1.45}
+.mindset-page .article-hero.mindset-hero{color:#fff;background:#122c48}
+.mindset-page .article-hero.mindset-hero h1,.mindset-page .article-hero.mindset-hero .article-lead{color:#fff}
+.mindset-page .article-hero .tenx-author-audio{color:#14263a}
+.mindset-page .article-hero .tenx-author-audio a{color:#12568b}
+.mindset-page .article-hero .tenx-reading-now{color:#14263a!important}
