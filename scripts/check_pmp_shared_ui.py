@@ -2,7 +2,7 @@ import functools, hashlib, http.server, json, pathlib, threading
 from playwright.sync_api import sync_playwright, expect
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-FILES = ["pmp-profile.html","assets/js/pmp-profile.js","pmp-free.html","pmp-guest.html","pmp-registered.html","assets/js/pmp-mock.js","assets/css/pmp-mock.css","assets/css/cphq.css","assets/js/assessment-auth-client.js","assets/js/auth-config.js","assets/js/unified-navigation.js","pmp-draft-review.html","assets/js/pmp-draft-review.js","assets/css/pmp-draft-review-v4.css","pmp-mock3-draft-review.html","assets/js/pmp-mock3-draft-review.js","assets/js/pmp-concept-evm.js","assets/css/pmp-concept-evm.css","assets/js/pmp-concept-monte-carlo.js","assets/js/pmp-evm-interactive.js","assets/css/pmp-evm-interactive.css","article-pmp-monte-carlo.html","en/article-pmp-monte-carlo.html","assets/css/pmp-article-risk.css","assets/js/pmp-article-risk-lab.js","assets/js/pmp-cpm-interactive.js","assets/css/pmp-cpm-interactive.css","assets/js/pmp-pert-interactive.js","assets/css/pmp-pert-interactive.css","assets/js/pmp-emv-interactive.js","assets/css/pmp-emv-interactive.css","assets/js/pmp-sensitivity-interactive.js","assets/css/pmp-sensitivity-interactive.css","assets/js/pmp-contract-interactive.js","assets/css/pmp-contract-interactive.css","assets/js/pmp-stakeholder-interactive.js","assets/css/pmp-stakeholder-interactive.css","assets/js/pmp-agile-interactive.js","assets/css/pmp-agile-interactive.css"]
+FILES = ["pmp-profile.html","assets/js/pmp-profile.js","pmp-free.html","pmp-guest.html","pmp-registered.html","assets/js/pmp-mock.js","assets/css/pmp-mock.css","assets/css/cphq.css","assets/js/assessment-auth-client.js","assets/js/auth-config.js","assets/js/unified-navigation.js","pmp-draft-review.html","assets/js/pmp-draft-review.js","assets/css/pmp-draft-review-v4.css","pmp-mock3-draft-review.html","assets/js/pmp-mock3-draft-review.js","assets/js/pmp-concept-evm.js","assets/css/pmp-concept-evm.css","assets/js/pmp-concept-monte-carlo.js","assets/js/pmp-evm-interactive.js","assets/css/pmp-evm-interactive.css","article-pmp-monte-carlo.html","en/article-pmp-monte-carlo.html","assets/css/pmp-article-risk.css","assets/js/pmp-article-risk-lab.js","assets/js/pmp-cpm-interactive.js","assets/css/pmp-cpm-interactive.css","assets/js/pmp-pert-interactive.js","assets/css/pmp-pert-interactive.css","assets/js/pmp-emv-interactive.js","assets/css/pmp-emv-interactive.css","assets/js/pmp-sensitivity-interactive.js","assets/css/pmp-sensitivity-interactive.css","assets/js/pmp-contract-interactive.js","assets/css/pmp-contract-interactive.css","assets/js/pmp-stakeholder-interactive.js","assets/css/pmp-stakeholder-interactive.css","assets/js/pmp-agile-interactive.js","assets/css/pmp-agile-interactive.css","assets/js/pmp-rca-interactive.js","assets/css/pmp-rca-interactive.css"]
 OUT = ROOT / "editorial-qa" / "pmp-shared-ui"
 OUT.mkdir(parents=True, exist_ok=True)
 fingerprint = {f:hashlib.sha256((ROOT/f).read_bytes()).hexdigest() for f in FILES}
@@ -196,7 +196,7 @@ with sync_playwright() as pw:
         page.screenshot(path=str(OUT/f"knowledge-ar-{width}.png"),full_page=True)
         page.locator("#concept-library a").click()
         expect(page.locator("#concept-catalog")).to_be_visible()
-        expect(page.locator("#concept-catalog article")).to_have_count(9)
+        expect(page.locator("#concept-catalog article")).to_have_count(10)
         page.locator("#concept-evm-link").click()
         expect(page.locator(".evm-learning")).to_be_visible()
         expect(page.locator("#evm-beginner h2")).to_have_text("ما إدارة القيمة المكتسبة؟")
@@ -325,7 +325,7 @@ with sync_playwright() as pw:
             if lesson_lang=="ar":
                 page.locator("#lang-en").click()
         page.locator("#concept-detail .pmp-center-back").click()
-        expect(page.locator("#concept-catalog article")).to_have_count(9)
+        expect(page.locator("#concept-catalog article")).to_have_count(10)
         expect(page.locator("#concept-cpm-link")).to_have_attribute("href","/pmp-free.html?view=cpm&lang=en")
         page.goto(base+"/pmp-free.html?view=concepts&lang=ar")
         expect(page.locator("#concept-pert-link")).to_have_attribute("href","/pmp-free.html?view=pert&lang=ar")
@@ -382,7 +382,7 @@ with sync_playwright() as pw:
             if lesson_lang=="ar":
                 page.locator("#lang-en").click()
         page.locator("#concept-detail .pmp-center-back").click()
-        expect(page.locator("#concept-catalog article")).to_have_count(9)
+        expect(page.locator("#concept-catalog article")).to_have_count(10)
         expect(page.locator("#concept-pert-link")).to_have_attribute("href","/pmp-free.html?view=pert&lang=en")
         page.goto(base+"/pmp-free.html?view=concepts&lang=ar")
         expect(page.locator("#concept-emv-link")).to_have_attribute("href","/pmp-free.html?view=emv&lang=ar")
@@ -442,7 +442,7 @@ with sync_playwright() as pw:
             if lesson_lang=="ar":
                 page.locator("#lang-en").click()
         page.locator("#concept-detail .pmp-center-back").click()
-        expect(page.locator("#concept-catalog article")).to_have_count(9)
+        expect(page.locator("#concept-catalog article")).to_have_count(10)
         expect(page.locator("#concept-emv-link")).to_have_attribute("href","/pmp-free.html?view=emv&lang=en")
         page.goto(base+"/pmp-free.html?view=concepts&lang=ar")
         expect(page.locator("#concept-sensitivity-link")).to_have_attribute("href","/pmp-free.html?view=sensitivity&lang=ar")
@@ -501,7 +501,7 @@ with sync_playwright() as pw:
             if lesson_lang=="ar":
                 page.locator("#lang-en").click()
         page.locator("#concept-detail .pmp-center-back").click()
-        expect(page.locator("#concept-catalog article")).to_have_count(9)
+        expect(page.locator("#concept-catalog article")).to_have_count(10)
         expect(page.locator("#concept-sensitivity-link")).to_have_attribute("href","/pmp-free.html?view=sensitivity&lang=en")
         page.goto(base+"/pmp-free.html?view=concepts&lang=ar")
         expect(page.locator("#concept-contracts-link")).to_have_attribute("href","/pmp-free.html?view=contracts&lang=ar")
@@ -564,7 +564,7 @@ with sync_playwright() as pw:
             if lesson_lang=="ar":
                 page.locator("#lang-en").click()
         page.locator("#concept-detail .pmp-center-back").click()
-        expect(page.locator("#concept-catalog article")).to_have_count(9)
+        expect(page.locator("#concept-catalog article")).to_have_count(10)
         expect(page.locator("#concept-contracts-link")).to_have_attribute("href","/pmp-free.html?view=contracts&lang=en")
         page.goto(base+"/pmp-free.html?view=concepts&lang=ar")
         expect(page.locator("#concept-stakeholders-link")).to_have_attribute("href","/pmp-free.html?view=stakeholders&lang=ar")
@@ -624,7 +624,7 @@ with sync_playwright() as pw:
             if lesson_lang=="ar":
                 page.locator("#lang-en").click()
         page.locator("#concept-detail .pmp-center-back").click()
-        expect(page.locator("#concept-catalog article")).to_have_count(9)
+        expect(page.locator("#concept-catalog article")).to_have_count(10)
         expect(page.locator("#concept-stakeholders-link")).to_have_attribute("href","/pmp-free.html?view=stakeholders&lang=en")
         page.goto(base+"/pmp-free.html?view=concepts&lang=ar")
         expect(page.locator("#concept-agile-link")).to_have_attribute("href","/pmp-free.html?view=agile-metrics&lang=ar")
@@ -681,8 +681,71 @@ with sync_playwright() as pw:
             if lesson_lang=="ar":
                 page.locator("#lang-en").click()
         page.locator("#concept-detail .pmp-center-back").click()
-        expect(page.locator("#concept-catalog article")).to_have_count(9)
+        expect(page.locator("#concept-catalog article")).to_have_count(10)
         expect(page.locator("#concept-agile-link")).to_have_attribute("href","/pmp-free.html?view=agile-metrics&lang=en")
+        page.goto(base+"/pmp-free.html?view=concepts&lang=ar")
+        expect(page.locator("#concept-rca-link")).to_have_attribute("href","/pmp-free.html?view=rca&lang=ar")
+        page.locator("#concept-rca-link").click()
+        for lesson_lang in ("ar","en"):
+            expect(page.locator(".rca-learning")).to_be_visible()
+            expect(page.locator("#concept-detail-title")).to_have_text("تحليل الأسباب الجذرية" if lesson_lang=="ar" else "Root Cause Analysis")
+            expect(page.locator(".rca-level")).to_have_count(3)
+            assert page.locator(".rca-learning").evaluate("(e)=>Boolean(e.querySelector('#rca-beginner').compareDocumentPosition(e.querySelector('.rca-nav')) & Node.DOCUMENT_POSITION_FOLLOWING)")
+            expect(page.locator(".rca-feedback").first).to_be_hidden()
+            page.locator("input[name='rca-quiz-1'][value='0']").check()
+            expect(page.locator(".rca-feedback").first).to_have_attribute("data-state","retry")
+            page.locator("input[name='rca-quiz-1'][value='1']").check()
+            expect(page.locator(".rca-feedback").first).to_have_attribute("data-state","correct")
+            expect(page.locator("#rca-whys")).to_have_attribute("data-revealed","0")
+            for i in range(1,6):
+                page.locator("#rca-next").click()
+                expect(page.locator("#rca-chain li")).to_have_count(i)
+                expect(page.locator("#rca-whys")).to_have_attribute("data-revealed",str(i))
+            expect(page.locator("#rca-next")).to_be_disabled()
+            page.locator("#rca-chain-reset").click()
+            expect(page.locator("#rca-chain li")).to_have_count(0)
+            expect(page.locator("#rca-next")).to_be_focused()
+            expect(page.locator(".rca-rib")).to_have_count(6)
+            expect(page.locator("#rca-progress")).to_have_attribute("data-correct","0")
+            page.locator("input[name='rca-evidence-choice'][value='unknown']").check()
+            expect(page.locator("#rca-lab-feedback")).to_have_attribute("data-state","retry")
+            expect(page.locator("#rca-progress")).to_have_attribute("data-correct","0")
+            for i,(factor,status) in enumerate((("process","supported"),("technology","supported"),("people","unknown"),("materials","supported"),("measurement","unknown"),("environment","contradicted")),1):
+                page.locator(f".rca-rib[data-factor='{factor}']").click()
+                expect(page.locator("#rca-panel")).to_have_attribute("data-factor",factor)
+                page.locator(f"input[name='rca-evidence-choice'][value='{status}']").check()
+                expect(page.locator("#rca-lab-feedback")).to_have_attribute("data-state","correct")
+                expect(page.locator("#rca-progress")).to_have_attribute("data-correct",str(i))
+                expect(page.locator(f".rca-rib[data-factor='{factor}']")).to_have_attribute("data-state",status)
+            page.locator(".rca-rib[data-factor='process']").click()
+            expect(page.locator("input[name='rca-evidence-choice'][value='supported']")).to_be_checked()
+            page.locator(".rca-reset").click()
+            expect(page.locator("#rca-progress")).to_have_attribute("data-correct","0")
+            expect(page.locator(".rca-rib[data-state='unassessed']")).to_have_count(6)
+            expect(page.locator("#rca-lab-feedback")).to_be_hidden()
+            assert page.evaluate("""async()=>{const {assessEvidence:f,defectRate:g}=await import('/assets/js/pmp-rca-interactive.js?v=1');return f('process','supported')===true&&f('environment','supported')===false&&f('measurement','unknown')===true&&f('toString','supported')===null&&f('process','bad')===null&&g(8,20)===40&&g(1,25)===4&&g(0,20)===0&&g(20,20)===100&&[g(0,0),g(-1,20),g(21,20),g(1.5,20),g(1,Infinity)].every(x=>x===null)}""")
+            for i,key in enumerate(("contain","weak","system")):
+                page.locator(f"input[name='rca-scenario'][value='{i}']").check()
+                expect(page.locator("#rca-scenario-result")).to_have_attribute("data-action",key)
+            for q,k in ((2,0),(3,1),(4,1)):
+                page.locator(f"input[name='rca-quiz-{q}'][value='{k}']").check()
+                expect(page.locator(f"input[name='rca-quiz-{q}']").first.locator("xpath=ancestor::fieldset/..").locator(".rca-feedback")).to_have_attribute("data-state","correct")
+            page.locator(".rca-revision summary").click()
+            expect(page.locator(".rca-revision")).to_have_attribute("open","")
+            page.locator(".rca-nav button").nth(1).click()
+            expect(page.locator("#rca-level-apply h2")).to_be_focused()
+            layout(page,lesson_lang)
+            if width==390:
+                page.set_viewport_size({"width":320,"height":844})
+                layout(page,lesson_lang)
+                page.screenshot(path=str(OUT/f"rca-{lesson_lang}-320.png"),full_page=True)
+                page.set_viewport_size({"width":width,"height":900})
+            page.screenshot(path=str(OUT/f"rca-{lesson_lang}-{width}.png"),full_page=True)
+            if lesson_lang=="ar":
+                page.locator("#lang-en").click()
+        page.locator("#concept-detail .pmp-center-back").click()
+        expect(page.locator("#concept-catalog article")).to_have_count(10)
+        expect(page.locator("#concept-rca-link")).to_have_attribute("href","/pmp-free.html?view=rca&lang=en")
         page.goto(base+"/pmp-free.html?view=knowledge&lang=en")
         page.locator("#articles-case-studies a").click()
         expect(page.locator("#articles-catalog-title")).to_have_text("Articles and case studies")
