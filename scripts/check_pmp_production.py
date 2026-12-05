@@ -233,6 +233,14 @@ def verify_live_mindset(report):
                         require(page.locator(".article-lead + .tenx-author-audio").count() == 1, "mindset_audio_order")
                         require(page.locator(".tenx-share-box").count() == 1, "mindset_share")
                         require(layout_ok(page), "mindset_article_overflow")
+                        require(page.locator(".mindset-option").evaluate_all("""labels => labels.length > 0 && labels.every(label => {
+                            const input = label.querySelector('input[type=radio]'), text = label.querySelector('span');
+                            if (!input || !text) return false;
+                            const a = label.getBoundingClientRect(), b = input.getBoundingClientRect(), c = text.getBoundingClientRect();
+                            return b.width >= 12 && b.width <= 28 && b.height <= 28 &&
+                                   c.width >= a.width * .60 && c.left >= a.left - 1 && c.right <= a.right + 1 &&
+                                   a.height < 300;
+                        })"""), "mindset_option_layout")
                         forms = page.locator(".mindset-case")
                         require(forms.count() > 0, "mindset_lab_missing")
                         choices = 0
