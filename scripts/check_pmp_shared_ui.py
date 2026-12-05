@@ -2,7 +2,7 @@ import functools, hashlib, http.server, json, pathlib, threading
 from playwright.sync_api import sync_playwright, expect
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-FILES = ["pmp-profile.html","assets/js/pmp-profile.js","pmp-free.html","pmp-guest.html","pmp-registered.html","assets/js/pmp-mock.js","assets/css/pmp-mock.css","assets/css/cphq.css","assets/js/assessment-auth-client.js","assets/js/auth-config.js","assets/js/unified-navigation.js","pmp-draft-review.html","assets/js/pmp-draft-review.js","assets/css/pmp-draft-review-v4.css","pmp-mock3-draft-review.html","assets/js/pmp-mock3-draft-review.js","assets/js/pmp-concept-evm.js","assets/css/pmp-concept-evm.css","assets/js/pmp-concept-monte-carlo.js","assets/js/pmp-evm-interactive.js","assets/css/pmp-evm-interactive.css","article-pmp-monte-carlo.html","en/article-pmp-monte-carlo.html","assets/css/pmp-article-risk.css","assets/js/pmp-article-risk-lab.js","assets/js/pmp-cpm-interactive.js","assets/css/pmp-cpm-interactive.css","assets/js/pmp-pert-interactive.js","assets/css/pmp-pert-interactive.css","assets/js/pmp-emv-interactive.js","assets/css/pmp-emv-interactive.css","assets/js/pmp-sensitivity-interactive.js","assets/css/pmp-sensitivity-interactive.css","assets/js/pmp-contract-interactive.js","assets/css/pmp-contract-interactive.css"]
+FILES = ["pmp-profile.html","assets/js/pmp-profile.js","pmp-free.html","pmp-guest.html","pmp-registered.html","assets/js/pmp-mock.js","assets/css/pmp-mock.css","assets/css/cphq.css","assets/js/assessment-auth-client.js","assets/js/auth-config.js","assets/js/unified-navigation.js","pmp-draft-review.html","assets/js/pmp-draft-review.js","assets/css/pmp-draft-review-v4.css","pmp-mock3-draft-review.html","assets/js/pmp-mock3-draft-review.js","assets/js/pmp-concept-evm.js","assets/css/pmp-concept-evm.css","assets/js/pmp-concept-monte-carlo.js","assets/js/pmp-evm-interactive.js","assets/css/pmp-evm-interactive.css","article-pmp-monte-carlo.html","en/article-pmp-monte-carlo.html","assets/css/pmp-article-risk.css","assets/js/pmp-article-risk-lab.js","assets/js/pmp-cpm-interactive.js","assets/css/pmp-cpm-interactive.css","assets/js/pmp-pert-interactive.js","assets/css/pmp-pert-interactive.css","assets/js/pmp-emv-interactive.js","assets/css/pmp-emv-interactive.css","assets/js/pmp-sensitivity-interactive.js","assets/css/pmp-sensitivity-interactive.css","assets/js/pmp-contract-interactive.js","assets/css/pmp-contract-interactive.css","assets/js/pmp-stakeholder-interactive.js","assets/css/pmp-stakeholder-interactive.css"]
 OUT = ROOT / "editorial-qa" / "pmp-shared-ui"
 OUT.mkdir(parents=True, exist_ok=True)
 fingerprint = {f:hashlib.sha256((ROOT/f).read_bytes()).hexdigest() for f in FILES}
@@ -196,7 +196,7 @@ with sync_playwright() as pw:
         page.screenshot(path=str(OUT/f"knowledge-ar-{width}.png"),full_page=True)
         page.locator("#concept-library a").click()
         expect(page.locator("#concept-catalog")).to_be_visible()
-        expect(page.locator("#concept-catalog article")).to_have_count(7)
+        expect(page.locator("#concept-catalog article")).to_have_count(8)
         page.locator("#concept-evm-link").click()
         expect(page.locator(".evm-learning")).to_be_visible()
         expect(page.locator("#evm-beginner h2")).to_have_text("ما إدارة القيمة المكتسبة؟")
@@ -325,7 +325,7 @@ with sync_playwright() as pw:
             if lesson_lang=="ar":
                 page.locator("#lang-en").click()
         page.locator("#concept-detail .pmp-center-back").click()
-        expect(page.locator("#concept-catalog article")).to_have_count(7)
+        expect(page.locator("#concept-catalog article")).to_have_count(8)
         expect(page.locator("#concept-cpm-link")).to_have_attribute("href","/pmp-free.html?view=cpm&lang=en")
         page.goto(base+"/pmp-free.html?view=concepts&lang=ar")
         expect(page.locator("#concept-pert-link")).to_have_attribute("href","/pmp-free.html?view=pert&lang=ar")
@@ -382,7 +382,7 @@ with sync_playwright() as pw:
             if lesson_lang=="ar":
                 page.locator("#lang-en").click()
         page.locator("#concept-detail .pmp-center-back").click()
-        expect(page.locator("#concept-catalog article")).to_have_count(7)
+        expect(page.locator("#concept-catalog article")).to_have_count(8)
         expect(page.locator("#concept-pert-link")).to_have_attribute("href","/pmp-free.html?view=pert&lang=en")
         page.goto(base+"/pmp-free.html?view=concepts&lang=ar")
         expect(page.locator("#concept-emv-link")).to_have_attribute("href","/pmp-free.html?view=emv&lang=ar")
@@ -442,7 +442,7 @@ with sync_playwright() as pw:
             if lesson_lang=="ar":
                 page.locator("#lang-en").click()
         page.locator("#concept-detail .pmp-center-back").click()
-        expect(page.locator("#concept-catalog article")).to_have_count(7)
+        expect(page.locator("#concept-catalog article")).to_have_count(8)
         expect(page.locator("#concept-emv-link")).to_have_attribute("href","/pmp-free.html?view=emv&lang=en")
         page.goto(base+"/pmp-free.html?view=concepts&lang=ar")
         expect(page.locator("#concept-sensitivity-link")).to_have_attribute("href","/pmp-free.html?view=sensitivity&lang=ar")
@@ -501,7 +501,7 @@ with sync_playwright() as pw:
             if lesson_lang=="ar":
                 page.locator("#lang-en").click()
         page.locator("#concept-detail .pmp-center-back").click()
-        expect(page.locator("#concept-catalog article")).to_have_count(7)
+        expect(page.locator("#concept-catalog article")).to_have_count(8)
         expect(page.locator("#concept-sensitivity-link")).to_have_attribute("href","/pmp-free.html?view=sensitivity&lang=en")
         page.goto(base+"/pmp-free.html?view=concepts&lang=ar")
         expect(page.locator("#concept-contracts-link")).to_have_attribute("href","/pmp-free.html?view=contracts&lang=ar")
@@ -564,8 +564,68 @@ with sync_playwright() as pw:
             if lesson_lang=="ar":
                 page.locator("#lang-en").click()
         page.locator("#concept-detail .pmp-center-back").click()
-        expect(page.locator("#concept-catalog article")).to_have_count(7)
+        expect(page.locator("#concept-catalog article")).to_have_count(8)
         expect(page.locator("#concept-contracts-link")).to_have_attribute("href","/pmp-free.html?view=contracts&lang=en")
+        page.goto(base+"/pmp-free.html?view=concepts&lang=ar")
+        expect(page.locator("#concept-stakeholders-link")).to_have_attribute("href","/pmp-free.html?view=stakeholders&lang=ar")
+        page.locator("#concept-stakeholders-link").click()
+        for lesson_lang in ("ar","en"):
+            expect(page.locator(".stake-learning")).to_be_visible()
+            expect(page.locator("#concept-detail-title")).to_have_text("مصفوفة القوة والاهتمام" if lesson_lang=="ar" else "Power–Interest Matrix")
+            expect(page.locator(".stake-level")).to_have_count(3)
+            assert page.locator(".stake-learning").evaluate("(e)=>Boolean(e.querySelector('#stake-beginner').compareDocumentPosition(e.querySelector('.stake-nav')) & Node.DOCUMENT_POSITION_FOLLOWING)")
+            expect(page.locator(".stake-feedback").first).to_be_hidden()
+            page.locator("input[name='stake-quiz-1'][value='0']").check()
+            expect(page.locator(".stake-feedback").first).to_have_attribute("data-state","retry")
+            page.locator("input[name='stake-quiz-1'][value='1']").check()
+            expect(page.locator(".stake-feedback").first).to_have_attribute("data-state","correct")
+            assert page.evaluate("""async()=>{const {classifyStakeholder:f}=await import('/assets/js/pmp-stakeholder-interactive.js?v=1');const k=['high','low','unknown'];const expected=['close','satisfied','pending','informed','monitor','pending','pending','pending','pending'];return k.flatMap(p=>k.map(i=>f(p,i))).join(',')===expected.join(',')&&[f(null,'high'),f('high',undefined),f('medium','low'),f(1,1)].every(x=>x===null)}""")
+            live=page.locator("#stake-live-matrix")
+            for person,quad in (("sponsor","close"),("finance","satisfied"),("users","informed"),("adjacent","monitor")):
+                expect(live.locator(f"[data-quadrant='{quad}'] [data-person='{person}']")).to_have_count(1)
+            expect(page.locator("#stake-result")).to_have_attribute("data-strategy","close")
+            page.locator("#stake-person-select").select_option("users")
+            expect(page.locator("#stake-result")).to_have_attribute("data-strategy","informed")
+            page.locator("#stake-power").select_option("high")
+            expect(page.locator("#stake-result")).to_have_attribute("data-strategy","close")
+            expect(live.locator("[data-quadrant='close'] [data-person='users']")).to_have_count(1)
+            page.locator("#stake-interest").select_option("unknown")
+            expect(page.locator("#stake-result")).to_have_attribute("data-strategy","pending")
+            expect(live.locator(".stake-pending")).to_have_attribute("data-count","1")
+            expect(live.locator("[data-person='users']")).to_have_count(0)
+            page.locator("#stake-person-select").select_option("finance")
+            page.locator("#stake-interest").select_option("high")
+            expect(live.locator("[data-quadrant='close'] [data-person='finance']")).to_have_count(1)
+            page.locator("#stake-person-select").select_option("users")
+            expect(page.locator("#stake-interest")).to_have_value("unknown")
+            expect(page.locator("#stake-power")).to_have_value("high")
+            page.locator(".stake-reset").click()
+            expect(page.locator("#stake-person-select")).to_have_value("sponsor")
+            expect(live.locator(".stake-pending")).to_have_attribute("data-count","0")
+            expect(live.locator("[data-quadrant='informed'] [data-person='users']")).to_have_count(1)
+            expect(live.locator("[data-quadrant='satisfied'] [data-person='finance']")).to_have_count(1)
+            for i,key in enumerate(("close","close","pending")):
+                page.locator(f"input[name='stake-scenario'][value='{i}']").check()
+                expect(page.locator("#stake-scenario-result")).to_have_attribute("data-strategy",key)
+            for q,k in ((2,0),(3,1),(4,1)):
+                page.locator(f"input[name='stake-quiz-{q}'][value='{k}']").check()
+                expect(page.locator(".stake-feedback").nth(q-1)).to_have_attribute("data-state","correct")
+            page.locator(".stake-revision summary").click()
+            expect(page.locator(".stake-revision")).to_have_attribute("open","")
+            page.locator(".stake-nav button").nth(1).click()
+            expect(page.locator("#stake-level-apply h2")).to_be_focused()
+            layout(page,lesson_lang)
+            if width==390:
+                page.set_viewport_size({"width":320,"height":844})
+                layout(page,lesson_lang)
+                page.screenshot(path=str(OUT/f"stakeholders-{lesson_lang}-320.png"),full_page=True)
+                page.set_viewport_size({"width":width,"height":900})
+            page.screenshot(path=str(OUT/f"stakeholders-{lesson_lang}-{width}.png"),full_page=True)
+            if lesson_lang=="ar":
+                page.locator("#lang-en").click()
+        page.locator("#concept-detail .pmp-center-back").click()
+        expect(page.locator("#concept-catalog article")).to_have_count(8)
+        expect(page.locator("#concept-stakeholders-link")).to_have_attribute("href","/pmp-free.html?view=stakeholders&lang=en")
         page.goto(base+"/pmp-free.html?view=knowledge&lang=en")
         page.locator("#articles-case-studies a").click()
         expect(page.locator("#articles-catalog-title")).to_have_text("Articles and case studies")
