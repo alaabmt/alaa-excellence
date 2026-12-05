@@ -1,0 +1,42 @@
+.agile-learning{color:#172d43;line-height:1.75;min-width:0;overflow-wrap:anywhere}
+.agile-learning *{box-sizing:border-box}
+.agile-learning h2{font-size:clamp(1.35rem,3vw,1.8rem);line-height:1.45;color:#0b2545;margin:0 0 10px}
+.agile-learning h3{font-size:clamp(1.05rem,2vw,1.25rem);line-height:1.5;color:#0b2545;margin:20px 0 10px}
+.agile-learning h4{color:#0b2545;margin:14px 0 8px}
+.agile-learning p{margin:9px 0;line-height:1.8}
+.agile-card{background:#fff;border:1px solid #dce4ed;border-radius:13px;padding:clamp(12px,2.5vw,22px);margin-block:14px;min-width:0}
+.agile-card>h3:first-child{margin-top:0}
+.agile-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+.agile-metric{background:#f4f7fb;border:1px solid #dce4ed;border-radius:10px;padding:12px;min-width:0}
+.agile-metric span{display:block;font-size:.9rem;color:#506477;font-weight:650}
+.agile-metric strong{display:block;font-size:clamp(1.1rem,2.5vw,1.6rem);color:#0b2545;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.agile-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:22px 0}
+.agile-learning button{min-height:44px;background:white;color:#0b2545;border:1px solid #c5d2df;border-radius:8px;padding:8px 10px;font:inherit;font-weight:700;cursor:pointer}
+.agile-learning button:hover{background:#edf4fa}
+.agile-level{margin-block:28px;scroll-margin-top:88px}
+.agile-learning fieldset{padding:0;border:0;min-width:0;margin:0}
+.agile-learning legend{font-weight:700;max-width:100%}
+.agile-choice{display:flex;gap:10px;align-items:flex-start;min-height:44px;border:1px solid #dce4ed;border-radius:9px;padding:10px 12px;margin:8px 0;cursor:pointer}
+.agile-choice input{flex:0 0 auto;width:19px;height:19px;accent-color:#153d78;margin:4px 0 0}
+.agile-choice:has(input:checked){background:#edf4fa;border-color:#153d78}
+.agile-feedback,.agile-scenario-result,.agile-insight{background:#f4f7fb;border-inline-start:4px solid #b28643;border-radius:8px;padding:12px;margin:12px 0}
+.agile-feedback[data-state=correct]{border-inline-start-color:#16805d}
+.agile-feedback[hidden]{display:none}
+.agile-equation{background:#edf4fa;color:#0b2545;border-radius:7px;text-align:center;font-weight:650;padding:8px;overflow-wrap:anywhere;font-size:clamp(.85rem,1.8vw,1rem)}
+.agile-slider{margin:15px 0}
+.agile-slider-head{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-weight:650}
+.agile-learning input[type=range]{width:100%;height:32px;accent-color:#153d78;margin:4px 0 0;cursor:pointer}
+.agile-reset{width:100%;margin-top:12px}
+.agile-scenario-result strong{color:#0b2545;font-size:1.4rem}
+.agile-revision{border:1px solid #dce4ed;border-radius:12px;padding:14px;background:white;margin:20px 0}
+.agile-revision summary{min-height:44px;padding-block:9px;cursor:pointer;font-weight:700;color:#0b2545}
+.agile-final{background:#0b2545;color:white;border:0}
+.agile-final h3{color:#e9ca8b}
+.agile-learning a{overflow-wrap:anywhere}
+.agile-learning button:focus-visible,.agile-learning input:focus-visible,.agile-learning summary:focus-visible,.agile-learning a:focus-visible{outline:3px solid #b28643;outline-offset:3px}
+
+
+
+
+.agile-chart{background:#f8fafc;border:1px solid #dce4ed;border-radius:9px;padding:8px;direction:ltr;min-width:0}.agile-chart svg{display:block;width:100%;height:auto;max-width:620px;margin:auto}.agile-learning .agile-caption{font-size:.9rem;color:#43586e}.agile-table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:.85rem;font-variant-numeric:tabular-nums;text-align:center}.agile-table th,.agile-table td{padding:9px 3px;border-bottom:1px solid #dce4ed;overflow-wrap:anywhere}.agile-table thead{background:#0b2545;color:white}.agile-table caption{padding:8px;color:#43586e}.agile-learning #agile-lab[data-valid=false] .agile-insight{border-inline-start-color:#a42b29}
+@media(max-width:600px){.agile-nav{gap:5px}.agile-nav button{font-size:.85rem;padding:7px 4px}.agile-metric{padding:9px}.agile-metric strong{font-size:1rem}.agile-table{font-size:.73rem}.agile-table th,.agile-table td{padding:7px 2px}.agile-chart{padding:3px}}
