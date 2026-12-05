@@ -2,7 +2,7 @@ import functools, hashlib, http.server, json, pathlib, threading
 from playwright.sync_api import sync_playwright, expect
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-FILES = ["pmp-profile.html","assets/js/pmp-profile.js","pmp-free.html","pmp-guest.html","pmp-registered.html","assets/js/pmp-mock.js","assets/css/pmp-mock.css","assets/css/cphq.css","assets/js/assessment-auth-client.js","assets/js/auth-config.js","assets/js/unified-navigation.js","pmp-draft-review.html","assets/js/pmp-draft-review.js","assets/css/pmp-draft-review-v4.css","pmp-mock3-draft-review.html","assets/js/pmp-mock3-draft-review.js","assets/js/pmp-concept-evm.js","assets/css/pmp-concept-evm.css","assets/js/pmp-concept-monte-carlo.js","assets/js/pmp-evm-interactive.js","assets/css/pmp-evm-interactive.css","article-pmp-monte-carlo.html","en/article-pmp-monte-carlo.html","assets/css/pmp-article-risk.css","assets/js/pmp-article-risk-lab.js"]
+FILES = ["pmp-profile.html","assets/js/pmp-profile.js","pmp-free.html","pmp-guest.html","pmp-registered.html","assets/js/pmp-mock.js","assets/css/pmp-mock.css","assets/css/cphq.css","assets/js/assessment-auth-client.js","assets/js/auth-config.js","assets/js/unified-navigation.js","pmp-draft-review.html","assets/js/pmp-draft-review.js","assets/css/pmp-draft-review-v4.css","pmp-mock3-draft-review.html","assets/js/pmp-mock3-draft-review.js","assets/js/pmp-concept-evm.js","assets/css/pmp-concept-evm.css","assets/js/pmp-concept-monte-carlo.js","assets/js/pmp-evm-interactive.js","assets/css/pmp-evm-interactive.css","article-pmp-monte-carlo.html","en/article-pmp-monte-carlo.html","assets/css/pmp-article-risk.css","assets/js/pmp-article-risk-lab.js","assets/js/pmp-cpm-interactive.js","assets/css/pmp-cpm-interactive.css"]
 OUT = ROOT / "editorial-qa" / "pmp-shared-ui"
 OUT.mkdir(parents=True, exist_ok=True)
 fingerprint = {f:hashlib.sha256((ROOT/f).read_bytes()).hexdigest() for f in FILES}
@@ -196,7 +196,7 @@ with sync_playwright() as pw:
         page.screenshot(path=str(OUT/f"knowledge-ar-{width}.png"),full_page=True)
         page.locator("#concept-library a").click()
         expect(page.locator("#concept-catalog")).to_be_visible()
-        expect(page.locator("#concept-catalog article")).to_have_count(2)
+        expect(page.locator("#concept-catalog article")).to_have_count(3)
         page.locator("#concept-evm-link").click()
         expect(page.locator(".evm-learning")).to_be_visible()
         expect(page.locator("#evm-beginner h2")).to_have_text("ما إدارة القيمة المكتسبة؟")
@@ -274,6 +274,59 @@ with sync_playwright() as pw:
         page.locator("#lang-ar").click()
         expect(page.locator("#concept-content .dr-mc h2")).to_have_text("افهم المفهوم: محاكاة مونت كارلو")
         layout(page,"ar")
+        page.goto(base+"/pmp-free.html?view=concepts&lang=ar")
+        expect(page.locator("#concept-cpm-link")).to_have_attribute("href","/pmp-free.html?view=cpm&lang=ar")
+        page.locator("#concept-cpm-link").click()
+        for lesson_lang in ("ar","en"):
+            expect(page.locator(".cpm-learning")).to_be_visible()
+            expect(page.locator("#concept-detail-title")).to_have_text("طريقة المسار الحرج (CPM)" if lesson_lang=="ar" else "Critical Path Method (CPM)")
+            expect(page.locator(".cpm-level")).to_have_count(3)
+            assert page.locator(".cpm-learning").evaluate("(e)=>Boolean(e.querySelector('#cpm-beginner').compareDocumentPosition(e.querySelector('.cpm-nav')) & Node.DOCUMENT_POSITION_FOLLOWING)")
+            expect(page.locator(".cpm-feedback").first).to_be_hidden()
+            page.locator("input[name='cpm-quiz-1'][value='0']").check()
+            expect(page.locator(".cpm-feedback").first).to_have_attribute("data-state","retry")
+            page.locator("input[name='cpm-quiz-1'][value='1']").check()
+            expect(page.locator(".cpm-feedback").first).to_have_attribute("data-state","correct")
+            expect(page.locator("#cpm-project-duration strong")).to_have_text("15")
+            expect(page.locator("#cpm-critical-path strong")).to_have_text("A–B–E")
+            expect(page.locator("#cpm-lab-results tr[data-activity='C'] td[data-field='tf']")).to_have_text("6")
+            expect(page.locator("#cpm-lab-results tr[data-activity='C'] td[data-field='ff']")).to_have_text("0")
+            expect(page.locator("#cpm-lab-results tr[data-activity='D'] td[data-field='ff']")).to_have_text("6")
+            assert page.evaluate("""async()=>{const {calculateCpm,CPM_BASE}=await import('/assets/js/pmp-cpm-interactive.js?v=1');const r=calculateCpm(CPM_BASE);return r.duration===15&&r.activities.E.es===13&&r.activities.D.ls===9&&r.activities.C.tf===6&&[0,-1,21,NaN,Infinity,1.5].every(v=>calculateCpm({...CPM_BASE,A:v})===null)&&calculateCpm(null)===null&&calculateCpm({A:1,B:1,C:1,D:1,E:1}).duration===3&&calculateCpm({A:20,B:20,C:20,D:20,E:20}).duration===60}""")
+            def cpm_slide(key,val):
+                page.locator("#cpm-duration-"+key).evaluate("(e,v)=>{e.value=String(v);e.dispatchEvent(new Event('input',{bubbles:true}));}",val)
+            cpm_slide("C",9)
+            expect(page.locator("#cpm-critical-path strong")).to_have_text("A–B–E / C–D–E")
+            expect(page.locator("#cpm-project-duration strong")).to_have_text("15")
+            expect(page.locator("#cpm-lab-results .cpm-lane.critical")).to_have_count(2)
+            cpm_slide("C",10)
+            expect(page.locator("#cpm-critical-path strong")).to_have_text("C–D–E")
+            expect(page.locator("#cpm-project-duration strong")).to_have_text("16")
+            expect(page.locator("#cpm-lab-results tr[data-activity='A'] td[data-field='tf']")).to_have_text("1")
+            page.locator(".cpm-reset").click()
+            expect(page.locator("#cpm-project-duration strong")).to_have_text("15")
+            for i,n in enumerate((15,12,13)):
+                page.locator(f"input[name='cpm-scenario'][value='{i}']").check()
+                expect(page.locator("#cpm-scenario-result strong")).to_contain_text(str(n))
+            for q,correct in ((2,0),(3,1),(4,1)):
+                page.locator(f"input[name='cpm-quiz-{q}'][value='{correct}']").check()
+                expect(page.locator(".cpm-feedback").nth(q-1)).to_have_attribute("data-state","correct")
+            page.locator(".cpm-revision summary").click()
+            expect(page.locator(".cpm-revision")).to_have_attribute("open","")
+            page.locator(".cpm-nav button").nth(1).click()
+            expect(page.locator("#cpm-level-apply h2")).to_be_focused()
+            layout(page,lesson_lang)
+            if width==390:
+                page.set_viewport_size({"width":320,"height":844})
+                layout(page,lesson_lang)
+                page.screenshot(path=str(OUT/f"cpm-{lesson_lang}-320.png"),full_page=True)
+                page.set_viewport_size({"width":width,"height":900})
+            page.screenshot(path=str(OUT/f"cpm-{lesson_lang}-{width}.png"),full_page=True)
+            if lesson_lang=="ar":
+                page.locator("#lang-en").click()
+        page.locator("#concept-detail .pmp-center-back").click()
+        expect(page.locator("#concept-catalog article")).to_have_count(3)
+        expect(page.locator("#concept-cpm-link")).to_have_attribute("href","/pmp-free.html?view=cpm&lang=en")
         page.goto(base+"/pmp-free.html?view=knowledge&lang=en")
         page.locator("#articles-case-studies a").click()
         expect(page.locator("#articles-catalog-title")).to_have_text("Articles and case studies")
