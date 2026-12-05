@@ -48,6 +48,8 @@ if(multi){a.rationales.push('Fifth explanation');a.ar.rationales.push('تفسي�
 """)
         mock_js=mock_js.replace("if(fixture==='unsafe')a.correct_index=0;", "if(fixture==='unsafe')a.correct_indices=[0];if(fixture==='unsafe-lesson')a.ar.lesson='hidden';")
         assert "args.p_choices" in mock_js and "question_type=multi" in mock_js
+    # Synthetic conceptual test; no production question or answer mapping.
+    mock_js=mock_js.replace("return {data:a,error:null};", "if(pos===15){a.question+=' CPI';a.ar.question+=' CPI';}if(pos===16){a.options[1]='Earned Value Management';a.ar.options[1]='إدارة القيمة المكتسبة';}return {data:a,error:null};")
     prefix="draft-review" if mock==2 else "mock3-draft-review"
     handler=functools.partial(http.server.SimpleHTTPRequestHandler,directory=str(ROOT))
     with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
@@ -112,6 +114,30 @@ if(multi){a.rationales.push('Fifth explanation');a.ar.rationales.push('تفسي�
                 expect(page.locator("#dr-reveal")).to_be_disabled()
                 page.locator("#dr-next").click()
                 expect(page.locator("#dr-counter")).to_have_text(f"السؤال 14 من {partial_total}")
+                page.locator("#dr-position").select_option("15")
+                expect(page.locator(".pmp-evm-concept")).to_have_count(0)
+                page.locator('#dr-options input').nth(1).check()
+                expect(page.locator(".pmp-evm-concept")).to_have_count(0)
+                page.locator("#dr-reveal").click()
+                expect(page.locator(".pmp-evm-concept")).to_be_visible()
+                expect(page.locator(".pmp-evm-concept h2")).to_have_text("افهم المفهوم: إدارة القيمة المكتسبة (EVM)")
+                expect(page.locator(".pmp-evm-concept progress")).to_have_count(3)
+                expect(page.locator(".pmp-evm-concept")).to_contain_text("172,500")
+                assert page.evaluate("document.documentElement.scrollWidth <= document.documentElement.clientWidth+2")
+                page.locator("#lang-en").click()
+                expect(page.locator(".pmp-evm-concept h2")).to_have_text("Understand the Concept: Earned Value Management (EVM)")
+                expect(page.locator(".pmp-evm-concept")).to_contain_text("1.50")
+                assert page.evaluate("document.documentElement.scrollWidth <= document.documentElement.clientWidth+2")
+                page.screenshot(path=str(OUT/f"{prefix}-evm-en-{width}.png"),full_page=True)
+                page.locator("#lang-ar").click()
+                page.screenshot(path=str(OUT/f"{prefix}-evm-ar-{width}.png"),full_page=True)
+                page.locator("#dr-reset").click()
+                expect(page.locator(".pmp-evm-concept")).to_have_count(0)
+                page.locator("#dr-position").select_option("16")
+                page.locator('#dr-options input').nth(1).check()
+                page.locator("#dr-reveal").click()
+                expect(page.locator("#dr-feedback")).to_be_visible()
+                expect(page.locator(".pmp-evm-concept")).to_have_count(0)
                 if mock==3:
                     for concept_pos in (22,54):
                         page.locator("#dr-position").select_option(str(concept_pos))
