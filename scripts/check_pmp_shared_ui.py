@@ -823,6 +823,7 @@ with sync_playwright() as pw:
             expect(page.locator(".tenx-author-audio")).to_have_count(1)
             expect(page.locator(".tenx-share-box")).to_have_count(1)
             expect(page.locator(".tenx-listen-btn")).to_be_visible()
+            assert page.locator(".article-lead + .tenx-author-audio").count()==1, "author and audio controls must follow title and lead"
             assert page.locator("main h1").inner_text()==page.locator("meta[property='og:title']").get_attribute("content")
             assert page.locator("main h1").inner_text()==page.locator("meta[name='twitter:title']").get_attribute("content")
             assert page.locator("link[rel='canonical']").get_attribute("href").endswith(("/en/" if mindset_lang=="en" else "/")+"pmp-mindset-01.html")
