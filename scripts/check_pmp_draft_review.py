@@ -33,11 +33,20 @@ def assert_semantic_colors(page):
 def main(mock=2):
     records=[]
     route_path="/pmp-draft-review.html" if mock==2 else "/pmp-mock3-draft-review.html"
-    rpc_name="pmp_mock2_draft_review_v2" if mock==2 else "pmp_mock3_draft_review_v1"
-    partial_total=57 if mock==2 else 18
+    rpc_name="pmp_mock2_draft_review_v2" if mock==2 else "pmp_mock3_draft_review_v2"
+    partial_total=57 if mock==2 else 100
     mock_js=MOCK.replace("pmp_mock2_draft_review_v2",rpc_name).replace("180:57",f"180:{partial_total}")
     if mock==3:
-        mock_js=mock_js.replace("if(fixture==='unsafe')a.correct_index=0;", "if(fixture==='unsafe')a.correct_index=0;if(fixture==='unsafe-lesson')a.ar.lesson='hidden';")
+        mock_js=mock_js.replace("selected=args.p_choice", "selected=args.p_choices")
+        mock_js=mock_js.replace("if(selected!==null){a={...a,selected,correct_index:0,...explanation('en',pos),ar:{...a.ar,...explanation('ar',pos)}}}", """const need=pos===74?3:pos===93?2:1;const multi=need>1;
+a.question_type=multi?'multiple_response':'single_answer';a.required_selections=need;
+if(multi){a.options.push('Fifth test option');a.ar.options.push('الخيار الخامس');}
+if(selected!==null){if(!Array.isArray(selected)||selected.length!==need||new Set(selected).size!==need||selected.some(i=>!Number.isInteger(i)||i<0||i>=a.options.length))return {data:{error:'invalid_review_request'},error:null};
+a={...a,selected_indices:[...selected].sort((a,b)=>a-b),correct_indices:need===3?[0,2,4]:need===2?[0,4]:[0],...explanation('en',pos),ar:{...a.ar,...explanation('ar',pos)}};
+if(multi){a.rationales.push('Fifth explanation');a.ar.rationales.push('تفسير الخيار الخامس');}}
+""")
+        mock_js=mock_js.replace("if(fixture==='unsafe')a.correct_index=0;", "if(fixture==='unsafe')a.correct_indices=[0];if(fixture==='unsafe-lesson')a.ar.lesson='hidden';")
+        assert "args.p_choices" in mock_js and "question_type=multi" in mock_js
     prefix="draft-review" if mock==2 else "mock3-draft-review"
     handler=functools.partial(http.server.SimpleHTTPRequestHandler,directory=str(ROOT))
     with http.server.ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
@@ -102,6 +111,50 @@ def main(mock=2):
                 expect(page.locator("#dr-reveal")).to_be_disabled()
                 page.locator("#dr-next").click()
                 expect(page.locator("#dr-counter")).to_have_text(f"السؤال 14 من {partial_total}")
+                if mock==3:
+                    page.locator("#dr-position").select_option("74")
+                    expect(page.locator("#dr-counter")).to_have_text("السؤال 74 من 100")
+                    expect(page.locator('#dr-options input[type="checkbox"]')).to_have_count(5)
+                    expect(page.locator("#dr-selection-hint")).to_have_text("اختر 3 إجابات (0 مختارة).")
+                    expect(page.locator("#dr-reveal")).to_be_disabled()
+                    page.locator('#dr-options input').nth(0).check()
+                    page.locator('#dr-options input').nth(1).check()
+                    expect(page.locator("#dr-reveal")).to_be_disabled()
+                    page.locator("#lang-en").click()
+                    expect(page.locator("#dr-selection-hint")).to_have_text("Select 3 answers (2 selected).")
+                    expect(page.locator('#dr-options input:checked')).to_have_count(2)
+                    page.locator('#dr-options input').nth(4).check()
+                    expect(page.locator("#dr-reveal")).to_be_enabled()
+                    expect(page.locator('#dr-options input').nth(2)).to_be_disabled()
+                    page.locator('#dr-options input').nth(1).uncheck()
+                    expect(page.locator("#dr-reveal")).to_be_disabled()
+                    page.locator('#dr-options input').nth(3).check()
+                    expect(page.locator("#dr-feedback")).to_be_hidden()
+                    page.locator("#dr-reveal").click()
+                    expect(page.locator("#dr-feedback")).to_be_visible()
+                    expect(page.locator(".dr-rationale")).to_have_count(5)
+                    expect(page.locator(".dr-best")).to_have_count(3)
+                    expect(page.locator(".dr-wrong")).to_have_count(1)
+                    assert_semantic_colors(page)
+                    assert page.evaluate("document.documentElement.scrollWidth <= document.documentElement.clientWidth+2")
+                    assert page.evaluate("window.__reviewCalls.at(-1).p_choices.join(',') === '0,3,4'")
+                    page.locator("#lang-ar").click()
+                    expect(page.locator(".dr-best")).to_have_count(3)
+                    expect(page.locator('#dr-options input:checked')).to_have_count(3)
+                    assert page.evaluate("document.documentElement.scrollWidth <= document.documentElement.clientWidth+2")
+                    page.locator("#dr-reset").click()
+                    expect(page.locator('#dr-options input:checked')).to_have_count(0)
+                    expect(page.locator("#dr-feedback")).to_be_hidden()
+                    page.locator("#dr-position").select_option("93")
+                    expect(page.locator("#dr-selection-hint")).to_have_text("اختر 2 إجابات (0 مختارة).")
+                    page.locator('#dr-options input').nth(0).check()
+                    page.locator('#dr-options input').nth(4).check()
+                    page.locator("#dr-reveal").click()
+                    expect(page.locator(".dr-best")).to_have_count(2)
+                    expect(page.locator(".dr-wrong")).to_have_count(0)
+                    page.locator("#dr-next").click()
+                    expect(page.locator('#dr-options input[type="radio"]')).to_have_count(4)
+                    expect(page.locator("#dr-feedback")).to_be_hidden()
                 page.locator("#dr-position").select_option(str(partial_total))
                 expect(page.locator("#dr-counter")).to_have_text(f"السؤال {partial_total} من {partial_total}")
                 expect(page.locator("#dr-next")).to_be_disabled()
