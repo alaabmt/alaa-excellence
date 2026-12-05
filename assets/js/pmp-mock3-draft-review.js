@@ -35,7 +35,7 @@ function monteCarloConcept(){
  paragraph('محاكاة مونت كارلو (Monte Carlo Simulation) أسلوب للتحليل الكمي للمخاطر، يستخدم عينات عشوائية متكررة من توزيعات احتمالية لمدخلات غير مؤكدة، ثم يحسب نتائج المشروع في كل تجربة. سُمّي بهذا الاسم نسبة إلى مونت كارلو في موناكو، ارتباطًا بفكرة الاحتمال والصدفة، لا لأنه يقوم على التخمين دون بيانات.','Monte Carlo simulation is a quantitative risk analysis technique. It repeatedly samples uncertain inputs from probability distributions and calculates the project outcome for each trial. Named after Monte Carlo in Monaco because of its association with chance, it is a data-based method, not guesswork.');
  paragraph('بدل توقع تاريخ انتهاء واحد أو تكلفة واحدة، تقدر المحاكاة توزيع المدد والتكاليف واحتمال تحقيق الأهداف. تعتمد موثوقيتها على جودة البيانات والافتراضات والتبعيات في النموذج.','Instead of predicting a single completion date or cost, the simulation estimates distributions of durations and costs and the probability of meeting targets. Its reliability depends on the quality of inputs, assumptions and dependencies.');
  heading('مثال تطبيقي: مشروع تنفيذ برمجيات','Worked example: software implementation project');
- paragraph('لنفترض ثلاث أنشطة متتابعة، لكل منها تقدير متفائل وأرجح ومتشائم، بالأيام. الهدف هو معرفة احتمال إنجاز المشروع خلال 60 يومًا.','Suppose three sequential activities have optimistic, most likely and pessimistic duration estimates in days. The goal is to estimate the chance of finishing within 60 days.');
+ paragraph('لنفترض ثلاثة أنشطة متتابعة، لكل منها تقدير متفائل وأرجح ومتشائم، بالأيام. الهدف هو معرفة احتمال إنجاز المشروع خلال 60 يومًا.','Suppose three sequential activities have optimistic, most likely and pessimistic duration estimates in days. The goal is to estimate the chance of finishing within 60 days.');
  table([L('النشاط','Activity'),L('متفائل','Optimistic'),L('أرجح','Most likely'),L('متشائم','Pessimistic')],[
  [L('تصميم النظام','System design'),10,15,20],[L('تطوير البرمجيات','Software development'),20,30,50],[L('الاختبار','Testing'),5,10,15],[L('المجموع','Total'),35,55,85]]);
  heading('كيف تعمل المحاكاة؟','How does the simulation work?');
@@ -49,6 +49,7 @@ function monteCarloConcept(){
  paragraph('حُسبت النتائج من نموذج مبسط يفترض استقلال مدد الأنشطة وتتابعها، باستخدام توزيعات مثلثية. هذه بيانات تعليمية وليست نتائج مشروع حقيقي.','Results were computed from a simplified model of independent, sequential activities using triangular distributions. These are teaching data, not actual project performance.');
  const fig=el('figure',undefined,'dr-mc-figure');
  fig.append(el('figcaption',L('توزيع مدد الإنجاز: عدد التجارب في كل نطاق (بالأيام)','Distribution of completion times: trials per duration range (days)')));
+ // Reproducible teaching run: seed 54022; 32-bit LCG (1664525, 1013904223), inverse-CDF triangular samples, 10000 trials.
  const counts=[4,134,1014,2335,2587,2085,1269,492,78,2];
  counts.forEach((count,i)=>{
   const row=el('div',undefined,'dr-mc-bar-row'),lab=el('span',(35+i*5)+'–'+(40+i*5),'dr-mc-range');
