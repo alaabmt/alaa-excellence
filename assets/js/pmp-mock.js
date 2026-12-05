@@ -422,6 +422,7 @@ function applyLanguage(){
  }if($('pmp-map-body'))$('see-all').textContent=$('pmp-map-body').hidden?choose('Show question map','عرض خريطة الأسئلة'):choose('Hide question map','إخفاء خريطة الأسئلة');
  for(const n of [$('lang-en'),$('lang-ar')])n.setAttribute('aria-pressed',String(n.id==='lang-'+lang));
  for(const a of document.querySelectorAll('main a[href*="/pmp-"],main a[href*="/account/"],footer a[href*="/pmp-"],.pmp-workspace-header a[href*="/pmp-"]')){const u=new URL(a.href,location.origin);u.searchParams.set('lang',lang);if(u.searchParams.has('next')){const v=new URL(u.searchParams.get('next'),location.origin);v.searchParams.set('lang',lang);u.searchParams.set('next',v.pathname+v.search);}a.href=u.pathname+u.search;}
+ const mindsetLink=$('pmp-mindset-link');if(mindsetLink)mindsetLink.href=choose('/en/pmp-mindset.html','/pmp-mindset.html');
  for(const [id,en,ar] of [['progress','Answered questions','الأسئلة المجاب عنها'],['bank-progress','Published questions','الأسئلة المنشورة'],['navigator','Question navigator','قائمة الأسئلة'],['feedback','Answer explanations','تفسير الإجابات']])if($(id))$(id).setAttribute('aria-label',lang==='ar'?ar:en);
  if(page==='catalog'){renderCenter();renderLibrary();}
  if($('auth-status')){const n=$('auth-status');if(user&&catalog)n.textContent=catalog.available+(lang==='ar'?' / 180 سؤال منشور. ':' / 180 questions published. ')+tr(catalog.available===180?'Both modes available.':'Exam Mode opens when all 180 questions are published.');else n.textContent=tr(n.textContent);}
