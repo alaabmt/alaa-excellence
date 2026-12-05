@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "editorial-qa/pmp-shared-ui"
 SITE = "https://tamayuz10x.com"
 API = "https://dqrsjhcfmpjhcxvtxosy.supabase.co"
-FILES = ("pmp-profile.html", "assets/js/pmp-profile.js", "pmp-free.html", "pmp-guest.html", "pmp-registered.html", "assets/js/pmp-mock.js", "assets/css/pmp-mock.css", "assets/css/cphq.css", "assets/js/assessment-auth-client.js", "assets/js/auth-config.js", "assets/js/unified-navigation.js", "pmp-draft-review.html", "assets/js/pmp-draft-review.js", "assets/css/pmp-draft-review-v4.css", "pmp-mock3-draft-review.html", "assets/js/pmp-mock3-draft-review.js", "assets/js/pmp-concept-evm.js", "assets/css/pmp-concept-evm.css")
+FILES = ("pmp-profile.html", "assets/js/pmp-profile.js", "pmp-free.html", "pmp-guest.html", "pmp-registered.html", "assets/js/pmp-mock.js", "assets/css/pmp-mock.css", "assets/css/cphq.css", "assets/js/assessment-auth-client.js", "assets/js/auth-config.js", "assets/js/unified-navigation.js", "pmp-draft-review.html", "assets/js/pmp-draft-review.js", "assets/css/pmp-draft-review-v4.css", "pmp-mock3-draft-review.html", "assets/js/pmp-mock3-draft-review.js", "assets/js/pmp-concept-evm.js", "assets/css/pmp-concept-evm.css", "assets/js/pmp-concept-monte-carlo.js")
 FORBIDDEN = {"correct_index", "correct", "rationales", "lesson", "feedback",
              "audit", "classification", "source_note", "answer", "explanation",
              "mindset", "dashboard", "score"}
