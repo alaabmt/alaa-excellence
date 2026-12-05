@@ -1,3 +1,4 @@
+import {renderRcaInteractive} from '/assets/js/pmp-rca-interactive.js?v=1';
 import {renderAgileInteractive} from '/assets/js/pmp-agile-interactive.js?v=1';
 import {renderStakeholderInteractive} from '/assets/js/pmp-stakeholder-interactive.js?v=1';
 import {renderContractInteractive} from '/assets/js/pmp-contract-interactive.js?v=1';
@@ -328,16 +329,16 @@ function libraryData(){
  return first.available===catalog.available&&first.preview===catalog.preview?a:null;
 }
 const centerParams=new URLSearchParams(location.search);
-const centerView=['exams','exam','knowledge','concepts','evm','monte-carlo','cpm','pert','emv','sensitivity','contracts','stakeholders','agile-metrics','articles'].includes(centerParams.get('view'))?centerParams.get('view'):'home';
+const centerView=['exams','exam','knowledge','concepts','evm','monte-carlo','cpm','pert','emv','sensitivity','contracts','stakeholders','agile-metrics','rca','articles'].includes(centerParams.get('view'))?centerParams.get('view'):'home';
 const librarySelected=/^[1-5]$/.test(centerParams.get('mock')||'')?Number(centerParams.get('mock')):null;
 let libraryFailed=false;
 function renderCenter(){
  if(page!=='catalog')return;
  const home=centerView==='home',isExam=centerView==='exams'||centerView==='exam',detail=centerView==='exam';
  for(const n of ['.pmp-initiative-hero','#center-destinations','#initiative','.pmp-initiative-contribute']){const el=document.querySelector(n);if(el)el.hidden=!home;}
- for(const [id,visible] of [['exam-catalog',isExam],['knowledge-catalog',centerView==='knowledge'],['concept-catalog',centerView==='concepts'],['concept-detail',['evm','monte-carlo','cpm','pert','emv','sensitivity','contracts','stakeholders','agile-metrics'].includes(centerView)],['articles-catalog',centerView==='articles'],['exam-list-heading',isExam],['library-count',isExam&&!detail],['exam-list-intro',isExam&&!detail],['exam-list',isExam&&!detail],['exam-detail-back',detail]]){const n=$(id);if(n)n.hidden=!visible;}
- const content=$('concept-content');if(content&&['evm','monte-carlo','cpm','pert','emv','sensitivity','contracts','stakeholders','agile-metrics'].includes(centerView)){
-  const lesson=centerView==='evm'?renderEvmInteractive(lang):centerView==='cpm'?renderCpmInteractive(lang):centerView==='pert'?renderPertInteractive(lang):centerView==='emv'?renderEmvInteractive(lang):centerView==='sensitivity'?renderSensitivityInteractive(lang):centerView==='contracts'?renderContractInteractive(lang):centerView==='stakeholders'?renderStakeholderInteractive(lang):centerView==='agile-metrics'?renderAgileInteractive(lang):renderMonteCarloConcept(lang);content.replaceChildren(lesson);
+ for(const [id,visible] of [['exam-catalog',isExam],['knowledge-catalog',centerView==='knowledge'],['concept-catalog',centerView==='concepts'],['concept-detail',['evm','monte-carlo','cpm','pert','emv','sensitivity','contracts','stakeholders','agile-metrics','rca'].includes(centerView)],['articles-catalog',centerView==='articles'],['exam-list-heading',isExam],['library-count',isExam&&!detail],['exam-list-intro',isExam&&!detail],['exam-list',isExam&&!detail],['exam-detail-back',detail]]){const n=$(id);if(n)n.hidden=!visible;}
+ const content=$('concept-content');if(content&&['evm','monte-carlo','cpm','pert','emv','sensitivity','contracts','stakeholders','agile-metrics','rca'].includes(centerView)){
+  const lesson=centerView==='evm'?renderEvmInteractive(lang):centerView==='cpm'?renderCpmInteractive(lang):centerView==='pert'?renderPertInteractive(lang):centerView==='emv'?renderEmvInteractive(lang):centerView==='sensitivity'?renderSensitivityInteractive(lang):centerView==='contracts'?renderContractInteractive(lang):centerView==='stakeholders'?renderStakeholderInteractive(lang):centerView==='agile-metrics'?renderAgileInteractive(lang):centerView==='rca'?renderRcaInteractive(lang):renderMonteCarloConcept(lang);content.replaceChildren(lesson);
   if(centerView==='evm'){$('concept-detail-title').textContent=choose('Earned Value Management (EVM)','إدارة القيمة المكتسبة (EVM)');document.title=$('concept-detail-title').textContent+' | Tamayuz 10X';}
   if(centerView==='cpm'){$('concept-detail-title').textContent=choose('Critical Path Method (CPM)','طريقة المسار الحرج (CPM)');document.title=$('concept-detail-title').textContent+' | Tamayuz 10X';}
   if(centerView==='pert'){$('concept-detail-title').textContent=choose('Program Evaluation and Review Technique (PERT)','تقنية تقييم ومراجعة البرنامج (PERT)');document.title=$('concept-detail-title').textContent+' | Tamayuz 10X';}
@@ -346,6 +347,7 @@ function renderCenter(){
   if(centerView==='contracts'){$('concept-detail-title').textContent=choose('Contract Types and Risk Allocation','أنواع العقود وتوزيع المخاطر');document.title=$('concept-detail-title').textContent+' | Tamayuz 10X';}
   if(centerView==='stakeholders'){$('concept-detail-title').textContent=choose('Power–Interest Matrix','مصفوفة القوة والاهتمام');document.title=$('concept-detail-title').textContent+' | Tamayuz 10X';}
   if(centerView==='agile-metrics'){$('concept-detail-title').textContent=choose('Agile Performance Metrics','مؤشرات الأداء في المشاريع الرشيقة');document.title=$('concept-detail-title').textContent+' | Tamayuz 10X';}
+  if(centerView==='rca'){$('concept-detail-title').textContent=choose('Root Cause Analysis','تحليل الأسباب الجذرية');document.title=$('concept-detail-title').textContent+' | Tamayuz 10X';}
  }
  if(detail&&$('exam-catalog-title'))$('exam-catalog-title').textContent=librarySelected?choose('Mock Exam '+librarySelected,'الاختبار التجريبي '+librarySelected):choose('Mock exam unavailable','الاختبار غير متاح');
 }
