@@ -30,6 +30,8 @@ function clear() {
   $('total').textContent = '—';
   $('published').textContent = '—';
   $('checked').textContent = '';
+  $('register-panel').hidden = true;
+  $('register-link').removeAttribute('href');
   $('search-status').textContent = '';
 }
 
@@ -74,6 +76,10 @@ async function refreshAccess(session) {
     $('published').textContent = data.published;
     $('checked').textContent = 'Database checked: ' + dateLabel(data.checked_at);
     $('access-status').textContent = 'Owner access verified by the server.';
+    if (typeof data.register_url === 'string' && /^https:\/\/docs\.google\.com\/spreadsheets\/d\/[A-Za-z0-9_-]+\/edit\/?$/.test(data.register_url)) {
+      $('register-link').href = data.register_url;
+      $('register-panel').hidden = false;
+    }
     $('workspace').hidden = false;
   } catch (error) {
     if (epoch === generation) $('access-status').textContent = message(error);
