@@ -5,4 +5,5 @@ Deno.serve(createHandler({
   anonKey: Deno.env.get("SUPABASE_ANON_KEY") || "",
   serviceKey: Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") || "",
   ownerId: Deno.env.get("CPHQ_ADMIN_USER_ID") || "",
+  registerUrl: Deno.env.get("CPHQ_REGISTER_URL"),
 }));
