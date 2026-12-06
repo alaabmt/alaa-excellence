@@ -4,12 +4,25 @@ export type Config = {
   anonKey: string;
   serviceKey: string;
   ownerId: string;
+  registerUrl?: string;
 };
 
 const origins = new Set(["https://tamayuz10x.com", "https://www.tamayuz10x.com"]);
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const listFields = "id,domain_number,task_label,stem,status,created_at";
 const detailFields = listFields + ",choices,correct_index,rationales,lesson";
+
+function registerLink(value?: string): string | null {
+  if (!value) return null;
+  try {
+    const url = new URL(value);
+    return url.origin === "https://docs.google.com" &&
+      /^\/spreadsheets\/d\/[A-Za-z0-9_-]+\/edit\/?$/.test(url.pathname)
+      ? url.origin + url.pathname : null;
+  } catch {
+    return null;
+  }
+}
 
 function validId(value: unknown): value is number {
   return typeof value === "number" && Number.isSafeInteger(value) && value > 0;
@@ -88,7 +101,7 @@ export function createHandler(config: Config, request: typeof fetch = fetch) {
           read(new URLSearchParams({ select: "id" }), true),
           read(new URLSearchParams({ select: "id", status: "eq.published" }), true),
         ]);
-        return respond(200, { total, published, checked_at: new Date().toISOString() });
+        return respond(200, { total, published, register_url: registerLink(config.registerUrl), checked_at: new Date().toISOString() });
       }
       if (body.action === "detail") {
         if (!validId(body.id)) return respond(400, { error: "invalid_id" });
