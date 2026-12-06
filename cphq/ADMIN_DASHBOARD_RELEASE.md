@@ -13,3 +13,9 @@ Scope: read-only bank counts, recent records, exact ID/range lookup and stored q
 ## Status
 
 Proposed implementation only; production deployment and live owner session not yet tested. No existing user access, data or policies changed by this branch.
+
+## Local verification — 6 December 2026
+
+- PASS: strict TypeScript check on handler.ts (`tsc --noEmit --strict --target es2022 --lib es2022,dom handler.ts`).
+- PASS: 16/16 synthetic Node 22.16 tests for the authorization and read-only request contract. Test source and handler source were checked against their Git blob hashes; only the local test import path was adjusted for the test directory. Reproduce from repository root: `node --experimental-strip-types --test tests/cphq-admin-handler.test.mjs`.
+- NOT TESTED: actual Supabase gateway, verified owner account, deployed API, real-browser desktop/mobile, live regression. This is not a full security certification. Production deployment remains blocked pending owner confirmation, approval, and integration checks.
