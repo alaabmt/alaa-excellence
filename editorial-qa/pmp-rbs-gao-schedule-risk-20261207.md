@@ -17,3 +17,6 @@ Status: HOLD pending actual browser/mobile, speech/audio, site CI and live deplo
 - Arabic/English parity: same section sequence, illustrative categories and IDs, dates, probabilities, limitations and source URLs; textual self-review completed. Independent language/audio and responsive rendering NOT VERIFIED.
 - Actual mobile verification, accessibility, TTS requirements, SEO/social assets and live verification: NOT VERIFIED. Existing CSS reused, no new runtime dependency. Added automated catalog/reciprocal navigation/layout and fingerprint coverage; execution not yet verified.
 - Do not merge until all required gates pass; check publication-date integrity, current site SEO and audio requirements.
+
+## Owner release instruction, 2026-12-07
+Audio playback is optional for these articles, as explicitly confirmed by the owner; do not block release on unverified playback. Written bilingual articles remain the deliverable. The original CI found missing standard disclaimer and main library links; both were corrected to match existing article conventions. Required browser, editorial and CI checks remain separate and must be reported accurately.
