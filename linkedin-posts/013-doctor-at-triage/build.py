@@ -34,7 +34,7 @@ NAME = '<span>د. علاء محمد أحمد</span>'
 EN_NAME = '<span>Dr. Alaa Mohammad Ahmed</span>'
 R = 'class="ref ltr" style="font-size:16px;margin-top:3px;line-height:1.35"'
 REFS = f"""<p {R}><b>[1]</b> Holroyd, B. R., et al. (2007). Impact of a triage liaison physician on emergency department overcrowding and throughput: a randomized controlled trial. <i>Acad Emerg Med</i>, 14(8), 702–708.</p>
-  <p {R}><b>[2]</b> Cheng, I., et al. (2013). A cluster randomized trial of the effect of a Physician-Nurse Supplementary Triage Assistance team (MDRNSTAT) on emergency department patient wait times. <i>BMC Emerg Med</i>, 13, 17.</p>
+  <p {R}><b>[2]</b> Cheng, I., et al. (2013). Implementing wait-time reductions under Ontario government benchmarks (Pay-for-Results). <i>BMC Emerg Med</i>, 13, 17.</p>
   <p {R}><b>[3]</b> Abdulwahid, M. A., et al. (2016). The impact of senior doctor assessment at triage on emergency department performance measures. <i>Emerg Med J</i>, 33(7), 504–513.</p>
   <p {R}><b>[4]</b> Ming, T., et al. (2016). Can team triage improve patient flow in the emergency department? <i>Adv Emerg Nurs J</i>, 38(3), 233–250.</p>
   <p {R}><b>[5]</b> Youssef, E., et al. (2024). Interventions to improve emergency department throughput and care delivery indicators. <i>Acad Emerg Med</i>, 31(8), 789–804.</p>"""
@@ -124,7 +124,7 @@ en.append(('',f"""<div class="kicker">The second trial</div>
 en.append(('',f"""<div class="kicker">Two reviews in 2016</div>
   <h2>The two reviews reached different results</h2>
   <ul class="clean">
-    <li {LI}>In two Canadian trials pooled by the first review, the stay of medium-acuity patients was about 26 minutes shorter with an emergency doctor who had completed specialist training at triage than with nurse triage. But the authors said the evidence may be at high risk of bias, meaning the way some studies were done could make results look better or worse than they are.</li>
+    <li {LI}>In two Canadian trials pooled by the first review, the stay of medium-acuity patients (those with moderately urgent conditions) was about 26 minutes shorter with a senior doctor at triage (an emergency doctor who had completed specialist training) than with nurse triage. But the authors said the evidence may be at high risk of bias, meaning the way some studies were done could make results look better or worse than they are.</li>
     <li {LI}>In four team-triage trials pooled by the second review, there was no statistically significant reduction in length of stay for all patients. The abstract does not say who made up the teams.</li>
   </ul>""",C34))
 en.append(('amber',f"""<div class="kicker">A 2024 review of 20 trials</div>
