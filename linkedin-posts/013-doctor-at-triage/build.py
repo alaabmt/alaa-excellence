@@ -90,7 +90,7 @@ ar.append(('dark',f"""<div class="kicker">ما يستنتجه الكاتب من 
 ar.append(('',f"""<div class="kicker">المصادر وحدود الدليل</div>
   <h2 style="font-size:46px">حدود هذه الأدلة</h2>
   <ul class="clean" style="margin-top:2px">
-    <li style="font-size:22px;padding:6px 0">أُجريت كل تجربة في قسم واحد، ووُزّعت فيها الأيام بالقرعة، لا الأقسام.</li>
+    <li style="font-size:22px;padding:6px 0">أُجريت كل من التجربتين في قسم واحد، ووُزّعت فيهما الأيام بالقرعة، لا الأقسام.</li>
     <li style="font-size:22px;padding:6px 0">وقالت المراجعة الأولى إن خطر التحيز في أدلتها قد يكون مرتفعًا، أي أن طريقة إجراء بعض الدراسات قد تُميل نتائجها. ولم يظهر في الثانية انخفاض يُستبعَد أن يكون صدفةً في مدة بقاء المرضى كلهم.</li>
     <li style="font-size:22px;padding:6px 0">ولا تذكر الملخصات المنشورة للدراسات الخمس أي مستشفى عربي، ولم تختبر أيٌّ منها الفكرة خارج أقسام الطوارئ.</li>
   </ul>
@@ -145,7 +145,7 @@ en.append(('dark',f"""<div class="kicker">The author's reading of the studies</d
 en.append(('',f"""<div class="kicker">Sources and limits</div>
   <h2 style="font-size:48px">What this evidence can and cannot tell us</h2>
   <ul class="clean" style="margin-top:2px">
-    <li style="font-size:22px;padding:6px 0">Each trial took place in one department, and days, not departments, were assigned by chance.</li>
+    <li style="font-size:22px;padding:6px 0">Each of the two trials took place in one department, and days, not departments, were assigned by chance.</li>
     <li style="font-size:22px;padding:6px 0">The first review said its evidence may be at high risk of bias, meaning study methods may have skewed results; the second found no clear reduction in length of stay or waiting time for all patients.</li>
     <li style="font-size:22px;padding:6px 0">The published abstracts of the five studies do not mention any Arab hospital, and none of the studies tested the idea outside emergency departments.</li>
   </ul>
