@@ -2870,6 +2870,90 @@
         "subtitle": "Assess the probability of completion before committing.",
         "alt": "Navy and gold illustrative cover for Monte Carlo simulation, with a symbolic network of connected work paths."
       }
+    },
+    {
+      "slug": "article-pmp-project-success-benefits-realization",
+      "category": "article",
+      "procedural_scene": "abstract-transformation",
+      "ar": {
+        "title": [
+          "في الموعد وضمن الميزانية",
+          "ولكن هل نجح المشروع؟"
+        ],
+        "subtitle": "من تسليم المخرجات إلى تحقيق المنافع.",
+        "alt": "غلاف توضيحي بالكحلي والذهبي يرمز إلى ترابط مراحل العمل والتحول."
+      },
+      "en": {
+        "title": [
+          "On Time, On Budget",
+          "Was the Project Successful?"
+        ],
+        "subtitle": "From project delivery to business benefits.",
+        "alt": "Navy and gold illustrative cover with interconnected stages symbolizing transformation."
+      }
+    },
+    {
+      "slug": "article-pmp-pizza-party-team-workload",
+      "category": "article",
+      "procedural_scene": "abstract-transformation",
+      "ar": {
+        "title": [
+          "حفلة بيتزا لن تحل",
+          "مشكلة الفريق المُنهك"
+        ],
+        "subtitle": "عالج عبء العمل لا أعراضه.",
+        "alt": "غلاف توضيحي بالكحلي والذهبي يرمز إلى ترابط مراحل العمل والتحول."
+      },
+      "en": {
+        "title": [
+          "A Pizza Party Won’t Fix",
+          "an Overworked Team"
+        ],
+        "subtitle": "Address the causes of excessive workload.",
+        "alt": "Navy and gold illustrative cover with interconnected stages symbolizing transformation."
+      }
+    },
+    {
+      "slug": "article-pmp-risk-breakdown-structure",
+      "category": "article",
+      "procedural_scene": "abstract-transformation",
+      "ar": {
+        "title": [
+          "هيكل تقسيم المخاطر",
+          "كيف نحدد مصادرها؟"
+        ],
+        "subtitle": "صنّف المخاطر وفق مصادرها.",
+        "alt": "غلاف توضيحي بالكحلي والذهبي يرمز إلى ترابط مراحل العمل والتحول."
+      },
+      "en": {
+        "title": [
+          "Risk Breakdown Structure",
+          "Find the Sources of Risk"
+        ],
+        "subtitle": "Group risks by source.",
+        "alt": "Navy and gold illustrative cover with interconnected stages symbolizing transformation."
+      }
+    },
+    {
+      "slug": "article-pmp-gao-las-vegas-schedule-risk",
+      "category": "article",
+      "procedural_scene": "abstract-transformation",
+      "ar": {
+        "title": [
+          "محاكاة مونت كارلو",
+          "مركز لاس فيغاس الطبي"
+        ],
+        "subtitle": "تقدير احتمال الإنجاز في الموعد.",
+        "alt": "غلاف توضيحي بالكحلي والذهبي يرمز إلى ترابط مراحل العمل والتحول."
+      },
+      "en": {
+        "title": [
+          "Monte Carlo Simulation",
+          "Las Vegas Medical Center"
+        ],
+        "subtitle": "Assess schedule uncertainty.",
+        "alt": "Navy and gold illustrative cover with interconnected stages symbolizing transformation."
+      }
     }
   ]
 }
