@@ -422,6 +422,8 @@ function applyLanguage(){
   $('library-crumb').setAttribute('aria-label',choose('Breadcrumb','المسار الملاحي'));
   $('library-training').href=choose('/en/training.html','/training.html');
   const articleLink=$('pmp-monte-carlo-article-link');if(articleLink)articleLink.href=choose('/en/article-pmp-monte-carlo.html','/article-pmp-monte-carlo.html');
+  const rbsArticleLink=$('pmp-rbs-article-link');if(rbsArticleLink)rbsArticleLink.href=choose('/en/article-pmp-risk-breakdown-structure.html','/article-pmp-risk-breakdown-structure.html');
+  const gaoArticleLink=$('pmp-gao-schedule-article-link');if(gaoArticleLink)gaoArticleLink.href=choose('/en/article-pmp-gao-las-vegas-schedule-risk.html','/article-pmp-gao-las-vegas-schedule-risk.html');
   $('library-privacy').href=choose('/en/privacy-data-use.html','/privacy-data-use.html');
   $('library-terms').href=choose('/en/terms-of-use.html','/terms-of-use.html');
   const contribution=$('initiative-contact');if(contribution)contribution.href=choose('/en/contact.html#contact-form','/contact.html#contact-form');

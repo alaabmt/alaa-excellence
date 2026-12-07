@@ -2,7 +2,7 @@ import functools, hashlib, http.server, json, pathlib, threading, re
 from playwright.sync_api import sync_playwright, expect
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-FILES = ["pmp-profile.html","assets/js/pmp-profile.js","pmp-free.html","pmp-guest.html","pmp-registered.html","assets/js/pmp-mock.js","assets/css/pmp-mock.css","assets/css/cphq.css","assets/js/assessment-auth-client.js","assets/js/auth-config.js","assets/js/unified-navigation.js","pmp-draft-review.html","assets/js/pmp-draft-review.js","assets/css/pmp-draft-review-v4.css","pmp-mock3-draft-review.html","assets/js/pmp-mock3-draft-review.js","assets/js/pmp-concept-evm.js","assets/css/pmp-concept-evm.css","assets/js/pmp-concept-monte-carlo.js","assets/js/pmp-evm-interactive.js","assets/css/pmp-evm-interactive.css","article-pmp-monte-carlo.html","en/article-pmp-monte-carlo.html","assets/css/pmp-article-risk.css","assets/js/pmp-article-risk-lab.js","assets/js/pmp-cpm-interactive.js","assets/css/pmp-cpm-interactive.css","assets/js/pmp-pert-interactive.js","assets/css/pmp-pert-interactive.css","assets/js/pmp-emv-interactive.js","assets/css/pmp-emv-interactive.css","assets/js/pmp-sensitivity-interactive.js","assets/css/pmp-sensitivity-interactive.css","assets/js/pmp-contract-interactive.js","assets/css/pmp-contract-interactive.css","assets/js/pmp-stakeholder-interactive.js","assets/css/pmp-stakeholder-interactive.css","assets/js/pmp-agile-interactive.js","assets/css/pmp-agile-interactive.css","assets/js/pmp-rca-interactive.js","assets/css/pmp-rca-interactive.css","pmp-mindset.html","en/pmp-mindset.html","pmp-mindset-01.html","en/pmp-mindset-01.html","assets/css/pmp-mindset.css","assets/js/pmp-mindset-lab.js"]
+FILES = ["pmp-profile.html","assets/js/pmp-profile.js","pmp-free.html","pmp-guest.html","pmp-registered.html","assets/js/pmp-mock.js","assets/css/pmp-mock.css","assets/css/cphq.css","assets/js/assessment-auth-client.js","assets/js/auth-config.js","assets/js/unified-navigation.js","pmp-draft-review.html","assets/js/pmp-draft-review.js","assets/css/pmp-draft-review-v4.css","pmp-mock3-draft-review.html","assets/js/pmp-mock3-draft-review.js","assets/js/pmp-concept-evm.js","assets/css/pmp-concept-evm.css","assets/js/pmp-concept-monte-carlo.js","assets/js/pmp-evm-interactive.js","assets/css/pmp-evm-interactive.css","article-pmp-monte-carlo.html","en/article-pmp-monte-carlo.html", "article-pmp-risk-breakdown-structure.html", "en/article-pmp-risk-breakdown-structure.html", "article-pmp-gao-las-vegas-schedule-risk.html", "en/article-pmp-gao-las-vegas-schedule-risk.html","assets/css/pmp-article-risk.css","assets/js/pmp-article-risk-lab.js","assets/js/pmp-cpm-interactive.js","assets/css/pmp-cpm-interactive.css","assets/js/pmp-pert-interactive.js","assets/css/pmp-pert-interactive.css","assets/js/pmp-emv-interactive.js","assets/css/pmp-emv-interactive.css","assets/js/pmp-sensitivity-interactive.js","assets/css/pmp-sensitivity-interactive.css","assets/js/pmp-contract-interactive.js","assets/css/pmp-contract-interactive.css","assets/js/pmp-stakeholder-interactive.js","assets/css/pmp-stakeholder-interactive.css","assets/js/pmp-agile-interactive.js","assets/css/pmp-agile-interactive.css","assets/js/pmp-rca-interactive.js","assets/css/pmp-rca-interactive.css","pmp-mindset.html","en/pmp-mindset.html","pmp-mindset-01.html","en/pmp-mindset-01.html","assets/css/pmp-mindset.css","assets/js/pmp-mindset-lab.js"]
 OUT = ROOT / "editorial-qa" / "pmp-shared-ui"
 OUT.mkdir(parents=True, exist_ok=True)
 fingerprint = {f:hashlib.sha256((ROOT/f).read_bytes()).hexdigest() for f in FILES}
@@ -796,6 +796,26 @@ with sync_playwright() as pw:
             if article_lang=="ar": page.locator("header .lang-switch a[href='/en/article-pmp-monte-carlo.html']").first.click()
         page.locator("main .pmp-risk-back").click()
         expect(page.locator("#articles-catalog-title")).to_have_text("Articles and case studies")
+        # New public article pairs: catalog links, directions, metadata, reciprocal navigation and responsive layout.
+        for slug, link_id in (("article-pmp-risk-breakdown-structure","pmp-rbs-article-link"),("article-pmp-gao-las-vegas-schedule-risk","pmp-gao-schedule-article-link")):
+            for article_lang, prefix, direction in (("ar","","rtl"),("en","/en","ltr")):
+                page.goto(base+f"/pmp-free.html?view=articles&lang={article_lang}")
+                expect(page.locator("#"+link_id)).to_have_attribute("href",prefix+"/"+slug+".html")
+                page.locator("#"+link_id).click()
+                expect(page.locator("html")).to_have_attribute("lang",article_lang)
+                expect(page.locator("html")).to_have_attribute("dir",direction)
+                expect(page.locator("main h1")).to_have_count(1)
+                assert page.locator("meta[property='og:title']").get_attribute("content")==page.locator("main h1").inner_text()
+                assert page.locator("link[rel=canonical]").get_attribute("href").endswith(prefix+"/"+slug+".html")
+                layout(page,article_lang)
+                for test_width in (320,390,768,1280):
+                    page.set_viewport_size({"width":test_width,"height":900})
+                    layout(page,article_lang)
+                page.set_viewport_size({"width":width,"height":900})
+                page.locator("header .lang-switch a").first.click()
+                expect(page.locator("html")).to_have_attribute("lang","en" if article_lang=="ar" else "ar")
+                page.locator("main .pmp-risk-back").click()
+                expect(page.locator("#articles-catalog")).to_be_visible()
         # Independent public mindset pilot, distinct from exams and case-study catalog.
         page.goto(base+"/pmp-free.html?view=knowledge&lang=ar")
         expect(page.locator("#pmp-mindset-link")).to_have_attribute("href","/pmp-mindset.html")
