@@ -108,7 +108,7 @@ en.append(('dark',f"""<div class="cover-logo">{imgs("logo")}</div>
 en.append(('',f"""<div class="kicker">The idea</div>
   <h2>What is triage, and why put a doctor there?</h2>
   <p class="lead">Triage is the first step in an emergency department, where a nurse decides which patients need treatment first. When the department is crowded, patients wait longer for a doctor, and some leave before they are examined.</p>
-  <div class="box"><p>With a doctor at triage, patient care can start early and the doctor can help the triage nurses. In one trial, the team also discharged some patients directly from triage.</p></div>""",C12))
+  <div class="box"><p>With a doctor at triage, patient care can start early and the doctor can help the triage nurses. In one trial, a doctor-and-nurse team also sent some patients home directly from triage.</p></div>""",C12))
 en.append(('',f"""<div class="kicker">The first trial</div>
   <h2>Patients spent less time in the department on doctor days</h2>
   <div style="margin-top:18px">
