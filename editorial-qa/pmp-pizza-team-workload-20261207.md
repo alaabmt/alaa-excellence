@@ -1,0 +1,12 @@
+# Sustainable workload and pizza — editorial record
+
+Scope: two public article pages, cards in the PMP and general libraries (the latter required by the existing crawlability gate), localized links, publication date, tests and fingerprints. No examination item or database edits. Candidate date 2026-12-07; adjust if first public availability occurs on a different date.
+
+Evidence checked 2026-12-07:
+- WHO 2019 occupational phenomenon definition (not a medical diagnosis): https://www.who.int/news/item/28-05-2019-burn-out-an-occupational-phenomenon-international-classification-of-diseases.
+- Gregory et al. 2018 original study abstract, available via author institution (journal full text not accessible through the web resolver): https://experts.nau.edu/en/publications/an-organizational-intervention-to-reduce-physician-burnout/. Four intervention and four comparison clinics; emotional exhaustion change 6.989 units (p=.039). Nonrandomized, not a contractor or pizza comparison.
+- NASEM 2019 chapter, Organization of Teamwork: https://www.ncbi.nlm.nih.gov/books/NBK552609/. One clinician/one assistant to two clinicians/three assistants, 3- and 6-month changes; perceived workload improvement not sustained.
+- Bes et al. 2023, abstract and methods: https://link.springer.com/article/10.1007/s00420-023-02009-z. 13 studies, 11 publications, overall effect −0.30 (95% CI −0.42 to −0.18), workload −0.44 (−0.68 to −0.20), combined −0.54 (−0.76 to −0.32), 2 studies each for latter subgroups; very low certainty, not direct comparisons. No conversion to percentage.
+- Illustrative capacity math independently checked: 240−200=40; 240−60+10=190; 200−190=10. No actual business claim.
+
+Editorial self-review: title specific; lead identifies hypothetical project team, repeated overtime, unaltered workload; one-sentence Arabic summary (26 words): يعالج مدير المشروع عبء العمل الزائد بتحديد أسبابه وموازنة متطلبات الإنجاز مع قدرة الفريق المتاحة، ويختار التقدير أو إعادة التنظيم أو التعاقد وفق طبيعة المشكلة. Terminology (burnout, standardized effect size) explained. Evidence limits, arithmetic and language parity reviewed. Source study does not directly compare approaches; decision guide is professional interpretation. No human learner test. Audio playback not claimed as verified; written text is the primary deliverable. Actual browser/mobile and CI results pending at creation; do not mark passed until checks run. No protected workflows changed.
