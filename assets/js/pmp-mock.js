@@ -446,6 +446,7 @@ function applyLanguage(){
   $('library-crumb').setAttribute('aria-label',choose('Breadcrumb','المسار الملاحي'));
   $('library-training').href=choose('/en/training.html','/training.html');
   const articleLink=$('pmp-monte-carlo-article-link');if(articleLink)articleLink.href=choose('/en/article-pmp-monte-carlo.html','/article-pmp-monte-carlo.html');
+  const productTreeArticleLink=$('pmp-product-tree-article-link');if(productTreeArticleLink)productTreeArticleLink.href=choose('/en/article-pmp-prune-product-tree.html','/article-pmp-prune-product-tree.html');
   const costArticleLink=$('pmp-cost-aggregation-article-link');if(costArticleLink)costArticleLink.href=choose('/en/article-pmp-cost-aggregation.html','/article-pmp-cost-aggregation.html');
   const benefitsArticleLink=$('pmp-benefits-article-link');if(benefitsArticleLink)benefitsArticleLink.href=choose('/en/article-pmp-project-success-benefits-realization.html','/article-pmp-project-success-benefits-realization.html');
   const pizzaArticleLink=$('pmp-pizza-workload-article-link');if(pizzaArticleLink)pizzaArticleLink.href=choose('/en/article-pmp-pizza-party-team-workload.html','/article-pmp-pizza-party-team-workload.html');
