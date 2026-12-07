@@ -52,7 +52,7 @@ ar.append(('',f"""<div class="kicker">الفكرة</div>
   <h2>ما الفرز، ولماذا يُوضع عنده طبيب؟</h2>
   <p class="lead">الفرز هو الخطوة الأولى في قسم الطوارئ، ويحدد فيها ممرض أي المرضى يحتاج إلى العلاج أولًا. وحين يزدحم القسم، يطول انتظار المرضى حتى يراهم طبيب، ويغادر بعضهم قبل أن يُفحص.</p>
   <div class="box">
-    <p>ومع وجود طبيب عند الفرز، يبدأ التعامل مع المريض مبكرًا، ويساعد الطبيب ممرضي الفرز. وفي إحدى التجربتين، أخرج الفريق بعض المرضى من الفرز مباشرة.</p>
+    <p>ومع وجود طبيب عند الفرز، يبدأ التعامل مع المريض مبكرًا، ويساعد الطبيب ممرضي الفرز. وفي إحدى التجربتين، أخرج فريق من طبيب وممرض بعض المرضى إلى بيوتهم من الفرز مباشرة.</p>
   </div>""",C12))
 ar.append(('',f"""<div class="kicker">التجربة الأولى</div>
   <h2 style="line-height:1.8">قلّت مدة بقاء المرضى في القسم في الأيام التي وُجد فيها الطبيب</h2>
@@ -102,7 +102,7 @@ en=[]
 en.append(('dark',f"""<div class="cover-logo">{imgs("logo")}</div>
   <div class="kicker">Operational Excellence · What the research says</div>
   <h1 style="font-size:60px">Some emergency departments added a doctor to work with the triage nurse.</h1>
-  <h1 class="dim" style="margin-top:16px;font-size:44px">In one trial in which days were assigned by chance, patients spent about 36 fewer minutes in the department on doctor days than on other days. But a review of four trials found no clear reduction for all patients.</h1>
+  <h1 class="dim" style="margin-top:16px;font-size:44px">In one trial in which days were assigned by chance, patients spent about 36 fewer minutes in the department on doctor days than on other days. But a review of four team-triage trials found no clear reduction in length of stay or waiting time for all patients.</h1>
   <p class="lead">When does the idea help? Here is what five studies, published from 2007 to 2024, show.</p>
   <div class="swipe">Swipe →</div>""",EN_NAME))
 en.append(('',f"""<div class="kicker">The idea</div>
@@ -146,7 +146,7 @@ en.append(('',f"""<div class="kicker">Sources and limits</div>
   <h2 style="font-size:48px">What this evidence can and cannot tell us</h2>
   <ul class="clean" style="margin-top:2px">
     <li style="font-size:22px;padding:6px 0">Each trial took place in one department, and days, not departments, were assigned by chance.</li>
-    <li style="font-size:22px;padding:6px 0">The first review said its evidence may be at high risk of bias; the second found no clear reduction for all patients.</li>
+    <li style="font-size:22px;padding:6px 0">The first review said its evidence may be at high risk of bias; the second found no clear reduction in length of stay or waiting time for all patients.</li>
     <li style="font-size:22px;padding:6px 0">The published abstracts of the five studies do not mention any Arab hospital, and none of the studies tested the idea outside emergency departments.</li>
   </ul>
   <p class="small" style="margin-top:6px;font-size:18px;line-height:1.5"><b>Editorial disclaimer:</b> The views and analyses presented in this article represent the author’s professional interpretation based on the cited sources and do not necessarily represent the official positions of the organizations mentioned. For the original, complete and most current information, please consult the primary sources and official documents listed in the references.</p>
