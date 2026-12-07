@@ -72,12 +72,26 @@ function drawDashboard(a){
  return root;
 }
 
+/* Only server-verified totals from the owned active practice attempt.
+ * Do not infer wrong answers from missing feedback or reveal active exam results. */
+function practiceMapCounts(answered,ended){
+ const box=$('pmp-practice-counts');if(!box)return;
+ const show=!guest&&attempt.mode==='practice'&&!ended;
+ box.hidden=!show;
+ const s=show?attempt.practice_summary:null;
+ const valid=!!s&&s.answered===answered&&Number.isInteger(s.correct)&&Number.isInteger(s.incorrect)&&s.correct>=0&&s.incorrect>=0&&s.correct+s.incorrect===answered;
+ $('pmp-count-correct').textContent=show&&(valid||answered===0)?String(valid?s.correct:0):'—';
+ $('pmp-count-incorrect').textContent=show&&(valid||answered===0)?String(valid?s.incorrect:0):'—';
+ $('pmp-count-correct-label').textContent=choose('Correct','إجابات صحيحة');
+ $('pmp-count-incorrect-label').textContent=choose('Incorrect','إجابات خاطئة');
+}
 function view(){
  if(!attempt)return;
  const answered=validAnswerCount(attempt),ended=!!attempt.finished,locked=attempt.total-answered;
  $('counter').textContent=answered+(lang==='ar'?' إجابة':' answered')+choose(' of ',' من ')+attempt.total;
  $('pmp-progress-pct').textContent=(answered===attempt.total?'100':(answered/attempt.total*100).toFixed(1).replace(/\.0$/,''))+'%';
  $('pmp-count-answered').textContent=answered;$('pmp-count-left').textContent=locked;$('pmp-count-flagged').textContent=Object.values(attempt.flags||{}).filter(Boolean).length;
+ practiceMapCounts(answered,ended);
  $('pmp-time-block').hidden=guest||attempt.mode!=='exam'||ended||!attempt.deadline;
  $('progress').max=attempt.total;$('progress').value=answered;$('mode-label').textContent=ended?choose('Review mode','وضع المراجعة'):guest?tr("Free sample"):attempt.mode==='exam'?tr("Exam Mode"):tr("Practice Mode");
  $('finish').hidden=guest||ended;$('flag').hidden=guest||ended;$('flag').setAttribute('aria-pressed',String(!!attempt.flags?.[pos]));$('flag').textContent=attempt.flags?.[pos]?tr("Flagged — remove flag"):tr("Flag for review");
