@@ -1745,6 +1745,27 @@
       }
     },
     {
+      "slug": "article-oe-evidence-doctor-at-triage",
+      "background": "assets/previews/story-backgrounds/article-oe-evidence-doctor-at-triage.jpg",
+      "category": "article",
+      "ar": {
+        "title": [
+          "طبيب عند",
+          "باب الطوارئ"
+        ],
+        "subtitle": "ماذا تقول خمس دراسات؟",
+        "alt": "غلاف توضيحي بالكحلي والذهبي لمقال عن وضع طبيب عند فرز المرضى في أقسام الطوارئ، يظهر فيه باب ومقعد انتظار وسماعة طبيب."
+      },
+      "en": {
+        "title": [
+          "A Doctor at",
+          "the Front Door"
+        ],
+        "subtitle": "What five studies show",
+        "alt": "Navy and gold editorial cover for an article about putting a doctor at emergency department triage, showing a door, a waiting bench, and a stethoscope."
+      }
+    },
+    {
       "slug": "article-oe-evidence-discharge-before-noon",
       "background": "assets/previews/story-backgrounds/article-oe-evidence-discharge-before-noon.jpg",
       "category": "article",
