@@ -2975,6 +2975,48 @@
         "subtitle": "Assess schedule uncertainty.",
         "alt": "Navy and gold illustrative cover with interconnected stages symbolizing transformation."
       }
+    },
+    {
+      "slug": "article-pmp-cost-aggregation",
+      "category": "article",
+      "procedural_scene": "abstract-transformation",
+      "ar": {
+        "title": [
+          "تجميع التكاليف",
+          "من الحزم إلى الميزانية"
+        ],
+        "subtitle": "افهم تجميع التقديرات والاحتياطيات.",
+        "alt": "غلاف توضيحي بالكحلي والذهبي يضم شبكة من عناصر مترابطة ترمز إلى تجميع تكاليف المشروع."
+      },
+      "en": {
+        "title": [
+          "Cost Aggregation",
+          "From Estimates to Budget"
+        ],
+        "subtitle": "Roll up estimates and understand reserves.",
+        "alt": "Navy and gold illustrated cover with interconnected elements symbolizing project cost aggregation."
+      }
+    },
+    {
+      "slug": "article-pmp-prune-product-tree",
+      "category": "article",
+      "procedural_scene": "abstract-transformation",
+      "ar": {
+        "title": [
+          "تقليم شجرة المنتج",
+          "كيف نختار خصائصه؟"
+        ],
+        "subtitle": "تعاون لترتيب نمو الخصائص.",
+        "alt": "غلاف توضيحي بالكحلي والذهبي لعناصر مترابطة ترمز إلى المشاركة في تشكيل نمو المنتج."
+      },
+      "en": {
+        "title": [
+          "Prune the Product Tree",
+          "Grow What Matters"
+        ],
+        "subtitle": "Shape product features with stakeholders.",
+        "alt": "Navy and gold illustrated cover with connected elements symbolizing collaborative product development."
+      }
     }
   ]
 }
