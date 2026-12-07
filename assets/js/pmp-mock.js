@@ -13,9 +13,9 @@ import { createAuthClient } from '/assets/js/assessment-auth-client.js';
 const $=id=>document.getElementById(id),page=$('main').dataset.page,guest=page==='guest';
 const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;};
 const requestedMock=new URLSearchParams(location.search).get('mock');
-const mockNumber=page==='registered'&&requestedMock==='2'?2:1;
-const registeredRoute=(mode,language)=>{const u=new URL('/pmp-registered.html',location.origin);if(mockNumber===2)u.searchParams.set('mock','2');if(mode)u.searchParams.set('mode',mode);u.searchParams.set('lang',language);return u.pathname+u.search;};
-const registeredAvailable=()=>mockNumber===1?catalog?.available||0:(libraryData()?.find(x=>x.number===2&&x.launch_supported)?.available||0);
+const mockNumber=page==='registered'&&['2','3'].includes(requestedMock)?Number(requestedMock):1;
+const registeredRoute=(mode,language)=>{const u=new URL('/pmp-registered.html',location.origin);if(mockNumber>1)u.searchParams.set('mock',String(mockNumber));if(mode)u.searchParams.set('mode',mode);u.searchParams.set('lang',language);return u.pathname+u.search;};
+const registeredAvailable=()=>mockNumber===1?catalog?.available||0:(libraryData()?.find(x=>x.number===mockNumber&&x.launch_supported)?.available||0);
 let client,user,catalog,attempt,current,pos=1,busy=false,offset=0,guestAnswers={};
 let reviewing=false;
 let lastStatus='';const status=t=>{lastStatus=t;$('status').textContent=tr(t);};
@@ -24,7 +24,7 @@ async function rpc(name,args={}){const {data,error}=await client.rpc(name,args);
 function key(m){return 'pmp-mock-'+mockNumber+':'+user.id+':'+m;}
 function remember(){if(!guest)try{localStorage.setItem(key(attempt.mode),JSON.stringify({id:attempt.id,pos}));}catch{}}
 function recall(m){try{return JSON.parse(localStorage.getItem(key(m))||'null');}catch{return null;}}
-async function session(action,args={}){attempt=await rpc(mockNumber===2?'pmp_mock2_session':'pmp_mock_session',{p_action:action,p_attempt:attempt?.id||null,...args});offset=Date.parse(attempt.server_now)-Date.now();return attempt;}
+async function session(action,args={}){attempt=await rpc(mockNumber===1?'pmp_mock_session':'pmp_mock'+mockNumber+'_session',{p_action:action,p_attempt:attempt?.id||null,...args});offset=Date.parse(attempt.server_now)-Date.now();return attempt;}
 const desktopMap=window.matchMedia('(min-width:1000px)');
 function mapOpen(open){const body=$('pmp-map-body');if(!body)return;body.hidden=!open;$('see-all').setAttribute('aria-expanded',String(open));$('see-all').textContent=open?choose('Hide question map','إخفاء خريطة الأسئلة'):choose('Show question map','عرض خريطة الأسئلة');$('test').classList.toggle('map-open',open);if(open&&attempt)nav();}
 function answeredPosition(n){const v=attempt?.answers?.[n];return Number.isInteger(v)&&v>=0&&v<=3;}
@@ -172,7 +172,7 @@ function renderCaseStudy(c){
  * question text are persisted; no new RPC or change to exam scoring/deadline. */
 const coach={owner:null,id:null,mode:'off',seconds:80,visible:true,alert:true,retain:false,paused:false,history:[],entries:new Map(),started:null,error:false};
 const modes=['off','awareness','challenge','adaptive','case'],limits=[60,80,90,120];
-const coachKey=()=> 'pmp-time-coach-v1:'+(mockNumber===2?'mock2:':'')+coach.owner;
+const coachKey=()=> 'pmp-time-coach-v1:'+(mockNumber>1?'mock'+mockNumber+':':'')+coach.owner;
 const coachAvailable=()=>!guest&&page==='registered'&&!!user&&attempt?.mode==='practice';
 function coachPersist(){
  if(!coach.owner||!coach.retain)return;
@@ -323,7 +323,7 @@ async function finish(expired=false){
 
 /* Smart library: only public aggregate metadata; launch requires both server and
  * client support. A future published count never routes to Mock 1 by mistake. */
-const libraryRoutes={1:{practice:'/pmp-registered.html?mode=practice',exam:'/pmp-registered.html?mode=exam',sample:'/pmp-guest.html'},2:{practice:'/pmp-registered.html?mock=2&mode=practice',exam:'/pmp-registered.html?mock=2&mode=exam'}};
+const libraryRoutes={1:{practice:'/pmp-registered.html?mode=practice',exam:'/pmp-registered.html?mode=exam',sample:'/pmp-guest.html'},2:{practice:'/pmp-registered.html?mock=2&mode=practice',exam:'/pmp-registered.html?mock=2&mode=exam'},3:{practice:'/pmp-registered.html?mock=3&mode=practice',exam:'/pmp-registered.html?mock=3&mode=exam'}};
 const libraryNumbers=[1,2,3,4,5];
 function libraryData(){
  const a=catalog?.exams;
@@ -395,11 +395,11 @@ function renderLibrary(){
 }
 
 async function init(){if(page==='catalog'&&!['exams','exam'].includes(centerView))return;try{client=await createAuthClient();catalog=await rpc('pmp_mock_catalog');if(page==='catalog'){renderLibrary();return;}
- if(page==='registered'&&requestedMock!==null&&!['1','2'].includes(requestedMock)){throw Error('not_ready');}
- if(page==='registered'&&mockNumber===2&&!registeredAvailable()){throw Error('not_ready');}
+ if(page==='registered'&&requestedMock!==null&&!['1','2','3'].includes(requestedMock)){throw Error('not_ready');}
+ if(page==='registered'&&mockNumber>1&&!registeredAvailable()){throw Error('not_ready');}
  $('back').onclick=()=>go(attempt.finished?reviewNeighbor(-1):pos-1);$('next').onclick=()=>go(attempt.finished?reviewNeighbor(1):pos+1);$('see-all').onclick=()=>mapOpen($('pmp-map-body').hidden);desktopMap.addEventListener('change',e=>{if(attempt&&!$('test').hidden)mapOpen(e.matches);});$('finish').onclick=()=>finish();$('flag').onclick=async()=>{if(busy)return;lock(true);try{const q=await session('flag',{p_position:pos,p_flag:!attempt.flags?.[pos]});if(attempt.finished){reviewing=false;lock(false);reviewHome();remember();status(tr('Time expired. Test ended.'));return;}lock(false);render(q);}catch(e){lock(false);status(message(e));coachSync();}};
 if(guest){if(!catalog.preview){$('auth-status').textContent=tr("Sample questions will appear when published.");return;}attempt={mode:'practice',total:catalog.preview,answers:guestAnswers,flags:{},finished:false};show();await go(1);return;}
-const {data,error}=await client.auth.getUser();const m=new URLSearchParams(location.search).get('mode');if(error||!data?.user||data.user.is_anonymous){$('auth-status').textContent=tr("Sign in or register free for unlimited mock exam attempts.");$('auth-links').hidden=false;if(['practice','exam'].includes(m)||mockNumber===2)for(const a of $('auth-links').querySelectorAll('a[href*="next="]'))a.href=a.href.split('next=')[0]+'next='+encodeURIComponent(registeredRoute(['practice','exam'].includes(m)?m:null,lang));return;}
+const {data,error}=await client.auth.getUser();const m=new URLSearchParams(location.search).get('mode');if(error||!data?.user||data.user.is_anonymous){$('auth-status').textContent=tr("Sign in or register free for unlimited mock exam attempts.");$('auth-links').hidden=false;if(['practice','exam'].includes(m)||mockNumber>1)for(const a of $('auth-links').querySelectorAll('a[href*="next="]'))a.href=a.href.split('next=')[0]+'next='+encodeURIComponent(registeredRoute(['practice','exam'].includes(m)?m:null,lang));return;}
 user=data.user;coachLoad();const available=registeredAvailable();$('mode-buttons').hidden=false;$('auth-status').textContent=available+(lang==='ar'?' / 180 سؤال منشور. ':' / 180 questions published. ')+(available===180?tr("Both modes available."):tr("Exam Mode opens when all 180 questions are published."));$('practice').disabled=!available;$('exam').disabled=available!==180;$('practice').onclick=()=>start('practice');$('exam').onclick=()=>start('exam');if(m==='practice'&&available||m==='exam'&&available===180)await start(m);
 setInterval(()=>{if(!attempt?.deadline||attempt.finished){$('timer').textContent='';return;}const s=Math.max(0,Math.ceil((Date.parse(attempt.deadline)-Date.now()-offset)/1000));$('timer').textContent=[Math.floor(s/3600),Math.floor(s/60)%60,s%60].map(v=>String(v).padStart(2,'0')).join(':');if(!s&&!busy)finish(true);},1000);
 }catch(e){if(page==='catalog'){libraryFailed=true;renderLibrary();}else $('auth-status').textContent=message(e);}}
@@ -415,7 +415,7 @@ for(const root of [document.querySelector('.pmp-workspace-header')||document.que
 function applyLanguage(){
  document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';document.title=(page==='catalog'?choose('Project Management Center — Free Learning','مركز إدارة المشاريع — التعلّم المجاني'):tr('PMP Mock Exam 1'))+' | '+tr('Tamayuz 10X');
  for(const [n,t] of staticNodes)n.textContent=tr(t);
- if(page==='registered'&&mockNumber===2){document.title=choose('PMP Mock Exam 2','الاختبار التجريبي الثاني لإدارة المشاريع (PMP)')+' | Tamayuz 10X';const h=document.querySelector('.pmp-header-title h1');if(h)h.textContent=choose('Mock Exam 2','الاختبار التجريبي الثاني');for(const a of $('main').querySelectorAll('a[href*="/pmp-profile.html"]')){const u=new URL(a.href,location.origin);u.searchParams.set('mock','2');a.href=u.pathname+u.search;}for(const a of $('auth-links').querySelectorAll('a[href*="/pmp-guest.html"]'))a.hidden=true;}
+ if(page==='registered'&&mockNumber>1){const arTitle=mockNumber===2?'الاختبار التجريبي الثاني':'الاختبار التجريبي الثالث';document.title=choose('PMP Mock Exam '+mockNumber,arTitle+' لإدارة المشاريع (PMP)')+' | Tamayuz 10X';const h=document.querySelector('.pmp-header-title h1');if(h)h.textContent=choose('Mock Exam '+mockNumber,arTitle);for(const a of $('main').querySelectorAll('a[href*="/pmp-profile.html"]')){const u=new URL(a.href,location.origin);u.searchParams.set('mock',String(mockNumber));a.href=u.pathname+u.search;}for(const a of $('auth-links').querySelectorAll('a[href*="/pmp-guest.html"]'))a.hidden=true;}
  if(page==='catalog'){
   for(const [n,a,e] of catalogNodes)n.textContent=choose(e,a);
   $('library-language').setAttribute('aria-label',choose('Language','اللغة'));
