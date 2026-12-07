@@ -45,34 +45,34 @@ ar=[]
 ar.append(('dark',f"""<div class="cover-logo">{imgs("logo")}</div>
   <div class="kicker">التميّز التشغيلي · من الدراسات العلمية</div>
   <h1 style="font-size:60px;line-height:1.6">جرّبت أقسام طوارئ أن تضع طبيبًا مع ممرض الفرز.</h1>
-  <h1 class="dim" style="margin-top:12px;font-size:44px;line-height:1.8">وفي تجربة وُزّعت فيها الأيام بالقرعة، قلّت مدة بقاء المرضى في القسم بنحو {L('36')}&nbsp;دقيقة في أيام الطبيب. لكن في مراجعة لأربع تجارب، لم يظهر انخفاض واضح لكل المرضى.</h1>
+  <h1 class="dim" style="margin-top:12px;font-size:44px;line-height:1.8">وفي تجربة وُزّعت فيها الأيام بالقرعة، قلّت مدة بقاء المرضى في القسم بنحو {L('36')}&nbsp;دقيقة في أيام الطبيب، مقارنة بالأيام الأخرى. لكن في مراجعة لأربع تجارب عن الفرز بفريق بدل ممرض واحد، لم يظهر انخفاض يُستبعَد أن يكون صدفةً في مدة بقاء المرضى كلهم.</h1>
   <p class="lead">فمتى تنفع الفكرة؟ تعرض خمس دراسات نُشرت بين عامَي {L('2007')} و{L('2024')} ما يساعد على فهم ذلك.</p>
   <div class="swipe">← اسحب للمتابعة</div>""",NAME))
 ar.append(('',f"""<div class="kicker">الفكرة</div>
   <h2>ما الفرز، ولماذا يُوضع عنده طبيب؟</h2>
   <p class="lead">الفرز هو الخطوة الأولى في قسم الطوارئ، ويحدد فيها ممرض أي المرضى يحتاج إلى العلاج أولًا. وحين يزدحم القسم، يطول انتظار المرضى حتى يراهم طبيب، ويغادر بعضهم قبل أن يُفحص.</p>
   <div class="box">
-    <p>ومع وجود طبيب عند الفرز، يبدأ التعامل مع المريض مبكرًا، ويساعد الطبيب ممرضي الفرز. وفي إحدى التجربتين، أخرج فريق من طبيب وممرض بعض المرضى إلى بيوتهم من الفرز مباشرة.</p>
+    <p>ومع وجود طبيب عند الفرز، يبدأ التعامل مع المريض مبكرًا، ويساعد الطبيب ممرضي الفرز. وفي تجربة أخرى عمل فيها طبيب وممرض معًا عند الفرز، أخرج هذا الفريق بعض المرضى إلى بيوتهم من الفرز مباشرة.</p>
   </div>""",C12))
 ar.append(('',f"""<div class="kicker">التجربة الأولى</div>
   <h2 style="line-height:1.8">قلّت مدة بقاء المرضى في القسم في الأيام التي وُجد فيها الطبيب</h2>
   <div style="margin-top:18px">
     <div class="stat"><span class="n" {SL}>36</span><p>هو عدد الدقائق التي قلّت بها مدة بقاء المرضى في القسم في أيام الطبيب، مقارنة بالأيام الأخرى.</p></div>
   </div>
-  <p class="small" style="margin-top:16px">عمل الطبيب عند الفرز ستة أسابيع، واختيرت أيامه بالقرعة. وغادر قبل اكتمال فحصهم {L('5.4%')} من المرضى في أيامه، و{L('6.6%')} في الأيام الأخرى. وكانت التجربة في قسم واحد.</p>""",C1))
+  <p class="small" style="margin-top:16px">جرت التجربة ستة أسابيع، واختيرت بالقرعة الأيام التي يعمل فيها الطبيب عند الفرز. وغادر قبل اكتمال فحصهم {L('5.4%')} من المرضى في أيامه، و{L('6.6%')} في الأيام الأخرى. وكانت التجربة في قسم واحد.</p>""",C1))
 ar.append(('',f"""<div class="kicker">التجربة الثانية</div>
   <h2 style="line-height:1.8">رأى الطبيب المرضى أبكر في الأيام التي عمل فيها فريق عند الفرز</h2>
   <div style="margin-top:18px">
-    <div class="stat"><span class="n" {SL}>55</span><p>هو عدد الدقائق حتى رأى الطبيب المريض الواقع في منتصف الترتيب في أيام الفريق، وكان ساعة و{L('21')}&nbsp;دقيقة في الأيام الأخرى.</p></div>
+    <div class="stat"><span class="n" {SL}>55</span><p>هو عدد الدقائق حتى رأى الطبيب المريض الذي يقع في منتصف الترتيب، من الأقصر انتظارًا إلى الأطول، في أيام الفريق، وكان ساعة و{L('21')}&nbsp;دقيقة في الأيام الأخرى.</p></div>
   </div>
   <p class="small" style="margin-top:16px">والفريق طبيب وممرض، واختيرت أيامه بالقرعة خلال {L('26')}&nbsp;أسبوعًا. ولم يعد إلى القسم أي مريض أخرجه الفريق من الفرز.</p>""",C2))
 ar.append(('',f"""<div class="kicker">مراجعتان عام {L('2016')}</div>
   <h2 style="line-height:1.8">اختلفت نتائج المراجعتين</h2>
   <ul class="clean">
-    <li {LI}>في تجربتين كنديتين جمعتهما المراجعة الأولى، كانت مدة بقاء المرضى متوسطي الحالة أقصر بنحو {L('26')}&nbsp;دقيقة مع طبيب متمرس عند الفرز منها مع ممرض الفرز وحده. لكن الباحثين قالوا إن الأدلة قد يكون فيها خطر تحيز مرتفع.</li>
+    <li {LI}>في تجربتين كنديتين جمعتهما المراجعة الأولى، كانت مدة بقاء المرضى الذين حالتهم متوسطة الخطورة أقصر بنحو {L('26')}&nbsp;دقيقة مع طبيب طوارئ أتمّ تدريبه التخصصي عند الفرز، منها مع ممرض الفرز وحده. لكن الباحثين قالوا إن خطر التحيز في هذه الأدلة قد يكون مرتفعًا، أي أن طريقة إجراء بعض الدراسات قد تجعل نتائجها تبدو أفضل أو أسوأ من الحقيقة.</li>
     <li {LI}>وفي أربع تجارب جمعتها المراجعة الثانية عن الفرز بفريق، لم يظهر انخفاض يُستبعَد أن يكون صدفةً في مدة بقاء المرضى كلهم. ولا يذكر ملخصها من كان في الفريق.</li>
   </ul>""",C34))
-ar.append(('amber',f"""<div class="kicker">مراجعة لـ{L('20')}&nbsp;تجربة، عام {L('2024')}</div>
+ar.append(('amber',f"""<div class="kicker">مراجعة جمعت {L('20')}&nbsp;تجربة، عام {L('2024')}</div>
   <div class="stat" style="margin-top:14px"><span class="n" {SL}>28</span><p>هو عدد الدقائق التي قلّ بها الوقت حتى يتقرر خروج المريض أو دخوله المستشفى، مع وجود طبيب عند الفرز، مقارنة بالفرز المعتاد.</p></div>
   <ul class="clean">
     <li {LI}>وقلّت نسبة من غادروا قبل أن يراهم أحد: فمن كل {L('100')}&nbsp;مريض غادروا مع الفرز المعتاد، غادر نحو {L('76')}&nbsp;مع وجود الطبيب، بين عدد مماثل من المرضى.</li>
@@ -81,7 +81,7 @@ ar.append(('amber',f"""<div class="kicker">مراجعة لـ{L('20')}&nbsp;تج�
 ar.append(('dark',f"""<div class="kicker">ما يستنتجه الكاتب من الدراسات</div>
   <h2>ما الذي يستطيع القائد فعله؟</h2>
   <ul class="clean">
-    <li><span class="num">1</span>يقيس الأثر على كل فئة من المرضى وحدها، لأنه اختلف بين الحالات الأشد والأخف.</li>
+    <li><span class="num">1</span>يقيس الأثر في كل فئة من المرضى وحدها، لأنه اختلف بين الحالات الأشد والأخف.</li>
     <li><span class="num">2</span>ويراقب الضرر المحتمل، كعودة المرضى بعد خروجهم من الفرز.</li>
     <li><span class="num">3</span>ويحسب تكلفة وقت الطبيب، لأن فائدة الفكرة مقارنة بتكلفتها لم تكن واضحة.</li>
   </ul>
@@ -91,7 +91,7 @@ ar.append(('',f"""<div class="kicker">المصادر وحدود الدليل</di
   <h2 style="font-size:46px">حدود هذه الأدلة</h2>
   <ul class="clean" style="margin-top:2px">
     <li style="font-size:22px;padding:6px 0">أُجريت كل تجربة في قسم واحد، ووُزّعت فيها الأيام بالقرعة، لا الأقسام.</li>
-    <li style="font-size:22px;padding:6px 0">وقالت المراجعة الأولى إن أدلتها قد يكون فيها خطر تحيز مرتفع، ولم تجد الثانية انخفاضًا واضحًا لكل المرضى.</li>
+    <li style="font-size:22px;padding:6px 0">وقالت المراجعة الأولى إن خطر التحيز في أدلتها قد يكون مرتفعًا، أي أن طريقة إجراء بعض الدراسات قد تُميل نتائجها. ولم يظهر في الثانية انخفاض يُستبعَد أن يكون صدفةً في مدة بقاء المرضى كلهم.</li>
     <li style="font-size:22px;padding:6px 0">ولا تذكر الملخصات المنشورة للدراسات الخمس أي مستشفى عربي، ولم تختبر أيٌّ منها الفكرة خارج أقسام الطوارئ.</li>
   </ul>
   <p class="small" style="margin-top:6px;font-size:18px;line-height:1.5"><b>تنويه تحريري:</b> الآراء والتحليلات الواردة في هذا المقال تمثل رأي الكاتب وتحليله المهني استنادًا إلى المصادر المشار إليها، ولا تمثل بالضرورة المواقف الرسمية للجهات المذكورة. وللاطلاع على المعلومات والمراجع الأصلية والكاملة والأحدث، يُرجى الرجوع مباشرة إلى المصادر الأصلية والوثائق الرسمية الواردة في قائمة المراجع.</p>
@@ -114,7 +114,7 @@ en.append(('',f"""<div class="kicker">The first trial</div>
   <div style="margin-top:18px">
     <div class="stat"><span class="n" {SL}>36</span><p>fewer minutes in the department on days with the doctor, compared with days without.</p></div>
   </div>
-  <p class="small" style="margin-top:16px">The doctor worked at triage for six weeks, on days chosen by chance. 5.4% of patients left before their assessment was complete on doctor days, compared with 6.6% on other days. The trial took place in one department.</p>""",C1))
+  <p class="small" style="margin-top:16px">The trial lasted six weeks, and the days with a doctor at triage were chosen by chance. 5.4% of patients left before their assessment was complete on doctor days, compared with 6.6% on other days. The trial took place in one department.</p>""",C1))
 en.append(('',f"""<div class="kicker">The second trial</div>
   <h2>A doctor saw patients sooner on days when a team worked at triage</h2>
   <div style="margin-top:18px">
@@ -124,7 +124,7 @@ en.append(('',f"""<div class="kicker">The second trial</div>
 en.append(('',f"""<div class="kicker">Two reviews in 2016</div>
   <h2>The two reviews reached different results</h2>
   <ul class="clean">
-    <li {LI}>In two Canadian trials pooled by the first review, the stay of medium-acuity patients was about 26 minutes shorter with a senior doctor at triage than with nurse triage. But the authors said the evidence may be at high risk of bias.</li>
+    <li {LI}>In two Canadian trials pooled by the first review, the stay of medium-acuity patients was about 26 minutes shorter with an emergency doctor who had completed specialist training at triage than with nurse triage. But the authors said the evidence may be at high risk of bias, meaning the way some studies were done could make results look better or worse than they are.</li>
     <li {LI}>In four team-triage trials pooled by the second review, there was no statistically significant reduction in length of stay for all patients. The abstract does not say who made up the teams.</li>
   </ul>""",C34))
 en.append(('amber',f"""<div class="kicker">A 2024 review of 20 trials</div>
@@ -146,7 +146,7 @@ en.append(('',f"""<div class="kicker">Sources and limits</div>
   <h2 style="font-size:48px">What this evidence can and cannot tell us</h2>
   <ul class="clean" style="margin-top:2px">
     <li style="font-size:22px;padding:6px 0">Each trial took place in one department, and days, not departments, were assigned by chance.</li>
-    <li style="font-size:22px;padding:6px 0">The first review said its evidence may be at high risk of bias; the second found no clear reduction in length of stay or waiting time for all patients.</li>
+    <li style="font-size:22px;padding:6px 0">The first review said its evidence may be at high risk of bias, meaning study methods may have skewed results; the second found no clear reduction in length of stay or waiting time for all patients.</li>
     <li style="font-size:22px;padding:6px 0">The published abstracts of the five studies do not mention any Arab hospital, and none of the studies tested the idea outside emergency departments.</li>
   </ul>
   <p class="small" style="margin-top:6px;font-size:18px;line-height:1.5"><b>Editorial disclaimer:</b> The views and analyses presented in this article represent the author’s professional interpretation based on the cited sources and do not necessarily represent the official positions of the organizations mentioned. For the original, complete and most current information, please consult the primary sources and official documents listed in the references.</p>
