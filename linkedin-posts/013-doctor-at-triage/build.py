@@ -75,8 +75,8 @@ ar.append(('',f"""<div class="kicker">مراجعتان عام {L('2016')}</div>
 ar.append(('amber',f"""<div class="kicker">مراجعة لـ{L('20')}&nbsp;تجربة، عام {L('2024')}</div>
   <div class="stat" style="margin-top:14px"><span class="n" {SL}>28</span><p>هو عدد الدقائق التي قلّ بها الوقت حتى يتقرر خروج المريض أو دخوله المستشفى، مع وجود طبيب عند الفرز، مقارنة بالفرز المعتاد.</p></div>
   <ul class="clean">
-    <li {LI}>وقلّ أيضًا عدد من غادروا قبل أن يراهم أحد، مقارنة بالفرز المعتاد.</li>
-    <li {LI}>ووصف الباحثون جودة هذا الدليل بأنها متوسطة.</li>
+    <li {LI}>وقلّت نسبة من غادروا قبل أن يراهم أحد: فمن كل {L('100')}&nbsp;مريض غادروا مع الفرز المعتاد، غادر نحو {L('76')}&nbsp;مع وجود الطبيب، بين عدد مماثل من المرضى.</li>
+    <li {LI}>ووصف الباحثون جودة هذا الدليل بأنها متوسطة، أي أن الأثر الحقيقي قريب على الأرجح مما وجدته الدراسات، لكنه قد يختلف عنه.</li>
   </ul>""",C5))
 ar.append(('dark',f"""<div class="kicker">ما يستنتجه الكاتب من الدراسات</div>
   <h2>ما الذي يستطيع القائد فعله؟</h2>
@@ -130,8 +130,8 @@ en.append(('',f"""<div class="kicker">Two reviews in 2016</div>
 en.append(('amber',f"""<div class="kicker">A 2024 review of 20 trials</div>
   <div class="stat" style="margin-top:14px"><span class="n" {SL}>28</span><p>fewer minutes until a decision to discharge or admit the patient with a doctor at triage, compared with routine triage.</p></div>
   <ul class="clean">
-    <li {LI}>Fewer patients left before being seen than with usual triage.</li>
-    <li {LI}>The authors rated the quality of this evidence as moderate.</li>
+    <li {LI}>Fewer patients left before being seen: for every 100 who left with routine triage, about 76 left with a doctor at triage, out of a similar number of patients.</li>
+    <li {LI}>The authors rated the quality of this evidence as moderate, meaning the true effect is probably close to what they found but may differ.</li>
   </ul>""",C5))
 en.append(('dark',f"""<div class="kicker">The author's reading of the studies</div>
   <h2>What can leaders do?</h2>
