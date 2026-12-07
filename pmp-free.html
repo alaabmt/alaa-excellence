@@ -45,7 +45,7 @@
 <div id="exam-list-heading" class="pmp-library-sectionhead"><h2 id="exam-catalog-title" data-en="Mock exams">الاختبارات التجريبية</h2><span id="library-count" role="status"></span></div>
 <p id="exam-list-intro" class="muted" data-en="Choose an available exam to open its practice and exam options.">اختر اختبارًا متاحًا لفتح خيارات التدريب والامتحان الخاصة به.</p>
 <p id="availability" role="status" aria-live="polite">جارٍ التحقق من الأسئلة المتاحة…</p>
-<section id="mock3-owner-preview" class="pmp-library-access" hidden aria-labelledby="mock3-owner-title"><div><h3 id="mock3-owner-title" data-en="Mock Exam 3 — private owner preview">الاختبار التجريبي الثالث — معاينة خاصة للمالك</h3><p id="mock3-owner-count" data-en="Sign in with the authorized owner account to access the private questions.">سجّل الدخول بحساب المالك المخوّل للوصول إلى الأسئلة الخاصة.</p></div><div class="pmp-library-access-actions"><a id="mock3-owner-link" class="btn" href="/pmp-mock3-draft-review.html?lang=ar" data-en="Open private preview">افتح المعاينة الخاصة</a></div></section>
+
 <ol id="exam-list" class="pmp-library-list" aria-labelledby="exam-catalog-title"></ol>
 
 <a id="exam-detail-back" class="pmp-center-back" href="/pmp-free.html?view=exams&amp;lang=ar" data-en="Back to mock exams" hidden>العودة إلى الاختبارات التجريبية</a>
@@ -105,32 +105,7 @@
 </main>
 <footer class="wrap pmp-library-footer"><p data-en="© Tamayuz 10X · Independent educational resource. Not affiliated with or endorsed by PMI.">© التميّز 10X · مورد تعليمي مستقل، لا يتبع معهد إدارة المشاريع (PMI) ولا يحظى باعتماده.</p><nav><a id="library-privacy" href="/privacy-data-use.html" data-en="Privacy">الخصوصية</a><a id="library-terms" href="/terms-of-use.html" data-en="Terms">الشروط</a><a href="/pmp-free.html?lang=ar" data-en="PMP Learning Center">مركز التدريب على اختبار إدارة المشاريع</a></nav></footer>
 <script src="/assets/js/auth-config.js"></script>
-<script type="module" src="/assets/js/pmp-mock.js?v=27"></script>
-<script type="module">
-import {createAuthClient} from '/assets/js/assessment-auth-client.js';
-const p3Params=new URLSearchParams(location.search);
-const p3Section=document.getElementById('mock3-owner-preview');
-const p3List=document.getElementById('exam-list');
-const p3Lang=p3Params.get('lang')==='en'?'en':'ar';
-if(p3Params.get('view')==='exams'||(p3Params.get('view')==='exam'&&p3Params.get('mock')==='3')){
- const p3URL='/pmp-mock3-draft-review.html?lang='+p3Lang;
- const p3IsAr=p3Lang==='ar';
- const p3Link=document.getElementById('mock3-owner-link');
- p3Link.href=p3URL;
- p3Section.hidden=false;
- // The link is a sign-in entry point, not access authorization.
- // Keep it outside the public exam-launch controls and use the review RPC for access.
- (async()=>{try{
-  const client=await createAuthClient();
-  const {data:auth,error:authError}=await client.auth.getUser();
-  if(authError||!auth?.user||auth.user.is_anonymous)return;
-  const {data,error}=await client.rpc('pmp_mock3_draft_review_v2',{p_position:1,p_choices:null});
-  if(error||data?.error||data?.position!==1||data?.total!==180||data?.target!==180||['correct_indices','rationales','feedback','lesson','visual_analysis'].some(k=>k in data||k in (data.ar||{})))return;
-  document.getElementById('mock3-owner-count').textContent=p3IsAr?'180 / 180 سؤالًا متاحًا للمعاينة الخاصة':'180 / 180 questions available for private review';
-  const decorate=()=>{const row=p3List.querySelector('[data-exam="3"]');if(!row||row.querySelector('.pmp-mock3-owner-open')||row.querySelector('.pmp-exam-open'))return;const desc=row.querySelector('.pmp-library-desc p'),state=row.querySelector('.pmp-library-state');if(desc)desc.textContent=p3IsAr?'180 / 180 سؤالًا في المعاينة الخاصة':'180 / 180 questions in private preview';if(state)state.textContent=p3IsAr?'متاح للمالك فقط':'Owner access only';const link=document.createElement('a');link.className='pmp-library-select pmp-mock3-owner-open';link.href=p3URL;link.textContent=p3IsAr?'افتح المعاينة':'Open preview';row.append(link);};
-  if(p3Params.get('view')==='exams'){new MutationObserver(decorate).observe(p3List,{childList:true});decorate();}
- }catch{/* The private link remains available; the review page enforces authorization. */}})();
-}
-</script>
+<script type="module" src="/assets/js/pmp-mock.js?v=28"></script>
+
 </body>
 </html>
