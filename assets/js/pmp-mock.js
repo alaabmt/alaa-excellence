@@ -84,6 +84,16 @@ function practiceMapCounts(answered,ended){
  $('pmp-count-incorrect').textContent=show&&(valid||answered===0)?String(valid?s.incorrect:0):'—';
  $('pmp-count-correct-label').textContent=choose('Correct','إجابات صحيحة');
  $('pmp-count-incorrect-label').textContent=choose('Incorrect','إجابات خاطئة');
+ const measured=show&&valid&&answered>0;
+ // Compare exact ratios before formatting; the denominator is answered, not the full exam.
+ const band=!measured?'none':s.correct*100<70*answered?'low':s.correct*100<80*answered?'medium':'high';
+ box.dataset.readiness=band;
+ const pct=n=>((n/answered*100).toFixed(1).replace(/\.0$/,''))+'%';
+ $('pmp-pct-correct').textContent=measured?'('+pct(s.correct)+')':'—';
+ $('pmp-pct-incorrect').textContent=measured?'('+pct(s.incorrect)+')':'—';
+ $('pmp-practice-readiness').textContent=band==='high'?choose('Ready range · 80–100%','نطاق الجاهزية · 80–100%'):band==='medium'?choose('Almost ready · 70–<80%','قريب من الجاهزية · 70–أقل من 80%'):band==='low'?choose('Needs improvement · below 70%','يحتاج إلى تحسين · أقل من 70%'):choose('No accuracy score yet','لا توجد نسبة أداء بعد');
+ $('pmp-practice-basis').textContent=choose('Based on answered questions only. Practice guide, not an official passing score.','تُحسب من الأسئلة المجاب عنها فقط. مؤشر تدريبي وليس درجة النجاح الرسمية.');
+
 }
 function view(){
  if(!attempt)return;
