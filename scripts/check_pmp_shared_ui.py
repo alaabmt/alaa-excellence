@@ -827,6 +827,35 @@ with sync_playwright() as pw:
                 for test_width in (320,390,768,1280):
                     page.set_viewport_size({"width":test_width,"height":900})
                     layout(page,article_lang)
+                    if slug=="article-pmp-project-success-benefits-realization":
+                        # Page-wide overflow alone misses a collapsed option text column.
+                        options=page.locator("#benefits-practice .benefits-option")
+                        expect(options).to_have_count(9)
+                        for option in options.all():
+                            geometry=option.evaluate("""el => {
+                                const radio=el.querySelector('input[type=radio]');
+                                const text=el.querySelector('span');
+                                const box=el.getBoundingClientRect(), r=radio.getBoundingClientRect(), t=text.getBoundingClientRect();
+                                const range=document.createRange(); range.selectNodeContents(text);
+                                const lines=[...range.getClientRects()];
+                                return {width:box.width, radio:r.width, text:t.width,
+                                  contained:r.left>=box.left-1 && r.right<=box.right+1 && t.left>=box.left-1 && t.right<=box.right+1,
+                                  noOverlap:r.right<=t.left+1 || t.right<=r.left+1,
+                                  side:document.documentElement.dir==='rtl'?r.left>=t.right-1:r.right<=t.left+1,
+                                  lineCount:lines.length, height:t.height, lineHeight:parseFloat(getComputedStyle(text).lineHeight),
+                                  clipped:text.scrollWidth>text.clientWidth+1};
+                            }""")
+                            assert 16<=geometry["radio"]<=22, (article_lang,test_width,geometry)
+                            assert geometry["text"]>=100 and geometry["text"]>=geometry["width"]*.65, (article_lang,test_width,geometry)
+                            assert geometry["contained"] and geometry["noOverlap"] and geometry["side"] and not geometry["clipped"], (article_lang,test_width,geometry)
+                            assert geometry["height"]<=geometry["lineHeight"]*8+2, (article_lang,test_width,geometry)
+                        first=options.nth(1)
+                        first.locator("span").click()
+                        expect(first.locator("input")).to_be_checked()
+                        page.locator(".benefits-question").first.locator(".benefits-check").click()
+                        expect(page.locator(".benefits-question").first.locator(".benefits-feedback")).to_have_attribute("data-result","correct")
+                        page.locator("#benefits-reset").click()
+                        expect(page.locator("#benefits-practice input:checked")).to_have_count(0)
                 page.set_viewport_size({"width":width,"height":900})
                 page.locator("header .lang-switch a").first.click()
                 expect(page.locator("html")).to_have_attribute("lang","en" if article_lang=="ar" else "ar")
