@@ -339,6 +339,18 @@ html[dir=rtl] .pmp-center-cta:after{content:"←"}
 /* Practice-only accuracy row, independent of question-map flags and completion. */
 .pmp-workspace .pmp-practice-counts[hidden]{display:none!important}
 .pmp-workspace .pmp-practice-counts{grid-template-columns:repeat(2,minmax(0,1fr));margin-block:0 12px}
-.pmp-workspace .pmp-practice-counts>div:first-child{background:#e4f3e9;border:1px solid #83b497;color:#164b36}
-.pmp-workspace .pmp-practice-counts>div:last-child{background:#fcebea;border:1px solid #d6a2a0;color:#862c27}
-.pmp-workspace #pmp-count-correct{color:#164b36}.pmp-workspace #pmp-count-incorrect{color:#862c27}
+.pmp-workspace .pmp-practice-counts>.pmp-practice-correct{background:#f3f6fa;border:1px solid #cbd5e1;color:#334155}
+.pmp-workspace .pmp-practice-counts>.pmp-practice-incorrect{background:#fcebea;border:1px solid #d6a2a0;color:#862c27}
+.pmp-workspace .pmp-practice-counts[data-readiness="none"]>.pmp-practice-incorrect{background:#f3f6fa;border-color:#cbd5e1;color:#334155}
+.pmp-workspace .pmp-practice-counts[data-readiness="low"]>.pmp-practice-correct{background:#fcebea;border-color:#d6a2a0;color:#862c27}
+.pmp-workspace .pmp-practice-counts[data-readiness="medium"]>.pmp-practice-correct{background:#fff1da;border-color:#d8a45d;color:#854d0e}
+.pmp-workspace .pmp-practice-counts[data-readiness="high"]>.pmp-practice-correct{background:#e4f3e9;border-color:#83b497;color:#164b36}
+.pmp-workspace .pmp-practice-counts .pmp-practice-value{display:flex;align-items:baseline;justify-content:center;gap:4px;flex-wrap:wrap;max-width:100%;font-variant-numeric:tabular-nums}
+.pmp-workspace .pmp-practice-counts .pmp-practice-value strong,.pmp-workspace .pmp-practice-counts .pmp-practice-value span{color:inherit}
+.pmp-workspace .pmp-practice-counts .pmp-practice-value span{font-size:.8rem;font-weight:600;white-space:nowrap}
+.pmp-workspace .pmp-practice-readiness,.pmp-workspace .pmp-practice-basis{grid-column:1/-1;margin:0;text-align:start;font-size:.76rem;line-height:1.45;overflow-wrap:break-word}
+.pmp-workspace .pmp-practice-readiness{font-weight:700;color:#334155}
+.pmp-workspace .pmp-practice-counts[data-readiness="low"] .pmp-practice-readiness{color:#862c27}
+.pmp-workspace .pmp-practice-counts[data-readiness="medium"] .pmp-practice-readiness{color:#854d0e}
+.pmp-workspace .pmp-practice-counts[data-readiness="high"] .pmp-practice-readiness{color:#164b36}
+.pmp-workspace .pmp-practice-basis{color:#475569}
