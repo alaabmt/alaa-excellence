@@ -1,4 +1,7 @@
 {
-  "action": "rehearse",
-  "date": "2026-12-03"
+  "action": "manual_qa",
+  "slug": "case-alaska-nuka-community-owned-care",
+  "date": "2026-12-09",
+  "manual_ref": "tenx-manual/nuka-2026-12-09",
+  "manual_sha": "15dff9f142cdfd4a24fd2711c8648fff6d44fcd9"
 }

@@ -323,6 +323,9 @@ def main():
         if req.get("action")=="build":build_request(req,int(os.environ["GITHUB_RUN_ID"]),token)
         elif req.get("action")=="release":release_request(req,token)
         elif req.get("action")=="rehearse":native_rehearsal(req,int(os.environ["GITHUB_RUN_ID"]),token)
+        elif req.get("action")=="manual_qa":
+            from .manual_qa import qa_request
+            qa_request(req,int(os.environ["GITHUB_RUN_ID"]),token)
         else:raise Invalid("unknown handoff action")
         return 0
     except Exception as e:

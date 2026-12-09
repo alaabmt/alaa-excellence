@@ -8,7 +8,7 @@
   "website": "https://tamayuz10x.com",
   "timezone": "Asia/Dubai",
   "updated_at": "2026-12-09",
-  "workflow_status": "retry_waiting",
+  "workflow_status": "reconciling",
   "current_stage": "final_quality_gate",
   "run_lease": null,
   "current_item": {
@@ -61,6 +61,16 @@
       "video": "https://www.youtube.com/watch?v=BdYWQZOntJc",
       "video_playback": "NOT_VERIFIED",
       "provisional_date": "2026-12-09"
+    },
+    "manual_qa": {
+      "status": "submitted",
+      "request": {
+        "action": "manual_qa",
+        "slug": "case-alaska-nuka-community-owned-care",
+        "date": "2026-12-09",
+        "manual_ref": "tenx-manual/nuka-2026-12-09",
+        "manual_sha": "15dff9f142cdfd4a24fd2711c8648fff6d44fcd9"
+      }
     }
   },
   "stage_order": [
@@ -102,7 +112,7 @@
     "duplicate_rule": "Check the checkpoint, repository records, intended artifacts and live destination before publication or delivery.",
     "routine_approval": "Continue without routine editorial approval when authorized; stop for confirmations required by the platform."
   },
-  "next_action": "Resume existing Nuka manual_candidate branch tenx-manual/nuka-2026-12-09 at 15dff9f142cdfd4a24fd2711c8648fff6d44fcd9; generate actual covers and verify mobile/technical quality, update provisional date and reconcile main before atomic release; no new case.",
+  "next_action": "Inspect actual native manual_qa Actions run; retrieve candidate-report and both JPEGs and 390px screenshots from tenx-manual-qa branch. No production publication until visual review and CAS reconciliation.",
   "last_run": {
     "mode": "owner_directed_chat_github_publication",
     "status": "deployed_pages_success_public_http_and_runtime_not_verified",
@@ -263,10 +273,7 @@
     "company_insider_critique",
     "bilingual_parity"
   ],
-  "blocker": {
-    "type": "missing_candidate_raster_and_runtime_verification",
-    "detail": "Both candidate JPEGs missing (404 on candidate branch); no safe staging-only dispatch via available connector; local GitHub clone DNS blocked. Mobile, audio and technical candidate QA not verified. Direct academic full-text link opens unavailable; indexed evidence retrieved."
-  },
+  "blocker": null,
   "pending_tts": [
     {
       "slug": "case-brazil-family-health-strategy-community-primary-care",
@@ -496,7 +503,7 @@
   "daily_content_cycle": {
     "date": "2026-12-09",
     "status": "manual_candidate_staged_not_published",
-    "next_action": "Resume existing Nuka manual_candidate branch tenx-manual/nuka-2026-12-09 at 15dff9f142cdfd4a24fd2711c8648fff6d44fcd9; generate actual covers and verify mobile/technical quality, update provisional date and reconcile main before atomic release; no new case."
+    "next_action": "Inspect actual native manual_qa Actions run; retrieve candidate-report and both JPEGs and 390px screenshots from tenx-manual-qa branch. No production publication until visual review and CAS reconciliation."
   },
   "last_published_item": {
     "slug": "case-new-zealand-bowel-screening-early-detection",
