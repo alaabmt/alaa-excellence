@@ -3038,6 +3038,27 @@
         "subtitle": "Shape product features with stakeholders.",
         "alt": "Navy and gold illustrated cover with connected elements symbolizing collaborative product development."
       }
+    },
+    {
+      "slug": "case-alaska-nuka-community-owned-care",
+      "category": "case",
+      "procedural_scene": "abstract-transformation",
+      "ar": {
+        "title": [
+          "ألاسكا",
+          "الرعاية التي تعرف مرضاها"
+        ],
+        "subtitle": "فرق متكاملة ومجتمع يشارك في تصميم الرعاية.",
+        "alt": "رسم رمزي لشبكة مترابطة تمثل فرق الرعاية وعلاقتها بالمجتمع؛ ليس تصويرًا لمؤسسة حقيقية."
+      },
+      "en": {
+        "title": [
+          "Alaska",
+          "Care That Knows Its Patients"
+        ],
+        "subtitle": "Integrated teams and community ownership.",
+        "alt": "Symbolic illustration of a connected network representing care teams and their community, not a photograph of the institution."
+      }
     }
   ]
 }
