@@ -1,0 +1,93 @@
+{
+  "slug": "operating-room-infection-fmea",
+  "source": {
+    "doi": "10.3389/fpubh.2026.1826841",
+    "title": "Application research of sensory control management in operating room based on failure mode and effect analysis",
+    "full_text_read": true,
+    "full_text_origin": "Europe PMC fullTextXML (PMC13473422)",
+    "supplementary_opened": [
+      "Table_1.docx (Supplementary Table 1)"
+    ],
+    "supplementary_missing": [],
+    "inventory_updated": "2026-12-06",
+    "figures": "The paper has no figures."
+  },
+  "items": [
+    {
+      "id": "Table 1",
+      "type": "table",
+      "title_original": "Scoring criteria for the severity level of results caused by risks",
+      "page_or_location": "Frontiers in Public Health 2026 (Europe PMC PMC13473422)",
+      "importance": "supporting",
+      "license": "CC BY 4.0 (Frontiers open access; reuse with attribution)",
+      "placement": null,
+      "treatment": "summarized",
+      "verification": "verified-values",
+      "notes": "Ten-level severity scale; the article states its basis and range in Step 5 and does not reproduce the ten rows.",
+      "exclusion_reason": "Ten rows of local scoring wording; the article explains the scale's logic and extremes in one sentence."
+    },
+    {
+      "id": "Table 2",
+      "type": "table",
+      "title_original": "The scoring criteria for the incidence rate of risks",
+      "page_or_location": "Frontiers in Public Health 2026 (Europe PMC PMC13473422)",
+      "importance": "supporting",
+      "license": "CC BY 4.0 (Frontiers open access; reuse with attribution)",
+      "placement": null,
+      "treatment": "summarized",
+      "verification": "verified-values",
+      "notes": "Ten-level occurrence scale from 1/15,000 or lower to 1/2 or higher; both extremes appear in Step 5.",
+      "exclusion_reason": "Ten rows of local scoring wording; both extremes are stated in the text."
+    },
+    {
+      "id": "Table 3",
+      "type": "table",
+      "title_original": "Scoring criteria for the detectability level of risks",
+      "page_or_location": "Frontiers in Public Health 2026 (Europe PMC PMC13473422)",
+      "importance": "supporting",
+      "license": "CC BY 4.0 (Frontiers open access; reuse with attribution)",
+      "placement": null,
+      "treatment": "summarized",
+      "verification": "verified-values",
+      "notes": "Ten-level detection scale based on monitoring sensitivity and timeliness; summarized in Step 5.",
+      "exclusion_reason": "Ten rows of local scoring wording; the basis is summarized in the text."
+    },
+    {
+      "id": "Table 4",
+      "type": "table",
+      "title_original": "Changes in RPN score before and after intervention for high-risk projects",
+      "page_or_location": "Frontiers in Public Health 2026 (Europe PMC PMC13473422)",
+      "importance": "core",
+      "license": "CC BY 4.0 (Frontiers open access; reuse with attribution)",
+      "placement": "source-table-4",
+      "treatment": "abridged",
+      "verification": "verified-values",
+      "notes": "All ten items with S, O, D and RPN before and after and improvement rates equal the source XML; the intervention-strategies column is omitted and summarized in Step 7 (disclosed in the source note as abridged)."
+    },
+    {
+      "id": "Table 5",
+      "type": "table",
+      "title_original": "Changes in infection control indicators in the operating room before and after intervention",
+      "page_or_location": "Frontiers in Public Health 2026 (Europe PMC PMC13473422)",
+      "importance": "core",
+      "license": "CC BY 4.0 (Frontiers open access; reuse with attribution)",
+      "placement": "source-table-5",
+      "treatment": "translated",
+      "verification": "verified-values",
+      "notes": "All six indicators with counts, chi-square, P, effect size and CI equal the source XML; P=0.000 is written P<0.001 as in the paper's text."
+    },
+    {
+      "id": "Supplementary Table 1",
+      "type": "table",
+      "title_original": "The RPN score of risk points in the operating room risk assessment system in July 2023",
+      "page_or_location": "Frontiers in Public Health 2026 (Europe PMC PMC13473422)",
+      "importance": "core",
+      "license": "CC BY 4.0 (Frontiers open access; reuse with attribution)",
+      "placement": null,
+      "treatment": "summarized",
+      "verification": "verified-values",
+      "notes": "Opened via the Europe PMC supplementaryFiles zip (Table_1.docx, 49 rows, S x O x D equals the printed score in every row). Used for the observation about the priority cutoff (two items at 150 labeled medium-high) and for the count of 49 risks.",
+      "exclusion_reason": "The 49-row baseline is too long for the article; the observation and the top ten (Table 4) carry the point."
+    }
+  ]
+}
