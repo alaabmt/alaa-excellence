@@ -102,3 +102,27 @@
 #dr-feedback .dr-breakdown-row:has(.dr-dot-problem) strong{color:#991b1b}
 #dr-feedback .dr-breakdown-row:has(.dr-dot-cause) strong,#dr-feedback .dr-breakdown-row:has(.dr-dot-constraint) strong{color:#854d0e}
 #dr-feedback .dr-breakdown-row:has(.dr-dot-ask) strong{color:#5b21b6}
+
+/* Original educational supplement; only rendered inside revealed Mock 3 feedback. */
+#dr-feedback .dr-mc h2{color:#0b2545}
+#dr-feedback .dr-mc h3{font-size:1rem;margin:20px 0 8px;color:#153d78;line-height:1.5}
+#dr-feedback .dr-mc-table{table-layout:fixed;width:100%;border-collapse:collapse;font-size:.85rem;margin:12px 0;line-height:1.5}
+#dr-feedback .dr-mc-table th,#dr-feedback .dr-mc-table td{padding:7px 5px;border:1px solid #dce4ed;text-align:start;overflow-wrap:anywhere;vertical-align:top}
+#dr-feedback .dr-mc-table thead th{background:#edf4fa;color:#0b2545}
+#dr-feedback .dr-mc-table th:first-child{width:37%}
+#dr-feedback .dr-mc-table td{font-variant-numeric:tabular-nums}
+#dr-feedback .dr-mc-flow{padding-inline-start:24px;margin:8px 0}
+#dr-feedback .dr-mc-flow li{padding:8px 9px;background:#edf4fa;border-radius:8px;margin-block:6px;overflow-wrap:anywhere}
+#dr-feedback .dr-mc-figure{margin:12px 0;padding:12px 8px;background:#f4f7fb;border-radius:9px}
+#dr-feedback .dr-mc-figure figcaption{font-size:.86rem;font-weight:700;margin-bottom:8px}
+#dr-feedback .dr-mc-bar-row{display:grid;grid-template-columns:minmax(55px,auto) minmax(0,1fr) minmax(52px,auto);gap:8px;align-items:center;font-size:.84rem;margin:7px 0}
+#dr-feedback .dr-mc-bar-row progress{width:100%;min-width:0;height:14px;appearance:none;border:0;border-radius:5px;background:#e4ebf1;accent-color:#21865c}
+#dr-feedback .dr-mc-bar-row progress::-webkit-progress-bar{background:#e4ebf1;border-radius:5px}
+#dr-feedback .dr-mc-bar-row progress::-webkit-progress-value{background:#21865c;border-radius:5px}
+#dr-feedback .dr-mc-bar-row progress::-moz-progress-bar{background:#21865c;border-radius:5px}
+#dr-feedback .dr-mc-bar-row progress.dr-mc-late{accent-color:#a16207}
+#dr-feedback .dr-mc-bar-row progress.dr-mc-late::-webkit-progress-value{background:#a16207}
+#dr-feedback .dr-mc-bar-row progress.dr-mc-late::-moz-progress-bar{background:#a16207}
+#dr-feedback .dr-mc-number{text-align:end;font-variant-numeric:tabular-nums}
+#dr-feedback .dr-mc-note{font-size:.8rem;color:#526273}
+#dr-feedback .dr-mc-note a{overflow-wrap:anywhere}

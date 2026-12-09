@@ -1745,6 +1745,27 @@
       }
     },
     {
+      "slug": "article-oe-evidence-doctor-at-triage",
+      "background": "assets/previews/story-backgrounds/article-oe-evidence-doctor-at-triage.jpg",
+      "category": "article",
+      "ar": {
+        "title": [
+          "طبيب عند",
+          "باب الطوارئ"
+        ],
+        "subtitle": "ماذا تقول خمس دراسات؟",
+        "alt": "غلاف توضيحي بالكحلي والذهبي لمقال عن وضع طبيب عند فرز المرضى في أقسام الطوارئ، يظهر فيه باب ومقعد انتظار وسماعة طبيب."
+      },
+      "en": {
+        "title": [
+          "A Doctor at",
+          "the Front Door"
+        ],
+        "subtitle": "What five studies show",
+        "alt": "Navy and gold editorial cover for an article about putting a doctor at emergency department triage, showing a door, a waiting bench, and a stethoscope."
+      }
+    },
+    {
       "slug": "article-oe-evidence-discharge-before-noon",
       "background": "assets/previews/story-backgrounds/article-oe-evidence-discharge-before-noon.jpg",
       "category": "article",
@@ -2869,6 +2890,153 @@
         ],
         "subtitle": "A platform, two tools, and a report on freelance work in one week.",
         "alt": "Navy and gold illustrative cover for a weekly radar article, showing a radar screen with five blips, one of them circled for review."
+      }
+    },
+    {
+      "slug": "article-pmp-monte-carlo",
+      "category": "article",
+      "procedural_scene": "abstract-transformation",
+      "ar": {
+        "title": [
+          "محاكاة مونت كارلو",
+          "هل الموعد واقعي؟"
+        ],
+        "subtitle": "احسب احتمال الإنجاز قبل الالتزام بالموعد.",
+        "alt": "غلاف توضيحي بالكحلي والذهبي عن محاكاة مونت كارلو، مع شبكة رمزية لمسارات العمل المتصلة."
+      },
+      "en": {
+        "title": [
+          "Monte Carlo Simulation",
+          "Is the Deadline Realistic?"
+        ],
+        "subtitle": "Assess the probability of completion before committing.",
+        "alt": "Navy and gold illustrative cover for Monte Carlo simulation, with a symbolic network of connected work paths."
+      }
+    },
+    {
+      "slug": "article-pmp-project-success-benefits-realization",
+      "category": "article",
+      "procedural_scene": "abstract-transformation",
+      "ar": {
+        "title": [
+          "في الموعد وضمن الميزانية",
+          "ولكن هل نجح المشروع؟"
+        ],
+        "subtitle": "من تسليم المخرجات إلى تحقيق المنافع.",
+        "alt": "غلاف توضيحي بالكحلي والذهبي يرمز إلى ترابط مراحل العمل والتحول."
+      },
+      "en": {
+        "title": [
+          "On Time, On Budget",
+          "Was the Project Successful?"
+        ],
+        "subtitle": "From project delivery to business benefits.",
+        "alt": "Navy and gold illustrative cover with interconnected stages symbolizing transformation."
+      }
+    },
+    {
+      "slug": "article-pmp-pizza-party-team-workload",
+      "category": "article",
+      "procedural_scene": "abstract-transformation",
+      "ar": {
+        "title": [
+          "حفلة بيتزا لن تحل",
+          "مشكلة الفريق المُنهك"
+        ],
+        "subtitle": "عالج عبء العمل لا أعراضه.",
+        "alt": "غلاف توضيحي بالكحلي والذهبي يرمز إلى ترابط مراحل العمل والتحول."
+      },
+      "en": {
+        "title": [
+          "A Pizza Party Won’t Fix",
+          "an Overworked Team"
+        ],
+        "subtitle": "Address the causes of excessive workload.",
+        "alt": "Navy and gold illustrative cover with interconnected stages symbolizing transformation."
+      }
+    },
+    {
+      "slug": "article-pmp-risk-breakdown-structure",
+      "category": "article",
+      "procedural_scene": "abstract-transformation",
+      "ar": {
+        "title": [
+          "هيكل تقسيم المخاطر",
+          "كيف نحدد مصادرها؟"
+        ],
+        "subtitle": "صنّف المخاطر وفق مصادرها.",
+        "alt": "غلاف توضيحي بالكحلي والذهبي يرمز إلى ترابط مراحل العمل والتحول."
+      },
+      "en": {
+        "title": [
+          "Risk Breakdown Structure",
+          "Find the Sources of Risk"
+        ],
+        "subtitle": "Group risks by source.",
+        "alt": "Navy and gold illustrative cover with interconnected stages symbolizing transformation."
+      }
+    },
+    {
+      "slug": "article-pmp-gao-las-vegas-schedule-risk",
+      "category": "article",
+      "procedural_scene": "abstract-transformation",
+      "ar": {
+        "title": [
+          "محاكاة مونت كارلو",
+          "مركز لاس فيغاس الطبي"
+        ],
+        "subtitle": "تقدير احتمال الإنجاز في الموعد.",
+        "alt": "غلاف توضيحي بالكحلي والذهبي يرمز إلى ترابط مراحل العمل والتحول."
+      },
+      "en": {
+        "title": [
+          "Monte Carlo Simulation",
+          "Las Vegas Medical Center"
+        ],
+        "subtitle": "Assess schedule uncertainty.",
+        "alt": "Navy and gold illustrative cover with interconnected stages symbolizing transformation."
+      }
+    },
+    {
+      "slug": "article-pmp-cost-aggregation",
+      "category": "article",
+      "procedural_scene": "abstract-transformation",
+      "ar": {
+        "title": [
+          "تجميع التكاليف",
+          "من الحزم إلى الميزانية"
+        ],
+        "subtitle": "افهم تجميع التقديرات والاحتياطيات.",
+        "alt": "غلاف توضيحي بالكحلي والذهبي يضم شبكة من عناصر مترابطة ترمز إلى تجميع تكاليف المشروع."
+      },
+      "en": {
+        "title": [
+          "Cost Aggregation",
+          "From Estimates to Budget"
+        ],
+        "subtitle": "Roll up estimates and understand reserves.",
+        "alt": "Navy and gold illustrated cover with interconnected elements symbolizing project cost aggregation."
+      }
+    },
+    {
+      "slug": "article-pmp-prune-product-tree",
+      "category": "article",
+      "procedural_scene": "abstract-transformation",
+      "ar": {
+        "title": [
+          "تقليم شجرة المنتج",
+          "كيف نختار خصائصه؟"
+        ],
+        "subtitle": "تعاون لترتيب نمو الخصائص.",
+        "alt": "غلاف توضيحي بالكحلي والذهبي لعناصر مترابطة ترمز إلى المشاركة في تشكيل نمو المنتج."
+      },
+      "en": {
+        "title": [
+          "Prune the Product Tree",
+          "Grow What Matters"
+        ],
+        "subtitle": "Shape product features with stakeholders.",
+        "alt": "Navy and gold illustrated cover with connected elements symbolizing collaborative product development."
       }
     }
   ]

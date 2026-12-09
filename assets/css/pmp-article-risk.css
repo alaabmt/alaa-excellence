@@ -1,0 +1,32 @@
+/* Standalone PMP knowledge article, scoped to article body. */
+.pmp-risk-article{max-width:900px;margin:auto;padding:32px 22px 64px;color:#263b4f;line-height:1.9;overflow-wrap:anywhere}
+.pmp-risk-article h2{font-size:clamp(1.3rem,3vw,1.75rem);line-height:1.5;color:#0b2545;margin:32px 0 10px}
+.pmp-risk-article p{font-size:1.05rem;margin:10px 0 16px}
+.pmp-risk-article .article-lead{font-size:1.14rem}
+.pmp-risk-article .pmp-risk-back{display:inline-flex;min-height:44px;align-items:center;color:#153d78;font-weight:700}
+.pmp-risk-article h1{font-size:clamp(1.75rem,5vw,2.7rem);line-height:1.4;color:#0b2545;margin:12px 0 20px}
+.pmp-risk-article .risk-card{border:1px solid #dce4ed;border-radius:12px;background:#f7f9fc;padding:clamp(14px,3vw,24px);margin:20px 0}
+.pmp-risk-article .risk-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pmp-risk-article .risk-metric{background:white;padding:14px;border:1px solid #dce4ed;border-radius:10px;min-width:0}
+.pmp-risk-article .risk-metric strong{display:block;font-size:1.7rem;color:#0b2545;font-variant-numeric:tabular-nums}
+.pmp-risk-article .risk-bar-track{position:relative;height:16px;background:#e1e8ef;border-radius:4px;direction:ltr}
+.pmp-risk-article .risk-fill{display:block;height:100%;background:#2563eb;border-radius:4px}
+.pmp-risk-article .risk-marker{position:absolute;height:24px;top:-4px;width:2px;background:#0b2545}
+.pmp-risk-article .risk-row{margin:14px 0}
+.pmp-risk-article .risk-row label{font-weight:700}
+.pmp-risk-article .risk-row output{float:inline-end;font-weight:700}
+.pmp-risk-article input[type=range]{width:100%;height:32px;accent-color:#153d78;direction:ltr}
+.pmp-risk-article #pmp-risk-lab[data-met=true] #risk-success{color:#166346}
+.pmp-risk-article #pmp-risk-lab[data-met=false] #risk-success{color:#a42b29}
+.pmp-risk-article #pmp-risk-lab[data-met=true] #risk-bar{background:#16805d}
+.pmp-risk-article #pmp-risk-lab[data-met=false] #risk-bar{background:#b28643}
+.pmp-risk-article #risk-reset{min-height:44px;width:100%;font:inherit;font-weight:700;background:white;color:#153d78;border:1px solid #c5d2df;border-radius:8px;cursor:pointer}
+.pmp-risk-article input:focus-visible,.pmp-risk-article button:focus-visible,.pmp-risk-article a:focus-visible{outline:3px solid #b28643;outline-offset:3px}
+.pmp-risk-article .risk-note{font-size:.9rem;color:#506477}
+.pmp-risk-article .risk-join{text-align:center;background:#0b2545;color:white;border-radius:10px;padding:12px;margin-top:12px;font-weight:700}
+.pmp-risk-article .risk-scenario{padding:8px 0}
+.pmp-risk-article .risk-scenario strong{display:block}
+.pmp-risk-article .risk-scenario .risk-fill{background:#b28643}
+.pmp-risk-article .risk-scenario:last-of-type .risk-fill{background:#16805d}
+.pmp-risk-article .risk-refs li{margin:10px 0;overflow-wrap:anywhere}
+@media(max-width:420px){.pmp-risk-article{padding-inline:16px}.pmp-risk-article .risk-metric{padding:10px}.pmp-risk-article .risk-metric strong{font-size:1.4rem}}
