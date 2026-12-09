@@ -8,13 +8,9 @@
   "website": "https://tamayuz10x.com",
   "timezone": "Asia/Dubai",
   "updated_at": "2026-12-09",
-  "workflow_status": "in_progress",
+  "workflow_status": "retry_waiting",
   "current_stage": "final_quality_gate",
-  "run_lease": {
-    "owner": "manual-chat-case-2026-12-09",
-    "acquired_at": "2026-12-09T22:03:28+04:00",
-    "expires_at": "2026-12-09T23:53:28+04:00"
-  },
+  "run_lease": null,
   "current_item": {
     "slug": "case-alaska-nuka-community-owned-care",
     "artifact_root": "automation/10x-cases/case-alaska-nuka-community-owned-care/",
@@ -24,7 +20,8 @@
     },
     "evidence_pack": {
       "path": "automation/10x-cases/case-alaska-nuka-community-owned-care/evidence-pack.md",
-      "status": "documented_historical_evidence"
+      "status": "documented_historical_evidence",
+      "commit": "919988c15bfbe6ebeff7dd75947f1fde2fb82888"
     },
     "backcasting_and_10x_analysis": {
       "path": "automation/10x-cases/case-alaska-nuka-community-owned-care/backcasting-and-10x-analysis.md",
@@ -50,6 +47,11 @@
       "path": "automation/10x-cases/case-alaska-nuka-community-owned-care/bilingual-parity-review.md",
       "commit": "686705e8e7e7611c446edd829ec7989e338a5129",
       "status": "draft_review_complete_technical_unverified"
+    },
+    "quality_review": {
+      "path": "automation/10x-cases/case-alaska-nuka-community-owned-care/quality-review.md",
+      "commit": "057fc2d0ae63d1fb910f6f760d97601a7f4397ca",
+      "status": "draft_editorial_review_completed_release_blocked"
     }
   },
   "stage_order": [
@@ -91,7 +93,7 @@
     "duplicate_rule": "Check the checkpoint, repository records, intended artifacts and live destination before publication or delivery.",
     "routine_approval": "Continue without routine editorial approval when authorized; stop for confirmations required by the platform."
   },
-  "next_action": "Resolve video, verify primary study full text, render candidate and complete technical quality gates",
+  "next_action": "Resume Nuka final_quality_gate: verify video and sources; use approved manual path if suitable or justified no-video handoff; render and inspect candidate; verify release. Do not start a new case.",
   "last_run": {
     "mode": "owner_directed_chat_github_publication",
     "status": "deployed_pages_success_public_http_and_runtime_not_verified",
@@ -252,7 +254,10 @@
     "company_insider_critique",
     "bilingual_parity"
   ],
-  "blocker": null,
+  "blocker": {
+    "type": "publication_gate_pending",
+    "detail": "Suitable video candidate identified; playback/publisher/embed not verified. Handoff renderer explicitly lacks video support. Full-text source links, actual cover/mobile/TTS and technical candidate gates pending. No release attempted."
+  },
   "pending_tts": [
     {
       "slug": "case-brazil-family-health-strategy-community-primary-care",
@@ -481,8 +486,8 @@
   ],
   "daily_content_cycle": {
     "date": "2026-12-09",
-    "status": "in_progress",
-    "next_action": "Resolve video, verify primary study full text, render candidate and complete technical quality gates"
+    "status": "drafts_created_release_pending",
+    "next_action": "Resume Nuka final_quality_gate: verify video and sources; use approved manual path if suitable or justified no-video handoff; render and inspect candidate; verify release. Do not start a new case."
   },
   "last_published_item": {
     "slug": "case-new-zealand-bowel-screening-early-detection",
