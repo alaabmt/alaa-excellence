@@ -63,13 +63,15 @@
       "provisional_date": "2026-12-09"
     },
     "manual_qa": {
-      "status": "submitted",
+      "status": "visual_correction_submitted",
+      "previous_run": 48375112183,
+      "previous_candidate": "91fe07268f5bee667d828061317deeb7cb135aeb",
       "request": {
         "action": "manual_qa",
         "slug": "case-alaska-nuka-community-owned-care",
         "date": "2026-12-09",
-        "manual_ref": "tenx-manual/nuka-2026-12-09",
-        "manual_sha": "15dff9f142cdfd4a24fd2711c8648fff6d44fcd9"
+        "manual_ref": "tenx-manual/nuka-2026-12-09-visual-fix",
+        "manual_sha": "4616cc78e17e2a58b5389604bb7420e3e13b5b62"
       }
     }
   },
@@ -112,7 +114,7 @@
     "duplicate_rule": "Check the checkpoint, repository records, intended artifacts and live destination before publication or delivery.",
     "routine_approval": "Continue without routine editorial approval when authorized; stop for confirmations required by the platform."
   },
-  "next_action": "Inspect actual native manual_qa Actions run; retrieve candidate-report and both JPEGs and 390px screenshots from tenx-manual-qa branch. No production publication until visual review and CAS reconciliation.",
+  "next_action": "Inspect corrected native manual QA run and real visuals; atomic release only if gates pass.",
   "last_run": {
     "mode": "owner_directed_chat_github_publication",
     "status": "deployed_pages_success_public_http_and_runtime_not_verified",
@@ -503,7 +505,7 @@
   "daily_content_cycle": {
     "date": "2026-12-09",
     "status": "manual_candidate_staged_not_published",
-    "next_action": "Inspect actual native manual_qa Actions run; retrieve candidate-report and both JPEGs and 390px screenshots from tenx-manual-qa branch. No production publication until visual review and CAS reconciliation."
+    "next_action": "Inspect corrected native manual QA run and real visuals; atomic release only if gates pass."
   },
   "last_published_item": {
     "slug": "case-new-zealand-bowel-screening-early-detection",
