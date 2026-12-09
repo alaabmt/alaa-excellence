@@ -1,4 +1,4 @@
-# How Alaska Native communities redesigned health care around the people it serves
+# How Alaska Native communities built a health system around patients
 More appointments alone could not fix a system in which patients lacked an enduring relationship with a team that knew their health history. In Alaska, Southcentral Foundation took a different route: it put the community in charge of shaping care and organized services around continuing relationships with multidisciplinary teams.
 
 ## Executive snapshot
@@ -19,9 +19,9 @@ Governance came first: who had the authority to decide how the service should wo
 Community well-being, including physical, psychological, social, and cultural needs, became central to service design. The foundation calls the people it serves customer-owners. The term expresses their role in shaping the system and making health decisions; it does not mean that each person owns an individual financial share.
 
 ## How the design changed daily work
-Implementation began in 1999. The model linked patients to comprehensive teams, expanded access, and coordinated services across disciplines. This form of primary care is known as a patient-centered medical home: a regular team takes responsibility for coordinating care over time. The term does not refer to a residential facility. [4]
+Implementation began in 1999. The foundation reports that it also redesigned workforce development, human resources, and finance to support relationships and shared decisions. [1] The model linked patients to comprehensive teams, expanded access, and coordinated services across disciplines. This form of primary care is known as a patient-centered medical home: a regular team takes responsibility for coordinating care over time. The term does not refer to a residential facility. [4]
 
-The King's Fund's operational account describes a nurse case manager reviewing the needs of the team's assigned patients, including those not visiting that day. Team-specific information helps staff identify people who need follow-up. A medical assistant prepares the visit and supplies relevant information to the clinician. When behavioral health support is needed, the clinician can coordinate directly with a colleague on the team. [3]
+The King's Fund's operational account describes a nurse case manager reviewing the needs of the team's assigned patients, including those not visiting that day. Team-specific information helps staff identify people who need follow-up. The same account describes a goal of keeping half of appointment capacity open at the start of the working day for same-day demand. This was a stated operating target in a 2015 interview, not a measured compliance rate. A medical assistant prepares the visit and supplies relevant information to the clinician. When behavioral health support is needed, the clinician can coordinate directly with a colleague on the team. [3]
 
 Clinical decisions remained with health professionals working with patients. Information, clear roles, and proximity made coordination easier. Teams could address needs beyond the people in the waiting room.
 
@@ -30,7 +30,7 @@ A 2013 study divided the implementation timeline into an August 1999–July 2000
 ## What the outcomes show
 Historical comparisons for the Anchorage-area population, summarized by the National Academies, show lower emergency and hospital use. The change from 7.6% to 5.8% measures the proportion of people with one or more emergency visits per month, not the annual number of visits or an absolute patient count. The monthly share with at least one hospital admission fell from 0.9% to 0.7%. The relevant study included up to 47,464 people. [2]
 
-A separate study found declining emergency use after implementation followed by a leveling off after 2006. The decline cannot be extrapolated indefinitely. Hospitalization trends also varied by condition: the annual proportion of people with heart failure admitted for that condition remained relatively stable. [2, 4, 5]
+A separate study found declining emergency use after implementation followed by a leveling off after 2006. The decline cannot be extrapolated indefinitely. Hospitalization trends also varied by condition: the annual proportion of people with heart failure, a condition in which the heart cannot pump adequately to meet the body's needs, who were admitted for that condition remained relatively stable. [2, 4, 5]
 
 ## Evidence limits
 The reported aggregate outcomes come from before-and-after studies without an external comparison group. New facilities and changes in resources and service organization accompanied the transformation. The respective effects of governance, team design, investment, and other changes cannot be isolated precisely. Lower relative use of emergency services does not establish lower total spending or improvement across all health outcomes. The 1996–2009 figures are historical, not a measure of current performance. [1, 2]
@@ -52,7 +52,7 @@ If, ten years from now, every person is to receive care from a team that knows t
 
 **Editorial note:** The views and analysis expressed in this article are the author's professional interpretation of the cited sources and do not necessarily reflect the official positions of the organizations mentioned. For complete and current information, consult the original sources and official documents listed in the references.
 
-## References / المراجع
+## References
 1. Southcentral Foundation. Our Story. https://scfnuka.com/about-us/ — institutional history, ownership and redesign.
 2. National Academies of Sciences, Engineering, and Medicine. Achieving Whole Health (2023), Whole Health Systems' Evidence. https://www.ncbi.nlm.nih.gov/books/NBK591729/ — historical outcome evidence and limitations.
 3. The King's Fund. Intentional whole health system redesign (2015). https://www.kingsfund.org.uk/insight-and-analysis/reports/intentional-whole-health-system-redesign — external case review and staff interviews.
