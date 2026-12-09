@@ -9,3 +9,6 @@ Retrieved 2026-12-09. Standards reference c3faba4578a9147b8f452cb581900d1e7131e9
 6. Video: https://www.youtube.com/watch?v=rW1Xh1hOxaU (search metadata, direct open failed); https://scfnuka.com/resources/videos/ (opened). Suitable candidate needs publisher/playback/embed verification. Do not fabricate video absence.
 
 Rejected claims: a 10-fold improvement; causal cost savings; all conditions improved; present-day waits; formal foresight or formal pilot. Staff size, pilot success criteria and exact budget/causal contribution not established. Research evidence remains historical; no new clinical recommendation.
+
+## Critique verification addendum
+King's Fund 2015 interviews (reference 5 above, opened lines 145–154) describe a goal of keeping half of the day's appointment capacity open at 8 a.m. This is a stated goal, not proof it was achieved. The same account documents case manager review of panel needs, medical assistants' support and coordination with behavioral health colleagues. SCF Our Story confirms redesign of workforce development, HR and finance; no training-hour claim. National Academies table 5-2 (opened lines 478–487) confirms both monthly measures and no external comparison. Academic article direct links remain unavailable to this tool; do not treat full text as read.
