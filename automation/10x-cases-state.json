@@ -10,11 +10,7 @@
   "updated_at": "2026-12-09",
   "workflow_status": "idle",
   "current_stage": "daily_preflight",
-  "run_lease": {
-    "owner": "owner-directed-capability-test-2026-12-09",
-    "acquired_at": "2026-12-09T21:58:42+04:00",
-    "expires_at": "2026-12-09T23:48:42+04:00"
-  },
+  "run_lease": null,
   "current_item": null,
   "stage_order": [
     "capability_check",
@@ -547,5 +543,17 @@
     "native_rehearsal_run": 47110182661,
     "head_sha": "6250525daf64139d83d4bb605fb52bc1356f12b3",
     "paid_pilot_disabled": true
+  },
+  "operational_capability_test": {
+    "date": "2026-12-09",
+    "status": "lease_acquisition_and_readback_passed",
+    "acquisition_commit": "fd6d2cb81eb733cddde85c957a5140100e6cfa12",
+    "lease": {
+      "owner": "owner-directed-capability-test-2026-12-09",
+      "acquired_at": "2026-12-09T21:58:42+04:00",
+      "expires_at": "2026-12-09T23:48:42+04:00"
+    },
+    "scope": "State-only test; no case, no build, no release; production stages unchanged.",
+    "next": "Resume daily_preflight; test real editorial and handoff pipeline."
   }
 }
