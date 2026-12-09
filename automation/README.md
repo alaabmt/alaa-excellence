@@ -24,7 +24,7 @@ Resume only from a completed stage boundary. If an external write may have succe
 
 ## Starting cycles
 
-Primary schedules start cycles. The coordinator must exclude `tenx_cases`, whose owner-authorized primary schedule is daily 08:00 Asia/Dubai in ordinary Chat only. Other workflows retain their separately authorized recovery rules. A new cycle requires the previous one to be `completed` or explicitly `blocked`, plus the workflow's cadence and duplicate checks.
+Primary schedules start cycles. The coordinator must exclude `tenx_cases`, whose owner-authorized primary schedule is daily 18:00 Asia/Dubai in ordinary Chat only (verified active scheduler, 9 December 2026). Other workflows retain their separately authorized recovery rules. A new cycle requires the previous one to be `completed` or explicitly `blocked`, plus the workflow's cadence and duplicate checks.
 
 Publication completes only after final commit, checks, GitHub Pages, live pages, indexes and bilingual counterparts are verified. Monitoring and document workflows complete when their dated artifacts exist and delivery is recorded.
 
