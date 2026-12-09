@@ -75,7 +75,13 @@
       "arabic_url": "https://tamayuz10x.com/case-alaska-nuka-community-owned-care.html",
       "english_url": "https://tamayuz10x.com/en/case-alaska-nuka-community-owned-care.html",
       "candidate_sha": "3f47e66e187787ea68a6a8aad2c42d72aecf1b52",
-      "qa_run_id": 48375606541
+      "qa_run_id": 48375606541,
+      "disclaimer_fix": {
+        "failed_run": 48376257681,
+        "failed_job": 148561678548,
+        "reason": "English disclaimer used reflect rather than required represent; exact approved wording corrected without changing publication date.",
+        "status": "corrected_pending_ci"
+      }
     }
   },
   "stage_order": [
@@ -117,7 +123,7 @@
     "duplicate_rule": "Check the checkpoint, repository records, intended artifacts and live destination before publication or delivery.",
     "routine_approval": "Continue without routine editorial approval when authorized; stop for confirmations required by the platform."
   },
-  "next_action": "Reconcile exact publication commit containing manual-release-evidence.json, Actions/Pages and public AR/EN URLs and images. Never repeat publication; isolate audio/video/social followups.",
+  "next_action": "Verify corrected main head CI/Pages/public URLs; no duplicate publication.",
   "last_run": {
     "mode": "owner_directed_chat_github_publication",
     "status": "deployed_pages_success_public_http_and_runtime_not_verified",
@@ -510,7 +516,7 @@
   "daily_content_cycle": {
     "date": "2026-12-09",
     "status": "main_release_pending_deployment",
-    "next_action": "Reconcile exact publication commit containing manual-release-evidence.json, Actions/Pages and public AR/EN URLs and images. Never repeat publication; isolate audio/video/social followups."
+    "next_action": "Verify corrected main head CI/Pages/public URLs; no duplicate publication."
   },
   "last_published_item": {
     "slug": "case-new-zealand-bowel-screening-early-detection",
