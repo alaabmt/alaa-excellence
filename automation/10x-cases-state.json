@@ -9,7 +9,7 @@
   "timezone": "Asia/Dubai",
   "updated_at": "2026-12-09",
   "workflow_status": "in_progress",
-  "current_stage": "bilingual_parity",
+  "current_stage": "final_quality_gate",
   "run_lease": {
     "owner": "manual-chat-case-2026-12-09",
     "acquired_at": "2026-12-09T22:03:28+04:00",
@@ -33,18 +33,23 @@
     },
     "arabic_draft": {
       "path": "automation/10x-cases/case-alaska-nuka-community-owned-care/draft-ar.md",
-      "commit": "149b44c0ad3f756a14c4784111ff8bdd4fe01f1b",
+      "commit": "b809c3819cb2dffa0207c119a71af2df6218a4e8",
       "status": "draft_checkpoint"
     },
     "english_draft": {
       "path": "automation/10x-cases/case-alaska-nuka-community-owned-care/draft-en.md",
-      "commit": "6a8098ce5d7cdb4418c50eefc5df1b72e905bcb2",
+      "commit": "0f607da3854eebf3c8e01892665525a2b3839fab",
       "status": "draft_checkpoint"
     },
     "company_insider_critique": {
       "path": "automation/10x-cases/case-alaska-nuka-community-owned-care/company-insider-critique.md",
       "commit": "25d965112e503c7bc4040fd0175f8349faff9a3f",
-      "status": "simulated_review_revisions_required"
+      "status": "simulated_revisions_applied"
+    },
+    "bilingual_parity": {
+      "path": "automation/10x-cases/case-alaska-nuka-community-owned-care/bilingual-parity-review.md",
+      "commit": "686705e8e7e7611c446edd829ec7989e338a5129",
+      "status": "draft_review_complete_technical_unverified"
     }
   },
   "stage_order": [
@@ -86,7 +91,7 @@
     "duplicate_rule": "Check the checkpoint, repository records, intended artifacts and live destination before publication or delivery.",
     "routine_approval": "Continue without routine editorial approval when authorized; stop for confirmations required by the platform."
   },
-  "next_action": "Apply critique revisions and record draft parity; verify video and publication gates",
+  "next_action": "Resolve video, verify primary study full text, render candidate and complete technical quality gates",
   "last_run": {
     "mode": "owner_directed_chat_github_publication",
     "status": "deployed_pages_success_public_http_and_runtime_not_verified",
@@ -244,7 +249,8 @@
     "backcasting_and_10x_analysis",
     "arabic_draft",
     "english_draft",
-    "company_insider_critique"
+    "company_insider_critique",
+    "bilingual_parity"
   ],
   "blocker": null,
   "pending_tts": [
@@ -476,7 +482,7 @@
   "daily_content_cycle": {
     "date": "2026-12-09",
     "status": "in_progress",
-    "next_action": "Apply critique revisions and record draft parity; verify video and publication gates"
+    "next_action": "Resolve video, verify primary study full text, render candidate and complete technical quality gates"
   },
   "last_published_item": {
     "slug": "case-new-zealand-bowel-screening-early-detection",
