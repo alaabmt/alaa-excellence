@@ -9,13 +9,24 @@
   "timezone": "Asia/Dubai",
   "updated_at": "2026-12-09",
   "workflow_status": "in_progress",
-  "current_stage": "daily_preflight",
+  "current_stage": "backcasting_and_10x_analysis",
   "run_lease": {
     "owner": "manual-chat-case-2026-12-09",
     "acquired_at": "2026-12-09T22:03:28+04:00",
     "expires_at": "2026-12-09T23:53:28+04:00"
   },
-  "current_item": null,
+  "current_item": {
+    "slug": "case-alaska-nuka-community-owned-care",
+    "artifact_root": "automation/10x-cases/case-alaska-nuka-community-owned-care/",
+    "candidate_status": "accepted_for_drafting",
+    "candidate_notes": {
+      "path": "automation/10x-cases/case-alaska-nuka-community-owned-care/candidate-notes.md"
+    },
+    "evidence_pack": {
+      "path": "automation/10x-cases/case-alaska-nuka-community-owned-care/evidence-pack.md",
+      "status": "documented_historical_evidence"
+    }
+  },
   "stage_order": [
     "capability_check",
     "load_checkpoint",
@@ -55,7 +66,7 @@
     "duplicate_rule": "Check the checkpoint, repository records, intended artifacts and live destination before publication or delivery.",
     "routine_approval": "Continue without routine editorial approval when authorized; stop for confirmations required by the platform."
   },
-  "next_action": "Finish governing standards review; research eligible case; preserve checkpoints.",
+  "next_action": "Draft analysis and both editions, critique, then resolve video and candidate QA",
   "last_run": {
     "mode": "owner_directed_chat_github_publication",
     "status": "deployed_pages_success_public_http_and_runtime_not_verified",
@@ -207,7 +218,10 @@
     }
   },
   "run_date": "2026-12-09",
-  "completed_stages": [],
+  "completed_stages": [
+    "candidate_scan",
+    "evidence_pack"
+  ],
   "blocker": null,
   "pending_tts": [
     {
@@ -438,7 +452,7 @@
   "daily_content_cycle": {
     "date": "2026-12-09",
     "status": "in_progress",
-    "next_action": "Finish governing standards review; research eligible case; preserve checkpoints."
+    "next_action": "Draft analysis and both editions, critique, then resolve video and candidate QA"
   },
   "last_published_item": {
     "slug": "case-new-zealand-bowel-screening-early-detection",
