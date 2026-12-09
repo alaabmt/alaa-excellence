@@ -8,13 +8,9 @@
   "website": "https://tamayuz10x.com",
   "timezone": "Asia/Dubai",
   "updated_at": "2026-12-09",
-  "workflow_status": "in_progress",
+  "workflow_status": "retry_waiting",
   "current_stage": "final_quality_gate",
-  "run_lease": {
-    "owner": "manual-publish-nuka-2026-12-09",
-    "acquired_at": "2026-12-09T22:13:37+04:00",
-    "expires_at": "2026-12-10T00:03:37+04:00"
-  },
+  "run_lease": null,
   "current_item": {
     "slug": "case-alaska-nuka-community-owned-care",
     "artifact_root": "automation/10x-cases/case-alaska-nuka-community-owned-care/",
@@ -54,8 +50,17 @@
     },
     "quality_review": {
       "path": "automation/10x-cases/case-alaska-nuka-community-owned-care/quality-review.md",
-      "commit": "057fc2d0ae63d1fb910f6f760d97601a7f4397ca",
+      "commit": "300f98e81af19579a3dfbbe2032b91c0f68704ab",
       "status": "draft_editorial_review_completed_release_blocked"
+    },
+    "manual_candidate": {
+      "branch": "tenx-manual/nuka-2026-12-09",
+      "commit": "15dff9f142cdfd4a24fd2711c8648fff6d44fcd9",
+      "base": "aba4dd9ec9b9898f99a14a577b0b01cfe79b12fb",
+      "status": "staged_html_indexes_manifest_pending_raster_and_qa",
+      "video": "https://www.youtube.com/watch?v=BdYWQZOntJc",
+      "video_playback": "NOT_VERIFIED",
+      "provisional_date": "2026-12-09"
     }
   },
   "stage_order": [
@@ -97,7 +102,7 @@
     "duplicate_rule": "Check the checkpoint, repository records, intended artifacts and live destination before publication or delivery.",
     "routine_approval": "Continue without routine editorial approval when authorized; stop for confirmations required by the platform."
   },
-  "next_action": "Stage manual bilingual candidate with relevant video and verify technical gates",
+  "next_action": "Resume existing Nuka manual_candidate branch tenx-manual/nuka-2026-12-09 at 15dff9f142cdfd4a24fd2711c8648fff6d44fcd9; generate actual covers and verify mobile/technical quality, update provisional date and reconcile main before atomic release; no new case.",
   "last_run": {
     "mode": "owner_directed_chat_github_publication",
     "status": "deployed_pages_success_public_http_and_runtime_not_verified",
@@ -259,8 +264,8 @@
     "bilingual_parity"
   ],
   "blocker": {
-    "type": "publication_gate_pending",
-    "detail": "Suitable video candidate identified; playback/publisher/embed not verified. Handoff renderer explicitly lacks video support. Full-text source links, actual cover/mobile/TTS and technical candidate gates pending. No release attempted."
+    "type": "missing_candidate_raster_and_runtime_verification",
+    "detail": "Both candidate JPEGs missing (404 on candidate branch); no safe staging-only dispatch via available connector; local GitHub clone DNS blocked. Mobile, audio and technical candidate QA not verified. Direct academic full-text link opens unavailable; indexed evidence retrieved."
   },
   "pending_tts": [
     {
@@ -490,8 +495,8 @@
   ],
   "daily_content_cycle": {
     "date": "2026-12-09",
-    "status": "drafts_created_release_pending",
-    "next_action": "Resume Nuka final_quality_gate: verify video and sources; use approved manual path if suitable or justified no-video handoff; render and inspect candidate; verify release. Do not start a new case."
+    "status": "manual_candidate_staged_not_published",
+    "next_action": "Resume existing Nuka manual_candidate branch tenx-manual/nuka-2026-12-09 at 15dff9f142cdfd4a24fd2711c8648fff6d44fcd9; generate actual covers and verify mobile/technical quality, update provisional date and reconcile main before atomic release; no new case."
   },
   "last_published_item": {
     "slug": "case-new-zealand-bowel-screening-early-detection",
