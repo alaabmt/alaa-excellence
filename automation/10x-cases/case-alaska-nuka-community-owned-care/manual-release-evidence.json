@@ -1,0 +1,128 @@
+{
+  "status": "reviewed_candidate_approved_for_manual_atomic_release",
+  "date": "2026-12-09",
+  "review_type": "ChatGPT editorial simulation; not human or institutional endorsement",
+  "candidate_sha": "3f47e66e187787ea68a6a8aad2c42d72aecf1b52",
+  "qa_run_id": 48375606541,
+  "previous_qa_run_id": 48375112183,
+  "bundle_sha": "8770af266e9bc809892a3f94d000552c36ade55c9ead7db84aa732d4ff22797e",
+  "files": {
+    "articles.html": "68bb8635aceaa024d75dd1910576e353772e1354ab89fa6541c4066bf88cc895",
+    "assets/previews/story/case-alaska-nuka-community-owned-care-ar.jpg": "17cc3625778c315bd316e392150f40678e526f92f32daf99da75527d6664a497",
+    "assets/previews/story/case-alaska-nuka-community-owned-care-en.jpg": "a4eca21442246d6bd65edfc212b9e4be4353b9c6ff51f2619803e433699200c7",
+    "case-alaska-nuka-community-owned-care.html": "a35b306d3918a4d270c7cf823789dcb115db0d7f9ccc05bdcd04b7e996075a28",
+    "data/article-covers.json": "55f7ffa0f9130ed6b3f9c69c49ed4b01a4de1095224e452caf74d110bc8eb7c3",
+    "data/article-publication-dates.json": "35665ca65e5a693d5161d39182ef90650348ddd0b29562ff30639ce0ebc31493",
+    "en/articles.html": "b487255abe473d5827032e1e596b3842474b7f00a2e591017a229bffdb0dd734",
+    "en/case-alaska-nuka-community-owned-care.html": "2fe348539c3bd218d2118a7c2b97beeb8cb349cf1eff41540298c0e39bc61f30",
+    "sitemap.xml": "15ec3eca311ad1615caf7df69e8c2416b4e17dd93d1d44e98e46a6b7741a3355"
+  },
+  "visual_review": {
+    "ar": "PASS",
+    "en": "PASS",
+    "basis": "Actual JPEGs and full-page 390px screenshots inspected; correct cover typography, direction, readable article, no overflow, visible fallback video link with blank embed area removed. Both images 1200x630; AR 96220 and EN 95524 bytes. Actual six-width browser report passes."
+  },
+  "mobile": [
+    {
+      "viewport": 340,
+      "pageWidth": 340,
+      "direction": "rtl",
+      "h1": true,
+      "cover": true,
+      "coverCount": 1,
+      "listen": true,
+      "stop": true,
+      "speed": true,
+      "lang": "ar",
+      "width": 340,
+      "failed_assets": []
+    },
+    {
+      "viewport": 390,
+      "pageWidth": 390,
+      "direction": "rtl",
+      "h1": true,
+      "cover": true,
+      "coverCount": 1,
+      "listen": true,
+      "stop": true,
+      "speed": true,
+      "lang": "ar",
+      "width": 390,
+      "failed_assets": []
+    },
+    {
+      "viewport": 454,
+      "pageWidth": 454,
+      "direction": "rtl",
+      "h1": true,
+      "cover": true,
+      "coverCount": 1,
+      "listen": true,
+      "stop": true,
+      "speed": true,
+      "lang": "ar",
+      "width": 454,
+      "failed_assets": []
+    },
+    {
+      "viewport": 340,
+      "pageWidth": 340,
+      "direction": "ltr",
+      "h1": true,
+      "cover": true,
+      "coverCount": 1,
+      "listen": true,
+      "stop": true,
+      "speed": true,
+      "lang": "en",
+      "width": 340,
+      "failed_assets": []
+    },
+    {
+      "viewport": 390,
+      "pageWidth": 390,
+      "direction": "ltr",
+      "h1": true,
+      "cover": true,
+      "coverCount": 1,
+      "listen": true,
+      "stop": true,
+      "speed": true,
+      "lang": "en",
+      "width": 390,
+      "failed_assets": []
+    },
+    {
+      "viewport": 454,
+      "pageWidth": 454,
+      "direction": "ltr",
+      "h1": true,
+      "cover": true,
+      "coverCount": 1,
+      "listen": true,
+      "stop": true,
+      "speed": true,
+      "lang": "en",
+      "width": 454,
+      "failed_assets": []
+    }
+  ],
+  "video": {
+    "url": "https://www.youtube.com/watch?v=BdYWQZOntJc",
+    "publisher": "SCF Nuka System of Care",
+    "published": "2021-04-09",
+    "basis": "Official YouTube channel and indexed video metadata verified; direct playback and thumbnail availability not verified. Direct watch link and optional thumbnail retained, no blank iframe."
+  },
+  "editorial": {
+    "evidence": "National Academies table 5-2 and institutional history opened; King's Fund interview accessed; original peer-reviewed study indexed passages and abstracts verified on publisher/PMC search, direct PMC browser challenge remains. Historical noncausal outcome limits retained.",
+    "language": "Reviewed actual rendered drafts; Arabic typo corrected and revalidated; matching references, metrics and sections, title/meta/schema/date/canonical/index/sitemap checks pass.",
+    "review": "Prior simulated insider critique and revisions retained. No independent institutional endorsement."
+  },
+  "pending": [
+    "public Pages and HTTP verification",
+    "audible bilingual TTS playback",
+    "external video playback/thumbnail and social crawler",
+    "postpublication critique and promotion"
+  ]
+}
