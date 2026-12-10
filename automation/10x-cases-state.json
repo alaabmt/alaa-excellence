@@ -8,112 +8,25 @@
   "website": "https://tamayuz10x.com",
   "timezone": "Asia/Dubai",
   "updated_at": "2026-12-10",
-  "workflow_status": "reconciling",
-  "current_stage": "live_verification",
-  "run_lease": null,
+  "workflow_status": "in_progress",
+  "current_stage": "final_quality_gate",
+  "run_lease": {
+    "owner": "manual-bangladesh-exception-2026-12-10",
+    "acquired_at": "2026-12-10T13:13:00+04:00",
+    "expires_at": "2026-12-10T15:03:00+04:00"
+  },
   "current_item": {
-    "slug": "case-south-korea-unipass-digital-customs",
-    "artifact_root": "automation/10x-cases/case-south-korea-unipass-digital-customs/",
-    "candidate_status": "accepted_for_drafting",
-    "candidate_notes": {
-      "path": "automation/10x-cases/case-south-korea-unipass-digital-customs/candidate-notes.md"
-    },
-    "evidence_pack": {
-      "path": "automation/10x-cases/case-south-korea-unipass-digital-customs/evidence-pack.md",
-      "status": "verified_direct_primary_and_independent"
-    },
-    "backcasting_and_10x_analysis": {
-      "path": "automation/10x-cases/case-south-korea-unipass-digital-customs/backcasting-and-10x-analysis.md",
-      "status": "completed_editorial_review"
-    },
-    "arabic_draft": {
-      "path": "automation/10x-cases/case-south-korea-unipass-digital-customs/draft-ar.md",
-      "status": "completed_editorial_review"
-    },
-    "english_draft": {
-      "path": "automation/10x-cases/case-south-korea-unipass-digital-customs/draft-en.md",
-      "status": "completed_editorial_review"
-    },
-    "company_insider_critique": {
-      "path": "automation/10x-cases/case-south-korea-unipass-digital-customs/company-insider-critique.md",
-      "status": "completed_editorial_review"
-    },
-    "bilingual_parity": {
-      "path": "automation/10x-cases/case-south-korea-unipass-digital-customs/bilingual-parity-review.md",
-      "status": "completed_editorial_review"
-    },
-    "publication_spec": {
-      "path": "automation/10x-cases/case-south-korea-unipass-digital-customs/publication-spec.json"
-    },
-    "manual_candidate": {
-      "branch": "tenx-manual/unipass-2026-12-10",
-      "commit": "47fd2b1b5ebd0b5ceeb3b4f13cd49bfabeaad597",
-      "base": "b6958c48f513414f781cfec8911c01e064995dc2",
-      "status": "staged_html_indexes_manifest_pending_raster_and_qa",
-      "video": "https://www.youtube.com/watch?v=rLhxfmFj6xg",
-      "video_playback": "NOT_VERIFIED",
-      "provisional_date": "2026-12-10"
-    },
-    "manual_qa": {
-      "status": "approved_released_and_deployed",
-      "candidate_sha": "13625cc97fa260218e54db51b512ca76ef9a769b",
-      "qa_run_id": 48491722877,
-      "bundle_sha": "c755237302f7c8b78d15b3d2587c500208ba56e0ffc5f90e66647831dbba9e7b",
-      "receipt": "automation/10x-cases/case-south-korea-unipass-digital-customs/manual-release-evidence.json"
-    },
-    "quality_review": {
-      "path": "automation/10x-cases/case-south-korea-unipass-digital-customs/manual-release-evidence.json",
-      "status": "editorial_candidate_technical_visual_pass_postrelease_pending"
-    },
-    "publishing": {
-      "status": "deployed_on_github_pages_exact_content_head_live_http_not_verified",
-      "date": "2026-12-10",
-      "arabic_url": "https://tamayuz10x.com/case-south-korea-unipass-digital-customs.html",
-      "english_url": "https://tamayuz10x.com/en/case-south-korea-unipass-digital-customs.html",
-      "candidate_sha": "13625cc97fa260218e54db51b512ca76ef9a769b",
-      "qa_run_id": 48491722877,
-      "publication_commit": "9302a1eef4b6a4218a547bd4003d8f4dbed96dbf",
-      "content_head": "f00255e7569a97ed281aef37d08fcaddb9beec6e",
-      "pages": {
-        "status": "success",
-        "run_id": 48492082106,
-        "head_sha": "f00255e7569a97ed281aef37d08fcaddb9beec6e"
-      },
-      "superseded_pages_run": {
-        "id": 48492034533,
-        "status": "cancelled_after_sitemap_commit"
-      },
-      "site_health": {
-        "run_id": 48492038027,
-        "conclusion": "success"
-      },
-      "article_dates": {
-        "run_id": 48492037916,
-        "conclusion": "success"
-      },
-      "social_cards": {
-        "run_id": 48492037904,
-        "conclusion": "success"
-      },
-      "sitemap": {
-        "run_id": 48492037988,
-        "conclusion": "success"
-      },
-      "disclaimer": {
-        "run_id": 48492037933,
-        "conclusion": "success"
-      },
-      "arabic_editorial_gate": {
-        "run_id": 48492038066,
-        "status": "in_progress_last_check"
-      },
-      "live_http": "NOT_VERIFIED_tool_inaccessible",
-      "mobile_candidate": "PASS_340_390_454_AR_EN",
-      "raster_visual_review": "PASS_actual_candidate_JPEGs",
-      "tts": "NOT_VERIFIED",
-      "youtube_video": "verified_publisher_link_and_collapsed_embed_included_playback_not_verified",
-      "linkedin": "not_submitted"
-    }
+    "slug": "case-bangladesh-cyclone-community-preparedness",
+    "artifact_root": "automation/10x-cases/case-bangladesh-cyclone-community-preparedness/",
+    "candidate_status": "prepared_bilingual_drafts_reviewed",
+    "prepared_artifacts": [
+      "automation/10x-cases/case-bangladesh-cyclone-community-preparedness/candidate-notes.md",
+      "automation/10x-cases/case-bangladesh-cyclone-community-preparedness/evidence-pack.md",
+      "automation/10x-cases/case-bangladesh-cyclone-community-preparedness/backcasting-and-10x-analysis.md",
+      "automation/10x-cases/case-bangladesh-cyclone-community-preparedness/draft-ar.md",
+      "automation/10x-cases/case-bangladesh-cyclone-community-preparedness/draft-en.md",
+      "automation/10x-cases/case-bangladesh-cyclone-community-preparedness/editorial-review.md"
+    ]
   },
   "stage_order": [
     "capability_check",
@@ -154,7 +67,7 @@
     "duplicate_rule": "Check the checkpoint, repository records, intended artifacts and live destination before publication or delivery.",
     "routine_approval": "Continue without routine editorial approval when authorized; stop for confirmations required by the platform."
   },
-  "next_action": "Reconcile outstanding general editorial CI and live tests; no second dated case, no duplicate release.",
+  "next_action": "Stage one-time Bangladesh publication candidate and verify native QA; no third case today.",
   "last_run": {
     "mode": "owner_directed_chat_github_publication",
     "status": "deployed_pages_success_public_http_and_runtime_not_verified",
@@ -316,15 +229,9 @@
     "arabic_draft",
     "company_insider_critique",
     "english_draft",
-    "bilingual_parity",
-    "final_quality_gate",
-    "repository_publish",
-    "actions_and_pages"
+    "bilingual_parity"
   ],
-  "blocker": {
-    "type": "public_live_verification_unavailable",
-    "detail": "Both public URLs inaccessible through available web tool; Pages exact content head succeeded. General Arabic editorial gate still running at last check."
-  },
+  "blocker": null,
   "pending_tts": [
     {
       "slug": "case-brazil-family-health-strategy-community-primary-care",
@@ -599,8 +506,8 @@
   ],
   "daily_content_cycle": {
     "date": "2026-12-10",
-    "status": "published_pages_success_live_checks_pending",
-    "next_action": "No additional case today. Reconcile outstanding checks only; do not republish."
+    "status": "one_time_exception_in_progress",
+    "next_action": "Stage one-time Bangladesh publication candidate and verify native QA; no third case today."
   },
   "last_published_item": {
     "slug": "case-south-korea-unipass-digital-customs",
@@ -695,15 +602,20 @@
         "conclusion": "success"
       },
       "arabic_editorial_gate": {
-        "run_id": 48492038066,
-        "status": "in_progress_last_check"
+        "run_id": 48492289827,
+        "status": "success"
       },
       "live_http": "NOT_VERIFIED_tool_inaccessible",
       "mobile_candidate": "PASS_340_390_454_AR_EN",
       "raster_visual_review": "PASS_actual_candidate_JPEGs",
       "tts": "NOT_VERIFIED",
       "youtube_video": "verified_publisher_link_and_collapsed_embed_included_playback_not_verified",
-      "linkedin": "not_submitted"
+      "linkedin": "not_submitted",
+      "pages_final_checkpoint": {
+        "head_sha": "d5023977e0d4acb3a127ed46ce89fdbd9b62debd",
+        "run_id": 48498559790,
+        "status": "success"
+      }
     },
     "publication_date": "2026-12-10"
   },
@@ -756,5 +668,12 @@
       "automation/10x-cases/case-bangladesh-cyclone-community-preparedness/editorial-review.md"
     ],
     "next_action": "On or after 2026-12-11, reconcile UNI-PASS post-release checks, confirm duplicate/date and standards, revalidate video and evidence, adopt this prepared case as current item under normal lease, perform native video-compatible candidate QA and visual inspection before release. No handoff today."
+  },
+  "one_time_date_exception": {
+    "slug": "case-bangladesh-cyclone-community-preparedness",
+    "date": "2026-12-10",
+    "existing_case": "case-south-korea-unipass-digital-customs",
+    "status": "authorized",
+    "scope": "One extra bilingual Bangladesh case only. Owner explicit: Make it as exception. Publiish. No relaxation of duplicate slug, date integrity, editorial, candidate, mobile, visual, or deployment checks. Normal daily limit unchanged."
   }
 }
