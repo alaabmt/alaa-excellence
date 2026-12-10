@@ -24,7 +24,22 @@ def validate_request(req, day):
 def qa_request(req, run_id, token):
     from .handoff import date_now, git, textgit, remote_ref, authenticated_push, confirm_no_duplicate, writejson, git_bytes
     slug=validate_request(req,date_now())
-    confirm_no_duplicate(ROOT,slug,req["date"])
+    # Exact owner-authorized one-time exception; no general bypass.
+    state=json.loads((ROOT/"automation/10x-cases-state.json").read_text())
+    approval=state.get("one_time_date_exception",{})
+    exception=(slug=="case-spain-organ-donation-coordination" and req["date"]=="2026-12-10" and
+               approval.get("slug")==slug and approval.get("date")==req["date"] and
+               set(approval.get("existing_cases",[]))=={"case-bangladesh-cyclone-community-preparedness","case-south-korea-unipass-digital-customs"} and approval.get("status")=="authorized")
+    existing=set()
+    if exception:
+        dates=json.loads((ROOT/"data/article-publication-dates.json").read_text())
+        existing={k for k,v in dates.items() if v==req["date"] and (k.startswith("case-") or k.startswith("en/case-"))}
+        require(existing=={"case-bangladesh-cyclone-community-preparedness.html","en/case-bangladesh-cyclone-community-preparedness.html","case-south-korea-unipass-digital-customs.html","en/case-south-korea-unipass-digital-customs.html"},"unexpected existing dated cases")
+        require(slug+".html" not in dates and "en/"+slug+".html" not in dates,"case already registered")
+        require(not state.get("run_lease"),"legacy lease still held")
+        require(not any((ROOT/p).exists() for p in (slug+".html","en/"+slug+".html")),"case path already exists")
+    else:
+        confirm_no_duplicate(ROOT,slug,req["date"])
     base=textgit(ROOT,"rev-parse","HEAD")
     require(remote_ref(ROOT,"refs/heads/main")==base,"main moved before manual QA")
     ref="refs/heads/"+req["manual_ref"]
@@ -50,7 +65,7 @@ def qa_request(req, run_id, token):
                 out.write_bytes(git_bytes(ROOT,source,p))
             dates=json.loads((w/"data/article-publication-dates.json").read_text())
             require(dates[slug+".html"]==dates["en/"+slug+".html"]==req["date"],"candidate date mismatch")
-            require({k for k,v in dates.items() if v==req["date"] and (k.startswith("case-") or k.startswith("en/case-"))}=={slug+".html","en/"+slug+".html"},"duplicate case date")
+            require({k for k,v in dates.items() if v==req["date"] and (k.startswith("case-") or k.startswith("en/case-"))}==existing|{slug+".html","en/"+slug+".html"},"unexpected case date set")
             # No code from the manual branch is executed. All scripts are from the
             # current reviewed main; the seven copied inputs are site data only.
             run(w,sys.executable,"scripts/generate_story_covers.py","--slug",slug)

@@ -8,13 +8,9 @@
   "website": "https://tamayuz10x.com",
   "timezone": "Asia/Dubai",
   "updated_at": "2026-12-10",
-  "workflow_status": "in_progress",
+  "workflow_status": "reconciling",
   "current_stage": "final_quality_gate",
-  "run_lease": {
-    "owner": "plugin-v1.1.0-owner-exception-2026-12-10",
-    "acquired_at": "2026-12-10T09:31:14.877Z",
-    "expires_at": "2026-12-10T11:21:14.877Z"
-  },
+  "run_lease": null,
   "current_item": {
     "slug": "case-spain-organ-donation-coordination",
     "artifact_root": "automation/10x-cases/case-spain-organ-donation-coordination/",
@@ -27,7 +23,24 @@
       "automation/10x-cases/case-spain-organ-donation-coordination/draft-en.md",
       "automation/10x-cases/case-spain-organ-donation-coordination/editorial-review.md"
     ],
-    "plugin_version": "1.1.0"
+    "plugin_version": "1.1.0",
+    "manual_candidate": {
+      "branch": "tenx-manual/spain-2026-12-10-exception",
+      "commit": "2f5761f95ffb2d1466b6f72ded89ceb90e4169e0",
+      "base": "a4b3667b96054da8cbfe84e30eff43b82688b246",
+      "status": "staged",
+      "video": "https://www.youtube.com/watch?v=28oA4UChuyM"
+    },
+    "manual_qa": {
+      "status": "submitted",
+      "request": {
+        "action": "manual_qa",
+        "slug": "case-spain-organ-donation-coordination",
+        "date": "2026-12-10",
+        "manual_ref": "tenx-manual/spain-2026-12-10-exception",
+        "manual_sha": "2f5761f95ffb2d1466b6f72ded89ceb90e4169e0"
+      }
+    }
   },
   "stage_order": [
     "capability_check",
@@ -68,7 +81,7 @@
     "duplicate_rule": "Check the checkpoint, repository records, intended artifacts and live destination before publication or delivery.",
     "routine_approval": "Continue without routine editorial approval when authorized; stop for confirmations required by the platform."
   },
-  "next_action": "Stage Spain candidate; narrow date exception QA; inspect real covers and screenshots before release.",
+  "next_action": "Verify actual QA run; inspect rendered covers and mobile screenshots; release only on PASS.",
   "last_run": {
     "mode": "owner_directed_chat_github_publication",
     "status": "deployed_pages_success_public_http_and_runtime_not_verified",
@@ -523,7 +536,7 @@
   "daily_content_cycle": {
     "date": "2026-12-10",
     "status": "new_owner_exception_in_progress",
-    "next_action": "Stage Spain candidate; narrow date exception QA; inspect real covers and screenshots before release."
+    "next_action": "Verify actual QA run; inspect rendered covers and mobile screenshots; release only on PASS."
   },
   "last_published_item": {
     "slug": "case-bangladesh-cyclone-community-preparedness",
