@@ -1,7 +1,7 @@
 {
   "action": "manual_qa",
-  "slug": "case-south-korea-unipass-digital-customs",
+  "slug": "case-bangladesh-cyclone-community-preparedness",
   "date": "2026-12-10",
-  "manual_ref": "tenx-manual/unipass-2026-12-10",
-  "manual_sha": "47fd2b1b5ebd0b5ceeb3b4f13cd49bfabeaad597"
+  "manual_ref": "tenx-manual/bangladesh-2026-12-10-exception",
+  "manual_sha": "c2b149d27dacd206d5c26fcab2e6d9dfd1ea696d"
 }

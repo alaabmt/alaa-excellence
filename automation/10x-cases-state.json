@@ -8,13 +8,9 @@
   "website": "https://tamayuz10x.com",
   "timezone": "Asia/Dubai",
   "updated_at": "2026-12-10",
-  "workflow_status": "in_progress",
+  "workflow_status": "reconciling",
   "current_stage": "final_quality_gate",
-  "run_lease": {
-    "owner": "manual-bangladesh-exception-2026-12-10",
-    "acquired_at": "2026-12-10T13:13:00+04:00",
-    "expires_at": "2026-12-10T15:03:00+04:00"
-  },
+  "run_lease": null,
   "current_item": {
     "slug": "case-bangladesh-cyclone-community-preparedness",
     "artifact_root": "automation/10x-cases/case-bangladesh-cyclone-community-preparedness/",
@@ -26,7 +22,24 @@
       "automation/10x-cases/case-bangladesh-cyclone-community-preparedness/draft-ar.md",
       "automation/10x-cases/case-bangladesh-cyclone-community-preparedness/draft-en.md",
       "automation/10x-cases/case-bangladesh-cyclone-community-preparedness/editorial-review.md"
-    ]
+    ],
+    "manual_candidate": {
+      "branch": "tenx-manual/bangladesh-2026-12-10-exception",
+      "commit": "c2b149d27dacd206d5c26fcab2e6d9dfd1ea696d",
+      "base": "f54f25a16c21cbfb5b4c7c6766274b8123bb4dfa",
+      "status": "staged",
+      "video": "https://www.youtube.com/watch?v=8Q3ed0vqeY0"
+    },
+    "manual_qa": {
+      "status": "submitted",
+      "request": {
+        "action": "manual_qa",
+        "slug": "case-bangladesh-cyclone-community-preparedness",
+        "date": "2026-12-10",
+        "manual_ref": "tenx-manual/bangladesh-2026-12-10-exception",
+        "manual_sha": "c2b149d27dacd206d5c26fcab2e6d9dfd1ea696d"
+      }
+    }
   },
   "stage_order": [
     "capability_check",
@@ -67,7 +80,7 @@
     "duplicate_rule": "Check the checkpoint, repository records, intended artifacts and live destination before publication or delivery.",
     "routine_approval": "Continue without routine editorial approval when authorized; stop for confirmations required by the platform."
   },
-  "next_action": "Stage one-time Bangladesh publication candidate and verify native QA; no third case today.",
+  "next_action": "Verify actual QA run; inspect rendered covers and mobile screenshots; release only on PASS.",
   "last_run": {
     "mode": "owner_directed_chat_github_publication",
     "status": "deployed_pages_success_public_http_and_runtime_not_verified",
@@ -507,7 +520,7 @@
   "daily_content_cycle": {
     "date": "2026-12-10",
     "status": "one_time_exception_in_progress",
-    "next_action": "Stage one-time Bangladesh publication candidate and verify native QA; no third case today."
+    "next_action": "Verify actual QA run; inspect rendered covers and mobile screenshots; release only on PASS."
   },
   "last_published_item": {
     "slug": "case-south-korea-unipass-digital-customs",
