@@ -86,11 +86,11 @@
     "run_lease_minutes": 110,
     "concurrency_rule": "Re-read the state before work. Skip while another unexpired run lease exists. Acquire the lease in a committed state update and re-read before every later write.",
     "interruption_rule": "Resume only from a completed stage boundary. Reconcile pending or uncertain external actions before replaying them.",
-    "usage_limit_rule": "If safe writing remains possible, set retry_waiting, preserve next_action, record the blocker and release the lease. Otherwise leave the last valid checkpoint untouched for the next existing daily Chat run only; no hourly retry.",
+    "usage_limit_rule": "If safe writing remains possible, set retry_waiting, preserve next_action, record blocker and release lease. Otherwise preserve checkpoint for next existing hourly Chat run.",
     "duplicate_rule": "Check the checkpoint, repository records, intended artifacts and live destination before publication or delivery.",
     "routine_approval": "Continue without routine editorial approval when authorized; stop for confirmations required by the platform."
   },
-  "next_action": "Reconcile Spain CI and Pages exact head; no further case today; normal daily guard restored.",
+  "next_action": "Reconcile Spain CI and Pages exact head; then proceed with the next eligible distinct case under the hourly owner policy.",
   "last_run": {
     "mode": "owner_directed_chat_github_publication",
     "status": "deployed_pages_success_public_http_and_runtime_not_verified",
@@ -547,7 +547,7 @@
   "daily_content_cycle": {
     "date": "2026-12-10",
     "status": "exception_main_release_pending_deployment",
-    "next_action": "Reconcile Spain CI and Pages exact head; no further case today; normal daily guard restored."
+    "next_action": "Reconcile Spain CI and Pages exact head; then proceed with the next eligible distinct case under the hourly owner policy."
   },
   "last_published_item": {
     "slug": "case-bangladesh-cyclone-community-preparedness",
@@ -606,7 +606,7 @@
     "status": "native_rehearsal_passed_live_case_pending",
     "budget_usd": 0,
     "old_task_id": "6b079e0cb3e88191a576ae1e1bcfd9a0",
-    "schedule": "daily 18:00 Asia/Dubai; same existing Chat task; event-driven native handoff",
+    "schedule": "hourly Asia/Dubai; same existing Chat task; event-driven native handoff",
     "native_rehearsal_run": 47110182661,
     "head_sha": "6250525daf64139d83d4bb605fb52bc1356f12b3",
     "paid_pilot_disabled": true
@@ -659,5 +659,14 @@
       "qa_run": 48512888026,
       "original_qa_code_restored": true
     }
-  ]
+  ],
+  "owner_cadence_policy": {
+    "decision_date": "2026-12-10",
+    "timezone": "Asia/Dubai",
+    "cadence": "hourly",
+    "max_new_cases_per_local_hour": 1,
+    "daily_cap": null,
+    "prior_delivery_first": true,
+    "parallel_schedule": false
+  }
 }
