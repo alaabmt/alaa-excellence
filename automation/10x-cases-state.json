@@ -9,13 +9,26 @@
   "timezone": "Asia/Dubai",
   "updated_at": "2026-12-10",
   "workflow_status": "in_progress",
-  "current_stage": "candidate_scan",
+  "current_stage": "final_quality_gate",
   "run_lease": {
     "owner": "plugin-v1.1.0-owner-exception-2026-12-10",
     "acquired_at": "2026-12-10T09:31:14.877Z",
     "expires_at": "2026-12-10T11:21:14.877Z"
   },
-  "current_item": null,
+  "current_item": {
+    "slug": "case-spain-organ-donation-coordination",
+    "artifact_root": "automation/10x-cases/case-spain-organ-donation-coordination/",
+    "candidate_status": "editorial_drafts_reviewed",
+    "artifacts": [
+      "automation/10x-cases/case-spain-organ-donation-coordination/candidate-notes.md",
+      "automation/10x-cases/case-spain-organ-donation-coordination/evidence-pack.md",
+      "automation/10x-cases/case-spain-organ-donation-coordination/backcasting-and-10x-analysis.md",
+      "automation/10x-cases/case-spain-organ-donation-coordination/draft-ar.md",
+      "automation/10x-cases/case-spain-organ-donation-coordination/draft-en.md",
+      "automation/10x-cases/case-spain-organ-donation-coordination/editorial-review.md"
+    ],
+    "plugin_version": "1.1.0"
+  },
   "stage_order": [
     "capability_check",
     "load_checkpoint",
@@ -55,7 +68,7 @@
     "duplicate_rule": "Check the checkpoint, repository records, intended artifacts and live destination before publication or delivery.",
     "routine_approval": "Continue without routine editorial approval when authorized; stop for confirmations required by the platform."
   },
-  "next_action": "Research and select a distinct evidence-led case using Publishing Studio v1.1.0",
+  "next_action": "Stage Spain candidate; narrow date exception QA; inspect real covers and screenshots before release.",
   "last_run": {
     "mode": "owner_directed_chat_github_publication",
     "status": "deployed_pages_success_public_http_and_runtime_not_verified",
@@ -210,7 +223,14 @@
   "completed_stages": [
     "capability_check",
     "load_checkpoint",
-    "duplicate_check"
+    "duplicate_check",
+    "candidate_scan",
+    "evidence_pack",
+    "backcasting_and_10x_analysis",
+    "arabic_draft",
+    "company_insider_critique",
+    "english_draft",
+    "bilingual_parity"
   ],
   "blocker": null,
   "pending_tts": [
@@ -503,7 +523,7 @@
   "daily_content_cycle": {
     "date": "2026-12-10",
     "status": "new_owner_exception_in_progress",
-    "next_action": "Research and select a distinct evidence-led case using Publishing Studio v1.1.0"
+    "next_action": "Stage Spain candidate; narrow date exception QA; inspect real covers and screenshots before release."
   },
   "last_published_item": {
     "slug": "case-bangladesh-cyclone-community-preparedness",
@@ -595,8 +615,13 @@
   "prepared_next_case": null,
   "one_time_date_exception": {
     "date": "2026-12-10",
-    "status": "authorized_pending_candidate",
-    "scope": "Owner explicitly requests another article as exception using Publishing Studio v1.1.0; one additional distinct bilingual case only, normal guard to be restored. No bypass of QA."
+    "status": "authorized",
+    "scope": "Owner explicitly requests another article as exception using Publishing Studio v1.1.0; one additional distinct bilingual case only, normal guard to be restored. No bypass of QA.",
+    "slug": "case-spain-organ-donation-coordination",
+    "existing_cases": [
+      "case-south-korea-unipass-digital-customs",
+      "case-bangladesh-cyclone-community-preparedness"
+    ]
   },
   "previous_date_exceptions": [
     {
