@@ -30,11 +30,11 @@
       "state_path": "automation/10x-cases-state.json",
       "artifact_root": "automation/10x-cases/",
       "primary_automation_id": "6b079e0cb3e88191a576ae1e1bcfd9a0",
-      "primary_schedule": "hourly read-only monitoring; daily production at 18:00 Asia/Dubai; same existing ordinary Chat task",
+      "primary_schedule": "hourly production and recovery Asia/Dubai; same existing ordinary Chat task",
       "recovery_enabled": false,
       "priority": 2,
       "prompt_path": "automation/prompts/10x-cases.md",
-      "recovery_note": "Owner decision 10 Dec 2026: hourly monitoring only outside 18:00; no hourly execution retry or parallel coordinator. At 18:00 reconcile and execute the daily workflow. Prior noncritical followups do not block a new eligible case. Keep lease/CAS, duplicate and substantive quality gates; Bangladesh date exception consumed."
+      "recovery_note": "Latest owner decision 10 Dec 2026: one distinct new case per Dubai hour maximum, no daily cap; reconcile prior delivery first; preserve lease/CAS, duplicate and quality gates. General coordinator excluded."
     },
     {
       "workflow_id": "agentic_ai",
