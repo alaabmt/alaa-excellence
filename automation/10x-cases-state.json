@@ -9,7 +9,7 @@
   "timezone": "Asia/Dubai",
   "updated_at": "2026-12-10",
   "workflow_status": "in_progress",
-  "current_stage": "backcasting_and_10x_analysis",
+  "current_stage": "final_quality_gate",
   "run_lease": {
     "owner": "manual-chat-case-2026-12-10",
     "acquired_at": "2026-12-10T10:52:00+04:00",
@@ -25,6 +25,29 @@
     "evidence_pack": {
       "path": "automation/10x-cases/case-south-korea-unipass-digital-customs/evidence-pack.md",
       "status": "verified_direct_primary_and_independent"
+    },
+    "backcasting_and_10x_analysis": {
+      "path": "automation/10x-cases/case-south-korea-unipass-digital-customs/backcasting-and-10x-analysis.md",
+      "status": "completed_editorial_review"
+    },
+    "arabic_draft": {
+      "path": "automation/10x-cases/case-south-korea-unipass-digital-customs/draft-ar.md",
+      "status": "completed_editorial_review"
+    },
+    "english_draft": {
+      "path": "automation/10x-cases/case-south-korea-unipass-digital-customs/draft-en.md",
+      "status": "completed_editorial_review"
+    },
+    "company_insider_critique": {
+      "path": "automation/10x-cases/case-south-korea-unipass-digital-customs/company-insider-critique.md",
+      "status": "completed_editorial_review"
+    },
+    "bilingual_parity": {
+      "path": "automation/10x-cases/case-south-korea-unipass-digital-customs/bilingual-parity-review.md",
+      "status": "completed_editorial_review"
+    },
+    "publication_spec": {
+      "path": "automation/10x-cases/case-south-korea-unipass-digital-customs/publication-spec.json"
     }
   },
   "stage_order": [
@@ -66,7 +89,7 @@
     "duplicate_rule": "Check the checkpoint, repository records, intended artifacts and live destination before publication or delivery.",
     "routine_approval": "Continue without routine editorial approval when authorized; stop for confirmations required by the platform."
   },
-  "next_action": "Complete analysis and bilingual drafts; simulated critique and final review.",
+  "next_action": "Stage bilingual manual candidate with official video and run existing native manual QA; inspect JPEGs and screenshots.",
   "last_run": {
     "mode": "owner_directed_chat_github_publication",
     "status": "deployed_pages_success_public_http_and_runtime_not_verified",
@@ -223,7 +246,12 @@
     "load_checkpoint",
     "duplicate_check",
     "candidate_scan",
-    "evidence_pack"
+    "evidence_pack",
+    "backcasting_and_10x_analysis",
+    "arabic_draft",
+    "company_insider_critique",
+    "english_draft",
+    "bilingual_parity"
   ],
   "blocker": null,
   "pending_tts": [
@@ -478,7 +506,7 @@
   "daily_content_cycle": {
     "date": "2026-12-10",
     "status": "in_progress",
-    "next_action": "Complete analysis and bilingual drafts; simulated critique and final review."
+    "next_action": "Stage bilingual manual candidate with official video and run existing native manual QA; inspect JPEGs and screenshots."
   },
   "last_published_item": {
     "slug": "case-alaska-nuka-community-owned-care",
