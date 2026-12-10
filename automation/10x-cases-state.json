@@ -10,7 +10,11 @@
   "updated_at": "2026-12-10",
   "workflow_status": "reconciling",
   "current_stage": "live_verification",
-  "run_lease": null,
+  "run_lease": {
+    "owner": "manual-preparation-bangladesh-2026-12-10",
+    "acquired_at": "2026-12-10T11:56:00+04:00",
+    "expires_at": "2026-12-10T13:46:00+04:00"
+  },
   "current_item": {
     "slug": "case-south-korea-unipass-digital-customs",
     "artifact_root": "automation/10x-cases/case-south-korea-unipass-digital-customs/",
@@ -740,5 +744,11 @@
       "public_http": "NOT_VERIFIED",
       "unattended_scheduler_test": false
     }
-  ]
+  ],
+  "prepared_next_case": {
+    "slug": "case-bangladesh-cyclone-community-preparedness",
+    "status": "preparation_in_progress",
+    "earliest_publication_date": "2026-12-11",
+    "note": "Owner requested another article after today's published case. Draft preparation only; no publication registration or handoff today. Prior published case and daily cycle unchanged."
+  }
 }
