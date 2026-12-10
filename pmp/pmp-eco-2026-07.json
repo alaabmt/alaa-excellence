@@ -1,0 +1,1246 @@
+{
+  "edition": "PMP-ECO-2026-07",
+  "version": "1.0.0",
+  "verified_date": "2026-12-03",
+  "source_url": "https://www.pmi.org/-/media/pmi/documents/public/pdf/certifications/new-pmp-examination-content-outline-2026.pdf",
+  "source_pages": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "label_policy": "Original Tamayuz 10X study labels and internal ordinal locators, not official PMI quotations or official enabler IDs. Consult linked source page for full official wording. Enablers illustrative, not exhaustive. No PMI task or enabler weights.",
+  "domains": [
+    {
+      "code": "D1",
+      "number": 1,
+      "en": "People",
+      "ar": "الأفراد",
+      "weight": 33,
+      "tasks": [
+        {
+          "code": "D1-T01",
+          "number": 1,
+          "en": "Shared vision",
+          "ar": "الرؤية المشتركة",
+          "source_page": 7,
+          "enablers": [
+            {
+              "code": "D1-T01-E01",
+              "ordinal": 1,
+              "en": "Stakeholder buy-in",
+              "ar": "قبول أصحاب المصلحة",
+              "source_page": 7
+            },
+            {
+              "code": "D1-T01-E02",
+              "ordinal": 2,
+              "en": "Vision advocacy",
+              "ar": "التعريف بالرؤية",
+              "source_page": 7
+            },
+            {
+              "code": "D1-T01-E03",
+              "ordinal": 3,
+              "en": "Vision currency",
+              "ar": "تحديث الرؤية",
+              "source_page": 7
+            },
+            {
+              "code": "D1-T01-E04",
+              "ordinal": 4,
+              "en": "Misalignment diagnosis",
+              "ar": "تشخيص سوء فهم الرؤية",
+              "source_page": 7
+            }
+          ]
+        },
+        {
+          "code": "D1-T02",
+          "number": 2,
+          "en": "Conflict resolution",
+          "ar": "إدارة النزاع",
+          "source_page": 7,
+          "enablers": [
+            {
+              "code": "D1-T02-E01",
+              "ordinal": 1,
+              "en": "Conflict origins",
+              "ar": "منشأ النزاع",
+              "source_page": 7
+            },
+            {
+              "code": "D1-T02-E02",
+              "ordinal": 2,
+              "en": "Context",
+              "ar": "سياق النزاع",
+              "source_page": 7
+            },
+            {
+              "code": "D1-T02-E03",
+              "ordinal": 3,
+              "en": "Agreed resolution",
+              "ar": "حل متفق عليه",
+              "source_page": 7
+            },
+            {
+              "code": "D1-T02-E04",
+              "ordinal": 4,
+              "en": "Conflict guidance",
+              "ar": "التوعية بإدارة النزاع",
+              "source_page": 7
+            },
+            {
+              "code": "D1-T02-E05",
+              "ordinal": 5,
+              "en": "Ground rules",
+              "ar": "قواعد العمل المشتركة",
+              "source_page": 7
+            },
+            {
+              "code": "D1-T02-E06",
+              "ordinal": 6,
+              "en": "Rule breaches",
+              "ar": "معالجة المخالفات",
+              "source_page": 7
+            }
+          ]
+        },
+        {
+          "code": "D1-T03",
+          "number": 3,
+          "en": "Team leadership",
+          "ar": "قيادة الفريق",
+          "source_page": 7,
+          "enablers": [
+            {
+              "code": "D1-T03-E01",
+              "ordinal": 1,
+              "en": "Team expectations",
+              "ar": "توقعات الفريق",
+              "source_page": 7
+            },
+            {
+              "code": "D1-T03-E02",
+              "ordinal": 2,
+              "en": "Empowerment",
+              "ar": "التمكين",
+              "source_page": 7
+            },
+            {
+              "code": "D1-T03-E03",
+              "ordinal": 3,
+              "en": "Problem-solving",
+              "ar": "حل المشكلات",
+              "source_page": 7
+            },
+            {
+              "code": "D1-T03-E04",
+              "ordinal": 4,
+              "en": "Team advocacy",
+              "ar": "تمثيل صوت الفريق",
+              "source_page": 7
+            },
+            {
+              "code": "D1-T03-E05",
+              "ordinal": 5,
+              "en": "Diverse capabilities",
+              "ar": "تنوع الخبرات والقدرات",
+              "source_page": 7
+            },
+            {
+              "code": "D1-T03-E06",
+              "ordinal": 6,
+              "en": "Leadership style",
+              "ar": "أسلوب القيادة",
+              "source_page": 7
+            },
+            {
+              "code": "D1-T03-E07",
+              "ordinal": 7,
+              "en": "Role clarity",
+              "ar": "وضوح الأدوار",
+              "source_page": 7
+            }
+          ]
+        },
+        {
+          "code": "D1-T04",
+          "number": 4,
+          "en": "Stakeholder engagement",
+          "ar": "إشراك أصحاب المصلحة",
+          "source_page": 7,
+          "enablers": [
+            {
+              "code": "D1-T04-E01",
+              "ordinal": 1,
+              "en": "Stakeholder discovery",
+              "ar": "حصر أصحاب المصلحة",
+              "source_page": 7
+            },
+            {
+              "code": "D1-T04-E02",
+              "ordinal": 2,
+              "en": "Stakeholder assessment",
+              "ar": "تحليل أصحاب المصلحة",
+              "source_page": 7
+            },
+            {
+              "code": "D1-T04-E03",
+              "ordinal": 3,
+              "en": "Tailored messages",
+              "ar": "تكييف التواصل",
+              "source_page": 7
+            },
+            {
+              "code": "D1-T04-E04",
+              "ordinal": 4,
+              "en": "Engagement execution",
+              "ar": "تنفيذ خطة المشاركة",
+              "source_page": 7
+            },
+            {
+              "code": "D1-T04-E05",
+              "ordinal": 5,
+              "en": "Needs–goals fit",
+              "ar": "مواءمة الاحتياجات والأهداف",
+              "source_page": 7
+            },
+            {
+              "code": "D1-T04-E06",
+              "ordinal": 6,
+              "en": "Trust and influence",
+              "ar": "الثقة والتأثير",
+              "source_page": 7
+            }
+          ]
+        },
+        {
+          "code": "D1-T05",
+          "number": 5,
+          "en": "Expectation alignment",
+          "ar": "مواءمة التوقعات",
+          "source_page": 7,
+          "enablers": [
+            {
+              "code": "D1-T05-E01",
+              "ordinal": 1,
+              "en": "Stakeholder groups",
+              "ar": "تصنيف أصحاب المصلحة",
+              "source_page": 7
+            },
+            {
+              "code": "D1-T05-E02",
+              "ordinal": 2,
+              "en": "Expectations",
+              "ar": "تحديد التوقعات",
+              "source_page": 7
+            },
+            {
+              "code": "D1-T05-E03",
+              "ordinal": 3,
+              "en": "Alignment dialogue",
+              "ar": "الحوار لتحقيق التوافق",
+              "source_page": 7
+            },
+            {
+              "code": "D1-T05-E04",
+              "ordinal": 4,
+              "en": "Mentoring",
+              "ar": "الإرشاد",
+              "source_page": 7
+            }
+          ]
+        },
+        {
+          "code": "D1-T06",
+          "number": 6,
+          "en": "Expectation management",
+          "ar": "إدارة التوقعات",
+          "source_page": 7,
+          "enablers": [
+            {
+              "code": "D1-T06-E01",
+              "ordinal": 1,
+              "en": "Customer needs",
+              "ar": "توقعات العملاء",
+              "source_page": 7
+            },
+            {
+              "code": "D1-T06-E02",
+              "ordinal": 2,
+              "en": "Outcome fit",
+              "ar": "مواءمة النتائج",
+              "source_page": 7
+            },
+            {
+              "code": "D1-T06-E03",
+              "ordinal": 3,
+              "en": "Satisfaction response",
+              "ar": "متابعة الرضا والاستجابة",
+              "source_page": 7
+            }
+          ]
+        },
+        {
+          "code": "D1-T07",
+          "number": 7,
+          "en": "Knowledge continuity",
+          "ar": "نقل المعرفة",
+          "source_page": 8,
+          "enablers": [
+            {
+              "code": "D1-T07-E01",
+              "ordinal": 1,
+              "en": "Critical knowledge",
+              "ar": "المعرفة الحرجة",
+              "source_page": 8
+            },
+            {
+              "code": "D1-T07-E02",
+              "ordinal": 2,
+              "en": "Knowledge capture",
+              "ar": "جمع المعرفة",
+              "source_page": 8
+            },
+            {
+              "code": "D1-T07-E03",
+              "ordinal": 3,
+              "en": "Sharing culture",
+              "ar": "ثقافة تبادل المعرفة",
+              "source_page": 8
+            }
+          ]
+        },
+        {
+          "code": "D1-T08",
+          "number": 8,
+          "en": "Project communication",
+          "ar": "التواصل في المشروع",
+          "source_page": 8,
+          "enablers": [
+            {
+              "code": "D1-T08-E01",
+              "ordinal": 1,
+              "en": "Communication approach",
+              "ar": "نهج التواصل",
+              "source_page": 8
+            },
+            {
+              "code": "D1-T08-E02",
+              "ordinal": 2,
+              "en": "Open collaboration",
+              "ar": "الشفافية والتعاون",
+              "source_page": 8
+            },
+            {
+              "code": "D1-T08-E03",
+              "ordinal": 3,
+              "en": "Feedback cycle",
+              "ar": "دورة الملاحظات",
+              "source_page": 8
+            },
+            {
+              "code": "D1-T08-E04",
+              "ordinal": 4,
+              "en": "Report needs",
+              "ar": "احتياجات التقارير",
+              "source_page": 8
+            },
+            {
+              "code": "D1-T08-E05",
+              "ordinal": 5,
+              "en": "Audience-fit reports",
+              "ar": "تقارير تلائم المعنيين",
+              "source_page": 8
+            },
+            {
+              "code": "D1-T08-E06",
+              "ordinal": 6,
+              "en": "Governance reporting",
+              "ar": "تقارير الحوكمة",
+              "source_page": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "D2",
+      "number": 2,
+      "en": "Process",
+      "ar": "العمليات",
+      "weight": 41,
+      "tasks": [
+        {
+          "code": "D2-T01",
+          "number": 1,
+          "en": "Integrated delivery planning",
+          "ar": "التخطيط المتكامل للتسليم",
+          "source_page": 9,
+          "enablers": [
+            {
+              "code": "D2-T01-E01",
+              "ordinal": 1,
+              "en": "Project assessment",
+              "ar": "تقييم احتياجات المشروع",
+              "source_page": 9
+            },
+            {
+              "code": "D2-T01-E02",
+              "ordinal": 2,
+              "en": "Lifecycle choice",
+              "ar": "اختيار نهج التطوير",
+              "source_page": 9
+            },
+            {
+              "code": "D2-T01-E03",
+              "ordinal": 3,
+              "en": "Information needs",
+              "ar": "المعلومات الضرورية",
+              "source_page": 9
+            },
+            {
+              "code": "D2-T01-E04",
+              "ordinal": 4,
+              "en": "Execution approach",
+              "ar": "نهج التنفيذ",
+              "source_page": 9
+            },
+            {
+              "code": "D2-T01-E05",
+              "ordinal": 5,
+              "en": "Integrated plan",
+              "ar": "الخطة المتكاملة",
+              "source_page": 9
+            },
+            {
+              "code": "D2-T01-E06",
+              "ordinal": 6,
+              "en": "Effort and capacity",
+              "ar": "الجهد والموارد",
+              "source_page": 9
+            },
+            {
+              "code": "D2-T01-E07",
+              "ordinal": 7,
+              "en": "Plan coherence",
+              "ar": "ترابط الخطط والقيمة",
+              "source_page": 9
+            },
+            {
+              "code": "D2-T01-E08",
+              "ordinal": 8,
+              "en": "Plan upkeep",
+              "ar": "تحديث الخطة",
+              "source_page": 9
+            },
+            {
+              "code": "D2-T01-E09",
+              "ordinal": 9,
+              "en": "Data-informed choices",
+              "ar": "قرارات مستندة إلى البيانات",
+              "source_page": 9
+            }
+          ]
+        },
+        {
+          "code": "D2-T02",
+          "number": 2,
+          "en": "Scope management",
+          "ar": "إدارة نطاق المشروع",
+          "source_page": 9,
+          "enablers": [
+            {
+              "code": "D2-T02-E01",
+              "ordinal": 1,
+              "en": "Scope definition",
+              "ar": "تحديد النطاق",
+              "source_page": 9
+            },
+            {
+              "code": "D2-T02-E02",
+              "ordinal": 2,
+              "en": "Scope consensus",
+              "ar": "التوافق على النطاق",
+              "source_page": 9
+            },
+            {
+              "code": "D2-T02-E03",
+              "ordinal": 3,
+              "en": "Scope decomposition",
+              "ar": "تجزئة النطاق",
+              "source_page": 9
+            }
+          ]
+        },
+        {
+          "code": "D2-T03",
+          "number": 3,
+          "en": "Value delivery",
+          "ar": "تسليم القيمة",
+          "source_page": 9,
+          "enablers": [
+            {
+              "code": "D2-T03-E01",
+              "ordinal": 1,
+              "en": "Value drivers",
+              "ar": "عوامل القيمة",
+              "source_page": 9
+            },
+            {
+              "code": "D2-T03-E02",
+              "ordinal": 2,
+              "en": "Value priorities",
+              "ar": "الأولويات وفق القيمة",
+              "source_page": 9
+            },
+            {
+              "code": "D2-T03-E03",
+              "ordinal": 3,
+              "en": "Incremental value",
+              "ar": "القيمة التدريجية",
+              "source_page": 9
+            },
+            {
+              "code": "D2-T03-E04",
+              "ordinal": 4,
+              "en": "Ongoing value",
+              "ar": "متابعة قيمة الأعمال",
+              "source_page": 9
+            },
+            {
+              "code": "D2-T03-E05",
+              "ordinal": 5,
+              "en": "Benefit tracking",
+              "ar": "قياس المنافع",
+              "source_page": 9
+            },
+            {
+              "code": "D2-T03-E06",
+              "ordinal": 6,
+              "en": "Delivery alternatives",
+              "ar": "بدائل التسليم",
+              "source_page": 9
+            }
+          ]
+        },
+        {
+          "code": "D2-T04",
+          "number": 4,
+          "en": "Resource management",
+          "ar": "إدارة الموارد",
+          "source_page": 9,
+          "enablers": [
+            {
+              "code": "D2-T04-E01",
+              "ordinal": 1,
+              "en": "Resource planning",
+              "ar": "تخطيط الموارد",
+              "source_page": 9
+            },
+            {
+              "code": "D2-T04-E02",
+              "ordinal": 2,
+              "en": "Resource optimization",
+              "ar": "تحسين تخصيص الموارد",
+              "source_page": 9
+            }
+          ]
+        },
+        {
+          "code": "D2-T05",
+          "number": 5,
+          "en": "Procurement management",
+          "ar": "إدارة المشتريات",
+          "source_page": 9,
+          "enablers": [
+            {
+              "code": "D2-T05-E01",
+              "ordinal": 1,
+              "en": "Purchasing plan",
+              "ar": "خطة الشراء",
+              "source_page": 9
+            },
+            {
+              "code": "D2-T05-E02",
+              "ordinal": 2,
+              "en": "Plan implementation",
+              "ar": "تنفيذ الخطة",
+              "source_page": 9
+            },
+            {
+              "code": "D2-T05-E03",
+              "ordinal": 3,
+              "en": "Contract choice",
+              "ar": "اختيار العقد",
+              "source_page": 9
+            },
+            {
+              "code": "D2-T05-E04",
+              "ordinal": 4,
+              "en": "Supplier evaluation",
+              "ar": "تقييم المورد",
+              "source_page": 9
+            },
+            {
+              "code": "D2-T05-E05",
+              "ordinal": 5,
+              "en": "Agreement outcomes",
+              "ar": "تحقيق أهداف الاتفاق",
+              "source_page": 9
+            },
+            {
+              "code": "D2-T05-E06",
+              "ordinal": 6,
+              "en": "Negotiation involvement",
+              "ar": "المشاركة في التفاوض",
+              "source_page": 9
+            },
+            {
+              "code": "D2-T05-E07",
+              "ordinal": 7,
+              "en": "Negotiation approach",
+              "ar": "نهج التفاوض",
+              "source_page": 9
+            },
+            {
+              "code": "D2-T05-E08",
+              "ordinal": 8,
+              "en": "Contract administration",
+              "ar": "إدارة العقود والموردين",
+              "source_page": 9
+            },
+            {
+              "code": "D2-T05-E09",
+              "ordinal": 9,
+              "en": "Procurement approach",
+              "ar": "نهج المشتريات",
+              "source_page": 9
+            },
+            {
+              "code": "D2-T05-E10",
+              "ordinal": 10,
+              "en": "Delivery solution",
+              "ar": "حل التسليم",
+              "source_page": 9
+            }
+          ]
+        },
+        {
+          "code": "D2-T06",
+          "number": 6,
+          "en": "Financial management",
+          "ar": "الإدارة المالية",
+          "source_page": 10,
+          "enablers": [
+            {
+              "code": "D2-T06-E01",
+              "ordinal": 1,
+              "en": "Funding needs",
+              "ar": "الاحتياجات المالية",
+              "source_page": 10
+            },
+            {
+              "code": "D2-T06-E02",
+              "ordinal": 2,
+              "en": "Risk allowances",
+              "ar": "مخصصات المخاطر والطوارئ",
+              "source_page": 10
+            },
+            {
+              "code": "D2-T06-E03",
+              "ordinal": 3,
+              "en": "Spending oversight",
+              "ar": "متابعة الإنفاق",
+              "source_page": 10
+            },
+            {
+              "code": "D2-T06-E04",
+              "ordinal": 4,
+              "en": "Financial reports",
+              "ar": "التقارير المالية",
+              "source_page": 10
+            },
+            {
+              "code": "D2-T06-E05",
+              "ordinal": 5,
+              "en": "Financial foresight",
+              "ar": "استشراف التحديات المالية",
+              "source_page": 10
+            },
+            {
+              "code": "D2-T06-E06",
+              "ordinal": 6,
+              "en": "Variance governance",
+              "ar": "حوكمة الانحرافات المالية",
+              "source_page": 10
+            },
+            {
+              "code": "D2-T06-E07",
+              "ordinal": 7,
+              "en": "Reserve oversight",
+              "ar": "إدارة الاحتياطيات",
+              "source_page": 10
+            }
+          ]
+        },
+        {
+          "code": "D2-T07",
+          "number": 7,
+          "en": "Deliverable quality",
+          "ar": "جودة المخرجات",
+          "source_page": 10,
+          "enablers": [
+            {
+              "code": "D2-T07-E01",
+              "ordinal": 1,
+              "en": "Quality criteria",
+              "ar": "متطلبات الجودة",
+              "source_page": 10
+            },
+            {
+              "code": "D2-T07-E02",
+              "ordinal": 2,
+              "en": "Quality toolkit",
+              "ar": "أدوات الجودة وعملياتها",
+              "source_page": 10
+            },
+            {
+              "code": "D2-T07-E03",
+              "ordinal": 3,
+              "en": "Quality plan execution",
+              "ar": "تنفيذ خطة الجودة",
+              "source_page": 10
+            },
+            {
+              "code": "D2-T07-E04",
+              "ordinal": 4,
+              "en": "Regulatory fit",
+              "ar": "الالتزام التنظيمي",
+              "source_page": 10
+            },
+            {
+              "code": "D2-T07-E05",
+              "ordinal": 5,
+              "en": "Quality cost and sustainability",
+              "ar": "تكلفة الجودة والاستدامة",
+              "source_page": 10
+            },
+            {
+              "code": "D2-T07-E06",
+              "ordinal": 6,
+              "en": "Quality review",
+              "ar": "مراجعة الجودة",
+              "source_page": 10
+            },
+            {
+              "code": "D2-T07-E07",
+              "ordinal": 7,
+              "en": "Ongoing improvement",
+              "ar": "التحسين المستمر",
+              "source_page": 10
+            }
+          ]
+        },
+        {
+          "code": "D2-T08",
+          "number": 8,
+          "en": "Schedule management",
+          "ar": "إدارة الجدول الزمني",
+          "source_page": 10,
+          "enablers": [
+            {
+              "code": "D2-T08-E01",
+              "ordinal": 1,
+              "en": "Lifecycle scheduling",
+              "ar": "الجدولة بحسب النهج",
+              "source_page": 10
+            },
+            {
+              "code": "D2-T08-E02",
+              "ordinal": 2,
+              "en": "Cross-project coordination",
+              "ar": "التنسيق بين المشاريع",
+              "source_page": 10
+            },
+            {
+              "code": "D2-T08-E03",
+              "ordinal": 3,
+              "en": "Task estimates",
+              "ar": "تقدير المهام",
+              "source_page": 10
+            },
+            {
+              "code": "D2-T08-E04",
+              "ordinal": 4,
+              "en": "Historical benchmarks",
+              "ar": "المقارنات المرجعية والتاريخية",
+              "source_page": 10
+            },
+            {
+              "code": "D2-T08-E05",
+              "ordinal": 5,
+              "en": "Schedule creation",
+              "ar": "إعداد الجدول",
+              "source_page": 10
+            },
+            {
+              "code": "D2-T08-E06",
+              "ordinal": 6,
+              "en": "Schedule baseline",
+              "ar": "خط أساس الجدول",
+              "source_page": 10
+            },
+            {
+              "code": "D2-T08-E07",
+              "ordinal": 7,
+              "en": "Schedule plan execution",
+              "ar": "تنفيذ خطة الجدولة",
+              "source_page": 10
+            },
+            {
+              "code": "D2-T08-E08",
+              "ordinal": 8,
+              "en": "Schedule variance",
+              "ar": "انحراف الجدول",
+              "source_page": 10
+            }
+          ]
+        },
+        {
+          "code": "D2-T09",
+          "number": 9,
+          "en": "Performance assessment",
+          "ar": "تقييم حالة المشروع",
+          "source_page": 10,
+          "enablers": [
+            {
+              "code": "D2-T09-E01",
+              "ordinal": 1,
+              "en": "Metric design",
+              "ar": "تصميم مؤشرات الأداء",
+              "source_page": 10
+            },
+            {
+              "code": "D2-T09-E02",
+              "ordinal": 2,
+              "en": "Artifact selection",
+              "ar": "اختيار وثائق المشروع",
+              "source_page": 10
+            },
+            {
+              "code": "D2-T09-E03",
+              "ordinal": 3,
+              "en": "Artifact upkeep",
+              "ar": "تحديث الوثائق",
+              "source_page": 10
+            },
+            {
+              "code": "D2-T09-E04",
+              "ordinal": 4,
+              "en": "Artifact access",
+              "ar": "إتاحة الوثائق",
+              "source_page": 10
+            },
+            {
+              "code": "D2-T09-E05",
+              "ordinal": 5,
+              "en": "Progress review",
+              "ar": "مراجعة التقدم",
+              "source_page": 10
+            },
+            {
+              "code": "D2-T09-E06",
+              "ordinal": 6,
+              "en": "Metric interpretation",
+              "ar": "قياس المؤشرات وتحليلها",
+              "source_page": 10
+            },
+            {
+              "code": "D2-T09-E07",
+              "ordinal": 7,
+              "en": "Status communication",
+              "ar": "إبلاغ حالة المشروع",
+              "source_page": 10
+            },
+            {
+              "code": "D2-T09-E08",
+              "ordinal": 8,
+              "en": "Artifact effectiveness",
+              "ar": "فعالية إدارة الوثائق",
+              "source_page": 10
+            }
+          ]
+        },
+        {
+          "code": "D2-T10",
+          "number": 10,
+          "en": "Project closure",
+          "ar": "إغلاق المشروع",
+          "source_page": 10,
+          "enablers": [
+            {
+              "code": "D2-T10-E01",
+              "ordinal": 1,
+              "en": "Completion approval",
+              "ar": "اعتماد اكتمال المشروع",
+              "source_page": 10
+            },
+            {
+              "code": "D2-T10-E02",
+              "ordinal": 2,
+              "en": "Closure criteria",
+              "ar": "معايير الإغلاق",
+              "source_page": 10
+            },
+            {
+              "code": "D2-T10-E03",
+              "ordinal": 3,
+              "en": "Transition readiness",
+              "ar": "الجاهزية للانتقال",
+              "source_page": 10
+            },
+            {
+              "code": "D2-T10-E04",
+              "ordinal": 4,
+              "en": "Closeout activities",
+              "ar": "أنشطة الإغلاق",
+              "source_page": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "D3",
+      "number": 3,
+      "en": "Business Environment",
+      "ar": "بيئة الأعمال",
+      "weight": 26,
+      "tasks": [
+        {
+          "code": "D3-T01",
+          "number": 1,
+          "en": "Project governance",
+          "ar": "حوكمة المشروع",
+          "source_page": 11,
+          "enablers": [
+            {
+              "code": "D3-T01-E01",
+              "ordinal": 1,
+              "en": "Governance framework",
+              "ar": "إطار الحوكمة",
+              "source_page": 11
+            },
+            {
+              "code": "D3-T01-E02",
+              "ordinal": 2,
+              "en": "Success measures",
+              "ar": "مقاييس النجاح",
+              "source_page": 11
+            },
+            {
+              "code": "D3-T01-E03",
+              "ordinal": 3,
+              "en": "Escalation boundaries",
+              "ar": "مسارات وحدود التصعيد",
+              "source_page": 11
+            }
+          ]
+        },
+        {
+          "code": "D3-T02",
+          "number": 2,
+          "en": "Compliance management",
+          "ar": "إدارة الامتثال",
+          "source_page": 11,
+          "enablers": [
+            {
+              "code": "D3-T02-E01",
+              "ordinal": 1,
+              "en": "Compliance obligations",
+              "ar": "متطلبات الامتثال",
+              "source_page": 11
+            },
+            {
+              "code": "D3-T02-E02",
+              "ordinal": 2,
+              "en": "Compliance types",
+              "ar": "فئات الامتثال",
+              "source_page": 11
+            },
+            {
+              "code": "D3-T02-E03",
+              "ordinal": 3,
+              "en": "Compliance threats",
+              "ar": "تهديدات الامتثال",
+              "source_page": 11
+            },
+            {
+              "code": "D3-T02-E04",
+              "ordinal": 4,
+              "en": "Compliance methods",
+              "ar": "وسائل دعم الامتثال",
+              "source_page": 11
+            },
+            {
+              "code": "D3-T02-E05",
+              "ordinal": 5,
+              "en": "Violation consequences",
+              "ar": "عواقب عدم الامتثال",
+              "source_page": 11
+            },
+            {
+              "code": "D3-T02-E06",
+              "ordinal": 6,
+              "en": "Compliance response",
+              "ar": "إجراءات الامتثال",
+              "source_page": 11
+            },
+            {
+              "code": "D3-T02-E07",
+              "ordinal": 7,
+              "en": "Compliance measurement",
+              "ar": "قياس الامتثال",
+              "source_page": 11
+            }
+          ]
+        },
+        {
+          "code": "D3-T03",
+          "number": 3,
+          "en": "Change control",
+          "ar": "ضبط التغييرات",
+          "source_page": 11,
+          "enablers": [
+            {
+              "code": "D3-T03-E01",
+              "ordinal": 1,
+              "en": "Change workflow",
+              "ar": "إجراءات ضبط التغيير",
+              "source_page": 11
+            },
+            {
+              "code": "D3-T03-E02",
+              "ordinal": 2,
+              "en": "Change communication",
+              "ar": "إبلاغ حالة التغيير",
+              "source_page": 11
+            },
+            {
+              "code": "D3-T03-E03",
+              "ordinal": 3,
+              "en": "Approved implementation",
+              "ar": "تنفيذ التغييرات المعتمدة",
+              "source_page": 11
+            },
+            {
+              "code": "D3-T03-E04",
+              "ordinal": 4,
+              "en": "Document revision",
+              "ar": "تحديث الوثائق",
+              "source_page": 11
+            }
+          ]
+        },
+        {
+          "code": "D3-T04",
+          "number": 4,
+          "en": "Issue and impediment management",
+          "ar": "إدارة المعوقات والمشكلات",
+          "source_page": 11,
+          "enablers": [
+            {
+              "code": "D3-T04-E01",
+              "ordinal": 1,
+              "en": "Impediment impact",
+              "ar": "أثر المعوقات",
+              "source_page": 11
+            },
+            {
+              "code": "D3-T04-E02",
+              "ordinal": 2,
+              "en": "Impediment priorities",
+              "ar": "أولويات المعوقات",
+              "source_page": 11
+            },
+            {
+              "code": "D3-T04-E03",
+              "ordinal": 3,
+              "en": "Intervention",
+              "ar": "التدخل لإزالة المعوقات",
+              "source_page": 11
+            },
+            {
+              "code": "D3-T04-E04",
+              "ordinal": 4,
+              "en": "Follow-up",
+              "ar": "متابعة معالجة المعوقات",
+              "source_page": 11
+            },
+            {
+              "code": "D3-T04-E05",
+              "ordinal": 5,
+              "en": "Risk realization",
+              "ar": "تحول الخطر إلى مشكلة",
+              "source_page": 11
+            },
+            {
+              "code": "D3-T04-E06",
+              "ordinal": 6,
+              "en": "Collaborative resolution",
+              "ar": "الحل بالتعاون مع المعنيين",
+              "source_page": 11
+            }
+          ]
+        },
+        {
+          "code": "D3-T05",
+          "number": 5,
+          "en": "Risk management",
+          "ar": "إدارة المخاطر",
+          "source_page": 11,
+          "enablers": [
+            {
+              "code": "D3-T05-E01",
+              "ordinal": 1,
+              "en": "Risk discovery",
+              "ar": "تحديد المخاطر",
+              "source_page": 11
+            },
+            {
+              "code": "D3-T05-E02",
+              "ordinal": 2,
+              "en": "Risk assessment",
+              "ar": "تحليل المخاطر",
+              "source_page": 11
+            },
+            {
+              "code": "D3-T05-E03",
+              "ordinal": 3,
+              "en": "Risk monitoring",
+              "ar": "متابعة المخاطر وضبطها",
+              "source_page": 11
+            },
+            {
+              "code": "D3-T05-E04",
+              "ordinal": 4,
+              "en": "Risk planning",
+              "ar": "خطة المخاطر",
+              "source_page": 11
+            },
+            {
+              "code": "D3-T05-E05",
+              "ordinal": 5,
+              "en": "Risk log",
+              "ar": "سجل المخاطر",
+              "source_page": 11
+            },
+            {
+              "code": "D3-T05-E06",
+              "ordinal": 6,
+              "en": "Risk response",
+              "ar": "تنفيذ خطة المخاطر",
+              "source_page": 11
+            },
+            {
+              "code": "D3-T05-E07",
+              "ordinal": 7,
+              "en": "Risk reporting",
+              "ar": "الإبلاغ عن أثر المخاطر",
+              "source_page": 11
+            }
+          ]
+        },
+        {
+          "code": "D3-T06",
+          "number": 6,
+          "en": "Continuous improvement",
+          "ar": "التحسين المستمر",
+          "source_page": 12,
+          "enablers": [
+            {
+              "code": "D3-T06-E01",
+              "ordinal": 1,
+              "en": "Lessons application",
+              "ar": "تطبيق الدروس المستفادة",
+              "source_page": 12
+            },
+            {
+              "code": "D3-T06-E02",
+              "ordinal": 2,
+              "en": "Improvement process upkeep",
+              "ar": "تحديث عمليات التحسين",
+              "source_page": 12
+            },
+            {
+              "code": "D3-T06-E03",
+              "ordinal": 3,
+              "en": "Organizational asset upkeep",
+              "ar": "تحديث أصول العمليات التنظيمية",
+              "source_page": 12
+            }
+          ]
+        },
+        {
+          "code": "D3-T07",
+          "number": 7,
+          "en": "Organizational change",
+          "ar": "التغيير المؤسسي",
+          "source_page": 12,
+          "enablers": [
+            {
+              "code": "D3-T07-E01",
+              "ordinal": 1,
+              "en": "Culture assessment",
+              "ar": "تقييم الثقافة المؤسسية",
+              "source_page": 12
+            },
+            {
+              "code": "D3-T07-E02",
+              "ordinal": 2,
+              "en": "Change impact and response",
+              "ar": "أثر التغيير والاستجابة",
+              "source_page": 12
+            }
+          ]
+        },
+        {
+          "code": "D3-T08",
+          "number": 8,
+          "en": "External environment",
+          "ar": "بيئة الأعمال الخارجية",
+          "source_page": 12,
+          "enablers": [
+            {
+              "code": "D3-T08-E01",
+              "ordinal": 1,
+              "en": "Environmental scanning",
+              "ar": "رصد التغيرات الخارجية",
+              "source_page": 12
+            },
+            {
+              "code": "D3-T08-E02",
+              "ordinal": 2,
+              "en": "Scope impact priorities",
+              "ar": "تقييم أثر التغيرات على النطاق والأولويات",
+              "source_page": 12
+            },
+            {
+              "code": "D3-T08-E03",
+              "ordinal": 3,
+              "en": "Ongoing external review",
+              "ar": "المراجعة المستمرة للبيئة الخارجية",
+              "source_page": 12
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

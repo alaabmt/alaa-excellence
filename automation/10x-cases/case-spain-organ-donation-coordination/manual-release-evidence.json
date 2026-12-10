@@ -1,0 +1,137 @@
+{
+  "status": "reviewed_candidate_approved_for_manual_atomic_release",
+  "date": "2026-12-10",
+  "plugin_version": "1.1.0",
+  "invocation": "explicit owner @Tamayuz 10X Publishing Studio manual test",
+  "one_time_date_exception": {
+    "slug": "case-spain-organ-donation-coordination",
+    "existing_cases": [
+      "case-south-korea-unipass-digital-customs",
+      "case-bangladesh-cyclone-community-preparedness"
+    ],
+    "authorization": "Try the plugin with new article as exception",
+    "scope": "Third unique case on 2026-12-10 only. Restore original QA code; future cap unchanged."
+  },
+  "review_type": "ChatGPT editorial simulation; not human or institutional endorsement",
+  "candidate_sha": "6d9f35ef0b6fb7c46191288a767978eabbaa93db",
+  "qa_run_id": 48516120544,
+  "bundle_sha": "87d74d20012b02a46cc44e501588f20df7bc914fed1c29d47be659b433a1cb1a",
+  "files": {
+    "articles.html": "0072a13edc36897dc57d07d4560bbd9a40e27eda51a6581467265b113a8265c5",
+    "assets/previews/story/case-spain-organ-donation-coordination-ar.jpg": "97d6684cd6b7ceac714615879716649c26f3ab48bb8978573251b7129ef44992",
+    "assets/previews/story/case-spain-organ-donation-coordination-en.jpg": "e53449973e87147a1840831c63a5b5ac59adeae6af155447b00f9585ea08dcf5",
+    "case-spain-organ-donation-coordination.html": "465cbbd330665e1829d2e7ebe1209fba08f2453895c645112c0510b6ee99377f",
+    "data/article-covers.json": "89e85deb78cce1beae43fd1fa0e8568f191647c8fa2f2c6c6d95bd7783b4ceba",
+    "data/article-publication-dates.json": "b1a83af9a3cb40f88727d1243c5a0a41526bf3ce6ee082f65bfb6dc8ff3016c8",
+    "en/articles.html": "a26f3a83ccadee2dce1d8d5c133506d78ecf4854a002933c4436ac32f330d0cd",
+    "en/case-spain-organ-donation-coordination.html": "920bfabc23b7294eb1c9a7c72642b75dcc8350234cf83858102faf80dfbc8524",
+    "sitemap.xml": "fbc89ce5c7b7c9130c2e6b0f6c39ea1f9fb3d0dcd07596f036daba9367eb64ee"
+  },
+  "visual_review": {
+    "ar": "PASS",
+    "en": "PASS",
+    "basis": "Both actual JPEGs and full-page 390px screenshots inspected. Readable covers, correct Arabic shaping and RTL/LTR, no horizontal overflow, visible direct video fallback and collapsed player. Six native browser-width tests PASS. Symbolic network illustration reused."
+  },
+  "mobile": [
+    {
+      "viewport": 340,
+      "pageWidth": 340,
+      "direction": "rtl",
+      "h1": true,
+      "cover": true,
+      "coverCount": 1,
+      "listen": true,
+      "stop": true,
+      "speed": true,
+      "lang": "ar",
+      "width": 340,
+      "failed_assets": []
+    },
+    {
+      "viewport": 390,
+      "pageWidth": 390,
+      "direction": "rtl",
+      "h1": true,
+      "cover": true,
+      "coverCount": 1,
+      "listen": true,
+      "stop": true,
+      "speed": true,
+      "lang": "ar",
+      "width": 390,
+      "failed_assets": []
+    },
+    {
+      "viewport": 454,
+      "pageWidth": 454,
+      "direction": "rtl",
+      "h1": true,
+      "cover": true,
+      "coverCount": 1,
+      "listen": true,
+      "stop": true,
+      "speed": true,
+      "lang": "ar",
+      "width": 454,
+      "failed_assets": []
+    },
+    {
+      "viewport": 340,
+      "pageWidth": 340,
+      "direction": "ltr",
+      "h1": true,
+      "cover": true,
+      "coverCount": 1,
+      "listen": true,
+      "stop": true,
+      "speed": true,
+      "lang": "en",
+      "width": 340,
+      "failed_assets": []
+    },
+    {
+      "viewport": 390,
+      "pageWidth": 390,
+      "direction": "ltr",
+      "h1": true,
+      "cover": true,
+      "coverCount": 1,
+      "listen": true,
+      "stop": true,
+      "speed": true,
+      "lang": "en",
+      "width": 390,
+      "failed_assets": []
+    },
+    {
+      "viewport": 454,
+      "pageWidth": 454,
+      "direction": "ltr",
+      "h1": true,
+      "cover": true,
+      "coverCount": 1,
+      "listen": true,
+      "stop": true,
+      "speed": true,
+      "lang": "en",
+      "width": 454,
+      "failed_assets": []
+    }
+  ],
+  "video": {
+    "url": "https://www.youtube.com/watch?v=28oA4UChuyM",
+    "publisher": "Organización Nacional de Trasplantes",
+    "basis": "Official channel search metadata; Spanish language labeled; direct playback and thumbnail not verified."
+  },
+  "editorial": {
+    "evidence": "Government 2024 article, 1994 ONT-author abstract, 2023 narrative review full HTML, independent parliamentary inquiry and Cambridge legal chapter summary accessed. Historical denominators and noncausal caveats retained; no unsupported tenfold claim. Two paywalled full texts not claimed read.",
+    "language": "Bilingual original drafts, simulated critique, exact disclaimer, six references, eight sections; prior standards SHA checked, Drive guide metadata checked; actual browser screenshots reviewed."
+  },
+  "pending": [
+    "public Pages and HTTP verification",
+    "audible TTS",
+    "external video playback and thumbnail",
+    "social crawler",
+    "postpublication critique and promotion"
+  ]
+}

@@ -1,0 +1,42 @@
+.pert-learning{color:#172d43;line-height:1.75;min-width:0;overflow-wrap:anywhere}
+.pert-learning *{box-sizing:border-box}
+.pert-learning h2{font-size:clamp(1.35rem,3vw,1.8rem);line-height:1.45;color:#0b2545;margin:0 0 10px}
+.pert-learning h3{font-size:clamp(1.05rem,2vw,1.25rem);line-height:1.5;color:#0b2545;margin:20px 0 10px}
+.pert-learning h4{color:#0b2545;margin:14px 0 8px}
+.pert-learning p{margin:9px 0;line-height:1.8}
+.pert-card{background:#fff;border:1px solid #dce4ed;border-radius:13px;padding:clamp(12px,2.5vw,22px);margin-block:14px;min-width:0}
+.pert-card>h3:first-child{margin-top:0}
+.pert-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+.pert-metric{background:#f4f7fb;border:1px solid #dce4ed;border-radius:10px;padding:12px;min-width:0}
+.pert-metric span{display:block;font-size:.9rem;color:#506477;font-weight:650}
+.pert-metric strong{display:block;font-size:clamp(1.1rem,2.5vw,1.6rem);color:#0b2545;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.pert-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:22px 0}
+.pert-learning button{min-height:44px;background:white;color:#0b2545;border:1px solid #c5d2df;border-radius:8px;padding:8px 10px;font:inherit;font-weight:700;cursor:pointer}
+.pert-learning button:hover{background:#edf4fa}
+.pert-level{margin-block:28px;scroll-margin-top:88px}
+.pert-learning fieldset{padding:0;border:0;min-width:0;margin:0}
+.pert-learning legend{font-weight:700;max-width:100%}
+.pert-choice{display:flex;gap:10px;align-items:flex-start;min-height:44px;border:1px solid #dce4ed;border-radius:9px;padding:10px 12px;margin:8px 0;cursor:pointer}
+.pert-choice input{flex:0 0 auto;width:19px;height:19px;accent-color:#153d78;margin:4px 0 0}
+.pert-choice:has(input:checked){background:#edf4fa;border-color:#153d78}
+.pert-feedback,.pert-scenario-result,.pert-insight{background:#f4f7fb;border-inline-start:4px solid #b28643;border-radius:8px;padding:12px;margin:12px 0}
+.pert-feedback[data-state=correct]{border-inline-start-color:#16805d}
+.pert-feedback[hidden]{display:none}
+.pert-learning[dir=rtl] .pert-arrow{transform:rotate(180deg)}
+.pert-equation{background:#edf4fa;color:#0b2545;border-radius:7px;text-align:center;font-weight:650;padding:8px;overflow-wrap:anywhere;font-size:clamp(.85rem,1.8vw,1rem)}
+.pert-slider{margin:15px 0}
+.pert-slider-head{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-weight:650}
+.pert-learning input[type=range]{width:100%;height:32px;accent-color:#153d78;margin:4px 0 0;cursor:pointer}
+.pert-reset{width:100%;margin-top:12px}
+.pert-scenario-result strong{color:#0b2545;font-size:1.4rem}
+.pert-revision{border:1px solid #dce4ed;border-radius:12px;padding:14px;background:white;margin:20px 0}
+.pert-revision summary{min-height:44px;padding-block:9px;cursor:pointer;font-weight:700;color:#0b2545}
+.pert-final{background:#0b2545;color:white;border:0}
+.pert-final h3{color:#e9ca8b}
+.pert-learning a{overflow-wrap:anywhere}
+.pert-learning button:focus-visible,.pert-learning input:focus-visible,.pert-learning summary:focus-visible,.pert-learning a:focus-visible{outline:3px solid #b28643;outline-offset:3px}
+.pert-point.o{border-inline-start:4px solid #16805d}.pert-point.m{border-inline-start:4px solid #2563eb}.pert-point.p{border-inline-start:4px solid #b28643}
+.pert-weights{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;direction:ltr;margin:12px 0}
+.pert-tile{background:#edf4fa;color:#0b2545;padding:10px 3px;border-radius:7px;text-align:center;font-size:1rem}.pert-tile strong,.pert-tile span{display:block}.pert-tile.o{background:#dff2e5}.pert-tile.p{background:#faeacb}
+.pert-bar-row{display:grid;grid-template-columns:32px minmax(0,1fr) 54px;gap:8px;align-items:center;margin:8px 0;font-size:.86rem}.pert-track{height:18px;border-radius:4px;background:#e2e8f0;overflow:hidden}.pert-fill{display:block;height:100%;background:#2563eb}.pert-fill.o{background:#16805d}.pert-fill.p{background:#b28643}.pert-fill.mean{background:#0b2545}.pert-fill.triangular{background:#526d86}.pert-axis{padding:10px 0}.pert-lab[data-valid=false] .pert-insight{border-inline-start-color:#a42b29}.pert-learning a{overflow-wrap:anywhere}
+@media(max-width:600px){.pert-nav{gap:5px}.pert-nav button{font-size:.85rem;padding:7px 4px}.pert-weights{grid-template-columns:repeat(3,minmax(0,1fr))}.pert-bar-row{grid-template-columns:28px minmax(0,1fr) 45px;gap:5px}}

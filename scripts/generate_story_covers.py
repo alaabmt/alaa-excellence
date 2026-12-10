@@ -121,12 +121,29 @@ def procedural_street_background(card, spec):
         d.line((x+10,y+47,x+27,y+83),fill='#163d5d',width=9)
     return im
 
+def procedural_abstract_background(card, spec):
+    """Symbolic operating-model transformation; no real location or people."""
+    im = Image.new('RGB', (spec['width'], spec['height']), '#163b4a')
+    d = ImageDraw.Draw(im)
+    for y in range(im.height):
+        t = y / max(1, im.height - 1)
+        d.line((0,y,im.width,y),fill=(round(20+12*t),round(50+28*t),round(73+18*t)))
+    points = [(75,175),(205,105),(320,230),(120,365),(260,445),(400,350)]
+    for a,b in ((0,1),(0,3),(1,2),(2,3),(2,5),(3,4),(4,5)):
+        d.line((*points[a],*points[b]),fill='#87b7b5',width=7)
+    for n,(x,y) in enumerate(points):
+        d.ellipse((x-33,y-33,x+33,y+33),fill='#e5bc78' if n==5 else '#b9d2c8',outline='#143b52',width=4)
+    return im
+
+
 def render(card, lang, spec):
     out = OUT / f"{card['slug']}-{lang}.jpg"
     if card.get('reference'):
         im = ImageOps.fit(Image.open(ROOT / card[lang]['source']).convert('RGB'), (spec['width'], spec['height']), method=Image.Resampling.LANCZOS)
         return export_jpeg(im, out)
-    if card.get('procedural_scene') == 'street':
+    if card.get('procedural_scene') == 'abstract-transformation':
+        im = procedural_abstract_background(card, spec)
+    elif card.get('procedural_scene') == 'street':
         im = procedural_street_background(card, spec)
     elif card.get('procedural_scene'):
         im = procedural_background(card, spec)

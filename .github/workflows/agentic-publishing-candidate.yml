@@ -1,0 +1,31 @@
+name: Agentic publishing technical candidate QA
+on:
+  pull_request:
+    paths:
+      - 'automation/agentic_publishing/**'
+      - '.github/workflows/agentic-publishing-candidate.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  isolated-candidate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - name: Install existing renderer and browser dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libraqm0
+          python -m pip install pillow==12.3.0 beautifulsoup4==4.13.5 playwright
+          python -m playwright install --with-deps chromium
+      - name: Build and verify synthetic unpublished candidate
+        run: python -m automation.agentic_publishing.candidate --fixture --report /tmp/tenx-candidate/report.json
+      - name: Show technical evidence
+        run: cat /tmp/tenx-candidate/report.json

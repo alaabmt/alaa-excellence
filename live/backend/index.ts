@@ -22,25 +22,58 @@ async function tally(sessionId:string,questionId:string){
  for(let offset=0;offset<60000;offset+=1000){const {data:v,error}=await db.from("live_votes").select("answer").eq("session_id",sessionId).eq("question_id",questionId).order("id").range(offset,offset+999);if(error)throw error;for(const x of v||[]){count++;map.set(x.answer,(map.get(x.answer)||0)+1)}if(!v||v.length<1000)break;}
  return {aggregate:[...map].map(([answer,votes])=>({answer,votes})),count};
 }
-async function owner(req:Request){const match=/^Bearer\s+(.+)$/i.exec(req.headers.get("authorization")||"");if(!match)return false;const {data,error}=await db.auth.getUser(match[1]);if(error||!data.user)return false;const {data:allowed}=await db.from("live_owner_accounts").select("user_id").eq("user_id",data.user.id).maybeSingle();return !!allowed}
+// All accounts have the same content permissions; no administrator bypass.
+async function currentActor(req:Request){
+ const match=/^Bearer\s+(.+)$/i.exec(req.headers.get("authorization")||"");
+ if(!match)return null;
+ const {data,error}=await db.auth.getUser(match[1]);
+ if(error||!data.user||data.user.is_anonymous)return null;
+ return {id:data.user.id};
+}
+async function scopeAllows(actor:any,action:string,b:any,ownsPresentation:(id:string)=>Promise<boolean>,ownsSession:(id:string)=>Promise<boolean>){
+ if(!actor)return false;
+ if(["create","list","list_sessions"].includes(action))return true;
+ if(["rename_presentation","delete_presentation"].includes(action))return ownsPresentation(safe(b.presentation_id||b.session_id,40));
+ if(["rename_session","delete_session"].includes(action))return ownsSession(safe(b.presentation_id||b.session_id,40));
+ if(["set_reveal_defaults","upload_question_image","add_question","list_questions","update_question","reorder_questions","presentation_workspace","new_session","session_analytics"].includes(action))return ownsPresentation(safe(b.presentation_id,40));
+ if(["review_results","reset_session_votes","reactivate_session","control","before_after","present","timer_start","timer_reset","qna_presenter_list","qna_toggle","qna_moderate"].includes(action))return ownsSession(safe(b.session_id,40));
+ return false;
+}
+const validResourceId=(id:string)=>/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id);
+async function ownsPresentation(actor:any,id:string){
+ if(!actor||!validResourceId(id))return false;
+ const {data,error}=await db.from("live_presentations").select("id").eq("id",id).eq("owner_user_id",actor.id).maybeSingle();
+ return !error&&!!data;
+}
+async function ownsSession(actor:any,id:string){
+ if(!actor||!validResourceId(id))return false;
+ const {data,error}=await db.from("live_sessions").select("presentation_id").eq("id",id).maybeSingle();
+ return !error&&!!data&&await ownsPresentation(actor,data.presentation_id);
+}
+const validMediaPath=(path:string,pid:string)=>validResourceId(pid)&&path.startsWith("questions/"+pid+"/")&&/^[a-f0-9]{32}\.(png|jpg|webp)$/.test(path.slice(("questions/"+pid+"/").length));
 async function sessionByToken(id:string,token:string){if(!/^[a-f0-9]{48}$/.test(token))return null;const {data}=await db.from("live_sessions").select("*").eq("id",id).eq("presenter_token_hash",await hash(token)).maybeSingle();return data}
 async function state(s:any,results=false){const [{data:q},t]=await Promise.all([db.from("live_questions").select("id,prompt,kind,options,position,correct_answer,answer_justification,answer_effect").eq("presentation_id",s.presentation_id).order("position"),results&&s.active_question_id?tally(s.id,s.active_question_id):Promise.resolve({aggregate:[] as any[],count:0})]);return {session:{id:s.id,code:s.join_code,state:s.state,active_question_id:s.active_question_id,show_results:s.show_results,reveal_correct_answer:s.reveal_correct_answer,revision:s.revision},questions:q||[],aggregate:t.aggregate,count:t.count}}
 Deno.serve(async(req)=>{
  if(req.method==="OPTIONS")return new Response(null,{headers});
  if(req.method!=="POST")return reply({error:"Method not allowed"},405);
  try{
-  const b=await req.json();const action=safe(b.action,40);const k=safe(b.key,128);
-  if(action==="owner_status"){const auth=req.headers.get("authorization")||"";const match=/^Bearer\s+(.+)$/i.exec(auth);if(!match)return reply({owner:false,reason:"missing_login_token"});const {data,error}=await db.auth.getUser(match[1]);if(error||!data.user)return reply({owner:false,reason:"login_token_invalid"});const {data:allowed,error:lookupError}=await db.from("live_owner_accounts").select("user_id").eq("user_id",data.user.id).maybeSingle();return reply({owner:!!allowed,reason:lookupError?"owner_check_failed":allowed?"authorized":"account_not_on_owner_list"});}
+   const b=await req.json();const action=safe(b.action,40);const k=safe(b.key,128);
+   let actorPromise:ReturnType<typeof currentActor>|undefined;
+   const actorFor=(request:Request)=>actorPromise??=currentActor(request);
+   const owner=async(request:Request)=>{const actor=await actorFor(request);return scopeAllows(actor,action,b,id=>ownsPresentation(actor,id),id=>ownsSession(actor,id))};
+   if(action==="owner_status"){const actor=await actorFor(req);return reply({owner:!!actor,role:actor?"creator":null,reason:actor?"authorized":"login_token_invalid"});}
   if(action==="create"){
    if(!(await owner(req)))return reply({error:"Owner authorization required"},403);
    
    const title=safe(b.title,180);if(!title)return reply({error:"Title required"},400);
-   const token=random();const {data,error}=await db.from("live_presentations").insert({title,locale:b.locale==="ar"?"ar":"en",owner_token_hash:await hash(token)}).select("id,title,locale").single();
+   const token=random();const {data,error}=await db.from("live_presentations").insert({title,locale:b.locale==="ar"?"ar":"en",owner_token_hash:await hash(token),owner_user_id:(await actorFor(req))!.id}).select("id,title,locale").single();
    return error?reply({error:"Could not create presentation"},500):reply({presentation:data});
   }
   if(action==="list"){
    if(!(await owner(req)))return reply({error:"Owner authorization required"},403);
-   const {data,error}=await db.from("live_presentations").select("id,title,locale,created_at").order("created_at",{ascending:false}).limit(100);
+    const actor=(await actorFor(req))!;
+    const query=db.from("live_presentations").select("id,title,locale,created_at");
+    const {data,error}=await query.eq("owner_user_id",actor.id).order("created_at",{ascending:false}).limit(100);
    if(error)return reply({error:"Could not list presentations"},500);
    return reply({presentations:data||[]});
   }
@@ -63,7 +96,8 @@ Deno.serve(async(req)=>{
    if(action==="rename_presentation"){
     const title=safe(b.title,140);
     if(!title)return reply({error:"Presentation title is required"},400);
-    const {data,error}=await db.from("live_presentations").update({title}).eq("id",id).select("id,title").maybeSingle();
+    if(b.locale!==undefined&&!["en","ar"].includes(b.locale))return reply({error:"Invalid project language"},400);
+    const {data,error}=await db.from("live_presentations").update({title,...(b.locale===undefined?{}:{locale:b.locale})}).eq("id",id).select("id,title,locale").maybeSingle();
     return error||!data?reply({error:"Could not rename presentation"},400):reply({presentation:data});
    }
    if(action==="rename_session"){
@@ -81,8 +115,11 @@ Deno.serve(async(req)=>{
   }
   if(action==="list_sessions"){
    if(!(await owner(req)))return reply({error:"Owner authorization required"},403);
-   const {data,error}=await db.from("live_sessions").select("id,join_code,state,presentation_id,created_at,label").order("created_at",{ascending:false}).limit(100);
-   return error?reply({error:"Could not list sessions"},500):reply({sessions:data||[]});
+    const actor=(await actorFor(req))!;
+    const fields="id,join_code,state,presentation_id,created_at,label";
+    const query=db.from("live_sessions").select(fields+",live_presentations!inner(owner_user_id)");
+    const {data,error}=await query.eq("live_presentations.owner_user_id",actor.id).order("created_at",{ascending:false}).limit(100);
+   return error?reply({error:"Could not list sessions"},500):reply({sessions:(data||[]).map(({live_presentations,...session}:any)=>session)});
   }
   if(action==="add_question"){
    if(!(await owner(req)))return reply({error:"Owner authorization required"},403);
@@ -107,23 +144,28 @@ Deno.serve(async(req)=>{
    const {data:old}=await db.from("live_questions").select("id,kind,options,correct_answer").eq("id",id).eq("presentation_id",pid).maybeSingle();
    if(!old)return reply({error:"Question not found"},404);
    const patch:any={prompt};
-   if(b.options!==undefined){
-    if(old.kind!=="choice"||!Array.isArray(b.options))return reply({error:"Options not supported for this question"},400);
-    const options=b.options.slice(0,8).map((x:any)=>safe(x,400)).filter(Boolean);
-    if(options.length<2||new Set(options).size!==options.length)return reply({error:"At least two distinct options required"},400);
-    const {count,error:voteError}=await db.from("live_votes").select("id",{count:"exact",head:true}).eq("question_id",id);
-    if(voteError)return reply({error:"Cannot check existing votes"},500);
-    if((count||0)>0&&JSON.stringify(options)!==JSON.stringify(old.options||[]))return reply({error:"Options cannot change after votes have been recorded"},409);
-    patch.options=options;
+   const kind=b.kind===undefined?old.kind:b.kind;
+   if(!["choice","ranking","rating","text"].includes(kind))return reply({error:"Invalid question type"},400);
+   const priorOptions=Array.isArray(old.options)?old.options:[];
+   const rawOptions=b.options===undefined?priorOptions:b.options;
+   if(!Array.isArray(rawOptions))return reply({error:"Invalid options"},400);
+   const options=["choice","ranking"].includes(kind)?rawOptions.map((x:any)=>safe(x,400)).filter(Boolean):kind==="text"&&rawOptions.length===1&&rawOptions[0]==="__wordcloud__"?["__wordcloud__"]:[];
+   if(["choice","ranking"].includes(kind)&&(options.length<2||options.length>8||new Set(options).size!==options.length))return reply({error:"At least two and at most eight distinct options required"},400);
+   const formatChanged=kind!==old.kind||JSON.stringify(options)!==JSON.stringify(priorOptions);
+   if(formatChanged){
+    const checks=[db.from("live_votes").select("id",{count:"exact",head:true}).eq("question_id",id),db.from("live_sessions").select("id",{count:"exact",head:true}).eq("active_question_id",id),db.from("live_sessions").select("id",{count:"exact",head:true}).eq("presentation_id",pid).eq("state","open")];
+    const results=await Promise.all(checks);
+    if(results.some(r=>r.error))return reply({error:"Cannot check existing votes"},500);
+    if(results.some(r=>(r.count||0)>0))return reply({error:"Question format cannot change after voting or while in use"},409);
    }
-   if(b.correct_answer!==undefined){
-    const answer=safe(b.correct_answer,400);
-    if(answer&&!(patch.options||old.options||[]).includes(answer))return reply({error:"Correct answer must match an option"},400);
-    patch.correct_answer=answer||null;
-   }else if(patch.options&&old.correct_answer&&!patch.options.includes(old.correct_answer))return reply({error:"Select a correct answer from the updated options"},400);
+   if(b.kind!==undefined||formatChanged)patch.kind=kind;
+   if(b.options!==undefined||formatChanged)patch.options=options;
+   const answer=kind==="choice"?(b.correct_answer===undefined?(old.kind==="choice"?old.correct_answer||"":""):safe(b.correct_answer,400)):"";
+   if(answer&&!options.includes(answer))return reply({error:"Correct answer must match an option"},400);
+   if(b.correct_answer!==undefined||formatChanged)patch.correct_answer=answer||null;
    if(b.answer_justification!==undefined)patch.answer_justification=safe(b.answer_justification,6000);
    if(b.answer_effect!==undefined)patch.answer_effect=safe(b.answer_effect,6000);
-   const {data,error}=await db.from("live_questions").update(patch).eq("id",id).eq("presentation_id",pid).select("id").maybeSingle();
+   const {data,error}=await db.from("live_questions").update(patch).eq("id",id).eq("presentation_id",pid).eq("kind",old.kind).eq("options",JSON.stringify(priorOptions)).select("id").maybeSingle();
    return error?reply({error:"Cannot update question"},400):!data?reply({error:"Question not found"},404):reply({question:data});
   }
   if(action==="reorder_questions"){
@@ -142,7 +184,12 @@ Deno.serve(async(req)=>{
    if(!p)return reply({error:"Presentation not found"},404);
    const {data:sessions,error}=await db.from("live_sessions").select("id,join_code,state,created_at,active_question_id,show_results,label").eq("presentation_id",pid).order("created_at",{ascending:false}).limit(50);
    if(error)return reply({error:"Could not load sessions"},500);
-   return reply({presentation:p,sessions:sessions||[]});
+   const [sessionCount,voteCount]=await Promise.all([
+    db.from("live_sessions").select("id",{count:"exact",head:true}).eq("presentation_id",pid),
+    db.from("live_votes").select("id,live_sessions!inner(presentation_id)",{count:"exact",head:true}).eq("live_sessions.presentation_id",pid)
+   ]);
+   const totalVotes=voteCount.error?null:(voteCount.count||0);
+   return reply({presentation:p,sessions:sessions||[],total_sessions:sessionCount.error?null:sessionCount.count,total_votes:totalVotes});
   }
   if(action==="track_interaction"){
    const code=safe(b.code,20).toUpperCase(),token=safe(b.participant_token,128),event=safe(b.event_type,30),qid=safe(b.question_id,40);
@@ -218,8 +265,8 @@ Deno.serve(async(req)=>{
   if(action==="new_session"){
    if(!(await owner(req)))return reply({error:"Owner authorization required"},403);
    
-   const pid=safe(b.presentation_id,40);const token=random();
-   for(let i=0;i<4;i++){const code=random(5).toUpperCase();const {data,error}=await db.from("live_sessions").insert({presentation_id:pid,join_code:code,presenter_token_hash:await hash(token)}).select("id,join_code").single();if(!error)return reply({session:data,presenter_token:token});}
+   const pid=safe(b.presentation_id,40);const token=random(),label=safe(b.label,100)||null;
+   for(let i=0;i<4;i++){const code=random(5).toUpperCase();const {data,error}=await db.from("live_sessions").insert({presentation_id:pid,join_code:code,presenter_token_hash:await hash(token),label}).select("id,join_code").single();if(!error)return reply({session:data,presenter_token:token});}
    return reply({error:"Cannot start session"},400);
   }
   if(action==="reactivate_session"){

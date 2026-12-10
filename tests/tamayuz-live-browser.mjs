@@ -104,6 +104,43 @@ try{
   assert.deepEqual(pageErrors,[],"Unexpected browser script errors");
   await context.close();
  }
+ // Quick-start: the same home actions are visible in both languages, with an authenticated path to the first poll.
+ for(const viewport of [{width:1280,height:800},{width:320,height:720}]){
+  const ctx=await browser.newContext({viewport});
+  const pid="33333333-3333-4333-8333-333333333333";let created=0,title="";
+  await ctx.route("**/assets/js/assessment-auth-client.js",r=>r.fulfill({contentType:"application/javascript",body:"export async function createAuthClient(){return {auth:{getSession:async()=>({data:{session:{access_token:'test-user'}},error:null})}}}"}));
+  await ctx.route("**/functions/v1/tamayuz-live*",r=>{
+   const req=r.request(),headers={"access-control-allow-origin":"*","access-control-allow-headers":"content-type,authorization,apikey","access-control-allow-methods":"POST,OPTIONS"};
+   if(req.method()==="OPTIONS")return r.fulfill({status:204,headers});
+   const b=req.postDataJSON(),send=(value,status=200)=>r.fulfill({status,headers,contentType:"application/json",body:JSON.stringify(value)});
+   if(b.action==="owner_status")return send({owner:true,role:"creator"});
+   if(b.action==="list")return send({presentations:created?[{id:pid,title,locale:"en"}]:[]});
+   if(b.action==="list_sessions")return send({sessions:[]});
+   if(b.action==="create"){created++;title=b.title;return send({presentation:{id:pid,title,locale:b.locale}})}
+   if(b.action==="presentation_workspace")return send({presentation:{id:pid,title,locale:"en"},sessions:[]});
+   if(b.action==="list_questions")return send({questions:[],default_show_explanation_on_reveal:true});
+   return send({error:"Unknown action"},400);
+  });
+  const p=await ctx.newPage();
+  await p.goto(base+"/live/",{waitUntil:"domcontentloaded"});
+  for(const id of ["new-project","my-presentations","presenter-mode","join"])assert.equal(await p.locator("#"+id).count(),1);
+  const top=await p.locator("#new-project").boundingBox();assert(top&&top.y+top.height<viewport.height,"Create must be above fold");
+  assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
+  await p.locator("#language").click();
+  assert.equal(await p.locator("html").getAttribute("dir"),"rtl");
+  assert.match(await p.locator("#new-project").innerText(),/إنشاء مشروع جديد/);
+  await p.locator("#language").click();
+  await p.locator("#new-project").click();
+  await p.locator("#title").waitFor();
+  assert.equal(await p.locator("#pd-create").isVisible(),true);
+  await p.locator("#title").fill("Quick-start project");
+  await p.locator("#create").click();
+  await p.locator("#qm-title").getByText("Quick-start project",{exact:true}).waitFor();
+  await p.locator("#qm-add-panel").waitFor({state:"visible"});
+  assert.equal(created,1);
+  assert.equal(new URL(p.url()).searchParams.get("presentation"),pid);
+  await ctx.close();
+ }
  console.log("Tamayuz Live synthetic browser QA passed (desktop, 320px, presenter, audience, reveal, reset)");
 }finally{
  if(browser)await browser.close();

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="referrer" content="no-referrer">
+  <title>CPHQ Administration | Tamayuz 10X</title>
+  <link rel="stylesheet" href="/assets/css/cphq-admin.css?v=1">
+  <script src="/assets/js/unified-navigation.js?v=20261101-7" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="header">
+    <div class="wrap">
+      <a href="/cphq-free.html">CPHQ Learning Center</a>
+      <p class="eyebrow">TAMAYUZ 10X · OWNER ACCESS</p>
+      <h1>CPHQ administration</h1>
+      <p>Review the question bank and verify publication without using learner allowances.</p>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    <section class="panel" aria-labelledby="access-title">
+      <h2 id="access-title">Secure access</h2>
+      <p id="access-status" role="status">Checking your account…</p>
+      <a id="login" href="/account/login.html?lang=en&amp;next=%2Fcphq-admin.html" hidden>Sign in</a>
+      <button id="logout" type="button" hidden>Sign out</button>
+    </section>
+    <div id="workspace" hidden>
+      <section class="panel" aria-labelledby="bank-title">
+        <h2 id="bank-title">Bank overview</h2>
+        <div class="metrics">
+          <div><span>All records</span><strong id="total">—</strong></div>
+          <div><span>Published in database</span><strong id="published">—</strong></div>
+        </div>
+        <p id="checked" class="muted"></p>
+        <p class="muted">Published status is not academic certification or proof of learner-facing delivery.</p>
+        <p id="register-panel" hidden><a id="register-link" target="_blank" rel="noopener noreferrer">Open the production and Mizan audit register</a></p>
+      </section>
+      <section class="panel" aria-labelledby="search-title">
+        <h2 id="search-title">Find questions by ID</h2>
+        <form id="range-form">
+          <div class="fields">
+            <label>First ID<input id="from" type="number" min="1" step="1" required inputmode="numeric"></label>
+            <label>Last ID (optional)<input id="to" type="number" min="1" step="1" inputmode="numeric"></label>
+            <button type="submit">Search</button>
+            <button type="button" id="recent">Latest 100</button>
+          </div>
+        </form>
+        <p class="muted">Search up to 100 consecutive IDs. Leave the last ID blank to find one question.</p>
+        <p id="search-status" role="status"></p>
+        <div id="results" aria-label="Question search results"></div>
+      </section>
+      <section class="panel" id="detail" tabindex="-1" hidden aria-labelledby="detail-title">
+        <h2 id="detail-title">Question preview</h2>
+        <div id="preview"></div>
+      </section>
+    </div>
+  </main>
+  <script src="/assets/js/auth-config.js"></script>
+  <script type="module" src="/assets/js/cphq-admin.js?v=1"></script>
+</body>
+</html>

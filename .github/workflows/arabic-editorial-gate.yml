@@ -25,6 +25,8 @@ jobs:
         run: |
           python3 -m pip install playwright
           python3 -m playwright install --with-deps chromium
+      - name: Verify bilingual capability gateway and homepage on actual browsers
+        run: python3 scripts/check_capability_gateway.py
       - name: Render actual mobile layouts and create evidence
         run: python3 scripts/check_arabic_mobile.py
       - name: Render the SWE-Lancer Arabic article at actual mobile widths
@@ -43,6 +45,30 @@ jobs:
         run: python3 scripts/check_arabic_mobile.py
       - name: Render current or preceding published Qur'anic reflection at actual mobile widths
         run: python3 scripts/check_quran_reflection_mobile.py
+      - name: Render the OE evidence appointment reminders article at actual mobile widths
+        env:
+          ARABIC_ARTICLE: article-oe-evidence-appointment-reminders.html
+          EDITORIAL_REPORT: editorial-qa/oe-reminders.json
+          MOBILE_ARTIFACT_PREFIX: oe-reminders
+        run: python3 scripts/check_arabic_mobile.py
+      - name: Check OE evidence appointment reminders editorial gates
+        run: python3 scripts/check_arabic_editorial.py article-oe-evidence-appointment-reminders.html editorial-qa/oe-reminders.json
+      - name: Render the OE evidence doctor at triage article at actual mobile widths
+        env:
+          ARABIC_ARTICLE: article-oe-evidence-doctor-at-triage.html
+          EDITORIAL_REPORT: editorial-qa/oe-triage.json
+          MOBILE_ARTIFACT_PREFIX: oe-triage
+        run: python3 scripts/check_arabic_mobile.py
+      - name: Check OE evidence doctor at triage editorial gates
+        run: python3 scripts/check_arabic_editorial.py article-oe-evidence-doctor-at-triage.html editorial-qa/oe-triage.json
+      - name: Render the OE evidence discharge before noon article at actual mobile widths
+        env:
+          ARABIC_ARTICLE: article-oe-evidence-discharge-before-noon.html
+          EDITORIAL_REPORT: editorial-qa/oe-dbn.json
+          MOBILE_ARTIFACT_PREFIX: oe-dbn
+        run: python3 scripts/check_arabic_mobile.py
+      - name: Check OE evidence discharge before noon editorial gates
+        run: python3 scripts/check_arabic_editorial.py article-oe-evidence-discharge-before-noon.html editorial-qa/oe-dbn.json
       - name: Render the OE evidence barcode scanning article at actual mobile widths
         env:
           ARABIC_ARTICLE: article-oe-evidence-barcode-medication-scanning.html
@@ -129,4 +155,7 @@ jobs:
             editorial-qa/oe-checklist.json
             editorial-qa/oe-rrt.json
             editorial-qa/oe-barcode.json
+            editorial-qa/oe-dbn.json
+            editorial-qa/oe-triage.json
+            editorial-qa/oe-reminders.json
           if-no-files-found: error

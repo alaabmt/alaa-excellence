@@ -1,0 +1,13 @@
+name: Tamayuz 10X — paid API pilot DISABLED (owner zero-spend decision)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  disabled:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Zero-spend guard
+        run: |
+          echo "Paid pilot disabled by owner. No API calls or secrets are loaded."
+          exit 1
