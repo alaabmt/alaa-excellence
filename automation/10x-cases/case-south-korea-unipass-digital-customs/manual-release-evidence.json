@@ -1,0 +1,127 @@
+{
+  "status": "reviewed_candidate_approved_for_manual_atomic_release",
+  "date": "2026-12-10",
+  "review_type": "ChatGPT editorial simulation; not human or institutional endorsement",
+  "candidate_sha": "13625cc97fa260218e54db51b512ca76ef9a769b",
+  "qa_run_id": 48491722877,
+  "bundle_sha": "c755237302f7c8b78d15b3d2587c500208ba56e0ffc5f90e66647831dbba9e7b",
+  "files": {
+    "articles.html": "e12bef2055ed4e5b21ab71e29736571cb9b4cdb747d70920cb5082565a8da4ff",
+    "assets/previews/story/case-south-korea-unipass-digital-customs-ar.jpg": "a840d07f956a3d75329a0530510d9d4bfc859a62ee18908115b6029252b7daf9",
+    "assets/previews/story/case-south-korea-unipass-digital-customs-en.jpg": "34d80cca5e50e9ab292f2bbc1491f590ff4675f10753744ed3c66468f1b23e4e",
+    "case-south-korea-unipass-digital-customs.html": "742ff0db91d98d2353a0dba356fb55516bfc6e85f8a5e1546af80abb797bb70c",
+    "data/article-covers.json": "28145d27df9721a7fcea342f2fd950253931132d5b7ed2aa7a6dc01369fa5dbe",
+    "data/article-publication-dates.json": "bef4cbbc2c1fde7535a4c95f3862229441ccd4f2836c317aad06013b18011bbd",
+    "en/articles.html": "4c505906fa21aeb8e1bb7835ff12053638349fb43b9f15756bb7e82ae576ce45",
+    "en/case-south-korea-unipass-digital-customs.html": "34178ffa71e19d61fb6db3a7a49225366c04dce862d98d6b11a90c6787cd498d",
+    "sitemap.xml": "4a5ab9cf8cb0417f48ea3e1518bbfe8ce0b4f1d028880a339b7fc40aad932db8"
+  },
+  "visual_review": {
+    "ar": "PASS",
+    "en": "PASS",
+    "basis": "Both actual cover JPEGs and full-page 390px screenshots viewed. Readable titles, Arabic shaping, correct RTL/LTR, cover fully visible, no horizontal overflow, clear executive snapshots, fallback video link and collapsed player without blank space in default view. Covers 1200x630; AR 95393 and EN 104163 bytes. Six actual mobile tests pass."
+  },
+  "mobile": [
+    {
+      "viewport": 340,
+      "pageWidth": 340,
+      "direction": "rtl",
+      "h1": true,
+      "cover": true,
+      "coverCount": 1,
+      "listen": true,
+      "stop": true,
+      "speed": true,
+      "lang": "ar",
+      "width": 340,
+      "failed_assets": []
+    },
+    {
+      "viewport": 390,
+      "pageWidth": 390,
+      "direction": "rtl",
+      "h1": true,
+      "cover": true,
+      "coverCount": 1,
+      "listen": true,
+      "stop": true,
+      "speed": true,
+      "lang": "ar",
+      "width": 390,
+      "failed_assets": []
+    },
+    {
+      "viewport": 454,
+      "pageWidth": 454,
+      "direction": "rtl",
+      "h1": true,
+      "cover": true,
+      "coverCount": 1,
+      "listen": true,
+      "stop": true,
+      "speed": true,
+      "lang": "ar",
+      "width": 454,
+      "failed_assets": []
+    },
+    {
+      "viewport": 340,
+      "pageWidth": 340,
+      "direction": "ltr",
+      "h1": true,
+      "cover": true,
+      "coverCount": 1,
+      "listen": true,
+      "stop": true,
+      "speed": true,
+      "lang": "en",
+      "width": 340,
+      "failed_assets": []
+    },
+    {
+      "viewport": 390,
+      "pageWidth": 390,
+      "direction": "ltr",
+      "h1": true,
+      "cover": true,
+      "coverCount": 1,
+      "listen": true,
+      "stop": true,
+      "speed": true,
+      "lang": "en",
+      "width": 390,
+      "failed_assets": []
+    },
+    {
+      "viewport": 454,
+      "pageWidth": 454,
+      "direction": "ltr",
+      "h1": true,
+      "cover": true,
+      "coverCount": 1,
+      "listen": true,
+      "stop": true,
+      "speed": true,
+      "lang": "en",
+      "width": 454,
+      "failed_assets": []
+    }
+  ],
+  "video": {
+    "url": "https://www.youtube.com/watch?v=rLhxfmFj6xg",
+    "publisher": "Korea Customs Service verified channel",
+    "date": "2022-03-16",
+    "basis": "Verified channel and indexed metadata; official video gallery corroborates topic. Playback and external thumbnail NOT VERIFIED. Direct fallback and collapsed embedded player included."
+  },
+  "editorial": {
+    "evidence": "KCS import clearance official guide, KCS officials' WCO article and Kim & Kim peer-reviewed full HTML directly opened. Historical metric and limitations retained; no causal or current-performance claim.",
+    "language": "Exact approved Arabic/English disclaimers, title/meta/schema/date/index/sitemap and all reference anchors checked. Original bilingual writing, critique and documented parity. Unchanged standards verified by SHA against preceding review; Drive metadata checked, no fresh full reread.",
+    "decision": "Arabic cover title shortened for readability; uses existing symbolic network illustration. Preliminary topic search preceded lease, noted in candidate notes."
+  },
+  "pending": [
+    "public Pages and HTTP verification",
+    "audible TTS",
+    "external video playback/thumbnail and social crawler",
+    "postpublication critique and promotion"
+  ]
+}

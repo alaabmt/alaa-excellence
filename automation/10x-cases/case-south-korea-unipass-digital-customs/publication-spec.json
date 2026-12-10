@@ -1,0 +1,226 @@
+{
+  "slug": "case-south-korea-unipass-digital-customs",
+  "date": "2026-12-10",
+  "references": [
+    {
+      "title": "Korea Customs Service. Export-Import Clearance.",
+      "url": "https://www.customs.go.kr/kcs_english/cm/cntnts/cntntsView.do?cntntsId=2731&mi=8054"
+    },
+    {
+      "title": "Cho, H.-G. and Nam, S.-H. UNI-PASS: Korea’s Customs modernization tool. WCO News (2016).",
+      "url": "https://mag.wcoomd.org/magazine/wco-news-79/uni-pass-koreas-customs-modernization-tool/"
+    },
+    {
+      "title": "Kim, S.-B. and Kim, D. ICT Implementation and Its Effect on Public Organizations: The Case of Digital Customs and Risk Management in Korea. Sustainability 12(8), 3421 (2020).",
+      "url": "https://doi.org/10.3390/su12083421"
+    },
+    {
+      "title": "Korea Customs Service. Uni-pass System Operation Introduction (2022).",
+      "url": "https://www.youtube.com/watch?v=rLhxfmFj6xg"
+    }
+  ],
+  "ar": {
+    "title": "كيف أعادت كوريا الجنوبية تصميم التخليص الجمركي لتسريع التجارة دون التخلي عن الرقابة؟",
+    "description": "كيف جمعت كوريا الجنوبية التخليص الجمركي الرقمي وتنسيق الموافقات وإدارة المخاطر، وما الذي تقوله نتائجها التاريخية عن التحول المؤسسي؟",
+    "intro": "حين تتوقف شحنة في الميناء أيامًا، لا يقتصر أثر التأخير على شركة النقل؛ فقد يتعطل الإنتاج الذي ينتظرها، وتزداد كلفة التخزين ويصعب الالتزام بمواعيد التسليم. واجهت كوريا الجنوبية مع توسع تجارتها تحديًا مضاعفًا: أن تسرّع مرور البضائع المشروعة، من دون إضعاف قدرة الجمارك على حماية الحدود.",
+    "cover_title": [
+      "كوريا الجنوبية",
+      "جمارك أسرع بقدرات مترابطة"
+    ],
+    "cover_subtitle": "من الإجراءات المتفرقة إلى منظومة رقمية متكاملة.",
+    "cover_alt": "رسم رمزي أصلي لشبكة مترابطة تمثل تكامل الجهات في التخليص الجمركي، وليس صورة لميناء حقيقي.",
+    "sections": [
+      {
+        "heading": "ملخص تنفيذي",
+        "paragraphs": [
+          "بلغ متوسط زمن تخليص البضائع المستوردة في كوريا الجنوبية 13.5 يومًا عام 1998. ومع نمو التجارة، طورت مصلحة الجمارك نظام التخليص الإلكتروني (UNI-PASS)، وربطت من خلاله الإجراءات الجمركية والموافقات والبيانات اللازمة للرقابة. وأعادت تنظيم العمل لتوجيه الفحص بحسب المخاطر بدل الاعتماد على الإجراءات الورقية المتفرقة.",
+          "وتوصلت دراسة أكاديمية نشرت عام 2020 إلى أن متوسط الزمن انخفض إلى 1.36 يوم عام 2018، أي بنحو 90% مقارنة بعام 1998. وتشير هذه النتيجة التاريخية إلى تحول واسع في طريقة العمل؛ ولا تعزل أثر البرمجيات عن تطوير الإجراءات والكوادر والبنية اللوجستية. تكمن قيمة التجربة في أن المؤسسة أصبحت أقدر على التنسيق واتخاذ القرار قبل اكتمال رحلة الشحنة، لا في تسريع إدخال البيانات وحده."
+        ],
+        "citations": [
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "heading": "لماذا لم يكن تسريع المعاملة الورقية كافيًا؟",
+        "paragraphs": [
+          "تؤدي الجمارك وظيفتين متلازمتين: تيسير التجارة المشروعة وإنفاذ القوانين التي تحمي المجتمع والاقتصاد. ويصبح تحقيقهما معًا أصعب عندما يزداد عدد الشحنات بينما تظل المعلومات موزعة على جهات وإدارات متعددة.",
+          "فقد يحسن كل طرف سرعة الجزء الذي يتولاه، لكن الشحنة تظل منتظرة إذا احتاجت إلى موافقة أخرى أو معلومة لا تصل إلى الموظف المختص في الوقت المناسب. ومن ثم فإن تحسين أداء مكتب واحد لا يضمن تقليص زمن الرحلة الكاملة. وكان توحيد تدفق المعلومات وتنسيق القرارات شرطًا لبناء قدرة تتناسب مع حجم التجارة."
+        ],
+        "citations": [
+          2,
+          3
+        ]
+      },
+      {
+        "heading": "كيف غيّرت كوريا طريقة العمل؟",
+        "paragraphs": [
+          "تطورت المنظومة تدريجيًا على مدى سنوات. وتوثق الدراسة الأكاديمية إنشاء مستودع للبيانات على مرحلتين بين عامي 2001 و2003، ثم تطوير منظومة متكاملة لإدارة المخاطر بين عامي 2009 و2011. ودخل الجيل الرابع من نظام التخليص الرقمي الخدمة في يونيو 2016، وتلاه إنشاء مركز لتنسيق إدارة مخاطر الحدود عام 2017.",
+          "أصبحت النافذة الواحدة (Single Window) وسيلة لتقديم الطلبات ذات الصلة بالتخليص وتبادلها مع الجهات المخولة بالبت فيها. ووفق وصف مسؤولين في الجمارك نشر عام 2016، كانت النافذة تربط 39 جهة حكومية آنذاك. وتظل كل جهة مسؤولة عن القرارات التي يخولها القانون اتخاذها؛ فتكامل النظام لا يعني إلغاء اختصاصاتها.",
+          "ولتقريب الصورة، يستطيع صاحب البضاعة أو مخلصها تقديم إقرار الاستيراد إلكترونيًا، وقد يقدمه قبل وصول الشحنة. وتستخدم الجمارك تحليل بيانات الشحنات لاختيار ما يستدعي الفحص. ويظل قبول الإقرار خاضعًا لاستيفاء الشروط القانونية، مع إمكان طلب استكمال الوثائق أو تعليق التخليص عند الحاجة. وهكذا تتكامل سرعة المعاملة مع استمرار الرقابة."
+        ],
+        "citations": [
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "heading": "حين تصبح البيانات قدرة مؤسسية",
+        "paragraphs": [
+          "لم يعد جمع البيانات غاية مستقلة. فإتاحة المعلومات عبر مراحل حركة البضاعة تساعد الأطراف على معرفة حالة المعاملة، وتتيح للإدارة تتبع مواضع التأخير بدل الاكتفاء بقياس عدد الطلبات التي عالجها كل قسم.",
+          "كما تغيرت طبيعة بعض أدوار العاملين. وأصبح من الممكن تنسيق التحليل وإدارة المخاطر على مستوى المؤسسة، بدل حصر المعرفة في الإدارات التي جمعت المعلومات. ولا يعني ذلك أن كل قرار جمركي أصبح آليًا أو أن الموظف لم يعد مسؤولًا عن تقدير الحالات التي تتطلب تدخله.",
+          "ومن منظور تشغيلي، تنشأ القيمة عندما ترتبط المعلومة بالقرار والمسؤول عنه: متى تحتاج الشحنة إلى استكمال إجراء؟ وأي جهة تستطيع إنهاء التعطل؟ وكيف تتأكد الإدارة من أن تحسن السرعة لم يأت على حساب جودة الرقابة؟"
+        ],
+        "citations": [
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "heading": "ما الذي تحقق بالفعل؟",
+        "paragraphs": [
+          "تتبعت دراسة كيم وكيم المنشورة عام 2020 متوسط زمن تخليص البضائع المستوردة: 13.5 يومًا في 1998، و9.6 أيام في 2003، و4.5 أيام في 2005، و2.04 يوم في 2012، و1.36 يوم في 2018. ويعادل الفرق بين بداية الفترة ونهايتها انخفاضًا بنحو 90% في المتوسط.",
+          "لا ينبغي الخلط بين هذا المقياس وبين زمن معالجة الإقرار الإلكتروني وحده؛ فالموافقة على الإقرار ليست بالضرورة نهاية جميع الإجراءات اللازمة لتحرير البضاعة. كما لا يدل المتوسط على أن جميع الشحنات أنجزت في الزمن نفسه. ويحتاج تقييم انتظام الخدمة إلى معرفة توزيع أزمنة الانتظار، لا المتوسط وحده.",
+          "تعتمد الدراسة على بيانات تشغيلية ومقابلات، وليست تجربة تقارن نظامين متكافئين بمعزل عن التغيرات الأخرى. ولذلك لا يمكن نسبة كامل التحسن إلى UNI-PASS وحده، أو استنتاج حجم التوفير المالي أو أثر الرقابة منه. والأرقام تنتهي في عام 2018 ولا تصف أداء اليوم."
+        ],
+        "citations": [
+          2,
+          3
+        ]
+      },
+      {
+        "heading": "عدسة التميّز 10X",
+        "paragraphs": [
+          "إذا كان المستقبل المنشود هو أن تتحرك التجارة المشروعة عبر الحدود بقدر أكبر من السرعة والقدرة على التنبؤ، مع بقاء الرقابة فعالة، فإن العودة من ذلك المستقبل إلى الحاضر تكشف ما يلزم بناؤه: تعريف مشترك للبيانات، وتنسيق بين أصحاب الصلاحيات، وقدرة على تحليل المخاطر، وموظفون يستطيعون معالجة الحالات الاستثنائية، وقياس لزمن الرحلة كاملة.",
+          "وتجسد التجربة إعادة تعريف القيمة والاتجاه الاستراتيجي؛ إذ لا تنحصر القيمة في عدد المعاملات المنجزة، بل تشمل انتظام حركة التجارة وحماية المجتمع. كما تدعم القيادة وثقافة التحول والحوكمة المستقبلية من خلال تنسيق الجهات، ومضاعفة القدرات والتمكين بتطوير وظائف التحليل، وإعادة ابتكار المؤسسة ونموذج عملها بتكامل رحلة التخليص، وتعظيم الذكاء المؤسسي والتقني باستخدام البيانات في القرار، وتعظيم القيمة والنتائج المستدامة بقياس الأثر عبر سنوات. ولا تثبت هذه الشواهد وحدها استمرار التحسن بالمعدل التاريخي مستقبلًا."
+        ],
+        "citations": [
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "heading": "كيف تستفيد المؤسسات الأخرى؟",
+        "paragraphs": [
+          "يمكن أن تبدأ جهة لديها خدمة تتطلب موافقات متعددة بتتبع عينة من المعاملات من لحظة تقديمها حتى إنجازها الفعلي. ثم تحدد أين يتكرر إدخال المعلومات، وأين تتعطل الموافقة، ومن يملك القرار في كل مرحلة. وتختبر ربط مسار محدود بين الجهات مع الحفاظ على الصلاحيات القانونية ومسار واضح للتعامل مع الاستثناءات.",
+          "وقبل التوسع، تقيس زمن الإنجاز الوسيط وزمن المعاملات الأبطأ، ونسبة الطلبات المعادة للتصحيح، وجودة القرار، وعدد الحالات التي تتطلب تدخلًا بشريًا، والقدرة على استعادة الخدمة عند التعطل. وينبغي اختبار أمن البيانات والخصوصية وعدم استبعاد المنشآت الصغيرة التي تحتاج إلى مساعدة في استخدام القنوات الرقمية.",
+          "هذا اقتراح تطبيقي للاستفادة من التجربة، وليس وصفًا لاختبار محدد نفذته الجمارك الكورية. فنجاح نقل المبدأ يرتبط بقدرة الجهات المحلية على تبادل البيانات، ووضوح التشريعات، وجودة العمليات، واستمرارية البنية التقنية."
+        ],
+        "citations": []
+      },
+      {
+        "heading": "سؤال التميّز 10X",
+        "paragraphs": [
+          "إذا أردنا بعد عشر سنوات أن تُنجز الخدمة متعددة الجهات دون أن يضطر المستفيد إلى ملاحقة كل موافقة بنفسه، فما القدرات والبيانات والصلاحيات والمهارات التي ينبغي أن نبنيها اليوم، وكيف نتأكد أن السرعة الجديدة لم تنتقص من جودة القرار؟"
+        ],
+        "citations": []
+      }
+    ]
+  },
+  "en": {
+    "title": "How South Korea redesigned customs clearance to accelerate trade while managing border risks",
+    "description": "South Korea’s UNI-PASS connects trade declarations, government approvals and risk management. Historical evidence reveals the operating-model change and its limits.",
+    "intro": "A shipment held at a port can delay an entire production schedule. Storage costs mount, delivery commitments become uncertain, and an efficient factory may still wait for essential inputs. As South Korea's trade expanded, its customs administration faced a difficult task: move legitimate goods faster without giving up its responsibility to protect the border.",
+    "cover_title": [
+      "South Korea",
+      "Connected Customs"
+    ],
+    "cover_subtitle": "From fragmented procedures to integrated digital clearance.",
+    "cover_alt": "Original symbolic illustration of a connected network representing customs coordination, not a photograph of a real port.",
+    "sections": [
+      {
+        "heading": "Executive snapshot",
+        "paragraphs": [
+          "In 1998, South Korea's average import cargo clearance time was 13.5 days. To cope with growing trade, the Korea Customs Service developed UNI-PASS, integrating digital declarations, approvals and the information required for risk management. The operating model evolved from fragmented paperwork toward coordinated, risk-based processing.",
+          "A 2020 academic study reports that average import cargo clearance time had fallen to 1.36 days by 2018, a reduction of about 90%. The historical comparison captures a broad institutional transformation, not the isolated impact of software. The strategic achievement was the ability to coordinate decisions across the shipment journey rather than simply enter data faster."
+        ],
+        "citations": [
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "heading": "The bottleneck beyond the customs desk",
+        "paragraphs": [
+          "Customs authorities are responsible for facilitating lawful trade as well as enforcing rules that protect the economy and society. Both become harder when traffic increases and the information needed to decide is scattered across departments and agencies.",
+          "A department can process its own paperwork quickly while the shipment remains held up by an approval elsewhere. Optimizing each individual transaction will not necessarily shorten the entire journey. A shared flow of information and coordinated decisions were essential to building capacity at the scale of Korean trade."
+        ],
+        "citations": [
+          2,
+          3
+        ]
+      },
+      {
+        "heading": "Building a different operating model",
+        "paragraphs": [
+          "The transformation unfolded over years. The academic study documents a two-stage data warehouse implementation in 2001–2003, integrated risk management development in 2009–2011, the launch of fourth-generation digital customs in June 2016, and a border risk coordination center in 2017.",
+          "A single window allows traders to submit clearance-related requests and connects them to the authorities responsible for approval. In a 2016 account, customs officials reported that it linked 39 government agencies. Each authority retains its legal responsibilities; connecting agencies does not abolish their jurisdiction.",
+          "In practice, an importer or customs broker can submit an electronic declaration, potentially before the goods arrive. Customs selects goods for inspection using cargo information and risk analysis. Acceptance still depends on legal compliance, and officials can request corrections or suspend clearance when necessary. Faster processing therefore need not mean abandoning controls."
+        ],
+        "citations": [
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "heading": "Turning information into an operating capability",
+        "paragraphs": [
+          "The purpose of sharing data is not to accumulate more records. Visibility across a shipment's journey lets organizations see where the process stands and gives managers a way to identify delays beyond the boundaries of individual departments.",
+          "Some jobs also changed. Analysis and risk management could be coordinated across the organization, rather than remain isolated where information originated. That does not imply that all customs decisions became autonomous or that human judgment ceased to matter.",
+          "The operating value emerges when information is connected to a decision and a responsible authority. Which approval is outstanding? Who can resolve the delay? How does the administration establish that a gain in speed has not undermined the quality of its controls?"
+        ],
+        "citations": [
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "heading": "What the results actually measure",
+        "paragraphs": [
+          "Kim and Kim's 2020 study traces average import cargo clearance time from 13.5 days in 1998 to 9.6 in 2003, 4.5 in 2005, 2.04 in 2012, and 1.36 in 2018. The difference between the first and last observations is approximately 90%.",
+          "These figures should not be confused with the time it takes to process an electronic declaration. Acceptance of the declaration is not necessarily the end of the shipment's clearance journey. Nor does an average tell us how long every shipment took. Assessing service predictability would require the distribution of waiting times.",
+          "The research draws on operating data and interviews, rather than a controlled comparison that isolates the effects of the new system. The full decline cannot be attributed to UNI-PASS alone, and the series does not establish net cost savings or the effectiveness of every border control. It ends in 2018 and is not evidence of current clearance times."
+        ],
+        "citations": [
+          2,
+          3
+        ]
+      },
+      {
+        "heading": "The Tamayuz 10X perspective",
+        "paragraphs": [
+          "Imagine a future in which legitimate trade crosses borders more quickly and predictably while regulatory controls remain effective. Working backward from that ambition reveals the necessary capabilities: common data definitions, coordination between decision makers, risk analysis, staff who can resolve exceptions, and measurement of the complete service journey.",
+          "Several of The Eight Pillars of Tamayuz 10X are evident: Redefining Value and Strategic Direction by looking beyond transaction counts to reliable trade and protection; Leadership, a Culture of Transformation, and Future-Ready Governance through interagency coordination; Multiplying Capabilities and Empowering People through analytical roles; Reinventing the Organization and Its Business Model through an integrated clearance journey; Maximizing Organizational and Technological Intelligence through data-informed decisions; and Maximizing Value and Sustainable Results through long-term outcome measurement. The evidence does not establish that historical improvements will continue at the same pace."
+        ],
+        "citations": [
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "heading": "Putting the principle into practice",
+        "paragraphs": [
+          "An organization whose services depend on multiple approvals could begin by tracing a sample of requests from submission to completion. Identify repeated data entry, stalled approvals and decision ownership. Test an integrated workflow on a limited set of services, with legal authority and escalation procedures intact.",
+          "Before expanding, measure median and upper-tail completion times, correction rates, decision quality, cases needing human intervention and service recovery. Test data security, privacy and access for small businesses that may need help using digital channels.",
+          "This is a proposed application, not a claim about a specific Korean pilot. Its feasibility depends on data-sharing arrangements, legislation, process quality and reliable infrastructure."
+        ],
+        "citations": []
+      },
+      {
+        "heading": "The 10X question",
+        "paragraphs": [
+          "If, ten years from now, people should be able to complete a multi-agency service without having to chase each approval themselves, what capabilities, data, decision rights and skills must we build today—and how will we know that greater speed has not compromised decision quality?"
+        ],
+        "citations": []
+      }
+    ]
+  }
+}
