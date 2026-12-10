@@ -10,11 +10,7 @@
   "updated_at": "2026-12-10",
   "workflow_status": "reconciling",
   "current_stage": "live_verification",
-  "run_lease": {
-    "owner": "manual-preparation-bangladesh-2026-12-10",
-    "acquired_at": "2026-12-10T11:56:00+04:00",
-    "expires_at": "2026-12-10T13:46:00+04:00"
-  },
+  "run_lease": null,
   "current_item": {
     "slug": "case-south-korea-unipass-digital-customs",
     "artifact_root": "automation/10x-cases/case-south-korea-unipass-digital-customs/",
@@ -747,8 +743,18 @@
   ],
   "prepared_next_case": {
     "slug": "case-bangladesh-cyclone-community-preparedness",
-    "status": "preparation_in_progress",
+    "status": "bilingual_drafts_and_editorial_review_saved_not_publication_approved",
     "earliest_publication_date": "2026-12-11",
-    "note": "Owner requested another article after today's published case. Draft preparation only; no publication registration or handoff today. Prior published case and daily cycle unchanged."
+    "note": "Owner requested another article after today's published case. Draft preparation only; no publication registration or handoff today. Prior published case and daily cycle unchanged.",
+    "artifact_root": "automation/10x-cases/case-bangladesh-cyclone-community-preparedness/",
+    "artifacts": [
+      "automation/10x-cases/case-bangladesh-cyclone-community-preparedness/candidate-notes.md",
+      "automation/10x-cases/case-bangladesh-cyclone-community-preparedness/evidence-pack.md",
+      "automation/10x-cases/case-bangladesh-cyclone-community-preparedness/backcasting-and-10x-analysis.md",
+      "automation/10x-cases/case-bangladesh-cyclone-community-preparedness/draft-ar.md",
+      "automation/10x-cases/case-bangladesh-cyclone-community-preparedness/draft-en.md",
+      "automation/10x-cases/case-bangladesh-cyclone-community-preparedness/editorial-review.md"
+    ],
+    "next_action": "On or after 2026-12-11, reconcile UNI-PASS post-release checks, confirm duplicate/date and standards, revalidate video and evidence, adopt this prepared case as current item under normal lease, perform native video-compatible candidate QA and visual inspection before release. No handoff today."
   }
 }
