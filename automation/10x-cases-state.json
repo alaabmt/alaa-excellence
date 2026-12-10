@@ -9,7 +9,7 @@
   "timezone": "Asia/Dubai",
   "updated_at": "2026-12-10",
   "workflow_status": "reconciling",
-  "current_stage": "final_quality_gate",
+  "current_stage": "actions_and_pages",
   "run_lease": null,
   "current_item": {
     "slug": "case-south-korea-unipass-digital-customs",
@@ -55,14 +55,23 @@
       "provisional_date": "2026-12-10"
     },
     "manual_qa": {
-      "status": "submitted",
-      "request": {
-        "action": "manual_qa",
-        "slug": "case-south-korea-unipass-digital-customs",
-        "date": "2026-12-10",
-        "manual_ref": "tenx-manual/unipass-2026-12-10",
-        "manual_sha": "47fd2b1b5ebd0b5ceeb3b4f13cd49bfabeaad597"
-      }
+      "status": "approved_released_to_main_pending_deploy",
+      "candidate_sha": "13625cc97fa260218e54db51b512ca76ef9a769b",
+      "qa_run_id": 48491722877,
+      "bundle_sha": "c755237302f7c8b78d15b3d2587c500208ba56e0ffc5f90e66647831dbba9e7b",
+      "receipt": "automation/10x-cases/case-south-korea-unipass-digital-customs/manual-release-evidence.json"
+    },
+    "quality_review": {
+      "path": "automation/10x-cases/case-south-korea-unipass-digital-customs/manual-release-evidence.json",
+      "status": "editorial_candidate_technical_visual_pass_postrelease_pending"
+    },
+    "publishing": {
+      "status": "atomic_main_release_pending_deployment",
+      "date": "2026-12-10",
+      "arabic_url": "https://tamayuz10x.com/case-south-korea-unipass-digital-customs.html",
+      "english_url": "https://tamayuz10x.com/en/case-south-korea-unipass-digital-customs.html",
+      "candidate_sha": "13625cc97fa260218e54db51b512ca76ef9a769b",
+      "qa_run_id": 48491722877
     }
   },
   "stage_order": [
@@ -104,7 +113,7 @@
     "duplicate_rule": "Check the checkpoint, repository records, intended artifacts and live destination before publication or delivery.",
     "routine_approval": "Continue without routine editorial approval when authorized; stop for confirmations required by the platform."
   },
-  "next_action": "Verify actual native manual QA run, inspect both candidate JPEGs and mobile screenshots, release only on PASS.",
+  "next_action": "Reconcile exact publication commit, CI, Pages and public URLs; never repeat publication; separate followups.",
   "last_run": {
     "mode": "owner_directed_chat_github_publication",
     "status": "deployed_pages_success_public_http_and_runtime_not_verified",
@@ -266,7 +275,9 @@
     "arabic_draft",
     "company_insider_critique",
     "english_draft",
-    "bilingual_parity"
+    "bilingual_parity",
+    "final_quality_gate",
+    "repository_publish"
   ],
   "blocker": null,
   "pending_tts": [
@@ -520,8 +531,8 @@
   ],
   "daily_content_cycle": {
     "date": "2026-12-10",
-    "status": "in_progress",
-    "next_action": "Verify actual native manual QA run, inspect both candidate JPEGs and mobile screenshots, release only on PASS."
+    "status": "main_release_pending_deployment",
+    "next_action": "Reconcile exact publication commit, CI, Pages and public URLs; never repeat publication; separate followups."
   },
   "last_published_item": {
     "slug": "case-alaska-nuka-community-owned-care",

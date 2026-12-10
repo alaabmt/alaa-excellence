@@ -3059,6 +3059,27 @@
         "subtitle": "Integrated teams and community ownership.",
         "alt": "Symbolic illustration of a connected network representing care teams and their community, not a photograph of the institution."
       }
+    },
+    {
+      "slug": "case-south-korea-unipass-digital-customs",
+      "category": "case",
+      "procedural_scene": "abstract-transformation",
+      "ar": {
+        "title": [
+          "كوريا الجنوبية",
+          "جمارك مترابطة"
+        ],
+        "subtitle": "من الإجراءات المتفرقة إلى منظومة رقمية متكاملة.",
+        "alt": "رسم رمزي أصلي لشبكة مترابطة تمثل تكامل الجهات في التخليص الجمركي، وليس صورة لميناء حقيقي."
+      },
+      "en": {
+        "title": [
+          "South Korea",
+          "Connected Customs"
+        ],
+        "subtitle": "From fragmented procedures to integrated digital clearance.",
+        "alt": "Original symbolic illustration of a connected network representing customs coordination, not a photograph of a real port."
+      }
     }
   ]
 }
