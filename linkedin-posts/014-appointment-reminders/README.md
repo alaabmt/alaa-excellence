@@ -3,7 +3,7 @@
 **Format:** LinkedIn document (carousel), 9 slides, 1080×1350, two separate posts: Arabic (`carousel-ar.pdf`) and English (`carousel-en.pdf`). The English version is written as original English, not a translation.
 **Website article:** https://tamayuz10x.com/article-oe-evidence-appointment-reminders.html and https://tamayuz10x.com/en/article-oe-evidence-appointment-reminders.html (PR #350, squash merge c252de1, live 2026-12-10).
 **Editorial review:** article, slides and captions reviewed with the owner's `arabic-editorial-reviewer` and `english-editorial-reviewer` agents; all BLOCK/FIX findings fixed before delivery (final: Arabic OVERALL PASS after 3 rounds, English OVERALL PASS after 3 rounds).
-**Status:** Approved by the owner on 2026-12-10 («انشر الاثنين» → article then both posts). Article live 10 Dec; Arabic post published 10 Dec; English post scheduled about 2 hours later.
+**Status:** Approved by the owner on 2026-12-10 («انشر الاثنين» → article then both posts). Article live 10 Dec; Arabic post published 10 Dec; English post published 10 Dec. COMPLETE.
 
 | File | Purpose |
 |---|---|
@@ -39,4 +39,4 @@ Checked on 10 Dec 2026 against the PubMed abstracts; DOIs checked with Crossref.
 |---|---|---|
 | Website article | Live 2026-12-10 (PR #350) | https://tamayuz10x.com/article-oe-evidence-appointment-reminders.html |
 | Arabic post | Published 2026-12-10 (urn:li:ugcPost:7536698267800260608) | https://www.linkedin.com/feed/update/urn:li:ugcPost:7536698267800260608/ |
-| English post | Scheduled (~2 h after Arabic) | — |
+| English post | Published 2026-12-10 (urn:li:ugcPost:7536728842275622912) | https://www.linkedin.com/feed/update/urn:li:ugcPost:7536728842275622912/ |
