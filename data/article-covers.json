@@ -3122,6 +3122,27 @@
         "subtitle": "Community capabilities turn forecasts into protective action.",
         "alt": "Symbolic illustration of a connected warning and evacuation network, not a documentary photograph."
       }
+    },
+    {
+      "slug": "case-spain-organ-donation-coordination",
+      "category": "case",
+      "procedural_scene": "abstract-transformation",
+      "ar": {
+        "title": [
+          "إسبانيا",
+          "زراعة الأعضاء بتنسيق مؤسسي"
+        ],
+        "subtitle": "قدرة جماعية تتجاوز حدود المستشفى.",
+        "alt": "رسم رمزي لشبكة مترابطة تمثل تنسيق المؤسسات الصحية؛ وليس صورة توثيقية."
+      },
+      "en": {
+        "title": [
+          "Spain",
+          "Coordinated Transplant Care"
+        ],
+        "subtitle": "Building capability across hospital boundaries.",
+        "alt": "Symbolic illustration of a connected health institution network, not a documentary photograph."
+      }
     }
   ]
 }
