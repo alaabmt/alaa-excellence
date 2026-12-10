@@ -3101,6 +3101,27 @@
         "subtitle": "From fragmented procedures to integrated digital clearance.",
         "alt": "Original symbolic illustration of a connected network representing customs coordination, not a photograph of a real port."
       }
+    },
+    {
+      "slug": "case-bangladesh-cyclone-community-preparedness",
+      "category": "case",
+      "procedural_scene": "abstract-transformation",
+      "ar": {
+        "title": [
+          "بنغلاديش",
+          "من الإنذار إلى الحماية"
+        ],
+        "subtitle": "قدرات مجتمعية تحوّل التنبؤ إلى إجراء وقائي.",
+        "alt": "رسم رمزي لشبكة مترابطة تمثل التنسيق بين الإنذار والإجلاء؛ وليس صورة توثيقية."
+      },
+      "en": {
+        "title": [
+          "Bangladesh",
+          "From Warning to Protection"
+        ],
+        "subtitle": "Community capabilities turn forecasts into protective action.",
+        "alt": "Symbolic illustration of a connected warning and evacuation network, not a documentary photograph."
+      }
     }
   ]
 }
