@@ -9,7 +9,7 @@
   "timezone": "Asia/Dubai",
   "updated_at": "2026-12-10",
   "workflow_status": "reconciling",
-  "current_stage": "final_quality_gate",
+  "current_stage": "actions_and_pages",
   "run_lease": null,
   "current_item": {
     "slug": "case-spain-organ-donation-coordination",
@@ -32,14 +32,23 @@
       "video": "https://www.youtube.com/watch?v=28oA4UChuyM"
     },
     "manual_qa": {
-      "status": "submitted",
-      "request": {
-        "action": "manual_qa",
-        "slug": "case-spain-organ-donation-coordination",
-        "date": "2026-12-10",
-        "manual_ref": "tenx-manual/spain-2026-12-10-exception",
-        "manual_sha": "2f5761f95ffb2d1466b6f72ded89ceb90e4169e0"
-      }
+      "status": "approved_released_to_main_pending_deploy",
+      "candidate_sha": "6d9f35ef0b6fb7c46191288a767978eabbaa93db",
+      "qa_run_id": 48516120544,
+      "bundle_sha": "87d74d20012b02a46cc44e501588f20df7bc914fed1c29d47be659b433a1cb1a",
+      "receipt": "automation/10x-cases/case-spain-organ-donation-coordination/manual-release-evidence.json"
+    },
+    "quality_review": {
+      "path": "automation/10x-cases/case-spain-organ-donation-coordination/manual-release-evidence.json",
+      "status": "editorial_candidate_technical_visual_pass_postrelease_pending"
+    },
+    "publishing": {
+      "status": "atomic_main_release_pending_deployment",
+      "date": "2026-12-10",
+      "arabic_url": "https://tamayuz10x.com/case-spain-organ-donation-coordination.html",
+      "english_url": "https://tamayuz10x.com/en/case-spain-organ-donation-coordination.html",
+      "candidate_sha": "6d9f35ef0b6fb7c46191288a767978eabbaa93db",
+      "qa_run_id": 48516120544
     }
   },
   "stage_order": [
@@ -81,7 +90,7 @@
     "duplicate_rule": "Check the checkpoint, repository records, intended artifacts and live destination before publication or delivery.",
     "routine_approval": "Continue without routine editorial approval when authorized; stop for confirmations required by the platform."
   },
-  "next_action": "Verify actual QA run; inspect rendered covers and mobile screenshots; release only on PASS.",
+  "next_action": "Reconcile Spain CI and Pages exact head; no further case today; normal daily guard restored.",
   "last_run": {
     "mode": "owner_directed_chat_github_publication",
     "status": "deployed_pages_success_public_http_and_runtime_not_verified",
@@ -243,7 +252,9 @@
     "arabic_draft",
     "company_insider_critique",
     "english_draft",
-    "bilingual_parity"
+    "bilingual_parity",
+    "final_quality_gate",
+    "repository_publish"
   ],
   "blocker": null,
   "pending_tts": [
@@ -535,8 +546,8 @@
   ],
   "daily_content_cycle": {
     "date": "2026-12-10",
-    "status": "new_owner_exception_in_progress",
-    "next_action": "Verify actual QA run; inspect rendered covers and mobile screenshots; release only on PASS."
+    "status": "exception_main_release_pending_deployment",
+    "next_action": "Reconcile Spain CI and Pages exact head; no further case today; normal daily guard restored."
   },
   "last_published_item": {
     "slug": "case-bangladesh-cyclone-community-preparedness",
@@ -628,13 +639,15 @@
   "prepared_next_case": null,
   "one_time_date_exception": {
     "date": "2026-12-10",
-    "status": "authorized",
+    "status": "consumed_main_release",
     "scope": "Owner explicitly requests another article as exception using Publishing Studio v1.1.0; one additional distinct bilingual case only, normal guard to be restored. No bypass of QA.",
     "slug": "case-spain-organ-donation-coordination",
     "existing_cases": [
       "case-south-korea-unipass-digital-customs",
       "case-bangladesh-cyclone-community-preparedness"
-    ]
+    ],
+    "qa_run": 48516120544,
+    "original_qa_code_restored": true
   },
   "previous_date_exceptions": [
     {
