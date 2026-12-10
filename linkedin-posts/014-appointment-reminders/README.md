@@ -2,7 +2,7 @@
 
 **Format:** LinkedIn document (carousel), 9 slides, 1080×1350, two separate posts: Arabic (`carousel-ar.pdf`) and English (`carousel-en.pdf`). The English version is written as original English, not a translation.
 **Website article:** https://tamayuz10x.com/article-oe-evidence-appointment-reminders.html and https://tamayuz10x.com/en/article-oe-evidence-appointment-reminders.html (draft PR; not yet merged).
-**Editorial review:** article, slides and captions reviewed with the owner's `arabic-editorial-reviewer` and `english-editorial-reviewer` agents; all BLOCK/FIX findings fixed before delivery.
+**Editorial review:** article, slides and captions reviewed with the owner's `arabic-editorial-reviewer` and `english-editorial-reviewer` agents; all BLOCK/FIX findings fixed before delivery (final: Arabic OVERALL PASS after 3 rounds, English OVERALL PASS after 3 rounds).
 **Status:** DRAFT for the owner's approval (prepared 2026-12-10). Nothing is published.
 
 | File | Purpose |
