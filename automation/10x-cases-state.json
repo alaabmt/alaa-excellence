@@ -9,13 +9,24 @@
   "timezone": "Asia/Dubai",
   "updated_at": "2026-12-10",
   "workflow_status": "in_progress",
-  "current_stage": "candidate_scan",
+  "current_stage": "backcasting_and_10x_analysis",
   "run_lease": {
     "owner": "manual-chat-case-2026-12-10",
     "acquired_at": "2026-12-10T10:52:00+04:00",
     "expires_at": "2026-12-10T12:42:00+04:00"
   },
-  "current_item": null,
+  "current_item": {
+    "slug": "case-south-korea-unipass-digital-customs",
+    "artifact_root": "automation/10x-cases/case-south-korea-unipass-digital-customs/",
+    "candidate_status": "accepted_for_drafting",
+    "candidate_notes": {
+      "path": "automation/10x-cases/case-south-korea-unipass-digital-customs/candidate-notes.md"
+    },
+    "evidence_pack": {
+      "path": "automation/10x-cases/case-south-korea-unipass-digital-customs/evidence-pack.md",
+      "status": "verified_direct_primary_and_independent"
+    }
+  },
   "stage_order": [
     "capability_check",
     "load_checkpoint",
@@ -55,7 +66,7 @@
     "duplicate_rule": "Check the checkpoint, repository records, intended artifacts and live destination before publication or delivery.",
     "routine_approval": "Continue without routine editorial approval when authorized; stop for confirmations required by the platform."
   },
-  "next_action": "Research Korea UNI-PASS candidate; document evidence and standards verification.",
+  "next_action": "Complete analysis and bilingual drafts; simulated critique and final review.",
   "last_run": {
     "mode": "owner_directed_chat_github_publication",
     "status": "deployed_pages_success_public_http_and_runtime_not_verified",
@@ -210,7 +221,9 @@
   "completed_stages": [
     "capability_check",
     "load_checkpoint",
-    "duplicate_check"
+    "duplicate_check",
+    "candidate_scan",
+    "evidence_pack"
   ],
   "blocker": null,
   "pending_tts": [
@@ -465,7 +478,7 @@
   "daily_content_cycle": {
     "date": "2026-12-10",
     "status": "in_progress",
-    "next_action": "Research Korea UNI-PASS candidate; document evidence and standards verification."
+    "next_action": "Complete analysis and bilingual drafts; simulated critique and final review."
   },
   "last_published_item": {
     "slug": "case-alaska-nuka-community-owned-care",
