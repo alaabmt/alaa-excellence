@@ -8,13 +8,9 @@
   "website": "https://tamayuz10x.com",
   "timezone": "Asia/Dubai",
   "updated_at": "2026-12-10",
-  "workflow_status": "in_progress",
+  "workflow_status": "reconciling",
   "current_stage": "final_quality_gate",
-  "run_lease": {
-    "owner": "manual-chat-case-2026-12-10",
-    "acquired_at": "2026-12-10T10:52:00+04:00",
-    "expires_at": "2026-12-10T12:42:00+04:00"
-  },
+  "run_lease": null,
   "current_item": {
     "slug": "case-south-korea-unipass-digital-customs",
     "artifact_root": "automation/10x-cases/case-south-korea-unipass-digital-customs/",
@@ -48,6 +44,25 @@
     },
     "publication_spec": {
       "path": "automation/10x-cases/case-south-korea-unipass-digital-customs/publication-spec.json"
+    },
+    "manual_candidate": {
+      "branch": "tenx-manual/unipass-2026-12-10",
+      "commit": "47fd2b1b5ebd0b5ceeb3b4f13cd49bfabeaad597",
+      "base": "b6958c48f513414f781cfec8911c01e064995dc2",
+      "status": "staged_html_indexes_manifest_pending_raster_and_qa",
+      "video": "https://www.youtube.com/watch?v=rLhxfmFj6xg",
+      "video_playback": "NOT_VERIFIED",
+      "provisional_date": "2026-12-10"
+    },
+    "manual_qa": {
+      "status": "submitted",
+      "request": {
+        "action": "manual_qa",
+        "slug": "case-south-korea-unipass-digital-customs",
+        "date": "2026-12-10",
+        "manual_ref": "tenx-manual/unipass-2026-12-10",
+        "manual_sha": "47fd2b1b5ebd0b5ceeb3b4f13cd49bfabeaad597"
+      }
     }
   },
   "stage_order": [
@@ -89,7 +104,7 @@
     "duplicate_rule": "Check the checkpoint, repository records, intended artifacts and live destination before publication or delivery.",
     "routine_approval": "Continue without routine editorial approval when authorized; stop for confirmations required by the platform."
   },
-  "next_action": "Stage bilingual manual candidate with official video and run existing native manual QA; inspect JPEGs and screenshots.",
+  "next_action": "Verify actual native manual QA run, inspect both candidate JPEGs and mobile screenshots, release only on PASS.",
   "last_run": {
     "mode": "owner_directed_chat_github_publication",
     "status": "deployed_pages_success_public_http_and_runtime_not_verified",
@@ -506,7 +521,7 @@
   "daily_content_cycle": {
     "date": "2026-12-10",
     "status": "in_progress",
-    "next_action": "Stage bilingual manual candidate with official video and run existing native manual QA; inspect JPEGs and screenshots."
+    "next_action": "Verify actual native manual QA run, inspect both candidate JPEGs and mobile screenshots, release only on PASS."
   },
   "last_published_item": {
     "slug": "case-alaska-nuka-community-owned-care",
