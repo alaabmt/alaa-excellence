@@ -1,0 +1,2 @@
+# Candidate notes
+Publishing Studio v1.1.0 invoked explicitly by owner for a third unique case on 10 December 2026, separately authorized exception. Spain topic absent from prior registry. New exception bound to case-spain-organ-donation-coordination and date 2026-12-10 only, existing two cases UNI-PASS and Bangladesh preserved. Previous Bangladesh exception archived; prior Pages and editorial workflow success reconciled. Lease acquired before research. No publication yet.

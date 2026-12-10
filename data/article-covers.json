@@ -1745,6 +1745,27 @@
       }
     },
     {
+      "slug": "article-oe-evidence-appointment-reminders",
+      "background": "assets/previews/story-backgrounds/article-oe-evidence-appointment-reminders.jpg",
+      "category": "article",
+      "ar": {
+        "title": [
+          "تذكير قبل",
+          "الموعد"
+        ],
+        "subtitle": "ماذا تقول خمس دراسات؟",
+        "alt": "غلاف توضيحي بالكحلي والذهبي لمقال عن التذكير بمواعيد العيادات، يظهر فيه هاتف وتقويم."
+      },
+      "en": {
+        "title": [
+          "A Reminder",
+          "Before the Visit"
+        ],
+        "subtitle": "What five studies show",
+        "alt": "Navy and gold editorial cover for an article about appointment reminders at clinics, showing a phone and a calendar."
+      }
+    },
+    {
       "slug": "article-oe-evidence-doctor-at-triage",
       "background": "assets/previews/story-backgrounds/article-oe-evidence-doctor-at-triage.jpg",
       "category": "article",
@@ -3079,6 +3100,69 @@
         ],
         "subtitle": "Integrated teams and community ownership.",
         "alt": "Symbolic illustration of a connected network representing care teams and their community, not a photograph of the institution."
+      }
+    },
+    {
+      "slug": "case-south-korea-unipass-digital-customs",
+      "category": "case",
+      "procedural_scene": "abstract-transformation",
+      "ar": {
+        "title": [
+          "كوريا الجنوبية",
+          "جمارك مترابطة"
+        ],
+        "subtitle": "من الإجراءات المتفرقة إلى منظومة رقمية متكاملة.",
+        "alt": "رسم رمزي أصلي لشبكة مترابطة تمثل تكامل الجهات في التخليص الجمركي، وليس صورة لميناء حقيقي."
+      },
+      "en": {
+        "title": [
+          "South Korea",
+          "Connected Customs"
+        ],
+        "subtitle": "From fragmented procedures to integrated digital clearance.",
+        "alt": "Original symbolic illustration of a connected network representing customs coordination, not a photograph of a real port."
+      }
+    },
+    {
+      "slug": "case-bangladesh-cyclone-community-preparedness",
+      "category": "case",
+      "procedural_scene": "abstract-transformation",
+      "ar": {
+        "title": [
+          "بنغلاديش",
+          "من الإنذار إلى الحماية"
+        ],
+        "subtitle": "قدرات مجتمعية تحوّل التنبؤ إلى إجراء وقائي.",
+        "alt": "رسم رمزي لشبكة مترابطة تمثل التنسيق بين الإنذار والإجلاء؛ وليس صورة توثيقية."
+      },
+      "en": {
+        "title": [
+          "Bangladesh",
+          "From Warning to Protection"
+        ],
+        "subtitle": "Community capabilities turn forecasts into protective action.",
+        "alt": "Symbolic illustration of a connected warning and evacuation network, not a documentary photograph."
+      }
+    },
+    {
+      "slug": "case-spain-organ-donation-coordination",
+      "category": "case",
+      "procedural_scene": "abstract-transformation",
+      "ar": {
+        "title": [
+          "إسبانيا",
+          "زراعة الأعضاء بتنسيق مؤسسي"
+        ],
+        "subtitle": "قدرة جماعية تتجاوز حدود المستشفى.",
+        "alt": "رسم رمزي لشبكة مترابطة تمثل تنسيق المؤسسات الصحية؛ وليس صورة توثيقية."
+      },
+      "en": {
+        "title": [
+          "Spain",
+          "Coordinated Transplant Care"
+        ],
+        "subtitle": "Building capability across hospital boundaries.",
+        "alt": "Symbolic illustration of a connected health institution network, not a documentary photograph."
       }
     }
   ]
