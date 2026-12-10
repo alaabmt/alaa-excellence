@@ -7,120 +7,15 @@
   "branch": "main",
   "website": "https://tamayuz10x.com",
   "timezone": "Asia/Dubai",
-  "updated_at": "2026-12-09T18:41:26.962Z",
-  "workflow_status": "reconciling",
-  "current_stage": "live_verification",
-  "run_lease": null,
-  "current_item": {
-    "slug": "case-alaska-nuka-community-owned-care",
-    "artifact_root": "automation/10x-cases/case-alaska-nuka-community-owned-care/",
-    "candidate_status": "accepted_for_drafting",
-    "candidate_notes": {
-      "path": "automation/10x-cases/case-alaska-nuka-community-owned-care/candidate-notes.md"
-    },
-    "evidence_pack": {
-      "path": "automation/10x-cases/case-alaska-nuka-community-owned-care/evidence-pack.md",
-      "status": "documented_historical_evidence",
-      "commit": "919988c15bfbe6ebeff7dd75947f1fde2fb82888"
-    },
-    "backcasting_and_10x_analysis": {
-      "path": "automation/10x-cases/case-alaska-nuka-community-owned-care/backcasting-and-10x-analysis.md",
-      "commit": "485c47d62d76443343a275c979ba0785072decc0",
-      "status": "draft_checkpoint"
-    },
-    "arabic_draft": {
-      "path": "automation/10x-cases/case-alaska-nuka-community-owned-care/draft-ar.md",
-      "commit": "b809c3819cb2dffa0207c119a71af2df6218a4e8",
-      "status": "draft_checkpoint"
-    },
-    "english_draft": {
-      "path": "automation/10x-cases/case-alaska-nuka-community-owned-care/draft-en.md",
-      "commit": "0f607da3854eebf3c8e01892665525a2b3839fab",
-      "status": "draft_checkpoint"
-    },
-    "company_insider_critique": {
-      "path": "automation/10x-cases/case-alaska-nuka-community-owned-care/company-insider-critique.md",
-      "commit": "25d965112e503c7bc4040fd0175f8349faff9a3f",
-      "status": "simulated_revisions_applied"
-    },
-    "bilingual_parity": {
-      "path": "automation/10x-cases/case-alaska-nuka-community-owned-care/bilingual-parity-review.md",
-      "commit": "686705e8e7e7611c446edd829ec7989e338a5129",
-      "status": "draft_review_complete_technical_unverified"
-    },
-    "quality_review": {
-      "path": "automation/10x-cases/case-alaska-nuka-community-owned-care/quality-review.md",
-      "commit": "300f98e81af19579a3dfbbe2032b91c0f68704ab",
-      "status": "editorial_and_candidate_technical_visual_pass_postrelease_pending"
-    },
-    "manual_candidate": {
-      "branch": "tenx-manual/nuka-2026-12-09",
-      "commit": "15dff9f142cdfd4a24fd2711c8648fff6d44fcd9",
-      "base": "aba4dd9ec9b9898f99a14a577b0b01cfe79b12fb",
-      "status": "staged_html_indexes_manifest_pending_raster_and_qa",
-      "video": "https://www.youtube.com/watch?v=BdYWQZOntJc",
-      "video_playback": "NOT_VERIFIED",
-      "provisional_date": "2026-12-09"
-    },
-    "manual_qa": {
-      "status": "approved_released_and_deployed",
-      "candidate_sha": "3f47e66e187787ea68a6a8aad2c42d72aecf1b52",
-      "qa_run_id": 48375606541,
-      "bundle_sha": "8770af266e9bc809892a3f94d000552c36ade55c9ead7db84aa732d4ff22797e",
-      "receipt": "automation/10x-cases/case-alaska-nuka-community-owned-care/manual-release-evidence.json"
-    },
-    "publishing": {
-      "status": "deployed_on_github_pages_exact_content_head_live_http_not_verified",
-      "date": "2026-12-09",
-      "arabic_url": "https://tamayuz10x.com/case-alaska-nuka-community-owned-care.html",
-      "english_url": "https://tamayuz10x.com/en/case-alaska-nuka-community-owned-care.html",
-      "candidate_sha": "3f47e66e187787ea68a6a8aad2c42d72aecf1b52",
-      "qa_run_id": 48375606541,
-      "disclaimer_fix": {
-        "failed_run": 48376257681,
-        "failed_job": 148561678548,
-        "reason": "English disclaimer used reflect rather than required represent; exact approved wording corrected without changing publication date.",
-        "status": "corrected_ci_pass"
-      },
-      "publication_commit": "d73407534dbcaa1f3ccbec3f985b87225ee83467",
-      "content_head": "416d237fc0ab9c6ce533ae44431c539c530e3d2e",
-      "pages": {
-        "status": "success",
-        "run_id": 48376440068,
-        "head_sha": "416d237fc0ab9c6ce533ae44431c539c530e3d2e"
-      },
-      "site_health": {
-        "run_id": 48376440940,
-        "conclusion": "success"
-      },
-      "article_dates": {
-        "run_id": 48376440711,
-        "conclusion": "success"
-      },
-      "social_cards": {
-        "run_id": 48376440577,
-        "conclusion": "success"
-      },
-      "sitemap": {
-        "run_id": 48376440950,
-        "conclusion": "success"
-      },
-      "disclaimer": {
-        "run_id": 48376440703,
-        "conclusion": "success"
-      },
-      "arabic_editorial_gate": {
-        "run_id": 48376440629,
-        "status": "in_progress_last_check"
-      },
-      "live_http": "NOT_VERIFIED_tool_inaccessible",
-      "mobile_candidate": "PASS_340_390_454_AR_EN",
-      "raster_visual_review": "PASS_actual_candidate_JPEGs",
-      "tts": "NOT_VERIFIED",
-      "youtube_video": "official_link_included_playback_not_verified",
-      "linkedin": "not_submitted"
-    }
+  "updated_at": "2026-12-10",
+  "workflow_status": "in_progress",
+  "current_stage": "candidate_scan",
+  "run_lease": {
+    "owner": "manual-chat-case-2026-12-10",
+    "acquired_at": "2026-12-10T10:52:00+04:00",
+    "expires_at": "2026-12-10T12:42:00+04:00"
   },
+  "current_item": null,
   "stage_order": [
     "capability_check",
     "load_checkpoint",
@@ -160,7 +55,7 @@
     "duplicate_rule": "Check the checkpoint, repository records, intended artifacts and live destination before publication or delivery.",
     "routine_approval": "Continue without routine editorial approval when authorized; stop for confirmations required by the platform."
   },
-  "next_action": "Reconcile outstanding Arabic editorial run and live checks without republishing the existing case; preserve Dec 9 publication date.",
+  "next_action": "Research Korea UNI-PASS candidate; document evidence and standards verification.",
   "last_run": {
     "mode": "owner_directed_chat_github_publication",
     "status": "deployed_pages_success_public_http_and_runtime_not_verified",
@@ -311,22 +206,13 @@
       "status": "partial_blocked_tts"
     }
   },
-  "run_date": "2026-12-09",
+  "run_date": "2026-12-10",
   "completed_stages": [
-    "candidate_scan",
-    "evidence_pack",
-    "backcasting_and_10x_analysis",
-    "arabic_draft",
-    "english_draft",
-    "company_insider_critique",
-    "bilingual_parity",
-    "final_quality_gate",
-    "repository_publish"
+    "capability_check",
+    "load_checkpoint",
+    "duplicate_check"
   ],
-  "blocker": {
-    "type": "public_live_verification_unavailable",
-    "detail": "Both public routes could not be opened by the available web tool; Pages exact content head deployment succeeded. Arabic editorial gate was still running at last check."
-  },
+  "blocker": null,
   "pending_tts": [
     {
       "slug": "case-brazil-family-health-strategy-community-primary-care",
@@ -559,27 +445,27 @@
       "arabic_url": "https://tamayuz10x.com/case-alaska-nuka-community-owned-care.html",
       "english_url": "https://tamayuz10x.com/en/case-alaska-nuka-community-owned-care.html",
       "publication_commit": "d73407534dbcaa1f3ccbec3f985b87225ee83467",
-      "latest_pages_head": "416d237fc0ab9c6ce533ae44431c539c530e3d2e",
-      "pages_run_id": 48376440068,
+      "latest_pages_head": "bf81a82781715b4511b5bc105129d5a8156b1125",
+      "pages_run_id": 48376889596,
       "pages_result": "success",
       "candidate_qa_run": 48375606541,
       "unverified": [
-        "final_arabic_editorial_run_48376440629",
         "public_AR_EN_HTTP_200",
         "actual_live_mobile",
         "audible_TTS",
         "video_thumbnail_playback",
         "social_crawler",
         "post_publication_critique",
-        "linkedin"
+        "linkedin",
+        "superseding_general_editorial_gate"
       ],
-      "next_action": "Reconcile outstanding Arabic editorial run and final public URL checks; never recreate or republish this case. Follow-up only; no duplicate dated case."
+      "next_action": "Postdeployment followup only; no replay. Public URL direct access unavailable."
     }
   ],
   "daily_content_cycle": {
-    "date": "2026-12-09",
-    "status": "published_pages_success_live_checks_pending",
-    "next_action": "No additional case today. Reconcile outstanding checks only; do not republish."
+    "date": "2026-12-10",
+    "status": "in_progress",
+    "next_action": "Research Korea UNI-PASS candidate; document evidence and standards verification."
   },
   "last_published_item": {
     "slug": "case-alaska-nuka-community-owned-care",
@@ -681,14 +567,19 @@
       },
       "arabic_editorial_gate": {
         "run_id": 48376440629,
-        "status": "in_progress_last_check"
+        "status": "cancelled_superseded"
       },
       "live_http": "NOT_VERIFIED_tool_inaccessible",
       "mobile_candidate": "PASS_340_390_454_AR_EN",
       "raster_visual_review": "PASS_actual_candidate_JPEGs",
       "tts": "NOT_VERIFIED",
       "youtube_video": "official_link_included_playback_not_verified",
-      "linkedin": "not_submitted"
+      "linkedin": "not_submitted",
+      "pages_final_checkpoint": {
+        "head_sha": "bf81a82781715b4511b5bc105129d5a8156b1125",
+        "run_id": 48376889596,
+        "status": "success"
+      }
     },
     "publication_date": "2026-12-09"
   },
