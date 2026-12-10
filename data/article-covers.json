@@ -1745,6 +1745,27 @@
       }
     },
     {
+      "slug": "article-oe-evidence-appointment-reminders",
+      "background": "assets/previews/story-backgrounds/article-oe-evidence-appointment-reminders.jpg",
+      "category": "article",
+      "ar": {
+        "title": [
+          "تذكير قبل",
+          "الموعد"
+        ],
+        "subtitle": "ماذا تقول خمس دراسات؟",
+        "alt": "غلاف توضيحي بالكحلي والذهبي لمقال عن التذكير بمواعيد العيادات، يظهر فيه هاتف وتقويم."
+      },
+      "en": {
+        "title": [
+          "A Reminder",
+          "Before the Visit"
+        ],
+        "subtitle": "What five studies show",
+        "alt": "Navy and gold editorial cover for an article about appointment reminders at clinics, showing a phone and a calendar."
+      }
+    },
+    {
       "slug": "article-oe-evidence-doctor-at-triage",
       "background": "assets/previews/story-backgrounds/article-oe-evidence-doctor-at-triage.jpg",
       "category": "article",
