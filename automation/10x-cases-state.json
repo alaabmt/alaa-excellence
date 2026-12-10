@@ -31,13 +31,14 @@
       "video": "https://www.youtube.com/watch?v=8Q3ed0vqeY0"
     },
     "manual_qa": {
-      "status": "submitted",
+      "status": "source_correction_submitted",
+      "previous_run": 48512602281,
       "request": {
         "action": "manual_qa",
         "slug": "case-bangladesh-cyclone-community-preparedness",
         "date": "2026-12-10",
-        "manual_ref": "tenx-manual/bangladesh-2026-12-10-exception",
-        "manual_sha": "c2b149d27dacd206d5c26fcab2e6d9dfd1ea696d"
+        "manual_ref": "tenx-manual/bangladesh-2026-12-10-source-fix",
+        "manual_sha": "e56120e6e00fbbc8e1a87991f55e3a267c7ab19d"
       }
     }
   },
@@ -80,7 +81,7 @@
     "duplicate_rule": "Check the checkpoint, repository records, intended artifacts and live destination before publication or delivery.",
     "routine_approval": "Continue without routine editorial approval when authorized; stop for confirmations required by the platform."
   },
-  "next_action": "Verify actual QA run; inspect rendered covers and mobile screenshots; release only on PASS.",
+  "next_action": "Inspect corrected candidate's actual QA and visuals; release only after success.",
   "last_run": {
     "mode": "owner_directed_chat_github_publication",
     "status": "deployed_pages_success_public_http_and_runtime_not_verified",
@@ -520,7 +521,7 @@
   "daily_content_cycle": {
     "date": "2026-12-10",
     "status": "one_time_exception_in_progress",
-    "next_action": "Verify actual QA run; inspect rendered covers and mobile screenshots; release only on PASS."
+    "next_action": "Inspect corrected candidate's actual QA and visuals; release only after success."
   },
   "last_published_item": {
     "slug": "case-south-korea-unipass-digital-customs",

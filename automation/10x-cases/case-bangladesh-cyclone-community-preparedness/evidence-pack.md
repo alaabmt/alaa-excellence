@@ -13,8 +13,11 @@ Rejected claims: tenfold measured capacity, precise lives saved, causal percenta
 
 ## Direct references
 1. [Bangladesh Red Crescent Society. Cyclone Preparedness Programme.](https://bdrcs.org/cyclone-preparedness-programm-cpp/)
-2. [IFRC. Bay of Bengal: Red Cross Red Crescent on the ground bracing for super cyclone Amphan (20 May 2020).](https://www.ifrc.org/press-release/bay-of-bengal-red-cross-red-crescent-ground-bracing-super-cyclone-amphan)
+2. [IFRC. Bay of Bengal: Red Cross Red Crescent on the ground bracing for super cyclone Amphan (20 May 2020).](https://www.ifrc.org/press-release/bay-bengal-red-cross-red-crescent-ground-bracing-super-cyclone-amphan)
 3. [World Bank. Climate Finance Protects the Vulnerable (29 June 2020).](https://www.worldbank.org/en/news/feature/2020/06/29/climate-finance-protects-the-vulnerable)
 4. [Ilan Kelman and Bayes Ahmed, UCL. Analysis: Bangladesh has saved thousands of lives from a devastating cyclone – here's how (5 June 2020).](https://www.ucl.ac.uk/news/2020/jun/analysis-bangladesh-has-saved-thousands-lives-devastating-cyclone-heres-how)
 5. [UNDRR. Bangladesh: Advancing Early Warnings for All.](https://www.undrr.org/implementing-sendai-framework/sendai-framework-action/early-warnings-for-all/bangladesh)
 6. [UNDRR. How cyclone preparedness is saving lives in Rohingya refugee camps (19 December 2023).](https://www.youtube.com/watch?v=8Q3ed0vqeY0)
+
+## Publication recheck, 10 December
+The IFRC canonical URL was corrected and direct source reopened (lines 149–159); confirms stated preparation and support. BDRCS, World Bank, UCL and UNDRR direct sources reopened, including 76,020 volunteers, 2.4 million evacuated, Roanu local outcomes and 2023 anticipatory action. Official video indexed metadata reconfirmed; direct playback remains unverified.

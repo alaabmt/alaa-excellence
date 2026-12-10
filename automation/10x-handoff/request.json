@@ -2,6 +2,6 @@
   "action": "manual_qa",
   "slug": "case-bangladesh-cyclone-community-preparedness",
   "date": "2026-12-10",
-  "manual_ref": "tenx-manual/bangladesh-2026-12-10-exception",
-  "manual_sha": "c2b149d27dacd206d5c26fcab2e6d9dfd1ea696d"
+  "manual_ref": "tenx-manual/bangladesh-2026-12-10-source-fix",
+  "manual_sha": "e56120e6e00fbbc8e1a87991f55e3a267c7ab19d"
 }
