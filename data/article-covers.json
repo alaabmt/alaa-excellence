@@ -3164,6 +3164,27 @@
         "subtitle": "Building capability across hospital boundaries.",
         "alt": "Symbolic illustration of a connected health institution network, not a documentary photograph."
       }
+    },
+    {
+      "slug": "article-agentic-ai-weekly-radar-dec-12",
+      "background": "assets/previews/story-backgrounds/article-agentic-ai-weekly-radar-dec-12.jpg",
+      "category": "article",
+      "ar": {
+        "title": [
+          "كم من الوقت لإيقاف",
+          "المساعد المخترَق؟"
+        ],
+        "subtitle": "استطلاع شمل 2,551 مسؤولًا وخبران عن عزل المساعد وموافقة الإنسان.",
+        "alt": "غلاف توضيحي بالكحلي والذهبي لمقال رصد أسبوعي، تظهر فيه شاشة رادار عليها خمس نقاط وإحداها محاطة بدائرة مراجعة."
+      },
+      "en": {
+        "title": [
+          "How Long to Stop",
+          "a Compromised Agent?"
+        ],
+        "subtitle": "A survey of 2,551 leaders and two announcements on isolating agents.",
+        "alt": "Navy and gold illustrative cover for a weekly radar article, showing a radar screen with five blips, one of them circled for review."
+      }
     }
   ]
 }
