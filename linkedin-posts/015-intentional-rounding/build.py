@@ -82,7 +82,7 @@ ar.append(('',f"""<div class="kicker">تجربة عشوائية عنقودية</
 ar.append(('',f"""<div class="kicker">نتائج التجربة</div>
   <h2 style="line-height:1.8">كان السقوط أقل مع المرور المقصود، لكن الحالات قليلة</h2>
   <div style="margin-top:18px">
-    <div class="stat"><span class="n" style="font-size:72px;min-width:300px">{L('4')} مقابل {L('19')}</span><p>هو عدد حالات السقوط: {L('4')} بين {L('400')} مريض مع المرور المقصود، مقابل {L('19')} بين {L('379')} مع الرعاية المعتادة، وهذا انخفاض يُستبعَد أن يكون صدفةً.</p></div>
+    <div class="stat"><span class="n" dir="rtl" style="font-size:72px;min-width:300px;direction:rtl;unicode-bidi:isolate">{L('4')} مقابل {L('19')}</span><p>هو عدد حالات السقوط: {L('4')} بين {L('400')} مريض مع المرور المقصود، مقابل {L('19')} بين {L('379')} مع الرعاية المعتادة، وهذا انخفاض يُستبعَد أن يكون صدفةً.</p></div>
   </div>
   <p class="small" style="margin-top:16px">وبعد مراعاة مدة البقاء في المستشفى والفروق بين المواقع، وقعت نحو {L('14')} سقطة مع المرور المقصود مقابل كل {L('100')} مع الرعاية المعتادة، لكن المدى الذي يرجَّح أن يقع فيه الأثر الحقيقي واسع: من نحو {L('2')} إلى نحو {L('78')}. وفي النتيجة الرئيسية التي حدّدها الباحثون سلفًا، وهي السقوط وقرح الفراش الجديدة معًا، وقعت {L('28')} حالة مع المرور المقصود مقابل {L('42')} مع الرعاية المعتادة، وقد يكون الفرق صدفةً. ولم يظهر فرق يُستبعَد أن يكون صدفةً في قرح الفراش ({L('24')} مقابل {L('23')})، ولا في استعمال زر الاستدعاء.</p>""",C5))
 ar.append(('dark',f"""<div class="kicker">ما يستنتجه الكاتب من الدراسات</div>
@@ -109,7 +109,7 @@ en=[]
 en.append(('dark',f"""<div class="cover-logo">{imgs("logo")}</div>
   <div class="kicker">Operational Excellence · What the research says</div>
   <h1 style="font-size:54px">Some hospital units began asking nurses to check on every patient at set times, an approach called intentional rounding.</h1>
-  <h1 class="dim" style="margin-top:12px;font-size:37px">A 2014 review rated the evidence that rounding reduces falls as moderate in strength, but a 2018 review described the quality of its studies as weak. In a trial that assigned units by chance, there were 4 falls among 400 patients with rounding, compared with 19 among 379 with usual care. But falls were few, and the trial's main outcome did not differ in a way unlikely to be due to chance.</h1>
+  <h1 class="dim" style="margin-top:12px;font-size:37px">A 2014 review rated the evidence that rounding reduces falls as moderate in strength, but a 2018 review described the quality of its studies as weak. In a trial that assigned units by chance, there were 4 falls among 400 patients with rounding, compared with 19 among 379 with usual care. But falls were few, and the difference in the trial's main outcome may have been due to chance.</h1>
   <p class="lead">So what do five studies published from 2014 to 2024 show?</p>
   <div class="swipe">Swipe →</div>""",EN_NAME))
 en.append(('',f"""<div class="kicker">The idea</div>
