@@ -23,3 +23,6 @@ All new cases and suggested measures are explicitly hypothetical or proposed, no
 - Mobile/RTL rendering: pending actual Playwright workflow for exact PR head; CSS inspection is not verification.
 - Listening: uses existing shared site-engagement implementation. Arabic title and principal headings manually vocalized; full paragraph-level vocalization and actual spoken device review not completed. Required audio quality gate remains NOT VERIFIED. Do not promote without required verification.
 - Release: draft branch only; proposed date must be reconciled to actual first public availability. No publication or live verification asserted.
+
+## Crawlability correction
+The first PR run found that the sitemap gate did not recognize the dedicated PMP catalog. Added static, visible Arabic and English links to each new card, with localized reciprocal alternate links, and narrowly extended the existing gate to recognize exact language-specific real anchors from the PMP article section only. Existing validation for all other content remains unchanged. Added browser checks for alternate-language links; exact-head rerun required.

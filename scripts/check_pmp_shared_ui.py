@@ -803,6 +803,8 @@ with sync_playwright() as pw:
                 page.goto(base+f"/pmp-free.html?view=articles&lang={article_lang}")
                 link=page.locator("#"+link_id)
                 expect(link).to_have_attribute("href",prefix+"/"+slug+".html")
+                if slug!="article-pmp-prune-product-tree":
+                    expect(page.locator("#"+link_id+"-alternate")).to_have_attribute("href",counterpart+"/"+slug+".html")
                 card_heading=link.locator("h2").inner_text()
                 link.click()
                 expect(page.locator("html")).to_have_attribute("lang",article_lang)
