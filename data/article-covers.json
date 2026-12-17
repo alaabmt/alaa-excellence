@@ -3164,6 +3164,69 @@
         "subtitle": "Building capability across hospital boundaries.",
         "alt": "Symbolic illustration of a connected health institution network, not a documentary photograph."
       }
+    },
+    {
+      "slug": "article-pmp-sailboat",
+      "category": "article",
+      "procedural_scene": "abstract-transformation",
+      "ar": {
+        "title": [
+          "القارب الشراعي",
+          "اكتشف المخاطر والفرص"
+        ],
+        "subtitle": "ورشة تكشف المعوقات والعوامل الداعمة.",
+        "alt": "غلاف بالكحلي والذهبي يضم شبكة رمزية للعوامل المترابطة في تقدم المشروع."
+      },
+      "en": {
+        "title": [
+          "The Sailboat Game",
+          "Risks and Opportunities"
+        ],
+        "subtitle": "Find barriers and enabling forces together.",
+        "alt": "Navy and gold cover with a symbolic network of interconnected factors affecting project progress."
+      }
+    },
+    {
+      "slug": "article-pmp-product-box",
+      "category": "article",
+      "procedural_scene": "abstract-transformation",
+      "ar": {
+        "title": [
+          "صندوق المنتج",
+          "ما الذي يريده العميل؟"
+        ],
+        "subtitle": "اكتشف المنافع قبل تحديد الخصائص.",
+        "alt": "غلاف بالكحلي والذهبي يضم شبكة رمزية تربط احتياجات العميل بقيمة المنتج."
+      },
+      "en": {
+        "title": [
+          "Product Box",
+          "What Do Customers Value?"
+        ],
+        "subtitle": "Discover benefits before defining features.",
+        "alt": "Navy and gold cover with a symbolic network connecting customer needs and product value."
+      }
+    },
+    {
+      "slug": "article-pmp-remember-the-future",
+      "category": "article",
+      "procedural_scene": "abstract-transformation",
+      "ar": {
+        "title": [
+          "تذكّر المستقبل",
+          "كيف يبدو النجاح؟"
+        ],
+        "subtitle": "حوّل رؤية النجاح إلى نتائج قابلة للقياس.",
+        "alt": "غلاف بالكحلي والذهبي يضم شبكة رمزية تربط خطوات المشروع بنتيجة مستقبلية."
+      },
+      "en": {
+        "title": [
+          "Remember the Future",
+          "What Does Success Look Like?"
+        ],
+        "subtitle": "Turn shared vision into measurable outcomes.",
+        "alt": "Navy and gold cover with a symbolic network connecting project steps to a future outcome."
+      }
     }
   ]
 }
