@@ -1,4 +1,7 @@
 {
-  "action": "rehearse",
-  "date": "2026-12-03"
+  "action": "manual_qa",
+  "slug": "case-spain-organ-donation-coordination",
+  "date": "2026-12-10",
+  "manual_ref": "tenx-manual/spain-2026-12-10-exception",
+  "manual_sha": "2f5761f95ffb2d1466b6f72ded89ceb90e4169e0"
 }

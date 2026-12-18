@@ -12,15 +12,19 @@ import {renderMonteCarloConcept} from '/assets/js/pmp-concept-monte-carlo.js?v=1
 import { createAuthClient } from '/assets/js/assessment-auth-client.js';
 const $=id=>document.getElementById(id),page=$('main').dataset.page,guest=page==='guest';
 const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;};
+const requestedMock=new URLSearchParams(location.search).get('mock');
+const mockNumber=page==='registered'&&['2','3'].includes(requestedMock)?Number(requestedMock):1;
+const registeredRoute=(mode,language)=>{const u=new URL('/pmp-registered.html',location.origin);if(mockNumber>1)u.searchParams.set('mock',String(mockNumber));if(mode)u.searchParams.set('mode',mode);u.searchParams.set('lang',language);return u.pathname+u.search;};
+const registeredAvailable=()=>mockNumber===1?catalog?.available||0:(libraryData()?.find(x=>x.number===mockNumber&&x.launch_supported)?.available||0);
 let client,user,catalog,attempt,current,pos=1,busy=false,offset=0,guestAnswers={};
 let reviewing=false;
 let lastStatus='';const status=t=>{lastStatus=t;$('status').textContent=tr(t);};
 const message=e=>({not_ready:tr("The full exam is not yet available."),not_available:tr("This sample is not published yet."),login_required:tr("Please sign in again."),not_found:tr("This attempt is unavailable.")}[e.message]||tr("Could not connect. Please try again."));
 async function rpc(name,args={}){const {data,error}=await client.rpc(name,args);if(error)throw Error('connection');if(data?.error)throw Error(data.error);return data;}
-function key(m){return 'pmp-mock-1:'+user.id+':'+m;}
+function key(m){return 'pmp-mock-'+mockNumber+':'+user.id+':'+m;}
 function remember(){if(!guest)try{localStorage.setItem(key(attempt.mode),JSON.stringify({id:attempt.id,pos}));}catch{}}
 function recall(m){try{return JSON.parse(localStorage.getItem(key(m))||'null');}catch{return null;}}
-async function session(action,args={}){attempt=await rpc('pmp_mock_session',{p_action:action,p_attempt:attempt?.id||null,...args});offset=Date.parse(attempt.server_now)-Date.now();return attempt;}
+async function session(action,args={}){attempt=await rpc(mockNumber===1?'pmp_mock_session':'pmp_mock'+mockNumber+'_session',{p_action:action,p_attempt:attempt?.id||null,...args});offset=Date.parse(attempt.server_now)-Date.now();return attempt;}
 const desktopMap=window.matchMedia('(min-width:1000px)');
 function mapOpen(open){const body=$('pmp-map-body');if(!body)return;body.hidden=!open;$('see-all').setAttribute('aria-expanded',String(open));$('see-all').textContent=open?choose('Hide question map','إخفاء خريطة الأسئلة'):choose('Show question map','عرض خريطة الأسئلة');$('test').classList.toggle('map-open',open);if(open&&attempt)nav();}
 function answeredPosition(n){const v=attempt?.answers?.[n];return Number.isInteger(v)&&v>=0&&v<=3;}
@@ -68,12 +72,36 @@ function drawDashboard(a){
  return root;
 }
 
+/* Only server-verified totals from the owned active practice attempt.
+ * Do not infer wrong answers from missing feedback or reveal active exam results. */
+function practiceMapCounts(answered,ended){
+ const box=$('pmp-practice-counts');if(!box)return;
+ const show=!guest&&attempt.mode==='practice'&&!ended;
+ box.hidden=!show;
+ const s=show?attempt.practice_summary:null;
+ const valid=!!s&&s.answered===answered&&Number.isInteger(s.correct)&&Number.isInteger(s.incorrect)&&s.correct>=0&&s.incorrect>=0&&s.correct+s.incorrect===answered;
+ $('pmp-count-correct').textContent=show&&(valid||answered===0)?String(valid?s.correct:0):'—';
+ $('pmp-count-incorrect').textContent=show&&(valid||answered===0)?String(valid?s.incorrect:0):'—';
+ $('pmp-count-correct-label').textContent=choose('Correct','إجابات صحيحة');
+ $('pmp-count-incorrect-label').textContent=choose('Incorrect','إجابات خاطئة');
+ const measured=show&&valid&&answered>0;
+ // Compare exact ratios before formatting; the denominator is answered, not the full exam.
+ const band=!measured?'none':s.correct*100<70*answered?'low':s.correct*100<80*answered?'medium':'high';
+ box.dataset.readiness=band;
+ const pct=n=>((n/answered*100).toFixed(1).replace(/\.0$/,''))+'%';
+ $('pmp-pct-correct').textContent=measured?'('+pct(s.correct)+')':'—';
+ $('pmp-pct-incorrect').textContent=measured?'('+pct(s.incorrect)+')':'—';
+ $('pmp-practice-readiness').textContent=band==='high'?choose('Ready range · 80–100%','نطاق الجاهزية · 80–100%'):band==='medium'?choose('Almost ready · 70–<80%','قريب من الجاهزية · 70–أقل من 80%'):band==='low'?choose('Needs improvement · below 70%','يحتاج إلى تحسين · أقل من 70%'):choose('No accuracy score yet','لا توجد نسبة أداء بعد');
+ $('pmp-practice-basis').textContent=choose('Based on answered questions only. Practice guide, not an official passing score.','تُحسب من الأسئلة المجاب عنها فقط. مؤشر تدريبي وليس درجة النجاح الرسمية.');
+
+}
 function view(){
  if(!attempt)return;
  const answered=validAnswerCount(attempt),ended=!!attempt.finished,locked=attempt.total-answered;
  $('counter').textContent=answered+(lang==='ar'?' إجابة':' answered')+choose(' of ',' من ')+attempt.total;
  $('pmp-progress-pct').textContent=(answered===attempt.total?'100':(answered/attempt.total*100).toFixed(1).replace(/\.0$/,''))+'%';
  $('pmp-count-answered').textContent=answered;$('pmp-count-left').textContent=locked;$('pmp-count-flagged').textContent=Object.values(attempt.flags||{}).filter(Boolean).length;
+ practiceMapCounts(answered,ended);
  $('pmp-time-block').hidden=guest||attempt.mode!=='exam'||ended||!attempt.deadline;
  $('progress').max=attempt.total;$('progress').value=answered;$('mode-label').textContent=ended?choose('Review mode','وضع المراجعة'):guest?tr("Free sample"):attempt.mode==='exam'?tr("Exam Mode"):tr("Practice Mode");
  $('finish').hidden=guest||ended;$('flag').hidden=guest||ended;$('flag').setAttribute('aria-pressed',String(!!attempt.flags?.[pos]));$('flag').textContent=attempt.flags?.[pos]?tr("Flagged — remove flag"):tr("Flag for review");
@@ -168,7 +196,7 @@ function renderCaseStudy(c){
  * question text are persisted; no new RPC or change to exam scoring/deadline. */
 const coach={owner:null,id:null,mode:'off',seconds:80,visible:true,alert:true,retain:false,paused:false,history:[],entries:new Map(),started:null,error:false};
 const modes=['off','awareness','challenge','adaptive','case'],limits=[60,80,90,120];
-const coachKey=()=> 'pmp-time-coach-v1:'+coach.owner;
+const coachKey=()=> 'pmp-time-coach-v1:'+(mockNumber>1?'mock'+mockNumber+':':'')+coach.owner;
 const coachAvailable=()=>!guest&&page==='registered'&&!!user&&attempt?.mode==='practice';
 function coachPersist(){
  if(!coach.owner||!coach.retain)return;
@@ -319,7 +347,7 @@ async function finish(expired=false){
 
 /* Smart library: only public aggregate metadata; launch requires both server and
  * client support. A future published count never routes to Mock 1 by mistake. */
-const libraryRoutes={1:{practice:'/pmp-registered.html?mode=practice',exam:'/pmp-registered.html?mode=exam',sample:'/pmp-guest.html'}};
+const libraryRoutes={1:{practice:'/pmp-registered.html?mode=practice',exam:'/pmp-registered.html?mode=exam',sample:'/pmp-guest.html'},2:{practice:'/pmp-registered.html?mock=2&mode=practice',exam:'/pmp-registered.html?mock=2&mode=exam'},3:{practice:'/pmp-registered.html?mock=3&mode=practice',exam:'/pmp-registered.html?mock=3&mode=exam'}};
 const libraryNumbers=[1,2,3,4,5];
 function libraryData(){
  const a=catalog?.exams;
@@ -377,7 +405,7 @@ function renderLibrary(){
  mode.hidden=!ready;
  const access=$('library-access');if(access)access.hidden=centerView==='exam'&&!ready;
  if(centerView==='exam'){ $('availability').textContent=ready?'':entries?choose('This exam is not publicly available yet.','هذا الاختبار غير متاح للعامة بعد.'):$('availability').textContent; }
- $('library-sample').hidden=!(ready&&selected.preview===5);
+ $('library-sample').hidden=!(ready&&routes?.sample&&selected.preview===5);
  $('library-practice').hidden=!ready;
  $('library-exam').hidden=!(ready&&selected.available===selected.target);
  $('library-practice-locked').hidden=ready;
@@ -386,15 +414,17 @@ function renderLibrary(){
   $('library-mode-title').textContent=title(librarySelected)+' — '+choose('Choose your mode','اختر طريقة التدريب');
   $('library-mode-meta').textContent=choose(selected.available+' of '+selected.target+' questions · '+selected.minutes+' min for the full exam',selected.available+' من '+selected.target+' سؤالًا · '+selected.minutes+' دقيقة للاختبار الكامل');
   $('bank-progress').max=selected.target;$('bank-progress').value=selected.available;
-  for(const [id,route] of [['library-practice',routes.practice],['library-exam',routes.exam],['library-sample',routes.sample]]){const u=new URL(route,location.origin);u.searchParams.set('lang',lang);$(id).href=u.pathname+u.search;}
+  for(const [id,route] of [['library-practice',routes.practice],['library-exam',routes.exam],['library-sample',routes.sample]]){if(!route){$(id).removeAttribute('href');continue;}const u=new URL(route,location.origin);u.searchParams.set('lang',lang);$(id).href=u.pathname+u.search;}
  }
 }
 
 async function init(){if(page==='catalog'&&!['exams','exam'].includes(centerView))return;try{client=await createAuthClient();catalog=await rpc('pmp_mock_catalog');if(page==='catalog'){renderLibrary();return;}
-$('back').onclick=()=>go(attempt.finished?reviewNeighbor(-1):pos-1);$('next').onclick=()=>go(attempt.finished?reviewNeighbor(1):pos+1);$('see-all').onclick=()=>mapOpen($('pmp-map-body').hidden);desktopMap.addEventListener('change',e=>{if(attempt&&!$('test').hidden)mapOpen(e.matches);});$('finish').onclick=()=>finish();$('flag').onclick=async()=>{if(busy)return;lock(true);try{const q=await session('flag',{p_position:pos,p_flag:!attempt.flags?.[pos]});if(attempt.finished){reviewing=false;lock(false);reviewHome();remember();status(tr('Time expired. Test ended.'));return;}lock(false);render(q);}catch(e){lock(false);status(message(e));coachSync();}};
+ if(page==='registered'&&requestedMock!==null&&!['1','2','3'].includes(requestedMock)){throw Error('not_ready');}
+ if(page==='registered'&&mockNumber>1&&!registeredAvailable()){throw Error('not_ready');}
+ $('back').onclick=()=>go(attempt.finished?reviewNeighbor(-1):pos-1);$('next').onclick=()=>go(attempt.finished?reviewNeighbor(1):pos+1);$('see-all').onclick=()=>mapOpen($('pmp-map-body').hidden);desktopMap.addEventListener('change',e=>{if(attempt&&!$('test').hidden)mapOpen(e.matches);});$('finish').onclick=()=>finish();$('flag').onclick=async()=>{if(busy)return;lock(true);try{const q=await session('flag',{p_position:pos,p_flag:!attempt.flags?.[pos]});if(attempt.finished){reviewing=false;lock(false);reviewHome();remember();status(tr('Time expired. Test ended.'));return;}lock(false);render(q);}catch(e){lock(false);status(message(e));coachSync();}};
 if(guest){if(!catalog.preview){$('auth-status').textContent=tr("Sample questions will appear when published.");return;}attempt={mode:'practice',total:catalog.preview,answers:guestAnswers,flags:{},finished:false};show();await go(1);return;}
-const {data,error}=await client.auth.getUser();const m=new URLSearchParams(location.search).get('mode');if(error||!data?.user||data.user.is_anonymous){$('auth-status').textContent=tr("Sign in or register free for unlimited mock exam attempts.");$('auth-links').hidden=false;if(['practice','exam'].includes(m))for(const a of $('auth-links').querySelectorAll('a[href*="next="]'))a.href=a.href.split('next=')[0]+'next='+encodeURIComponent('/pmp-registered.html?mode='+m+'&lang='+lang);return;}
-user=data.user;coachLoad();$('mode-buttons').hidden=false;$('auth-status').textContent=catalog.available+(lang==='ar'?' / 180 سؤال منشور. ':' / 180 questions published. ')+(catalog.available===180?tr("Both modes available."):tr("Exam Mode opens when all 180 questions are published."));$('practice').disabled=!catalog.available;$('exam').disabled=catalog.available!==180;$('practice').onclick=()=>start('practice');$('exam').onclick=()=>start('exam');if(m==='practice'&&catalog.available||m==='exam'&&catalog.available===180)await start(m);
+const {data,error}=await client.auth.getUser();const m=new URLSearchParams(location.search).get('mode');if(error||!data?.user||data.user.is_anonymous){$('auth-status').textContent=tr("Sign in or register free for unlimited mock exam attempts.");$('auth-links').hidden=false;if(['practice','exam'].includes(m)||mockNumber>1)for(const a of $('auth-links').querySelectorAll('a[href*="next="]'))a.href=a.href.split('next=')[0]+'next='+encodeURIComponent(registeredRoute(['practice','exam'].includes(m)?m:null,lang));return;}
+user=data.user;coachLoad();const available=registeredAvailable();$('mode-buttons').hidden=false;$('auth-status').textContent=available+(lang==='ar'?' / 180 سؤال منشور. ':' / 180 questions published. ')+(available===180?tr("Both modes available."):tr("Exam Mode opens when all 180 questions are published."));$('practice').disabled=!available;$('exam').disabled=available!==180;$('practice').onclick=()=>start('practice');$('exam').onclick=()=>start('exam');if(m==='practice'&&available||m==='exam'&&available===180)await start(m);
 setInterval(()=>{if(!attempt?.deadline||attempt.finished){$('timer').textContent='';return;}const s=Math.max(0,Math.ceil((Date.parse(attempt.deadline)-Date.now()-offset)/1000));$('timer').textContent=[Math.floor(s/3600),Math.floor(s/60)%60,s%60].map(v=>String(v).padStart(2,'0')).join(':');if(!s&&!busy)finish(true);},1000);
 }catch(e){if(page==='catalog'){libraryFailed=true;renderLibrary();}else $('auth-status').textContent=message(e);}}
 const translations={"My PMP Learning Center":"مركز التدريب الشخصي","Skip to content":"انتقل إلى المحتوى","← PMP Mock Exams":"الاختبارات التجريبية ←","Mock Exam 1":"الاختبار التجريبي الأول","Five free sample questions":"خمسة أسئلة تدريبية مجانية","Loading…":"جارٍ التحميل…","Register for unlimited attempts":"سجّل لإعادة الاختبار دون حد","Choose your test mode":"اختر وضع الاختبار","Sign in":"تسجيل الدخول","Register free":"التسجيل مجانًا","Try five sample questions":"جرّب خمسة أسئلة","Practice Mode":"وضع التدريب","Exam Mode":"وضع الاختبار","Finish test":"إنهاء الاختبار","Flag for review":"تحديد للمراجعة","Flagged — remove flag":"إلغاء التحديد للمراجعة","See all":"عرض جميع الأسئلة","Back":"السابق","Skip →":"تجاوز ←","Next →":"التالي ←","Return to Mock Exams":"العودة إلى الاختبارات التجريبية","© Tamayuz 10X · Independent educational resource. Not affiliated with or endorsed by PMI. Single-best-answer practice; not an official examination.":"© التميّز 10X · مورد تعليمي مستقل، لا يتبع معهد إدارة المشاريع (PMI) ولا يحظى باعتماده. أسئلة تدريبية ذات إجابة واحدة هي الأفضل، وليست اختبارًا رسميًا.","Privacy":"الخصوصية","Terms":"الشروط","PMP Learning Center":"مركز التدريب على اختبار إدارة المشاريع (PMP)","Tamayuz 10X":"التميّز 10X","Capacity Building":"بناء القدرات","TAMAYUZ 10X · FREE LEARNING CENTER":"التميّز 10X · مركز التدريب المجاني","PMP Mock Exams":"الاختبارات التجريبية لإدارة المشاريع (PMP)","Prepare at your own pace or take a timed mock examination.":"تدرّب بالوتيرة التي تناسبك، أو اختبر نفسك ضمن الوقت المحدد.","PMP Mock Exam 1":"الاختبار التجريبي الأول لإدارة المشاريع (PMP)","180 questions planned · 240 minutes in Exam Mode":"180 سؤالًا عند اكتمال البنك · 240 دقيقة في وضع الاختبار","Checking question availability…":"جارٍ التحقق من الأسئلة المتاحة…","Learn at your own pace with explanations after every answer.":"تدرّب بالوتيرة التي تناسبك، واطّلع على تفسير كل إجابة بعد اعتمادها.","Open Practice Mode":"ابدأ التدريب","Timed practice, flag and revisit questions, and review answers after finishing.":"اختبر نفسك ضمن الوقت المحدد، وحدد الأسئلة للمراجعة، واطّلع على التفسيرات بعد الانتهاء.","Open Exam Mode":"ابدأ الاختبار","Free registration unlocks all published questions and unlimited attempts. No daily question limit.":"يتيح لك التسجيل المجاني جميع الأسئلة المنشورة ومحاولات غير محدودة، دون حد يومي للأسئلة.","Try five free sample questions":"جرّب خمسة أسئلة مجانًا","Create a free account":"أنشئ حسابًا مجانيًا","About the mock exam":"عن الاختبار التجريبي","The July 2026 PMP blueprint specifies 180 questions in 240 minutes. This independent single-best-answer mock is not a replica of every official question format or break rule.":"يحدد مخطط اختبار إدارة المشاريع الصادر في يوليو 2026 عدد الأسئلة بـ180 سؤالًا خلال 240 دقيقة. يقدّم هذا الاختبار المستقل أسئلة ذات إجابة واحدة هي الأفضل، ولا يحاكي جميع أنماط الأسئلة الرسمية أو قواعد الاستراحة.","People (33%) · Process (41%) · Business Environment (26%)":"الأفراد (33%) · العمليات (41%) · بيئة الأعمال (26%)","Official PMI exam information":"المعلومات الرسمية للاختبار من معهد إدارة المشاريع (PMI)","The full exam is not yet available.":"الاختبار الكامل غير متاح بعد.","This sample is not published yet.":"لم يُنشر هذا السؤال بعد.","Please sign in again.":"يرجى تسجيل الدخول مجددًا.","This attempt is unavailable.":"هذه المحاولة غير متاحة.","Could not connect. Please try again.":"تعذّر الاتصال. يرجى إعادة المحاولة.","Free sample":"عينة مجانية","Test results":"نتائج الاختبار","Start a new attempt":"ابدأ محاولة جديدة","Correct — well done!":"أحسنت، إجابتك صحيحة!","Correct answer":"الإجابة الصحيحة","Your choice — keep learning":"اختيارك — فرصة لتطوير فهمك","Submit answer":"اعتماد الإجابة","Well done! You got it right.":"أحسنت! إجابتك صحيحة.","Review this question":"راجع هذا السؤال","Every question is a learning opportunity.":"كل سؤال فرصة للتعلم.","Let’s see what makes the correct option the better choice.":"لنتعرّف على سبب صحة الخيار الآخر.","Overall explanation":"التفسير العام","Explanation of each option":"تفسير كل خيار","Correct":"صحيح","Incorrect":"غير صحيح","Think Like a PMP":"فكّر كمدير مشاريع محترف","Exam Trap":"خطأ شائع في الاختبار","PMP Mindset Rule":"قاعدة التفكير في إدارة المشاريع","Try this question again":"إعادة المحاولة","Loading question…":"جارٍ تحميل السؤال…","Saving answer…":"جارٍ حفظ الإجابة…","Answer saved.":"حُفظت الإجابة.","Answer submitted.":"اعتُمدت الإجابة.","Opening your test…":"جارٍ فتح الاختبار…","Finish test? Unanswered questions count as incorrect.":"هل تريد إنهاء الاختبار؟ تُحسب الأسئلة التي لم تجب عنها ضمن الإجابات غير الصحيحة.","Time expired. Test ended.":"انتهى الوقت وانتهى الاختبار.","Test completed. Review your answers.":"اكتمل الاختبار. راجع إجاباتك.","Full mock exam available.":"الاختبار الكامل متاح.","Practice Mode is available.":"وضع التدريب متاح.","Question bank is being prepared.":"يجري إعداد بنك الأسئلة.","Sample questions will appear when published.":"ستظهر الأسئلة التدريبية عند نشرها.","Sign in or register free for unlimited mock exam attempts.":"سجّل الدخول أو أنشئ حسابًا مجانيًا لمحاولات غير محدودة.","Both modes available.":"الوضعان متاحان.","Exam Mode opens when all 180 questions are published.":"يتاح وضع الاختبار عند نشر الأسئلة الـ180 كاملة."};
@@ -409,12 +439,22 @@ for(const root of [document.querySelector('.pmp-workspace-header')||document.que
 function applyLanguage(){
  document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';document.title=(page==='catalog'?choose('Project Management Center — Free Learning','مركز إدارة المشاريع — التعلّم المجاني'):tr('PMP Mock Exam 1'))+' | '+tr('Tamayuz 10X');
  for(const [n,t] of staticNodes)n.textContent=tr(t);
+ if(page==='registered'&&mockNumber>1){const arTitle=mockNumber===2?'الاختبار التجريبي الثاني':'الاختبار التجريبي الثالث';document.title=choose('PMP Mock Exam '+mockNumber,arTitle+' لإدارة المشاريع (PMP)')+' | Tamayuz 10X';const h=document.querySelector('.pmp-header-title h1');if(h)h.textContent=choose('Mock Exam '+mockNumber,arTitle);for(const a of $('main').querySelectorAll('a[href*="/pmp-profile.html"]')){const u=new URL(a.href,location.origin);u.searchParams.set('mock',String(mockNumber));a.href=u.pathname+u.search;}for(const a of $('auth-links').querySelectorAll('a[href*="/pmp-guest.html"]'))a.hidden=true;}
  if(page==='catalog'){
   for(const [n,a,e] of catalogNodes)n.textContent=choose(e,a);
   $('library-language').setAttribute('aria-label',choose('Language','اللغة'));
   $('library-crumb').setAttribute('aria-label',choose('Breadcrumb','المسار الملاحي'));
   $('library-training').href=choose('/en/training.html','/training.html');
   const articleLink=$('pmp-monte-carlo-article-link');if(articleLink)articleLink.href=choose('/en/article-pmp-monte-carlo.html','/article-pmp-monte-carlo.html');
+  {const gameLink=$('pmp-sailboat-article-link');if(gameLink)gameLink.href=choose('/en/article-pmp-sailboat.html','/article-pmp-sailboat.html');const alternate=$('pmp-sailboat-article-link-alternate');if(alternate){alternate.href=choose('/article-pmp-sailboat.html','/en/article-pmp-sailboat.html');alternate.lang=choose('ar','en');alternate.hreflang=alternate.lang;alternate.textContent=choose('النسخة العربية','English edition');}}
+  {const gameLink=$('pmp-product-box-article-link');if(gameLink)gameLink.href=choose('/en/article-pmp-product-box.html','/article-pmp-product-box.html');const alternate=$('pmp-product-box-article-link-alternate');if(alternate){alternate.href=choose('/article-pmp-product-box.html','/en/article-pmp-product-box.html');alternate.lang=choose('ar','en');alternate.hreflang=alternate.lang;alternate.textContent=choose('النسخة العربية','English edition');}}
+  {const gameLink=$('pmp-remember-future-article-link');if(gameLink)gameLink.href=choose('/en/article-pmp-remember-the-future.html','/article-pmp-remember-the-future.html');const alternate=$('pmp-remember-future-article-link-alternate');if(alternate){alternate.href=choose('/article-pmp-remember-the-future.html','/en/article-pmp-remember-the-future.html');alternate.lang=choose('ar','en');alternate.hreflang=alternate.lang;alternate.textContent=choose('النسخة العربية','English edition');}}
+  const productTreeArticleLink=$('pmp-product-tree-article-link');if(productTreeArticleLink)productTreeArticleLink.href=choose('/en/article-pmp-prune-product-tree.html','/article-pmp-prune-product-tree.html');
+  const costArticleLink=$('pmp-cost-aggregation-article-link');if(costArticleLink)costArticleLink.href=choose('/en/article-pmp-cost-aggregation.html','/article-pmp-cost-aggregation.html');
+  const benefitsArticleLink=$('pmp-benefits-article-link');if(benefitsArticleLink)benefitsArticleLink.href=choose('/en/article-pmp-project-success-benefits-realization.html','/article-pmp-project-success-benefits-realization.html');
+  const pizzaArticleLink=$('pmp-pizza-workload-article-link');if(pizzaArticleLink)pizzaArticleLink.href=choose('/en/article-pmp-pizza-party-team-workload.html','/article-pmp-pizza-party-team-workload.html');
+  const rbsArticleLink=$('pmp-rbs-article-link');if(rbsArticleLink)rbsArticleLink.href=choose('/en/article-pmp-risk-breakdown-structure.html','/article-pmp-risk-breakdown-structure.html');
+  const gaoArticleLink=$('pmp-gao-schedule-article-link');if(gaoArticleLink)gaoArticleLink.href=choose('/en/article-pmp-gao-las-vegas-schedule-risk.html','/article-pmp-gao-las-vegas-schedule-risk.html');
   $('library-privacy').href=choose('/en/privacy-data-use.html','/privacy-data-use.html');
   $('library-terms').href=choose('/en/terms-of-use.html','/terms-of-use.html');
   const contribution=$('initiative-contact');if(contribution)contribution.href=choose('/en/contact.html#contact-form','/contact.html#contact-form');
@@ -425,7 +465,7 @@ function applyLanguage(){
  const mindsetLink=$('pmp-mindset-link');if(mindsetLink)mindsetLink.href=choose('/en/pmp-mindset.html','/pmp-mindset.html');
  for(const [id,en,ar] of [['progress','Answered questions','الأسئلة المجاب عنها'],['bank-progress','Published questions','الأسئلة المنشورة'],['navigator','Question navigator','قائمة الأسئلة'],['feedback','Answer explanations','تفسير الإجابات']])if($(id))$(id).setAttribute('aria-label',lang==='ar'?ar:en);
  if(page==='catalog'){renderCenter();renderLibrary();}
- if($('auth-status')){const n=$('auth-status');if(user&&catalog)n.textContent=catalog.available+(lang==='ar'?' / 180 سؤال منشور. ':' / 180 questions published. ')+tr(catalog.available===180?'Both modes available.':'Exam Mode opens when all 180 questions are published.');else n.textContent=tr(n.textContent);}
+ if($('auth-status')){const n=$('auth-status');if(user&&catalog)n.textContent=registeredAvailable()+(lang==='ar'?' / 180 سؤال منشور. ':' / 180 questions published. ')+tr(registeredAvailable()===180?'Both modes available.':'Exam Mode opens when all 180 questions are published.');else n.textContent=tr(n.textContent);}
  if(attempt?.finished&&!reviewing)view();
  if(current){const pending=$('question').querySelector('input:checked')?.value;render(current);if(pending!==undefined&&!Number.isInteger(current.correct_index)){const input=$('question').querySelector('input[value="'+pending+'"]');if(input)input.checked=true;}}
  if($('status'))$('status').textContent=tr(lastStatus);

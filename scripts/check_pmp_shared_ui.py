@@ -2,7 +2,7 @@ import functools, hashlib, http.server, json, pathlib, threading, re
 from playwright.sync_api import sync_playwright, expect
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-FILES = ["pmp-profile.html","assets/js/pmp-profile.js","pmp-free.html","pmp-guest.html","pmp-registered.html","assets/js/pmp-mock.js","assets/css/pmp-mock.css","assets/css/cphq.css","assets/js/assessment-auth-client.js","assets/js/auth-config.js","assets/js/unified-navigation.js","pmp-draft-review.html","assets/js/pmp-draft-review.js","assets/css/pmp-draft-review-v4.css","pmp-mock3-draft-review.html","assets/js/pmp-mock3-draft-review.js","assets/js/pmp-concept-evm.js","assets/css/pmp-concept-evm.css","assets/js/pmp-concept-monte-carlo.js","assets/js/pmp-evm-interactive.js","assets/css/pmp-evm-interactive.css","article-pmp-monte-carlo.html","en/article-pmp-monte-carlo.html","assets/css/pmp-article-risk.css","assets/js/pmp-article-risk-lab.js","assets/js/pmp-cpm-interactive.js","assets/css/pmp-cpm-interactive.css","assets/js/pmp-pert-interactive.js","assets/css/pmp-pert-interactive.css","assets/js/pmp-emv-interactive.js","assets/css/pmp-emv-interactive.css","assets/js/pmp-sensitivity-interactive.js","assets/css/pmp-sensitivity-interactive.css","assets/js/pmp-contract-interactive.js","assets/css/pmp-contract-interactive.css","assets/js/pmp-stakeholder-interactive.js","assets/css/pmp-stakeholder-interactive.css","assets/js/pmp-agile-interactive.js","assets/css/pmp-agile-interactive.css","assets/js/pmp-rca-interactive.js","assets/css/pmp-rca-interactive.css","pmp-mindset.html","en/pmp-mindset.html","pmp-mindset-01.html","en/pmp-mindset-01.html","assets/css/pmp-mindset.css","assets/js/pmp-mindset-lab.js"]
+FILES = ["article-pmp-sailboat.html","en/article-pmp-sailboat.html","article-pmp-product-box.html","en/article-pmp-product-box.html","article-pmp-prune-product-tree.html","en/article-pmp-prune-product-tree.html","article-pmp-remember-the-future.html","en/article-pmp-remember-the-future.html","assets/css/pmp-collaboration-games.css","assets/css/pmp-product-tree-article.css","assets/js/pmp-product-tree-article.js","pmp-profile.html","assets/js/pmp-profile.js","pmp-free.html","pmp-guest.html","pmp-registered.html","assets/js/pmp-mock.js","assets/css/pmp-mock.css","assets/css/cphq.css","assets/js/assessment-auth-client.js","assets/js/auth-config.js","assets/js/unified-navigation.js","pmp-draft-review.html","assets/js/pmp-draft-review.js","assets/css/pmp-draft-review-v4.css","pmp-mock3-draft-review.html","assets/js/pmp-mock3-draft-review.js","assets/js/pmp-concept-evm.js","assets/css/pmp-concept-evm.css","assets/js/pmp-concept-monte-carlo.js","assets/js/pmp-evm-interactive.js","assets/css/pmp-evm-interactive.css","article-pmp-monte-carlo.html","en/article-pmp-monte-carlo.html", "article-pmp-risk-breakdown-structure.html", "en/article-pmp-risk-breakdown-structure.html", "article-pmp-gao-las-vegas-schedule-risk.html", "en/article-pmp-gao-las-vegas-schedule-risk.html", "article-pmp-pizza-party-team-workload.html", "en/article-pmp-pizza-party-team-workload.html", "article-pmp-project-success-benefits-realization.html", "en/article-pmp-project-success-benefits-realization.html", "assets/js/pmp-benefits-article.js", "assets/css/pmp-benefits-article.css","assets/css/pmp-article-risk.css","assets/js/pmp-article-risk-lab.js","assets/js/pmp-cpm-interactive.js","assets/css/pmp-cpm-interactive.css","assets/js/pmp-pert-interactive.js","assets/css/pmp-pert-interactive.css","assets/js/pmp-emv-interactive.js","assets/css/pmp-emv-interactive.css","assets/js/pmp-sensitivity-interactive.js","assets/css/pmp-sensitivity-interactive.css","assets/js/pmp-contract-interactive.js","assets/css/pmp-contract-interactive.css","assets/js/pmp-stakeholder-interactive.js","assets/css/pmp-stakeholder-interactive.css","assets/js/pmp-agile-interactive.js","assets/css/pmp-agile-interactive.css","assets/js/pmp-rca-interactive.js","assets/css/pmp-rca-interactive.css","pmp-mindset.html","en/pmp-mindset.html","pmp-mindset-01.html","en/pmp-mindset-01.html","assets/css/pmp-mindset.css","assets/js/pmp-mindset-lab.js"]
 OUT = ROOT / "editorial-qa" / "pmp-shared-ui"
 OUT.mkdir(parents=True, exist_ok=True)
 fingerprint = {f:hashlib.sha256((ROOT/f).read_bytes()).hexdigest() for f in FILES}
@@ -19,7 +19,7 @@ function caseFixture(pos,ar){
 }
 function item(pos,selected,reveal){const isCase=new URLSearchParams(location.search).get('fixture')==='case'&&pos<=3;const q={...(isCase?caseFixture(pos,false):make(false)),position:pos,selected,ar:isCase?caseFixture(pos,true):make(true)};if(reveal){Object.assign(q,{correct_index:1,...feedback(false)});Object.assign(q.ar,feedback(true));if(pos===1){q.feedback.visual=visual(false);q.ar.feedback.visual=visual(true);q.feedback.topic='Earned Value Management (EVM)';q.ar.feedback.topic='إدارة القيمة المكتسبة';}}return q;}
 const profileComplete={id:'profile-full',state:'ended',started_at:'2026-12-01T09:00:00Z',finished_at:'2026-12-01T12:00:00Z',total:180,answered:180,eligible:true,correct:124,dashboard:{total:180,correct:124,incorrect:56,classified_tasks:180,breakdown:[{level:'domain',domain_code:'D1',code:'D1',en:'People',ar:'الأفراد',total:59,correct:48},{level:'domain',domain_code:'D2',code:'D2',en:'Process',ar:'العمليات',total:74,correct:51},{level:'domain',domain_code:'D3',code:'D3',en:'Business Environment',ar:'بيئة الأعمال',total:47,correct:25},{level:'task',domain_code:'D2',parent:'D2',code:'D2-T07',en:'Deliverable quality',ar:'جودة المخرجات',total:10,correct:4},{level:'topic',domain_code:'D2',parent:'D2-T07',code:'TOP-synthetic',en:'Synthetic topic',ar:'موضوع تجريبي',total:3,correct:1}]}};const profilePartial={id:'profile-partial',state:'ended',started_at:'2026-12-02T09:00:00Z',finished_at:'2026-12-02T12:00:00Z',total:180,answered:179,eligible:false};function profile(args){const full=args.p_mode==='exam';return {mode:args.p_mode,offset:0,limit:20,stats:{attempts:full?2:1,completed:full?1:0,best_correct:full?124:null,latest_correct:full?124:null,first_correct:full?124:null,trend:full?[{id:'profile-full',correct:124,date:profileComplete.finished_at}]:[]},history:full?[profilePartial,profileComplete]:[profilePartial],selected:args.p_attempt==='profile-partial'?profilePartial:full?profileComplete:null};}
-export async function createAuthClient(){let a=null;return {auth:{getUser:async()=>({data:{user:{id:'synthetic-test-user',is_anonymous:false}},error:null})},rpc:async(name,args={})=>{let data;if(name==='pmp_mock_profile')data=profile(args);else if(name==='pmp_mock_catalog'){const fixture=new URLSearchParams(location.search).get('fixture');const available=fixture==='library-partial'?60:180;data={available,target:180,preview:5,minutes:240,exams:Array.from({length:5},(_,i)=>({number:i+1,target:180,minutes:240,available:i===0?available:fixture==='library-future'&&i===1?180:0,preview:i===0?5:fixture==='library-future'&&i===1?5:0,launch_supported:i===0}))};if(fixture==='library-invalid')delete data.exams;}else if(name==='pmp_mock_preview')data=item(args.p_position,args.p_choice,args.p_choice!==null);else if(name==='pmp_mock_session'){const action=args.p_action;if(action==='start'){const fixture=new URLSearchParams(location.search).get('fixture');a={id:'fixture-'+args.p_mode,mode:args.p_mode,total:fixture==='short'?5:180,answers:Object.fromEntries(Array.from({length:fixture==='full'||fixture==='expired'||fixture==='partial'?179:0},(_,i)=>[i+1,i<124?1:0])),flags:{},finished:false,deadline:args.p_mode==='exam'?new Date(Date.now()+(fixture==='expired'?-1000:14400000)).toISOString():null};}if(action==='answer'&&!a.finished)a.answers[args.p_position]=args.p_choice;if(action==='finish'){a.finished=true;if(a.total===180&&Object.keys(a.answers).length===180){a.score=Object.values(a.answers).filter(i=>i===1).length;a.dashboard={total:180,correct:a.score,incorrect:180-a.score,classified_tasks:180,breakdown:[{level:'domain',domain_code:'D1',code:'D1',en:'People',ar:'الأفراد',total:59,correct:59},{level:'domain',domain_code:'D2',code:'D2',en:'Process',ar:'العمليات',total:74,correct:65},{level:'domain',domain_code:'D3',code:'D3',en:'Business Environment',ar:'بيئة الأعمال',total:47,correct:0},{level:'task',domain_code:'D3',parent:'D3',code:'D3-T01',en:'Project governance',ar:'حوكمة المشروع',total:47,correct:0},{level:'enabler',domain_code:'D3',parent:'D3-T01',code:'D3-T01-E01',en:'Governance framework',ar:'إطار الحوكمة',total:20,correct:0},{level:'topic',domain_code:'D3',parent:'D3-T01',code:'TOP-synthetic',en:'Synthetic topic',ar:'موضوع تجريبي',total:5,correct:0}]};}}if(action==='flag'&&!a.finished)a.flags[args.p_position]=args.p_flag;data={...a,server_now:new Date().toISOString()};if(a.finished){const n=Object.keys(a.answers).length,good=Object.values(a.answers).filter(i=>i===1).length;data.review_summary={answered:n,unanswered:a.total-n,correct:good,incorrect:n-good};}if(args.p_position){const selected=a.answers[args.p_position]??null;if(a.finished&&selected===null)Object.assign(data,{position:args.p_position,selected:null,review_locked:true});else Object.assign(data,item(args.p_position,selected,selected!==null&&(a.finished||a.mode==='practice')));}}else throw Error('Unexpected RPC');return {data,error:null};}};}
+export async function createAuthClient(){let a=null;return {auth:{getUser:async()=>({data:{user:{id:'synthetic-test-user',is_anonymous:false}},error:null})},rpc:async(name,args={})=>{let data;if(name==='pmp_mock_profile'||name==='pmp_mock3_profile')data=profile(args);else if(name==='pmp_mock_catalog'){const fixture=new URLSearchParams(location.search).get('fixture');const available=fixture==='library-partial'?60:180;data={available,target:180,preview:5,minutes:240,exams:Array.from({length:5},(_,i)=>({number:i+1,target:180,minutes:240,available:fixture?.startsWith('practice-map')&&i<3?180:i===0?available:fixture==='library-future'&&i===1?180:fixture==='library-mock3'&&i===2?180:0,preview:i===0?5:fixture==='library-future'&&i===1?5:0,launch_supported:i===0||(fixture==='library-mock3'&&i===2)||(Boolean(fixture?.startsWith('practice-map'))&&i<3)}))};if(fixture==='library-invalid')delete data.exams;}else if(name==='pmp_mock_preview')data=item(args.p_position,args.p_choice,args.p_choice!==null);else if(name==='pmp_mock_session'||name==='pmp_mock2_session'||name==='pmp_mock3_session'){const action=args.p_action;const mapFixture=new URLSearchParams(location.search).get('fixture');if(action==='state'&&!a&&mapFixture?.startsWith('practice-map-resume'))a={id:args.p_attempt,mode:'practice',total:180,answers:{1:1,2:0},flags:{},finished:false,deadline:null};if(action==='start'){const fixture=new URLSearchParams(location.search).get('fixture');a={id:'fixture-'+args.p_mode,mode:args.p_mode,total:fixture==='short'?5:180,answers:Object.fromEntries(Array.from({length:fixture?.startsWith('practice-map-rate-')?100:fixture==='full'||fixture==='expired'||fixture==='partial'?179:0},(_,i)=>[i+1,i<(fixture?.startsWith('practice-map-rate-')?Number(fixture.split('-').at(-1)):124)?1:0])),flags:{},finished:false,deadline:args.p_mode==='exam'?new Date(Date.now()+(fixture==='expired'?-1000:14400000)).toISOString():null};}if(action==='answer'&&!a.finished)a.answers[args.p_position]=args.p_choice;if(action==='finish'){a.finished=true;if(a.total===180&&Object.keys(a.answers).length===180){a.score=Object.values(a.answers).filter(i=>i===1).length;a.dashboard={total:180,correct:a.score,incorrect:180-a.score,classified_tasks:180,breakdown:[{level:'domain',domain_code:'D1',code:'D1',en:'People',ar:'الأفراد',total:59,correct:59},{level:'domain',domain_code:'D2',code:'D2',en:'Process',ar:'العمليات',total:74,correct:65},{level:'domain',domain_code:'D3',code:'D3',en:'Business Environment',ar:'بيئة الأعمال',total:47,correct:0},{level:'task',domain_code:'D3',parent:'D3',code:'D3-T01',en:'Project governance',ar:'حوكمة المشروع',total:47,correct:0},{level:'enabler',domain_code:'D3',parent:'D3-T01',code:'D3-T01-E01',en:'Governance framework',ar:'إطار الحوكمة',total:20,correct:0},{level:'topic',domain_code:'D3',parent:'D3-T01',code:'TOP-synthetic',en:'Synthetic topic',ar:'موضوع تجريبي',total:5,correct:0}]};}}if(action==='flag'&&!a.finished)a.flags[args.p_position]=args.p_flag;data={...a,server_now:new Date().toISOString()};if(a.mode==='practice'&&!a.finished&&mapFixture!=='practice-map-resume-legacy'){const n=Object.keys(a.answers).length,good=Object.values(a.answers).filter(i=>i===1).length;data.practice_summary={answered:n,correct:good,incorrect:n-good};}if(a.finished){const n=Object.keys(a.answers).length,good=Object.values(a.answers).filter(i=>i===1).length;data.review_summary={answered:n,unanswered:a.total-n,correct:good,incorrect:n-good};}if(args.p_position){const selected=a.answers[args.p_position]??null;if(a.finished&&selected===null)Object.assign(data,{position:args.p_position,selected:null,review_locked:true});else Object.assign(data,item(args.p_position,selected,selected!==null&&(a.finished||a.mode==='practice')));}}else throw Error('Unexpected RPC');return {data,error:null};}};}
 """
 class Quiet(http.server.SimpleHTTPRequestHandler):
     def log_message(self,*args): pass
@@ -188,6 +188,14 @@ with sync_playwright() as pw:
         expect(page.locator("#library-mode")).to_be_hidden()
         expect(page.locator("#library-sample")).to_be_hidden()
         expect(page.locator("#exam-list a,#exam-list button")).to_have_count(0)
+        # Mock 3 uses its own route and has no guest sample.
+        page.goto(base+"/pmp-free.html?view=exams&lang=ar&fixture=library-mock3")
+        expect(page.locator("#exam-list [data-exam='3'] a")).to_be_visible()
+        expect(page.locator("#exam-list [data-exam='3']")).to_contain_text("180 / 180")
+        page.goto(base+"/pmp-free.html?view=exam&mock=3&lang=ar&fixture=library-mock3")
+        expect(page.locator("#library-practice")).to_have_attribute("href","/pmp-registered.html?mock=3&mode=practice&lang=ar")
+        expect(page.locator("#library-exam")).to_have_attribute("href","/pmp-registered.html?mock=3&mode=exam&lang=ar")
+        expect(page.locator("#library-sample")).to_be_hidden()
         # Standalone knowledge hub and reusable original lessons, not private bank content.
         page.goto(base+"/pmp-free.html?lang=ar")
         page.locator("#knowledge-library-link").click()
@@ -788,6 +796,118 @@ with sync_playwright() as pw:
             if article_lang=="ar": page.locator("header .lang-switch a[href='/en/article-pmp-monte-carlo.html']").first.click()
         page.locator("main .pmp-risk-back").click()
         expect(page.locator("#articles-catalog-title")).to_have_text("Articles and case studies")
+        # Collaboration games: actual bilingual pages, catalog/related navigation, feedback reveal, metadata and responsive layout.
+        games=(("article-pmp-sailboat","pmp-sailboat-article-link"),("article-pmp-product-box","pmp-product-box-article-link"),("article-pmp-prune-product-tree","pmp-product-tree-article-link"),("article-pmp-remember-the-future","pmp-remember-future-article-link"))
+        for slug, link_id in games:
+            for article_lang, prefix, direction, counterpart in (("ar","","rtl","/en"),("en","/en","ltr","")):
+                page.goto(base+f"/pmp-free.html?view=articles&lang={article_lang}")
+                link=page.locator("#"+link_id)
+                expect(link).to_have_attribute("href",prefix+"/"+slug+".html")
+                if slug!="article-pmp-prune-product-tree":
+                    expect(page.locator("#"+link_id+"-alternate")).to_have_attribute("href",counterpart+"/"+slug+".html")
+                card_heading=link.locator("h2").inner_text()
+                link.click()
+                expect(page.locator("html")).to_have_attribute("lang",article_lang)
+                expect(page.locator("html")).to_have_attribute("dir",direction)
+                expect(page.locator("main h1")).to_have_count(1)
+                title=page.locator("main h1").inner_text()
+                assert card_heading==title
+                assert page.locator("meta[property='og:title']").get_attribute("content")==title
+                assert page.locator("meta[name='twitter:title']").get_attribute("content")==title
+                assert page.title().split(" | ")[0]==title
+                assert page.locator("link[rel=canonical]").get_attribute("href").endswith(prefix+"/"+slug+".html")
+                expect(page.locator(f"header .lang-switch a[href='{counterpart}/{slug}.html']").first).to_be_visible()
+                expect(page.locator(".games-related a")).to_have_count(3)
+                for related, _ in games:
+                    if related!=slug:
+                        expect(page.locator(f".games-related a[href='{prefix}/{related}.html']")).to_have_count(1)
+                if slug!="article-pmp-prune-product-tree":
+                    expect(page.locator(".games-map .games-tile")).to_have_count(4)
+                    details=page.locator(".games-exercise")
+                    expect(details.locator("p")).not_to_be_visible()
+                    details.locator("summary").focus()
+                    page.keyboard.press("Enter")
+                    expect(details.locator("p")).to_be_visible()
+                    page.keyboard.press("Enter")
+                    expect(details.locator("p")).not_to_be_visible()
+                else:
+                    expect(page.locator("[data-ppt-workshop]")).to_be_visible()
+                    expect(page.locator("[data-ppt-used]")).to_have_text("90 / 100")
+                expect(page.locator(".tenx-author-audio")).to_have_count(1)
+                expect(page.locator(".tenx-share-box")).to_have_count(1)
+                for test_width in (320,390,768,1280):
+                    page.set_viewport_size({"width":test_width,"height":900})
+                    layout(page,article_lang)
+                    if test_width==390:
+                        page.screenshot(path=str(OUT/f"{slug}-{article_lang}-390.png"),full_page=True)
+                page.set_viewport_size({"width":width,"height":900})
+                page.locator("main nav a").first.click()
+                expect(page.locator("#articles-catalog")).to_be_visible()
+        # New public article pairs: catalog links, directions, metadata, reciprocal navigation and responsive layout.
+        for slug, link_id in (("article-pmp-risk-breakdown-structure","pmp-rbs-article-link"),("article-pmp-gao-las-vegas-schedule-risk","pmp-gao-schedule-article-link"),("article-pmp-pizza-party-team-workload","pmp-pizza-workload-article-link"),("article-pmp-project-success-benefits-realization","pmp-benefits-article-link")):
+            for article_lang, prefix, direction in (("ar","","rtl"),("en","/en","ltr")):
+                page.goto(base+f"/pmp-free.html?view=articles&lang={article_lang}")
+                expect(page.locator("#"+link_id)).to_have_attribute("href",prefix+"/"+slug+".html")
+                page.locator("#"+link_id).click()
+                expect(page.locator("html")).to_have_attribute("lang",article_lang)
+                expect(page.locator("html")).to_have_attribute("dir",direction)
+                expect(page.locator("main h1")).to_have_count(1)
+                assert page.locator("meta[property='og:title']").get_attribute("content")==page.locator("main h1").inner_text()
+                assert page.locator("link[rel=canonical]").get_attribute("href").endswith(prefix+"/"+slug+".html")
+                if slug=="article-pmp-project-success-benefits-realization":
+                    questions=page.locator(".benefits-question")
+                    expect(questions).to_have_count(3)
+                    for qi, correct in enumerate((1,2,0)):
+                        q=questions.nth(qi)
+                        q.locator(".benefits-check").click()
+                        expect(q.locator(".benefits-feedback")).to_have_attribute("data-result","empty")
+                        q.locator(f"input[value='{(correct+1)%3}']").check()
+                        q.locator(".benefits-check").click()
+                        expect(q.locator(".benefits-feedback")).to_have_attribute("data-result","retry")
+                        q.locator(f"input[value='{correct}']").check()
+                        q.locator(".benefits-check").click()
+                        expect(q.locator(".benefits-feedback")).to_have_attribute("data-result","correct")
+                    page.locator("#benefits-reset").click()
+                    expect(page.locator("#benefits-practice input:checked")).to_have_count(0)
+                    expect(page.locator("#benefits-practice .benefits-feedback[data-result]")).to_have_count(0)
+                layout(page,article_lang)
+                for test_width in (320,390,768,1280):
+                    page.set_viewport_size({"width":test_width,"height":900})
+                    layout(page,article_lang)
+                    if slug=="article-pmp-project-success-benefits-realization":
+                        # Page-wide overflow alone misses a collapsed option text column.
+                        options=page.locator("#benefits-practice .benefits-option")
+                        expect(options).to_have_count(9)
+                        for option in options.all():
+                            geometry=option.evaluate("""el => {
+                                const radio=el.querySelector('input[type=radio]');
+                                const text=el.querySelector('span');
+                                const box=el.getBoundingClientRect(), r=radio.getBoundingClientRect(), t=text.getBoundingClientRect();
+                                const range=document.createRange(); range.selectNodeContents(text);
+                                const lines=[...range.getClientRects()];
+                                return {width:box.width, radio:r.width, text:t.width,
+                                  contained:r.left>=box.left-1 && r.right<=box.right+1 && t.left>=box.left-1 && t.right<=box.right+1,
+                                  noOverlap:r.right<=t.left+1 || t.right<=r.left+1,
+                                  side:document.documentElement.dir==='rtl'?r.left>=t.right-1:r.right<=t.left+1,
+                                  lineCount:lines.length, height:t.height, lineHeight:parseFloat(getComputedStyle(text).lineHeight),
+                                  clipped:text.scrollWidth>text.clientWidth+1};
+                            }""")
+                            assert 16<=geometry["radio"]<=22, (article_lang,test_width,geometry)
+                            assert geometry["text"]>=100 and geometry["text"]>=geometry["width"]*.65, (article_lang,test_width,geometry)
+                            assert geometry["contained"] and geometry["noOverlap"] and geometry["side"] and not geometry["clipped"], (article_lang,test_width,geometry)
+                            assert geometry["height"]<=geometry["lineHeight"]*8+2, (article_lang,test_width,geometry)
+                        first=options.nth(1)
+                        first.locator("span").click()
+                        expect(first.locator("input")).to_be_checked()
+                        page.locator(".benefits-question").first.locator(".benefits-check").click()
+                        expect(page.locator(".benefits-question").first.locator(".benefits-feedback")).to_have_attribute("data-result","correct")
+                        page.locator("#benefits-reset").click()
+                        expect(page.locator("#benefits-practice input:checked")).to_have_count(0)
+                page.set_viewport_size({"width":width,"height":900})
+                page.locator("header .lang-switch a").first.click()
+                expect(page.locator("html")).to_have_attribute("lang","en" if article_lang=="ar" else "ar")
+                page.locator("main .pmp-risk-back").click()
+                expect(page.locator("#articles-catalog")).to_be_visible()
         # Independent public mindset pilot, distinct from exams and case-study catalog.
         page.goto(base+"/pmp-free.html?view=knowledge&lang=ar")
         expect(page.locator("#pmp-mindset-link")).to_have_attribute("href","/pmp-mindset.html")
@@ -912,6 +1032,89 @@ with sync_playwright() as pw:
         expect(page.locator("#question input")).to_have_count(4);clean(page)
         page.locator("#question input").nth(1).check()
         page.locator("#question button[type=submit]").click();revealed(page);layout(page,"ar")
+        # Practice accuracy uses the current snapshot totals for each of the three mock routes.
+        for mock_no in (1,2,3):
+            page.evaluate("localStorage.clear()")
+            page.goto(base+f"/pmp-registered.html?mock={mock_no}&mode=practice&lang=en&fixture=practice-map")
+            expect(page.locator("#question input")).to_have_count(4)
+            if page.locator("#see-all").get_attribute("aria-expanded")!="true":
+                page.locator("#see-all").click()
+            expect(page.locator("#pmp-practice-counts")).to_be_visible()
+            expect(page.locator("#pmp-count-correct")).to_have_text("0")
+            expect(page.locator("#pmp-count-incorrect")).to_have_text("0")
+            expect(page.locator("#pmp-pct-correct")).to_have_text("—")
+            expect(page.locator("#pmp-pct-incorrect")).to_have_text("—")
+            expect(page.locator("#pmp-practice-counts")).to_have_attribute("data-readiness","none")
+            page.locator("#question input").nth(1).check()
+            page.locator("#question button[type=submit]").click()
+            expect(page.locator("#pmp-count-correct")).to_have_text("1")
+            expect(page.locator("#pmp-pct-correct")).to_have_text("(100%)")
+            expect(page.locator("#pmp-pct-incorrect")).to_have_text("(0%)")
+            expect(page.locator("#pmp-practice-counts")).to_have_attribute("data-readiness","high")
+            page.locator("#next").click()
+            expect(page.locator("#question-number")).to_have_text("Question 2")
+            page.locator("#question input").nth(0).check()
+            page.locator("#question button[type=submit]").click()
+            expect(page.locator("#pmp-count-incorrect")).to_have_text("1")
+            expect(page.locator("#pmp-count-answered")).to_have_text("2")
+            expect(page.locator("#pmp-count-left")).to_have_text("178")
+            expect(page.locator("#pmp-pct-correct")).to_have_text("(50%)")
+            expect(page.locator("#pmp-pct-incorrect")).to_have_text("(50%)")
+            expect(page.locator("#pmp-practice-counts")).to_have_attribute("data-readiness","low")
+            page.locator("#lang-ar").click()
+            expect(page.locator("#pmp-count-correct-label")).to_have_text("إجابات صحيحة")
+            expect(page.locator("#pmp-count-incorrect-label")).to_have_text("إجابات خاطئة")
+            expect(page.locator("#pmp-practice-readiness")).to_contain_text("يحتاج إلى تحسين")
+            expect(page.locator("#pmp-pct-correct")).to_have_text("(50%)")
+            expect(page.locator("#pmp-count-correct")).to_have_text("1")
+            expect(page.locator("#pmp-count-incorrect")).to_have_text("1")
+            layout(page,"ar")
+            page.locator("#lang-en").click()
+            expect(page.locator("#pmp-count-correct-label")).to_have_text("Correct")
+            layout(page,"en")
+            page.goto(base+f"/pmp-registered.html?mock={mock_no}&mode=practice&lang=en&fixture=practice-map-resume")
+            expect(page.locator("#question input")).to_have_count(4)
+            expect(page.locator("#pmp-count-correct")).to_have_text("1")
+            expect(page.locator("#pmp-count-incorrect")).to_have_text("1")
+            expect(page.locator("#pmp-count-answered")).to_have_text("2")
+            if mock_no==1:
+                page.goto(base+f"/pmp-registered.html?mock={mock_no}&mode=practice&lang=en&fixture=practice-map-resume-legacy")
+                expect(page.locator("#question input")).to_have_count(4)
+                expect(page.locator("#pmp-count-answered")).to_have_text("2")
+                expect(page.locator("#pmp-count-correct")).to_have_text("—")
+                expect(page.locator("#pmp-count-incorrect")).to_have_text("—")
+                expect(page.locator("#pmp-pct-correct")).to_have_text("—")
+                expect(page.locator("#pmp-practice-counts")).to_have_attribute("data-readiness","none")
+            page.evaluate("localStorage.clear()")
+            page.goto(base+f"/pmp-registered.html?mock={mock_no}&mode=exam&lang=en&fixture=practice-map")
+            expect(page.locator("#question input")).to_have_count(4)
+            expect(page.locator("#pmp-practice-counts")).to_be_hidden()
+            page.locator("#question input").nth(1).check()
+            expect(page.locator("#status")).to_have_text("Answer saved.")
+            expect(page.locator("#pmp-practice-counts")).to_be_hidden()
+            expect(page.locator("#pmp-count-correct")).to_have_text("—")
+            expect(page.locator("#pmp-count-incorrect")).to_have_text("—")
+            clean(page)
+        page.evaluate("localStorage.clear()")
+        # Exact percentage boundaries and visible colors, with a partially answered attempt.
+        for good, band, bg in ((0,"low","rgb(252, 235, 234)"),(69,"low","rgb(252, 235, 234)"),(70,"medium","rgb(255, 241, 218)"),(79,"medium","rgb(255, 241, 218)"),(80,"high","rgb(228, 243, 233)"),(100,"high","rgb(228, 243, 233)")):
+            page.evaluate("localStorage.clear()")
+            page.goto(base+f"/pmp-registered.html?mock=1&mode=practice&lang=en&fixture=practice-map-rate-{good}")
+            expect(page.locator("#question input")).to_have_count(4)
+            if page.locator("#see-all").get_attribute("aria-expanded")!="true":
+                page.locator("#see-all").click()
+            expect(page.locator("#pmp-count-answered")).to_have_text("100")
+            expect(page.locator("#pmp-count-left")).to_have_text("80")
+            expect(page.locator("#pmp-pct-correct")).to_have_text(f"({good}%)")
+            expect(page.locator("#pmp-pct-incorrect")).to_have_text(f"({100-good}%)")
+            expect(page.locator("#pmp-practice-counts")).to_have_attribute("data-readiness",band)
+            expect(page.locator(".pmp-practice-correct")).to_have_css("background-color",bg)
+            layout(page,"en")
+            page.locator("#lang-ar").click()
+            expect(page.locator("#pmp-pct-correct")).to_have_text(f"({good}%)")
+            expect(page.locator("#pmp-practice-counts")).to_have_attribute("data-readiness",band)
+            layout(page,"ar")
+        page.evaluate("localStorage.clear()")
         # Focused workspace: bilingual compact header and responsive map.
         page.goto(base+"/pmp-registered.html?mode=exam&lang=en")
         expect(page.locator("#question input[name=answer]")).to_have_count(4)

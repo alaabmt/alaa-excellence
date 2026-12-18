@@ -1745,6 +1745,48 @@
       }
     },
     {
+      "slug": "article-oe-evidence-appointment-reminders",
+      "background": "assets/previews/story-backgrounds/article-oe-evidence-appointment-reminders.jpg",
+      "category": "article",
+      "ar": {
+        "title": [
+          "تذكير قبل",
+          "الموعد"
+        ],
+        "subtitle": "ماذا تقول خمس دراسات؟",
+        "alt": "غلاف توضيحي بالكحلي والذهبي لمقال عن التذكير بمواعيد العيادات، يظهر فيه هاتف وتقويم."
+      },
+      "en": {
+        "title": [
+          "A Reminder",
+          "Before the Visit"
+        ],
+        "subtitle": "What five studies show",
+        "alt": "Navy and gold editorial cover for an article about appointment reminders at clinics, showing a phone and a calendar."
+      }
+    },
+    {
+      "slug": "article-oe-evidence-doctor-at-triage",
+      "background": "assets/previews/story-backgrounds/article-oe-evidence-doctor-at-triage.jpg",
+      "category": "article",
+      "ar": {
+        "title": [
+          "طبيب عند",
+          "باب الطوارئ"
+        ],
+        "subtitle": "ماذا تقول خمس دراسات؟",
+        "alt": "غلاف توضيحي بالكحلي والذهبي لمقال عن وضع طبيب عند فرز المرضى في أقسام الطوارئ، يظهر فيه باب ومقعد انتظار وسماعة طبيب."
+      },
+      "en": {
+        "title": [
+          "A Doctor at",
+          "the Front Door"
+        ],
+        "subtitle": "What five studies show",
+        "alt": "Navy and gold editorial cover for an article about putting a doctor at emergency department triage, showing a door, a waiting bench, and a stethoscope."
+      }
+    },
+    {
       "slug": "article-oe-evidence-discharge-before-noon",
       "background": "assets/previews/story-backgrounds/article-oe-evidence-discharge-before-noon.jpg",
       "category": "article",
@@ -2809,6 +2851,48 @@
       }
     },
     {
+      "slug": "article-preventive-engineering-operating-room-infection-fmea",
+      "background": "assets/previews/story-backgrounds/article-preventive-engineering-operating-room-infection-fmea.jpg",
+      "category": "prevention",
+      "ar": {
+        "title": [
+          "أي حلقة",
+          "نعالج أولًا؟"
+        ],
+        "subtitle": "غرفة العمليات",
+        "alt": "غلاف سلسلة منهجية هندسة الوقاية (FMEA) بالكحلي والذهبي بعنوان «أي حلقة نعالج أولًا؟»، عن مكافحة العدوى في غرفة العمليات."
+      },
+      "en": {
+        "title": [
+          "Which Link",
+          "Do We Fix First?"
+        ],
+        "subtitle": "Infection control in the operating room.",
+        "alt": "Navy and gold FMEA · Failure Mode & Effects Analysis cover titled “Which Link Do We Fix First?” about infection control in the operating room."
+      }
+    },
+    {
+      "slug": "article-preventive-engineering-icu-infection-bundles-fmea",
+      "background": "assets/previews/story-backgrounds/article-preventive-engineering-icu-infection-bundles-fmea.jpg",
+      "category": "prevention",
+      "ar": {
+        "title": [
+          "أين نبدأ",
+          "في العناية المركزة؟"
+        ],
+        "subtitle": "الوقاية من عدوى المستشفيات",
+        "alt": "غلاف سلسلة منهجية هندسة الوقاية (FMEA) بالكحلي والذهبي بعنوان «أين نبدأ في العناية المركزة؟»، عن الوقاية من العدوى المكتسبة في المستشفى."
+      },
+      "en": {
+        "title": [
+          "Where Do We Start",
+          "in the ICU?"
+        ],
+        "subtitle": "Preventing hospital-acquired infection.",
+        "alt": "Navy and gold FMEA · Failure Mode & Effects Analysis cover titled “Where Do We Start in the ICU?” about preventing hospital-acquired infection."
+      }
+    },
+    {
       "slug": "case-new-zealand-bowel-screening-early-detection",
       "category": "case",
       "procedural_scene": "community-primary-care",
@@ -2869,6 +2953,279 @@
         ],
         "subtitle": "Assess the probability of completion before committing.",
         "alt": "Navy and gold illustrative cover for Monte Carlo simulation, with a symbolic network of connected work paths."
+      }
+    },
+    {
+      "slug": "article-pmp-project-success-benefits-realization",
+      "category": "article",
+      "procedural_scene": "abstract-transformation",
+      "ar": {
+        "title": [
+          "في الموعد وضمن الميزانية",
+          "ولكن هل نجح المشروع؟"
+        ],
+        "subtitle": "من تسليم المخرجات إلى تحقيق المنافع.",
+        "alt": "غلاف توضيحي بالكحلي والذهبي يرمز إلى ترابط مراحل العمل والتحول."
+      },
+      "en": {
+        "title": [
+          "On Time, On Budget",
+          "Was the Project Successful?"
+        ],
+        "subtitle": "From project delivery to business benefits.",
+        "alt": "Navy and gold illustrative cover with interconnected stages symbolizing transformation."
+      }
+    },
+    {
+      "slug": "article-pmp-pizza-party-team-workload",
+      "category": "article",
+      "procedural_scene": "abstract-transformation",
+      "ar": {
+        "title": [
+          "حفلة بيتزا لن تحل",
+          "مشكلة الفريق المُنهك"
+        ],
+        "subtitle": "عالج عبء العمل لا أعراضه.",
+        "alt": "غلاف توضيحي بالكحلي والذهبي يرمز إلى ترابط مراحل العمل والتحول."
+      },
+      "en": {
+        "title": [
+          "A Pizza Party Won’t Fix",
+          "an Overworked Team"
+        ],
+        "subtitle": "Address the causes of excessive workload.",
+        "alt": "Navy and gold illustrative cover with interconnected stages symbolizing transformation."
+      }
+    },
+    {
+      "slug": "article-pmp-risk-breakdown-structure",
+      "category": "article",
+      "procedural_scene": "abstract-transformation",
+      "ar": {
+        "title": [
+          "هيكل تقسيم المخاطر",
+          "كيف نحدد مصادرها؟"
+        ],
+        "subtitle": "صنّف المخاطر وفق مصادرها.",
+        "alt": "غلاف توضيحي بالكحلي والذهبي يرمز إلى ترابط مراحل العمل والتحول."
+      },
+      "en": {
+        "title": [
+          "Risk Breakdown Structure",
+          "Find the Sources of Risk"
+        ],
+        "subtitle": "Group risks by source.",
+        "alt": "Navy and gold illustrative cover with interconnected stages symbolizing transformation."
+      }
+    },
+    {
+      "slug": "article-pmp-gao-las-vegas-schedule-risk",
+      "category": "article",
+      "procedural_scene": "abstract-transformation",
+      "ar": {
+        "title": [
+          "محاكاة مونت كارلو",
+          "مركز لاس فيغاس الطبي"
+        ],
+        "subtitle": "تقدير احتمال الإنجاز في الموعد.",
+        "alt": "غلاف توضيحي بالكحلي والذهبي يرمز إلى ترابط مراحل العمل والتحول."
+      },
+      "en": {
+        "title": [
+          "Monte Carlo Simulation",
+          "Las Vegas Medical Center"
+        ],
+        "subtitle": "Assess schedule uncertainty.",
+        "alt": "Navy and gold illustrative cover with interconnected stages symbolizing transformation."
+      }
+    },
+    {
+      "slug": "article-pmp-cost-aggregation",
+      "category": "article",
+      "procedural_scene": "abstract-transformation",
+      "ar": {
+        "title": [
+          "تجميع التكاليف",
+          "من الحزم إلى الميزانية"
+        ],
+        "subtitle": "افهم تجميع التقديرات والاحتياطيات.",
+        "alt": "غلاف توضيحي بالكحلي والذهبي يضم شبكة من عناصر مترابطة ترمز إلى تجميع تكاليف المشروع."
+      },
+      "en": {
+        "title": [
+          "Cost Aggregation",
+          "From Estimates to Budget"
+        ],
+        "subtitle": "Roll up estimates and understand reserves.",
+        "alt": "Navy and gold illustrated cover with interconnected elements symbolizing project cost aggregation."
+      }
+    },
+    {
+      "slug": "article-pmp-prune-product-tree",
+      "category": "article",
+      "procedural_scene": "abstract-transformation",
+      "ar": {
+        "title": [
+          "تقليم شجرة المنتج",
+          "كيف نختار خصائصه؟"
+        ],
+        "subtitle": "تعاون لترتيب نمو الخصائص.",
+        "alt": "غلاف توضيحي بالكحلي والذهبي لعناصر مترابطة ترمز إلى المشاركة في تشكيل نمو المنتج."
+      },
+      "en": {
+        "title": [
+          "Prune the Product Tree",
+          "Grow What Matters"
+        ],
+        "subtitle": "Shape product features with stakeholders.",
+        "alt": "Navy and gold illustrated cover with connected elements symbolizing collaborative product development."
+      }
+    },
+    {
+      "slug": "case-alaska-nuka-community-owned-care",
+      "category": "case",
+      "procedural_scene": "abstract-transformation",
+      "ar": {
+        "title": [
+          "ألاسكا",
+          "الرعاية التي تعرف مرضاها"
+        ],
+        "subtitle": "فرق متكاملة ومجتمع يشارك في تصميم الرعاية.",
+        "alt": "رسم رمزي لشبكة مترابطة تمثل فرق الرعاية وعلاقتها بالمجتمع؛ ليس تصويرًا لمؤسسة حقيقية."
+      },
+      "en": {
+        "title": [
+          "Alaska",
+          "Care That Knows Its Patients"
+        ],
+        "subtitle": "Integrated teams and community ownership.",
+        "alt": "Symbolic illustration of a connected network representing care teams and their community, not a photograph of the institution."
+      }
+    },
+    {
+      "slug": "case-south-korea-unipass-digital-customs",
+      "category": "case",
+      "procedural_scene": "abstract-transformation",
+      "ar": {
+        "title": [
+          "كوريا الجنوبية",
+          "جمارك مترابطة"
+        ],
+        "subtitle": "من الإجراءات المتفرقة إلى منظومة رقمية متكاملة.",
+        "alt": "رسم رمزي أصلي لشبكة مترابطة تمثل تكامل الجهات في التخليص الجمركي، وليس صورة لميناء حقيقي."
+      },
+      "en": {
+        "title": [
+          "South Korea",
+          "Connected Customs"
+        ],
+        "subtitle": "From fragmented procedures to integrated digital clearance.",
+        "alt": "Original symbolic illustration of a connected network representing customs coordination, not a photograph of a real port."
+      }
+    },
+    {
+      "slug": "case-bangladesh-cyclone-community-preparedness",
+      "category": "case",
+      "procedural_scene": "abstract-transformation",
+      "ar": {
+        "title": [
+          "بنغلاديش",
+          "من الإنذار إلى الحماية"
+        ],
+        "subtitle": "قدرات مجتمعية تحوّل التنبؤ إلى إجراء وقائي.",
+        "alt": "رسم رمزي لشبكة مترابطة تمثل التنسيق بين الإنذار والإجلاء؛ وليس صورة توثيقية."
+      },
+      "en": {
+        "title": [
+          "Bangladesh",
+          "From Warning to Protection"
+        ],
+        "subtitle": "Community capabilities turn forecasts into protective action.",
+        "alt": "Symbolic illustration of a connected warning and evacuation network, not a documentary photograph."
+      }
+    },
+    {
+      "slug": "case-spain-organ-donation-coordination",
+      "category": "case",
+      "procedural_scene": "abstract-transformation",
+      "ar": {
+        "title": [
+          "إسبانيا",
+          "زراعة الأعضاء بتنسيق مؤسسي"
+        ],
+        "subtitle": "قدرة جماعية تتجاوز حدود المستشفى.",
+        "alt": "رسم رمزي لشبكة مترابطة تمثل تنسيق المؤسسات الصحية؛ وليس صورة توثيقية."
+      },
+      "en": {
+        "title": [
+          "Spain",
+          "Coordinated Transplant Care"
+        ],
+        "subtitle": "Building capability across hospital boundaries.",
+        "alt": "Symbolic illustration of a connected health institution network, not a documentary photograph."
+      }
+    },
+    {
+      "slug": "article-pmp-sailboat",
+      "category": "article",
+      "procedural_scene": "abstract-transformation",
+      "ar": {
+        "title": [
+          "القارب الشراعي",
+          "اكتشف المخاطر والفرص"
+        ],
+        "subtitle": "ورشة تكشف المعوقات والعوامل الداعمة.",
+        "alt": "غلاف بالكحلي والذهبي يضم شبكة رمزية للعوامل المترابطة في تقدم المشروع."
+      },
+      "en": {
+        "title": [
+          "The Sailboat Game",
+          "Risks and Opportunities"
+        ],
+        "subtitle": "Find barriers and enabling forces together.",
+        "alt": "Navy and gold cover with a symbolic network of interconnected factors affecting project progress."
+      }
+    },
+    {
+      "slug": "article-pmp-product-box",
+      "category": "article",
+      "procedural_scene": "abstract-transformation",
+      "ar": {
+        "title": [
+          "صندوق المنتج",
+          "ما الذي يريده العميل؟"
+        ],
+        "subtitle": "اكتشف المنافع قبل تحديد الخصائص.",
+        "alt": "غلاف بالكحلي والذهبي يضم شبكة رمزية تربط احتياجات العميل بقيمة المنتج."
+      },
+      "en": {
+        "title": [
+          "Product Box",
+          "What Do Customers Value?"
+        ],
+        "subtitle": "Discover benefits before defining features.",
+        "alt": "Navy and gold cover with a symbolic network connecting customer needs and product value."
+      }
+    },
+    {
+      "slug": "article-pmp-remember-the-future",
+      "category": "article",
+      "procedural_scene": "abstract-transformation",
+      "ar": {
+        "title": [
+          "تذكّر المستقبل",
+          "كيف يبدو النجاح؟"
+        ],
+        "subtitle": "حوّل رؤية النجاح إلى نتائج قابلة للقياس.",
+        "alt": "غلاف بالكحلي والذهبي يضم شبكة رمزية تربط خطوات المشروع بنتيجة مستقبلية."
+      },
+      "en": {
+        "title": [
+          "Remember the Future",
+          "What Does Success Look Like?"
+        ],
+        "subtitle": "Turn shared vision into measurable outcomes.",
+        "alt": "Navy and gold cover with a symbolic network connecting project steps to a future outcome."
       }
     },
     {

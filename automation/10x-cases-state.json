@@ -7,11 +7,60 @@
   "branch": "main",
   "website": "https://tamayuz10x.com",
   "timezone": "Asia/Dubai",
-  "updated_at": "2026-12-03",
-  "workflow_status": "idle",
-  "current_stage": "daily_preflight",
+  "updated_at": "2026-12-10",
+  "workflow_status": "reconciling",
+  "current_stage": "actions_and_pages",
   "run_lease": null,
-  "current_item": null,
+  "current_item": {
+    "slug": "case-spain-organ-donation-coordination",
+    "artifact_root": "automation/10x-cases/case-spain-organ-donation-coordination/",
+    "candidate_status": "editorial_drafts_reviewed",
+    "artifacts": [
+      "automation/10x-cases/case-spain-organ-donation-coordination/candidate-notes.md",
+      "automation/10x-cases/case-spain-organ-donation-coordination/evidence-pack.md",
+      "automation/10x-cases/case-spain-organ-donation-coordination/backcasting-and-10x-analysis.md",
+      "automation/10x-cases/case-spain-organ-donation-coordination/draft-ar.md",
+      "automation/10x-cases/case-spain-organ-donation-coordination/draft-en.md",
+      "automation/10x-cases/case-spain-organ-donation-coordination/editorial-review.md"
+    ],
+    "plugin_version": "1.1.0",
+    "manual_candidate": {
+      "branch": "tenx-manual/spain-2026-12-10-exception",
+      "commit": "2f5761f95ffb2d1466b6f72ded89ceb90e4169e0",
+      "base": "a4b3667b96054da8cbfe84e30eff43b82688b246",
+      "status": "staged",
+      "video": "https://www.youtube.com/watch?v=28oA4UChuyM"
+    },
+    "manual_qa": {
+      "status": "approved_released_to_main_pending_deploy",
+      "candidate_sha": "6d9f35ef0b6fb7c46191288a767978eabbaa93db",
+      "qa_run_id": 48516120544,
+      "bundle_sha": "87d74d20012b02a46cc44e501588f20df7bc914fed1c29d47be659b433a1cb1a",
+      "receipt": "automation/10x-cases/case-spain-organ-donation-coordination/manual-release-evidence.json"
+    },
+    "quality_review": {
+      "path": "automation/10x-cases/case-spain-organ-donation-coordination/manual-release-evidence.json",
+      "status": "editorial_candidate_technical_visual_pass_postrelease_pending"
+    },
+    "publishing": {
+      "status": "pages_success_public_http_unverified",
+      "date": "2026-12-10",
+      "arabic_url": "https://tamayuz10x.com/case-spain-organ-donation-coordination.html",
+      "english_url": "https://tamayuz10x.com/en/case-spain-organ-donation-coordination.html",
+      "candidate_sha": "6d9f35ef0b6fb7c46191288a767978eabbaa93db",
+      "qa_run_id": 48516120544,
+      "pages": {
+        "head_sha": "e6d2a9640c62687578813bd710a7a754146e93d6",
+        "run_id": 48525006653,
+        "conclusion": "success"
+      },
+      "editorial": {
+        "run_id": 48525008775,
+        "conclusion": "success"
+      },
+      "public_http": "NOT_VERIFIED: public URL access unavailable via web tool for both languages"
+    }
+  },
   "stage_order": [
     "capability_check",
     "load_checkpoint",
@@ -47,11 +96,11 @@
     "run_lease_minutes": 110,
     "concurrency_rule": "Re-read the state before work. Skip while another unexpired run lease exists. Acquire the lease in a committed state update and re-read before every later write.",
     "interruption_rule": "Resume only from a completed stage boundary. Reconcile pending or uncertain external actions before replaying them.",
-    "usage_limit_rule": "If safe writing remains possible, set retry_waiting, preserve next_action, record the blocker and release the lease. Otherwise leave the last valid checkpoint untouched for the hourly retry.",
+    "usage_limit_rule": "If safe writing remains possible, set retry_waiting, preserve next_action, record blocker and release lease. Otherwise preserve checkpoint for next existing hourly Chat run.",
     "duplicate_rule": "Check the checkpoint, repository records, intended artifacts and live destination before publication or delivery.",
     "routine_approval": "Continue without routine editorial approval when authorized; stop for confirmations required by the platform."
   },
-  "next_action": "At existing daily Chat run, execute zero-cost handoff; reconcile any prior pending release and verify date/duplicates/lease; no paid API.",
+  "next_action": "Verify public Spain HTTP, indexes and images using capable runner; reconcile before selecting next distinct case. Locate native handoff code and check daily guard.",
   "last_run": {
     "mode": "owner_directed_chat_github_publication",
     "status": "deployed_pages_success_public_http_and_runtime_not_verified",
@@ -202,8 +251,21 @@
       "status": "partial_blocked_tts"
     }
   },
-  "run_date": "2026-12-03",
-  "completed_stages": [],
+  "run_date": "2026-12-10",
+  "completed_stages": [
+    "capability_check",
+    "load_checkpoint",
+    "duplicate_check",
+    "candidate_scan",
+    "evidence_pack",
+    "backcasting_and_10x_analysis",
+    "arabic_draft",
+    "company_insider_critique",
+    "english_draft",
+    "bilingual_parity",
+    "final_quality_gate",
+    "repository_publish"
+  ],
   "blocker": null,
   "pending_tts": [
     {
@@ -429,119 +491,204 @@
         "linkedin_profile_and_public_post_gate"
       ],
       "next_action": "Use network/browser-capable runtime to verify both final URLs and mobile/TTS; proceed with separate LinkedIn promotion only once public image and profile/post checks pass; do not republish article or change datePublished."
+    },
+    {
+      "slug": "case-alaska-nuka-community-owned-care",
+      "publication_date": "2026-12-09",
+      "status": "published_main_and_pages_success_live_browser_checks_pending",
+      "arabic_url": "https://tamayuz10x.com/case-alaska-nuka-community-owned-care.html",
+      "english_url": "https://tamayuz10x.com/en/case-alaska-nuka-community-owned-care.html",
+      "publication_commit": "d73407534dbcaa1f3ccbec3f985b87225ee83467",
+      "latest_pages_head": "bf81a82781715b4511b5bc105129d5a8156b1125",
+      "pages_run_id": 48376889596,
+      "pages_result": "success",
+      "candidate_qa_run": 48375606541,
+      "unverified": [
+        "public_AR_EN_HTTP_200",
+        "actual_live_mobile",
+        "audible_TTS",
+        "video_thumbnail_playback",
+        "social_crawler",
+        "post_publication_critique",
+        "linkedin",
+        "superseding_general_editorial_gate"
+      ],
+      "next_action": "Postdeployment followup only; no replay. Public URL direct access unavailable."
+    },
+    {
+      "slug": "case-south-korea-unipass-digital-customs",
+      "publication_date": "2026-12-10",
+      "status": "published_main_and_pages_success_live_browser_checks_pending",
+      "arabic_url": "https://tamayuz10x.com/case-south-korea-unipass-digital-customs.html",
+      "english_url": "https://tamayuz10x.com/en/case-south-korea-unipass-digital-customs.html",
+      "publication_commit": "9302a1eef4b6a4218a547bd4003d8f4dbed96dbf",
+      "latest_pages_head": "f00255e7569a97ed281aef37d08fcaddb9beec6e",
+      "pages_run_id": 48492082106,
+      "pages_result": "success",
+      "candidate_qa_run": 48491722877,
+      "unverified": [
+        "general_arabic_editorial_gate_48492038066",
+        "public_AR_EN_HTTP_200",
+        "actual_live_mobile",
+        "audible_TTS",
+        "video_thumbnail_playback",
+        "social_crawler",
+        "post_publication_critique",
+        "linkedin"
+      ],
+      "next_action": "Follow-up only; preserve date and do not republish. Verify outstanding general CI and live checks."
+    },
+    {
+      "slug": "case-bangladesh-cyclone-community-preparedness",
+      "publication_date": "2026-12-10",
+      "pages_run_id": 48513403577,
+      "status": "published_pages_success",
+      "arabic_url": "https://tamayuz10x.com/case-bangladesh-cyclone-community-preparedness.html",
+      "english_url": "https://tamayuz10x.com/en/case-bangladesh-cyclone-community-preparedness.html",
+      "unverified": [
+        "public_http",
+        "audible_tts",
+        "video_playback",
+        "social",
+        "post_publication_review"
+      ]
     }
   ],
   "daily_content_cycle": {
-    "date": "2026-12-03",
-    "status": "eligible_not_started",
-    "next_action": "At existing daily Chat run, execute zero-cost handoff; reconcile any prior pending release and verify date/duplicates/lease; no paid API.",
-    "publication_count_on_main_and_pages_2026_12_03": 0
+    "date": "2026-12-10",
+    "status": "exception_main_release_pending_deployment",
+    "next_action": "Verify public Spain HTTP, indexes and images using capable runner; reconcile before selecting next distinct case. Locate native handoff code and check daily guard."
   },
   "last_published_item": {
-    "slug": "case-new-zealand-bowel-screening-early-detection",
-    "publication_date": "2026-12-02",
-    "artifact_root": "automation/10x-cases/case-new-zealand-bowel-screening-early-detection/",
-    "candidate_status": "accepted_verified_sources",
-    "evidence_pack": {
-      "status": "completed",
-      "path": "automation/10x-cases/case-new-zealand-bowel-screening-early-detection/evidence-pack.md",
-      "confidence": "high_admin_medium_causal"
+    "slug": "case-bangladesh-cyclone-community-preparedness",
+    "artifact_root": "automation/10x-cases/case-bangladesh-cyclone-community-preparedness/",
+    "candidate_status": "prepared_bilingual_drafts_reviewed",
+    "prepared_artifacts": [
+      "automation/10x-cases/case-bangladesh-cyclone-community-preparedness/candidate-notes.md",
+      "automation/10x-cases/case-bangladesh-cyclone-community-preparedness/evidence-pack.md",
+      "automation/10x-cases/case-bangladesh-cyclone-community-preparedness/backcasting-and-10x-analysis.md",
+      "automation/10x-cases/case-bangladesh-cyclone-community-preparedness/draft-ar.md",
+      "automation/10x-cases/case-bangladesh-cyclone-community-preparedness/draft-en.md",
+      "automation/10x-cases/case-bangladesh-cyclone-community-preparedness/editorial-review.md"
+    ],
+    "manual_candidate": {
+      "branch": "tenx-manual/bangladesh-2026-12-10-exception",
+      "commit": "c2b149d27dacd206d5c26fcab2e6d9dfd1ea696d",
+      "base": "f54f25a16c21cbfb5b4c7c6766274b8123bb4dfa",
+      "status": "staged",
+      "video": "https://www.youtube.com/watch?v=8Q3ed0vqeY0"
     },
-    "analysis": {
-      "status": "completed",
-      "path": "automation/10x-cases/case-new-zealand-bowel-screening-early-detection/backcasting-and-10x-analysis.md",
-      "focused_pillars": [
-        2,
-        4,
-        5,
-        7,
-        8
-      ]
+    "manual_qa": {
+      "status": "approved_released_to_main_pending_deploy",
+      "candidate_sha": "466a29604c03162b50bf1fc5877aa44afe113867",
+      "qa_run_id": 48512888026,
+      "bundle_sha": "4a2ad53315f5ae14976ce3d0124ebc7a7652b686aa7cda8023d3a95538efbe72",
+      "receipt": "automation/10x-cases/case-bangladesh-cyclone-community-preparedness/manual-release-evidence.json"
     },
-    "arabic_draft": {
-      "status": "completed_editorial_static",
-      "path": "automation/10x-cases/case-new-zealand-bowel-screening-early-detection/draft-ar.md"
-    },
-    "english_draft": {
-      "status": "completed_editorial_static",
-      "path": "automation/10x-cases/case-new-zealand-bowel-screening-early-detection/draft-en.md"
-    },
-    "company_insider_critique": {
-      "status": "simulated_completed",
-      "path": "automation/10x-cases/case-new-zealand-bowel-screening-early-detection/company-insider-critique.md"
-    },
-    "bilingual_parity": {
-      "status": "draft_parity_pass_live_not_verified",
-      "path": "automation/10x-cases/case-new-zealand-bowel-screening-early-detection/bilingual-parity-review.md"
-    },
-    "final_quality_gate": {
-      "status": "editorial_static_pass_deployed_live_tests_NOT_VERIFIED",
-      "path": "automation/10x-cases/case-new-zealand-bowel-screening-early-detection/quality-review.md",
-      "unverified": [
-        "actual_mobile",
-        "actual_tts",
-        "raster_card_render",
-        "public_live_http",
-        "social_crawler"
-      ],
-      "publication_report": "automation/10x-cases/case-new-zealand-bowel-screening-early-detection/publication-report.md"
+    "quality_review": {
+      "path": "automation/10x-cases/case-bangladesh-cyclone-community-preparedness/manual-release-evidence.json",
+      "status": "editorial_candidate_technical_visual_pass_postrelease_pending"
     },
     "publishing": {
-      "status": "deployed_on_github_pages_exact_content_head_live_http_not_verified",
-      "publication_commit": "679b05abb78be103d991043add594eb8780d4ae4",
-      "arabic_url": "https://tamayuz10x.com/case-new-zealand-bowel-screening-early-detection.html",
-      "english_url": "https://tamayuz10x.com/en/case-new-zealand-bowel-screening-early-detection.html",
-      "static_review": "pass",
-      "image_generation": "pending",
+      "status": "deployed_on_github_pages_live_http_not_verified",
+      "date": "2026-12-10",
+      "arabic_url": "https://tamayuz10x.com/case-bangladesh-cyclone-community-preparedness.html",
+      "english_url": "https://tamayuz10x.com/en/case-bangladesh-cyclone-community-preparedness.html",
+      "candidate_sha": "466a29604c03162b50bf1fc5877aa44afe113867",
+      "qa_run_id": 48512888026,
+      "publication_commit": "7696b28f4806e5fababd7d533c3072c89391f015",
+      "content_head": "6d827b44b6ea1e84caafa38a2b02d0fba2c9740b",
       "pages": {
-        "status": "success",
-        "run_id": 46813072183,
-        "head_sha": "c637a2266152b6a4ef4f42288d5f77d03772ea9a"
+        "run_id": 48513403577,
+        "status": "success"
+      },
+      "arabic_editorial_gate": {
+        "run_id": 48513343314,
+        "status": "success"
       },
       "live_http": "NOT_VERIFIED",
       "tts": "NOT_VERIFIED",
-      "asset_commit": "281651c72755e2a8b700f7e6205c8a069be7c3ff",
-      "content_head": "c637a2266152b6a4ef4f42288d5f77d03772ea9a",
-      "site_health": {
-        "run_id": 46813072928,
-        "conclusion": "success"
-      },
-      "article_dates": {
-        "run_id": 46813072879,
-        "conclusion": "success"
-      },
-      "social_cards": {
-        "run_id": 46813072875,
-        "conclusion": "success",
-        "arabic_asset": "assets/previews/story/case-new-zealand-bowel-screening-early-detection-ar.jpg",
-        "english_asset": "assets/previews/story/case-new-zealand-bowel-screening-early-detection-en.jpg",
-        "raster_visual_review": "passed_in_connector_image_review"
-      },
-      "disclaimer": {
-        "run_id": 46813072853,
-        "conclusion": "success"
-      },
-      "sitemap": {
-        "run_id": 46813072705,
-        "conclusion": "success"
-      },
-      "arabic_editorial_gate": {
-        "run_id": 46813072905,
-        "status": "in_progress_last_check"
-      },
-      "mobile": "NOT_VERIFIED",
-      "social_crawler": "NOT_VERIFIED",
-      "youtube_video": "omitted_unverified",
-      "linkedin": "not_submitted"
-    }
+      "video_playback": "NOT_VERIFIED"
+    },
+    "publication_date": "2026-12-10"
   },
   "zero_cost_migration": {
     "status": "native_rehearsal_passed_live_case_pending",
     "budget_usd": 0,
     "old_task_id": "6b079e0cb3e88191a576ae1e1bcfd9a0",
-    "schedule": "daily 08:00 Asia/Dubai; same existing Chat task; event-driven native handoff",
+    "schedule": "hourly Asia/Dubai; same existing Chat task; event-driven native handoff",
     "native_rehearsal_run": 47110182661,
     "head_sha": "6250525daf64139d83d4bb605fb52bc1356f12b3",
     "paid_pilot_disabled": true
-  }
+  },
+  "operational_capability_test": {
+    "date": "2026-12-09",
+    "status": "lease_acquisition_and_readback_passed",
+    "acquisition_commit": "fd6d2cb81eb733cddde85c957a5140100e6cfa12",
+    "lease": {
+      "owner": "owner-directed-capability-test-2026-12-09",
+      "acquired_at": "2026-12-09T21:58:42+04:00",
+      "expires_at": "2026-12-09T23:48:42+04:00"
+    },
+    "scope": "State-only test; no case, no build, no release; production stages unchanged.",
+    "next": "Resume daily_preflight; test real editorial and handoff pipeline."
+  },
+  "manual_validation_runs": [
+    {
+      "date": "2026-12-10",
+      "mode": "owner_directed_manual_chat",
+      "slug": "case-south-korea-unipass-digital-customs",
+      "qa_run": 48491722877,
+      "publication_commit": "9302a1eef4b6a4218a547bd4003d8f4dbed96dbf",
+      "pages_run": 48492082106,
+      "pages_result": "success",
+      "public_http": "NOT_VERIFIED",
+      "unattended_scheduler_test": false
+    }
+  ],
+  "prepared_next_case": null,
+  "one_time_date_exception": {
+    "date": "2026-12-10",
+    "status": "consumed_main_release",
+    "scope": "Owner explicitly requests another article as exception using Publishing Studio v1.1.0; one additional distinct bilingual case only, normal guard to be restored. No bypass of QA.",
+    "slug": "case-spain-organ-donation-coordination",
+    "existing_cases": [
+      "case-south-korea-unipass-digital-customs",
+      "case-bangladesh-cyclone-community-preparedness"
+    ],
+    "qa_run": 48516120544,
+    "original_qa_code_restored": true
+  },
+  "previous_date_exceptions": [
+    {
+      "slug": "case-bangladesh-cyclone-community-preparedness",
+      "date": "2026-12-10",
+      "existing_case": "case-south-korea-unipass-digital-customs",
+      "status": "consumed_deployed",
+      "scope": "One extra bilingual Bangladesh case only. Owner explicit: Make it as exception. Publiish. No relaxation of duplicate slug, date integrity, editorial, candidate, mobile, visual, or deployment checks. Normal daily limit unchanged.",
+      "qa_run": 48512888026,
+      "original_qa_code_restored": true
+    }
+  ],
+  "owner_cadence_policy": {
+    "decision_date": "2026-12-10",
+    "timezone": "Asia/Dubai",
+    "cadence": "hourly",
+    "max_new_cases_per_local_hour": 1,
+    "daily_cap": null,
+    "prior_delivery_first": true,
+    "parallel_schedule": false
+  },
+  "hourly_cycle_evaluation": [
+    {
+      "at": "2026-12-10T15:03:14+04:00",
+      "checkpoint": "actions_and_pages",
+      "head_sha": "e6d2a9640c62687578813bd710a7a754146e93d6",
+      "pages_run": 48525006653,
+      "editorial_run": 48525008775,
+      "public_http": "NOT_VERIFIED",
+      "new_case": false,
+      "blocker": "Public URLs inaccessible via available web tool; prior release not fully reconciled."
+    }
+  ]
 }
