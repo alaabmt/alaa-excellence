@@ -1,0 +1,182 @@
+{
+  "slug": "prefab-housebuilding-fmea",
+  "source": {
+    "doi": "10.3389/fbuil.2026.1784642",
+    "title": "From failure to function: applying failure mode and effects analysis for continuous process improvement in industrialised housebuilding",
+    "full_text_read": true,
+    "full_text_origin": "Frontiers full-text XML and publisher PDF",
+    "supplementary_opened": [],
+    "supplementary_missing": [
+      "Supplementary Figure A1 (FMEA sheet for the loading and assembly example) was not available in the files we opened"
+    ],
+    "inventory_updated": "2026-12-12"
+  },
+  "items": [
+    {
+      "id": "Table 1",
+      "type": "table",
+      "title_original": "Allocation and quantification of failure causes to the various sub-processes",
+      "page_or_location": "Frontiers in Built Environment 2026;12:1784642",
+      "importance": "supporting",
+      "license": "CC BY 4.0 (Frontiers open access; reuse with attribution)",
+      "placement": null,
+      "treatment": "summarized",
+      "verification": "verified-values",
+      "notes": "Cause counts per sub-process (38 in total: design 8, preproduction 10, procurement 7, communication 6, others 7); the three largest are in Step 4.",
+      "exclusion_reason": "Ten rows of counts; three numbers carry the point."
+    },
+    {
+      "id": "Table 2",
+      "type": "table",
+      "title_original": "Reduction of quality costs after implementation of new windowsill protection",
+      "page_or_location": "Frontiers in Built Environment 2026;12:1784642",
+      "importance": "core",
+      "license": "CC BY 4.0 (Frontiers open access; reuse with attribution)",
+      "placement": "source-table-2",
+      "treatment": "translated",
+      "verification": "verified-values",
+      "notes": "All 14 rows equal the source; sums recomputed (appraisal 0/500, prevention 2,000/5,800, failure 21,000/1,200, total 23,000/7,500, saving 15,500)."
+    },
+    {
+      "id": "Table 3",
+      "type": "table",
+      "title_original": "Reduction of quality costs after improvement of loading and assembly sequence",
+      "page_or_location": "Frontiers in Built Environment 2026;12:1784642",
+      "importance": "core",
+      "license": "CC BY 4.0 (Frontiers open access; reuse with attribution)",
+      "placement": "source-table-3",
+      "treatment": "abridged",
+      "verification": "verified-values",
+      "notes": "Totals and the two large delay items equal the source; detailed prevention items omitted (disclosed as abridged); sums recomputed (136,500/56,400, saving 80,100); hourly-cost inconsistency noted in the article."
+    },
+    {
+      "id": "Figure 1",
+      "type": "figure",
+      "title_original": "Order fulfilment process in IHB",
+      "page_or_location": "Frontiers in Built Environment 2026;12:1784642",
+      "importance": "supporting",
+      "license": "CC BY 4.0 (Frontiers open access; reuse with attribution)",
+      "placement": null,
+      "treatment": "excluded",
+      "verification": "not-verified",
+      "notes": "Not opened (the file we opened shows the text only for this figure).",
+      "exclusion_reason": "Not needed to follow the two examples."
+    },
+    {
+      "id": "Figure 2",
+      "type": "figure",
+      "title_original": "Research process",
+      "page_or_location": "Frontiers in Built Environment 2026;12:1784642",
+      "importance": "supporting",
+      "license": "CC BY 4.0 (Frontiers open access; reuse with attribution)",
+      "placement": null,
+      "treatment": "excluded",
+      "verification": "not-verified",
+      "notes": "Not opened.",
+      "exclusion_reason": "Research design diagram; not needed."
+    },
+    {
+      "id": "Figure 3",
+      "type": "figure",
+      "title_original": "Possible actions of failure detection and possibilities of failure occurrence in the windowsill process",
+      "page_or_location": "Frontiers in Built Environment 2026;12:1784642",
+      "importance": "core",
+      "license": "CC BY 4.0 (Frontiers open access; reuse with attribution)",
+      "placement": null,
+      "treatment": "summarized",
+      "verification": "opened",
+      "notes": "Opened in the PDF; flowchart from supplier to transfer of risk to the customer with defect and detection symbols; described in Steps 2 and 4 and the flowchart section.",
+      "exclusion_reason": "Flowchart too small for a phone; described in prose."
+    },
+    {
+      "id": "Figure 4",
+      "type": "figure",
+      "title_original": "Original and new protection of windowsills",
+      "page_or_location": "Frontiers in Built Environment 2026;12:1784642",
+      "importance": "supporting",
+      "license": "CC BY 4.0 (Frontiers open access; reuse with attribution)",
+      "placement": null,
+      "treatment": "excluded",
+      "verification": "opened",
+      "notes": "Opened; two photographs.",
+      "exclusion_reason": "Photographs; not needed."
+    },
+    {
+      "id": "Figure 5",
+      "type": "figure",
+      "title_original": "Assessment of windowsill damage with FMEA",
+      "page_or_location": "Frontiers in Built Environment 2026;12:1784642",
+      "importance": "core",
+      "license": "CC BY 4.0 (Frontiers open access; reuse with attribution)",
+      "placement": "source-table-5",
+      "treatment": "translated",
+      "verification": "verified-values",
+      "notes": "FMEA sheet opened in the PDF at higher resolution and rebuilt as Table 1 in the article; S x P x D equals each printed RPN (8x3x10=240, 8x8x8=512, 8x1x1=8, 8x1x4=32, 8x4x3=96)."
+    },
+    {
+      "id": "Figure 6",
+      "type": "figure",
+      "title_original": "Improved situation with possibilities of failure occurrence and failure detection",
+      "page_or_location": "Frontiers in Built Environment 2026;12:1784642",
+      "importance": "supporting",
+      "license": "CC BY 4.0 (Frontiers open access; reuse with attribution)",
+      "placement": null,
+      "treatment": "summarized",
+      "verification": "opened",
+      "notes": "Opened; improved flowchart with incoming inspection and protective boards.",
+      "exclusion_reason": "Flowchart; described in prose."
+    },
+    {
+      "id": "Figure 7",
+      "type": "figure",
+      "title_original": "Typical situation on construction site",
+      "page_or_location": "Frontiers in Built Environment 2026;12:1784642",
+      "importance": "supporting",
+      "license": "CC BY 4.0 (Frontiers open access; reuse with attribution)",
+      "placement": null,
+      "treatment": "excluded",
+      "verification": "opened",
+      "notes": "Opened; photographs.",
+      "exclusion_reason": "Photographs; not needed."
+    },
+    {
+      "id": "Figure 8",
+      "type": "figure",
+      "title_original": "Original process of loading and assembly",
+      "page_or_location": "Frontiers in Built Environment 2026;12:1784642",
+      "importance": "core",
+      "license": "CC BY 4.0 (Frontiers open access; reuse with attribution)",
+      "placement": null,
+      "treatment": "summarized",
+      "verification": "opened",
+      "notes": "Opened; original process with one preventive action and two detections and weak coordination.",
+      "exclusion_reason": "Flowchart; described in prose."
+    },
+    {
+      "id": "Figure 9",
+      "type": "figure",
+      "title_original": "New process of loading and assembly",
+      "page_or_location": "Frontiers in Built Environment 2026;12:1784642",
+      "importance": "supporting",
+      "license": "CC BY 4.0 (Frontiers open access; reuse with attribution)",
+      "placement": null,
+      "treatment": "summarized",
+      "verification": "opened",
+      "notes": "Opened; new process with assembly sequence document, load planning instruction, preliminary meeting and feedback.",
+      "exclusion_reason": "Flowchart; described in prose."
+    },
+    {
+      "id": "Supplementary Figure A1",
+      "type": "figure",
+      "title_original": "Assessment of loading and assembly sequence with FMEA",
+      "page_or_location": "Frontiers in Built Environment 2026;12:1784642",
+      "importance": "core",
+      "license": "CC BY 4.0 (Frontiers open access; reuse with attribution)",
+      "placement": null,
+      "treatment": "excluded",
+      "verification": "not-verified",
+      "notes": "Not included in the PDF we opened; the supplementary download was not available to us.",
+      "exclusion_reason": "Not available; the article says so."
+    }
+  ]
+}

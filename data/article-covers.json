@@ -2893,6 +2893,27 @@
       }
     },
     {
+      "slug": "article-preventive-engineering-prefab-housebuilding-fmea",
+      "background": "assets/previews/story-backgrounds/article-preventive-engineering-prefab-housebuilding-fmea.jpg",
+      "category": "prevention",
+      "ar": {
+        "title": [
+          "متى يُكتشف",
+          "العيب؟"
+        ],
+        "subtitle": "بناء المنازل المُصنَّعة مسبقًا",
+        "alt": "غلاف سلسلة منهجية هندسة الوقاية (FMEA) بالكحلي والذهبي بعنوان «متى يُكتشف العيب؟»، عن بناء المنازل المُصنَّعة مسبقًا."
+      },
+      "en": {
+        "title": [
+          "When Is the",
+          "Defect Found?"
+        ],
+        "subtitle": "Prefabricated housebuilding.",
+        "alt": "Navy and gold FMEA · Failure Mode & Effects Analysis cover titled “When Is the Defect Found?” about prefabricated housebuilding."
+      }
+    },
+    {
       "slug": "case-new-zealand-bowel-screening-early-detection",
       "category": "case",
       "procedural_scene": "community-primary-care",
