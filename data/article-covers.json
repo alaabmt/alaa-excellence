@@ -3248,6 +3248,27 @@
         "subtitle": "Turn shared vision into measurable outcomes.",
         "alt": "Navy and gold cover with a symbolic network connecting project steps to a future outcome."
       }
+    },
+    {
+      "slug": "article-agentic-ai-weekly-radar-dec-05",
+      "background": "assets/previews/story-backgrounds/article-agentic-ai-weekly-radar-dec-05.jpg",
+      "category": "article",
+      "ar": {
+        "title": [
+          "ماذا أعلنت الشركات",
+          "لضبط المساعدين؟"
+        ],
+        "subtitle": "هوية وصلاحيات واختبارات قبل أن يعمل المساعد وحده، في ثلاثة أخبار.",
+        "alt": "غلاف توضيحي بالكحلي والذهبي لمقال رصد أسبوعي، تظهر فيه شاشة رادار عليها خمس نقاط وإحداها محاطة بدائرة مراجعة."
+      },
+      "en": {
+        "title": [
+          "What Did Companies Announce",
+          "to Control AI Agents?"
+        ],
+        "subtitle": "Identity, limits, and tests before an agent acts alone, in three announcements.",
+        "alt": "Navy and gold illustrative cover for a weekly radar article, showing a radar screen with five blips, one of them circled for review."
+      }
     }
   ]
 }
