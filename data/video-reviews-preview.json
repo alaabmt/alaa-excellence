@@ -1,0 +1,8 @@
+{
+  "checked_on": "2026-12-19",
+  "videos": [
+    {"id": "qekc7JNKix8", "title": "Agentic AI: What Leaders Wish They Knew Sooner", "channel": "MIT Sloan Management Review", "channel_url": "https://www.youtube.com/@MITSMR", "topic": "leadership"},
+    {"id": "pS9U7lR9NX4", "title": "The state of Agentic AI Governance (2026 - 2027)", "channel": "François B. Arthanas", "channel_url": "https://www.youtube.com/@Francois-B-Arthanas", "topic": "governance"},
+    {"id": "m8WAyv05n-4", "title": "Agentic AI Projects 2026: Build AI Agents with Guardrails, Governance & Evals", "channel": "Rajeev Kanth | BEPEC", "channel_url": "https://www.youtube.com/@BEPEC", "topic": "training"}
+  ]
+}
