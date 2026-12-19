@@ -15,7 +15,7 @@ const V=`<div class=s style="width:1080px;height:1920px">
 <div style="position:absolute;left:102px;top:170px;width:574px;text-align:center;font-size:46px;font-weight:700">من أدب الكاتب</div>
 <div style="position:absolute;left:102px;top:278px;width:816px;height:2px;background:#4c637a"></div>
 <div style="position:absolute;left:744px;top:277px;width:174px;height:5px;background:#f1d597"></div>
-<div style="position:absolute;left:90px;top:330px;width:900px;text-align:center;font-size:112px;font-weight:800;line-height:1.3">ما العيب الوحيد<br><span class=gold>في كاتبٍ<br>واسع العلم؟</span></div>
+<div style="position:absolute;left:90px;top:330px;width:900px;text-align:center;font-size:112px;font-weight:800;line-height:1.3">لماذا عابَ<br>ابنُ قتيبة<br><span class=gold>كاتبًا عالِمًا؟</span></div>
 <img class=cover src="${A('assets/adab-al-katib-cover-trimmed.jpg')}" style="left:340px;top:860px;width:400px">
 <div class=tag style="left:200px;top:1470px;width:680px;padding:18px 20px;font-size:58px;line-height:1.3">«عَضَبَ عارِضُ أَلَمٍ أَلَمَّ»<div style="font-size:38px;font-weight:600;margin-top:0;line-height:1.3">هل فهمتَها؟</div></div>
 <img class=por src="${A('assets/dr-alaa-portrait.png')}" style="left:100px;top:1700px;width:120px;height:120px">
@@ -25,10 +25,10 @@ const H=`<div class=s style="width:1280px;height:720px;background:linear-gradien
 <div class=plate style="left:1090px;top:36px;width:150px;height:106px"><img src="${A('assets/tamayuz-logo.png')}"></div>
 <div style="position:absolute;left:560px;top:58px;width:500px;text-align:right;font-size:40px;font-weight:700" class=soft>من أدب الكاتب</div>
 <img class=cover src="${A('assets/adab-al-katib-cover-trimmed.jpg')}" style="left:70px;top:70px;width:400px">
-<div style="position:absolute;left:500px;top:150px;width:720px;text-align:right;font-size:84px;font-weight:800;line-height:1.28">ما العيب الوحيد<br><span class=gold>في كاتبٍ<br>واسع العلم؟</span></div>
-<div class=tag style="left:520px;top:495px;width:620px;padding:12px;font-size:46px;line-height:1.3">«عَضَبَ عارِضُ أَلَمٍ أَلَمَّ»</div>
-<img class=por src="${A('assets/dr-alaa-portrait.png')}" style="left:1100px;top:600px;width:100px;height:100px">
-<div style="position:absolute;left:760px;top:625px;width:320px;text-align:right;font-size:34px;font-weight:700">د. علاء محمد أحمد</div></div>`;
+<div style="position:absolute;left:500px;top:140px;width:720px;text-align:right;font-size:84px;font-weight:800;line-height:1.28">لماذا عابَ<br>ابنُ قتيبة<br><span class=gold>كاتبًا عالِمًا؟</span></div>
+<div class=tag style="left:520px;top:462px;width:620px;padding:12px;font-size:46px;line-height:1.3">«عَضَبَ عارِضُ أَلَمٍ أَلَمَّ»<div style="font-size:30px;font-weight:600;line-height:1.2">هل فهمتَها؟</div></div>
+<img class=por src="${A('assets/dr-alaa-portrait.png')}" style="left:1100px;top:612px;width:92px;height:92px">
+<div style="position:absolute;left:760px;top:636px;width:320px;text-align:right;font-size:34px;font-weight:700">د. علاء محمد أحمد</div></div>`;
 (async()=>{const out=process.argv[2];fs.mkdirSync(out,{recursive:true});const b=await chromium.launch();
 for(const [n,h,w,hh] of [['thumb-vertical-1080x1920.png',V,1080,1920],['thumb-wide-1280x720.png',H,1280,720]]){
  const pg=await b.newPage({viewport:{width:w,height:hh}});const f=path.resolve(__dirname,'_t.html');fs.writeFileSync(f,`<meta charset=utf-8><style>${css}</style>${h}`);await pg.goto('file://'+f);await pg.waitForTimeout(500);
