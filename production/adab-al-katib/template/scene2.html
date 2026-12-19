@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:"Noto Sans Arabic";src:url("../fonts/NotoSansArabic-VF.ttf") format("truetype");font-weight:100 900;font-stretch:62% 100%}
+@font-face{font-family:"Noto Naskh Arabic";src:url("../fonts/NotoNaskhArabic-VF.ttf") format("truetype");font-weight:400 700}
+:root{--gold:#f1d597;--gold-line:#b18a45;--card:#193451;--card2:#223f5d;--line:#47627f;--white:#fbfbf8;--soft:#d9ebff;--red-bg:#54323e;--red:#f4aba2;--green-bg:#224b47;--green:#99d9c2;--night:#0b1e36}
+*{box-sizing:border-box;margin:0}
+html,body{width:1080px;height:1920px;overflow:hidden;font-family:"Noto Sans Arabic",sans-serif;color:var(--white)}
+#stage{position:relative;width:1080px;height:1920px;background:linear-gradient(180deg,#0a1b34,#0e2948)}
+#plate{position:absolute;left:765px;top:207px;width:153px;height:109px;border-radius:15px;background:#fbf6ec;border:2px solid var(--gold-line);display:flex;align-items:center;justify-content:center;overflow:hidden}
+#plate img{width:142px}
+#series{position:absolute;left:102px;top:226px;width:574px;text-align:center;font-size:44px;font-weight:700}
+#hair{position:absolute;left:102px;top:332px;width:816px;height:2px;background:#4c637a}
+#acc{position:absolute;left:744px;top:331px;width:174px;height:5px;background:var(--gold)}
+#sec{position:absolute;left:102px;top:362px;width:816px;text-align:center;font-size:58px;font-weight:700;color:var(--gold)}
+#root{position:absolute;left:0;top:0;width:1080px;height:1920px}
+.a{position:absolute;opacity:0}
+.c{display:flex;align-items:center;justify-content:center;text-align:center}
+.pill{border-radius:30px;border:2px solid var(--line);background:var(--card2);font-weight:700}
+.pill.g{border-color:var(--gold-line);background:var(--card)}
+.pill.r{background:var(--red-bg);border-color:var(--red);color:var(--red)}
+.pill.gr{background:var(--green-bg);border-color:var(--green);color:var(--green)}
+.nk{font-family:"Noto Naskh Arabic";font-weight:500}
+.w{display:inline-block;opacity:.18;transition:none}
+.band{position:absolute;background:rgba(214,160,40,.0);border-radius:6px}
+</style></head><body>
+<div id="stage"><div id="series"></div><div id="plate"><img id="logo"></div><div id="hair"></div><div id="acc"></div><div id="sec"></div><div id="root"></div></div>
+<script>
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ease=t=>{t=clamp(t);return 1-Math.pow(1-t,3)},lerp=(a,b,t)=>a+(b-a)*t;
+let CFG=null,cur=-1,upd=null,reg=[];
+window.SC=[];
+// helpers used by scenes.js
+window.H={
+ add(root,html,css,at,until,dur=.45,rise=22){const d=document.createElement('div');d.className='a';d.style.cssText=css;d.innerHTML=html;root.appendChild(d);reg.push({d,at,until,dur,rise});return d},
+ I:{
+  pen:c=>`<svg width="230" height="230" viewBox="0 0 230 230"><circle cx="115" cy="115" r="108" fill="none" stroke="${c}" stroke-width="5"/><path d="M62 168 L72 130 L146 56 L174 84 L100 158 Z" fill="none" stroke="${c}" stroke-width="7" stroke-linejoin="round"/><path d="M62 168 L100 158" stroke="${c}" stroke-width="7"/><path d="M130 72 L158 100" stroke="${c}" stroke-width="6"/></svg>`,
+  book:c=>`<svg width="84" height="84" viewBox="0 0 84 84"><path d="M42 20 C30 12 16 12 8 16 V68 C16 64 30 64 42 72 C54 64 68 64 76 68 V16 C68 12 54 12 42 20 Z M42 20 V72" fill="none" stroke="${c}" stroke-width="5" stroke-linejoin="round"/></svg>`,
+  tongue:c=>`<svg width="84" height="84" viewBox="0 0 84 84"><path d="M10 22 H74 V40 C74 56 60 66 42 66 C24 66 10 56 10 40 Z" fill="none" stroke="${c}" stroke-width="5" stroke-linejoin="round"/><path d="M42 40 V58" stroke="${c}" stroke-width="5"/></svg>`,
+  env:c=>`<svg width="96" height="76" viewBox="0 0 96 76"><rect x="4" y="6" width="88" height="64" rx="8" fill="none" stroke="${c}" stroke-width="5"/><path d="M6 12 L48 44 L90 12" fill="none" stroke="${c}" stroke-width="5" stroke-linejoin="round"/></svg>`,
+  person:c=>`<svg width="170" height="170" viewBox="0 0 170 170"><circle cx="85" cy="85" r="80" fill="#193451" stroke="${c}" stroke-width="5"/><circle cx="85" cy="66" r="25" fill="none" stroke="${c}" stroke-width="6"/><path d="M38 136 C42 106 64 98 85 98 C106 98 128 106 132 136" fill="none" stroke="${c}" stroke-width="6" stroke-linecap="round"/></svg>`,
+  serious:c=>`<svg width="360" height="360" viewBox="0 0 150 150"><circle cx="75" cy="75" r="68" fill="none" stroke="${c}" stroke-width="4"/><circle cx="53" cy="64" r="5" fill="${c}"/><circle cx="97" cy="64" r="5" fill="${c}"/><path d="M42 50 L64 54 M108 50 L86 54" stroke="${c}" stroke-width="4" stroke-linecap="round"/><path d="M52 98 H98" stroke="${c}" stroke-width="5" stroke-linecap="round"/></svg>`,
+  nosmile:c=>`<svg width="360" height="360" viewBox="0 0 150 150"><circle cx="75" cy="75" r="68" fill="none" stroke="${c}" stroke-width="4"/><circle cx="53" cy="62" r="5" fill="${c}"/><circle cx="97" cy="62" r="5" fill="${c}"/><path d="M48 88 Q75 112 102 88" fill="none" stroke="${c}" stroke-width="4" stroke-linecap="round"/><path d="M20 130 L130 20" stroke="${c}" stroke-width="8" stroke-linecap="round"/></svg>`
+ }
+};
+window.setup=async cfg=>{CFG=cfg;document.getElementById('series').textContent=cfg.series;document.getElementById('logo').src=cfg.logo;
+ await Promise.all([document.fonts.load('700 40px "Noto Sans Arabic"'),document.fonts.load('500 40px "Noto Naskh Arabic"'),new Promise(r=>{const l=document.getElementById('logo');l.complete?r():l.onload=r})]);
+ return document.fonts.check('700 40px "Noto Sans Arabic"')};
+window.renderAt=t=>{let i=SC.findIndex(s=>t>=s.start&&t<s.end);if(i<0)i=SC.length-1;
+ if(cur!==i){cur=i;reg=[];const r=document.getElementById('root');r.innerHTML='';document.getElementById('sec').innerHTML=SC[i].sec||'';upd=SC[i].build(r,CFG)}
+ reg.forEach(o=>{let p=ease((t-o.at)/o.dur);if(o.until!=null)p*=1-ease((t-o.until)/.3);o.d.style.opacity=p;o.d.style.transform=`translateY(${(1-p)*o.rise}px)`});
+ if(upd)upd(t)};
+</script></body></html>
