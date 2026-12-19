@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:"Noto Sans Arabic";src:url("../fonts/NotoSansArabic-VF.ttf") format("truetype");font-weight:100 900;font-stretch:62% 100%}
+:root{--night:#020b13;--navy:#071d33;--ice:#e9f5fd;--gold:#f2d37f;--cyan:#82e9ff;--blue:#49b9ff;--muted:#9bb5c8}
+*{box-sizing:border-box;margin:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:var(--night);font-family:"Noto Sans Arabic",sans-serif;color:var(--ice)}
+#stage{position:relative;width:1920px;height:1080px;background:radial-gradient(1200px 700px at 78% 20%,#0d2f50 0%,var(--navy) 55%,var(--night) 100%)}
+.frame{position:absolute;inset:48px;border:2px solid rgba(242,211,127,.28);border-radius:28px}
+.brand{position:absolute;top:66px;right:110px;display:flex;align-items:center;gap:20px;opacity:.95}
+.brand img{height:110px;background:#fff;border-radius:16px;padding:6px 18px}
+.brand span{font-size:26px;font-weight:600;color:var(--gold);letter-spacing:0}
+.series{position:absolute;top:104px;left:110px;font-size:26px;color:var(--muted)}
+.content{position:absolute;right:130px;left:130px;top:230px;bottom:170px;display:flex;gap:80px;align-items:center}
+.col-text{flex:1.15;display:flex;flex-direction:column;gap:34px}
+.col-visual{flex:1;display:flex;align-items:center;justify-content:center}
+h1{font-size:84px;font-weight:800;line-height:1.35;color:var(--ice)}
+h1 em{font-style:normal;color:var(--gold)}
+.pt{font-size:46px;font-weight:500;line-height:1.6;display:flex;gap:22px;align-items:flex-start}
+.pt i{flex:none;width:16px;height:16px;border-radius:50%;background:var(--cyan);margin-top:30px}
+.quote{font-size:60px;font-weight:500;line-height:1.9;color:var(--ice);border-right:6px solid var(--gold);padding-right:40px}
+.src{font-size:30px;color:var(--muted)}
+.cap{position:absolute;right:130px;left:130px;bottom:78px;font-size:34px;color:var(--muted);text-align:right;min-height:50px}
+.bar{position:absolute;right:130px;left:130px;bottom:56px;height:5px;background:rgba(255,255,255,.1);border-radius:3px}
+.bar>div{height:100%;background:var(--gold);border-radius:3px;transform-origin:right;transform:scaleX(0)}
+.node{fill:rgba(73,185,255,.12);stroke:var(--blue);stroke-width:3}
+.nodeT{font-family:"Noto Sans Arabic";font-size:34px;font-weight:600;fill:var(--ice);text-anchor:middle;direction:rtl}
+.arrow{stroke:var(--gold);stroke-width:4;fill:none;stroke-linecap:round}
+</style></head><body>
+<div id="stage"><div class="frame"></div>
+<div class="brand"><img id="logo" alt=""><span>تميّز 10X</span></div>
+<div class="series" id="series"></div>
+<div class="content" id="content"></div>
+<div class="cap" id="cap"></div>
+<div class="bar"><div id="prog"></div></div></div>
+<script>
+const ease=t=>t<0?0:t>1?1:1-Math.pow(1-t,3);
+// ظهور عنصر عند الزمن at (ثوانٍ) خلال dur
+function rv(el,t,at,dur=.6,dy=24){const p=ease((t-at)/dur);el.style.opacity=p;el.style.transform=`translateY(${(1-p)*dy}px)`}
+let S=null;
+window.setup=async(cfg)=>{
+  S=cfg;document.getElementById('series').textContent=cfg.series;
+  if(cfg.logo)document.getElementById('logo').src=cfg.logo;
+  await document.fonts.load('600 40px "Noto Sans Arabic"');await document.fonts.ready;
+  return document.fonts.check('600 40px "Noto Sans Arabic"');
+};
+function node(x,y,w,h,txt,at,t){return `<g style="opacity:${ease((t-at)/.5)}"><rect class="node" x="${x}" y="${y}" width="${w}" height="${h}" rx="18"/><text class="nodeT" x="${x+w/2}" y="${y+h/2+12}">${txt}</text></g>`}
+// الترميز المزدوج: نص + مخطط يتحرك مع مواضع التعليق (at)
+function visual(sc,t){
+  const d=sc.diagram;if(!d)return '';
+  // مخطط تسلسلي رأسي: العقد من الأعلى للأسفل، الأسهم بين العقد
+  const w=520,h=96,gap=70,n=d.nodes.length;let svg=`<svg width="620" height="${n*(h+gap)}" viewBox="0 0 620 ${n*(h+gap)}">`;
+  d.nodes.forEach((nd,i)=>{const y=i*(h+gap)+10;svg+=node(50,y,w,h,nd.t,nd.at,t);
+    if(i<n-1){const p=ease((t-d.nodes[i+1].at+.3)/.4);svg+=`<path class="arrow" style="opacity:${p}" d="M310 ${y+h+8} V${y+h+gap-10} m-12 -14 l12 14 l12 -14"/>`}});
+  return svg+'</svg>';
+}
+window.renderAt=(i,t)=>{
+  const sc=S.scenes[i],c=document.getElementById('content');
+  let h='';
+  if(sc.type==='title'){h=`<div class="col-text"><h1 id="a0">${sc.title}</h1><div class="src" id="a1">${sc.sub||''}</div></div>`}
+  else if(sc.type==='quote'){h=`<div class="col-text"><div class="quote" id="a0">${sc.text}</div><div class="src" id="a1">${sc.source||''}</div></div>`}
+  else{h=`<div class="col-text"><h1 id="a0" style="font-size:64px">${sc.title}</h1>${(sc.points||[]).map((p,k)=>`<div class="pt" id="p${k}"><i></i><span>${p.t}</span></div>`).join('')}</div><div class="col-visual" id="vis"></div>`}
+  if(c.dataset.k!==String(i)){c.innerHTML=h;c.dataset.k=i}
+  const a0=document.getElementById('a0');if(a0)rv(a0,t,.15);
+  const a1=document.getElementById('a1');if(a1)rv(a1,t,.7);
+  (sc.points||[]).forEach((p,k)=>rv(document.getElementById('p'+k),t,p.at));
+  const v=document.getElementById('vis');if(v)v.innerHTML=visual(sc,t);
+  document.getElementById('cap').textContent=sc.caption||'';
+  document.getElementById('prog').style.transform=`scaleX(${Math.min(1,(S.offsets[i]+t)/S.total)})`;
+};
+</script></body></html>
