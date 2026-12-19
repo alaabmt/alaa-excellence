@@ -37,17 +37,17 @@ SC.push(
  H.add(r,`<div style="font-size:48px;font-weight:600;color:#d9ebff">الذي يتحدث عنه ابن قتيبة</div>`,'left:100px;width:880px;text-align:center;top:1350px',31.91,null);
  return null}},
 {start:34.22,end:45.35,sec:'من نص الكتاب',build:(r,c)=>{
- const vw=900,vh=470,top=500;
- const box=H.add(r,`<div style="position:relative;width:${vw}px;height:${vh}px;overflow:hidden;border:4px solid #b18a45;border-radius:16px;background:#f4f1ea"><div id="pg" style="position:absolute;left:0;top:0;width:1307px;height:1842px;transform-origin:0 0"><img src="${c.assets.page}" style="width:1307px;display:block"><div id="b1" class="band" style="left:60px;top:818px;width:600px;height:72px"></div><div id="b2" class="band" style="left:690px;top:895px;width:560px;height:72px"></div></div></div>`,`left:90px;top:${top}px`,34.3,null,.5);
- H.add(r,`<div style="font-size:34px;color:#d9ebff">من كتاب أدب الكاتب – ص ١٧</div>`,'left:100px;width:880px;text-align:center;top:'+(top+vh+14)+'px',34.5,null);
- H.add(r,`<div class="pill r c" style="width:840px;height:130px;font-size:62px;gap:20px">ليس نقصَ علم</div>`,'left:120px;top:1060px',36.91,null);
- H.add(r,`<div class="pill g c" style="width:840px;height:190px;font-size:66px;line-height:1.4">ترك السهل من الألفاظ<br>والمستعمل من المعاني</div>`,'left:120px;top:1230px',41.6,null);
- const K=[[34.2,655,880,.7],[38.0,330,860,1.45],[41.6,960,930,1.45],[44.4,900,930,1.45]];
- return t=>{let i=0;while(i<K.length-2&&t>=K[i+1][0])i++;const a=K[i],b=K[i+1]||a;const p=Math.min(1,Math.max(0,(t-a[0])/(b[0]-a[0])));const e=p*p*(3-2*p);
-  const cx=L(a[1],b[1],e),cy=L(a[2],b[2],e),s=L(a[3],b[3],e);
-  document.getElementById('pg').style.transform=`translate(${vw/2-cx*s}px,${vh/2-cy*s}px) scale(${s})`;
-  document.getElementById('b1').style.background=(t>=40.0&&t<42.6)?'rgba(214,160,40,.38)':'rgba(214,160,40,0)';
-  document.getElementById('b2').style.background=(t>=42.67)?'rgba(214,160,40,.38)':'rgba(214,160,40,0)'}}},
+ // قصاصة ثابتة من الصفحة 17 (بلا تكبير/تصغير) + تظليل في موضع الجملة المنطوقة تمامًا. إحداثيات التظليل بوحدات 200dpi نسبةً إلى (200,755)
+ const sc=880/930;
+ H.add(r,`<div style="position:relative;width:880px;height:${Math.round(260*sc)}px;overflow:hidden;border:4px solid #b18a45;border-radius:16px;background:#f4f1ea"><div style="position:absolute;left:0;top:0;width:930px;height:260px;transform:scale(${sc});transform-origin:0 0"><img src="${c.assets.excerpt}" style="width:930px;display:block"><div id="b0" class="band" style="left:${630-200}px;top:${825-755-2}px;width:${1000-630}px;height:64px"></div><div id="b1" class="band" style="left:${222-200}px;top:${825-755-2}px;width:${608-222}px;height:64px"></div><div id="b2" class="band" style="left:${732-200}px;top:${891-755-2}px;width:${1110-732}px;height:64px"></div></div></div>`,'left:100px;top:520px',34.3,null,.5);
+ H.add(r,`<div style="font-size:34px;color:#d9ebff">من كتاب أدب الكاتب – ص ١٧</div>`,'left:100px;width:880px;text-align:center;top:'+(520+Math.round(260*sc)+22)+'px',34.5,null);
+ H.add(r,`<div class="pill r c" style="width:880px;height:150px;font-size:72px">ليس نقصَ علم</div>`,'left:100px;top:900px',36.91,null);
+ H.add(r,`<div class="pill g c" style="width:880px;height:260px;font-size:72px;line-height:1.45">ترك السهل من الألفاظ<br>والمستعمل من المعاني</div>`,'left:100px;top:1100px',41.6,null);
+ const on='rgba(214,160,40,.42)',off='rgba(214,160,40,0)';
+ return t=>{const g=id=>document.getElementById(id);
+  g('b0').style.background=(t>=34.9&&t<38.0)?on:off;
+  g('b1').style.background=(t>=40.0&&t<42.6)?on:off;
+  g('b2').style.background=(t>=42.67)?on:off}}},
 {start:45.35,end:56.87,sec:'الحكاية',build:(r,c)=>{
  H.add(r,H.I.person(G)+`<div style="font-size:38px;font-weight:700;margin-top:6px;white-space:nowrap">الحسن بن سهل</div>`,'left:690px;width:320px;text-align:center;top:480px',46.39,null);
  H.add(r,`<div class="pill c" style="width:600px;height:170px;font-size:84px">ما هذا؟</div>`,'left:90px;top:520px',53.27,null);
