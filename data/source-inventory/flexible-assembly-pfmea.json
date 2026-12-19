@@ -1,0 +1,183 @@
+{
+  "slug": "flexible-assembly-pfmea",
+  "source": {
+    "doi": "10.3390/app16083760",
+    "title": "Data-Driven Process FMEA for Flexible Manufacturing Systems: Framework and Industrial Case Study",
+    "full_text_read": true,
+    "full_text_origin": "MDPI publisher PDF (28 pages) and HTML",
+    "supplementary_opened": [],
+    "supplementary_missing": [
+      "No supplementary files; raw data available on request according to the paper"
+    ],
+    "inventory_updated": "2026-12-13"
+  },
+  "items": [
+    {
+      "id": "Table 1",
+      "type": "table",
+      "title_original": "Severity rating scale adapted to flexible assembly context",
+      "page_or_location": "Applied Sciences 2026;16(8):3760",
+      "importance": "supporting",
+      "license": "CC BY 4.0 (MDPI open access; reuse with attribution)",
+      "placement": null,
+      "treatment": "summarized",
+      "verification": "verified-values",
+      "notes": "Five two-point bands from hazardous (9–10) to none (1–2); the text uses the scale in the bolt example.",
+      "exclusion_reason": "Reference scale; the article explains the scale in one sentence."
+    },
+    {
+      "id": "Table 2",
+      "type": "table",
+      "title_original": "Scoring scheme for severity–support index component variables",
+      "page_or_location": "Applied Sciences 2026;16(8):3760",
+      "importance": "supporting",
+      "license": "CC BY 4.0 (MDPI open access; reuse with attribution)",
+      "placement": null,
+      "treatment": "summarized",
+      "verification": "verified-values",
+      "notes": "Four components (quality, safety or service, recoverability, downstream propagation) scored 1–4; bolt example Q3, Sf4, R3, Dt4 gives S*=3.5 (checked: 14/4).",
+      "exclusion_reason": "Example numbers carry the point."
+    },
+    {
+      "id": "Table 3",
+      "type": "table",
+      "title_original": "Occurrence rating scale based on occurrence intensity (failures per 1000 production cycles)",
+      "page_or_location": "Applied Sciences 2026;16(8):3760",
+      "importance": "supporting",
+      "license": "CC BY 4.0 (MDPI open access; reuse with attribution)",
+      "placement": null,
+      "treatment": "summarized",
+      "verification": "verified-values",
+      "notes": "Bands by failures per 1,000 cycles; transfer system 17 events / 2743 cycles = 6.2 per 1,000 (checked).",
+      "exclusion_reason": "Explained in text."
+    },
+    {
+      "id": "Table 4",
+      "type": "table",
+      "title_original": "Detection rating scheme based on control architecture",
+      "page_or_location": "Applied Sciences 2026;16(8):3760",
+      "importance": "supporting",
+      "license": "CC BY 4.0 (MDPI open access; reuse with attribution)",
+      "placement": null,
+      "treatment": "summarized",
+      "verification": "verified-values",
+      "notes": "Single sensor without redundancy supports a high detection score (D=7 in the paper's example).",
+      "exclusion_reason": "Explained in text."
+    },
+    {
+      "id": "Table 5",
+      "type": "table",
+      "title_original": "Summary of FMS-200 stations, functions, and representative failure modes",
+      "page_or_location": "Applied Sciences 2026;16(8):3760",
+      "importance": "supporting",
+      "license": "CC BY 4.0 (MDPI open access; reuse with attribution)",
+      "placement": null,
+      "treatment": "summarized",
+      "verification": "verified-values",
+      "notes": "Eight stations plus transfer system; used for the process-map step.",
+      "exclusion_reason": "Long descriptive table; summarized in step 2."
+    },
+    {
+      "id": "Table 6",
+      "type": "table",
+      "title_original": "Top 5 failure modes ranked by RPN (condensed view)",
+      "page_or_location": "Applied Sciences 2026;16(8):3760",
+      "importance": "core",
+      "license": "CC BY 4.0 (MDPI open access; reuse with attribution)",
+      "placement": "source-table-6",
+      "treatment": "translated",
+      "verification": "verified-values",
+      "notes": "All five rows equal the source; products checked: 9×42=378, 7×42=294, 6×42=252."
+    },
+    {
+      "id": "Table 7",
+      "type": "table",
+      "title_original": "Sensitivity analysis summary: rank stability under ±1 and ±2 rating perturbation",
+      "page_or_location": "Applied Sciences 2026;16(8):3760",
+      "importance": "supporting",
+      "license": "CC BY 4.0 (MDPI open access; reuse with attribution)",
+      "placement": null,
+      "treatment": "summarized",
+      "verification": "verified-values",
+      "notes": "Top mode in top five 83.5% (±1) and 64.7% (±2); text elsewhere gives 94.7% for staying first under ±1 and 42.4% in section 4.4; flagged as an observation.",
+      "exclusion_reason": "Observation discussed in text; table not reproduced."
+    },
+    {
+      "id": "Table 8",
+      "type": "table",
+      "title_original": "Comparative positioning against conventional PFMEA and FMEA 4.0",
+      "page_or_location": "Applied Sciences 2026;16(8):3760",
+      "importance": "supporting",
+      "license": "CC BY 4.0 (MDPI open access; reuse with attribution)",
+      "placement": null,
+      "treatment": "excluded",
+      "verification": "not-verified",
+      "notes": "Not used.",
+      "exclusion_reason": "Comparison of approaches; outside the one application followed."
+    },
+    {
+      "id": "Section 5.3.1",
+      "type": "table",
+      "title_original": "Immediate actions (text list with projected scenarios)",
+      "page_or_location": "Applied Sciences 2026;16(8):3760",
+      "importance": "core",
+      "license": "CC BY 4.0 (MDPI open access; reuse with attribution)",
+      "placement": "source-table-sec53",
+      "treatment": "reformatted",
+      "verification": "verified-values",
+      "notes": "Built from the text list; products checked: 9×6×4=216, 7×5×3=105, 6×5×4=120, 6×6×3=108. Current RPNs 290/250/245 differ from Table 6; flagged."
+    },
+    {
+      "id": "Figure 1",
+      "type": "figure",
+      "title_original": "Overview of the proposed framework architecture",
+      "page_or_location": "Applied Sciences 2026;16(8):3760",
+      "importance": "core",
+      "license": "CC BY 4.0 (MDPI open access; reuse with attribution)",
+      "placement": null,
+      "treatment": "summarized",
+      "verification": "opened",
+      "notes": "Opened. Five-stage flow; used as the basis for mapping to the nine-stage method.",
+      "exclusion_reason": "Described in text; figure not reproduced (not our material to re-draw; numbers verified against the text)."
+    },
+    {
+      "id": "Figure 3",
+      "type": "figure",
+      "title_original": "Pareto analysis of failure events by process step",
+      "page_or_location": "Applied Sciences 2026;16(8):3760",
+      "importance": "core",
+      "license": "CC BY 4.0 (MDPI open access; reuse with attribution)",
+      "placement": null,
+      "treatment": "summarized",
+      "verification": "opened",
+      "notes": "Opened. Bars are aggregated RPN (761, 512, 488, 412, 352, 309, 300, 252, 210), not event counts; four tallest = 60% cumulative; text says 67% of events; flagged.",
+      "exclusion_reason": "Described in text; figure not reproduced (not our material to re-draw; numbers verified against the text)."
+    },
+    {
+      "id": "Figure 15",
+      "type": "figure",
+      "title_original": "Projected station-level RPN reduction under the proposed corrective action scenarios",
+      "page_or_location": "Applied Sciences 2026;16(8):3760",
+      "importance": "core",
+      "license": "CC BY 4.0 (MDPI open access; reuse with attribution)",
+      "placement": null,
+      "treatment": "summarized",
+      "verification": "opened",
+      "notes": "Opened. Projected values 215/105/120/105 vs text 216/105/120/108; labelled projected.",
+      "exclusion_reason": "Described in text; figure not reproduced (not our material to re-draw; numbers verified against the text)."
+    },
+    {
+      "id": "Figures 2, 4–14",
+      "type": "figure",
+      "title_original": "Line photograph, failure photograph, Pareto by actuation, Ishikawa, heatmaps, distributions, AP classes, station and technology aggregates, Monte Carlo, rank stability, escape-risk matrix",
+      "page_or_location": "Applied Sciences 2026;16(8):3760",
+      "importance": "supporting",
+      "license": "CC BY 4.0 (MDPI open access; reuse with attribution)",
+      "placement": null,
+      "treatment": "excluded",
+      "verification": "not-verified",
+      "notes": "Not opened; numbers used from the text only.",
+      "exclusion_reason": "Not opened; the article says so."
+    }
+  ]
+}
