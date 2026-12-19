@@ -39,4 +39,4 @@ Checked on 13 Dec 2026 against the PubMed abstracts (and the open-access full te
 |---|---|---|
 | Website article | Published 19 Dec 2026 (PR #354) | https://tamayuz10x.com/article-oe-evidence-intentional-rounding.html |
 | Arabic LinkedIn post | Published 19 Dec 2026 | urn:li:ugcPost:7539947124327735296 |
-| English LinkedIn post | Scheduled 19 Dec 2026, about 09:00 UTC | — |
+| English LinkedIn post | Published 19 Dec 2026 | urn:li:ugcPost:7539977821603930112 |
