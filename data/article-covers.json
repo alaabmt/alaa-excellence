@@ -1745,6 +1745,27 @@
       }
     },
     {
+      "slug": "article-oe-evidence-intentional-rounding",
+      "background": "assets/previews/story-backgrounds/article-oe-evidence-intentional-rounding.jpg",
+      "category": "article",
+      "ar": {
+        "title": [
+          "مرور منتظم",
+          "على المرضى"
+        ],
+        "subtitle": "ماذا تقول خمس دراسات؟",
+        "alt": "غلاف توضيحي بالكحلي والذهبي لمقال عن مرور التمريض على المرضى في أوقات ثابتة، يظهر فيه سرير وساعة."
+      },
+      "en": {
+        "title": [
+          "Rounds at",
+          "Set Times"
+        ],
+        "subtitle": "What five studies show",
+        "alt": "Navy and gold editorial cover for an article about nurses checking on patients at set times, showing a hospital bed and a clock."
+      }
+    },
+    {
       "slug": "article-oe-evidence-appointment-reminders",
       "background": "assets/previews/story-backgrounds/article-oe-evidence-appointment-reminders.jpg",
       "category": "article",
