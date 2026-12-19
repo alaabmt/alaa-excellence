@@ -1,16 +1,6 @@
 {
- "source": "raw.mp3 = generation wCIrzhS8YQEsaUSozJG6 (flow x9243iXOCawoHTsaTd2T, 384.5 credits, one take); full.flac = raw + 0.5s silence + ep06 CTA, voice chain applied",
- "duration": 61.3,
- "cta_starts_at": 51.02,
- "scene_bounds": [
-  0,
-  9.1,
-  14.18,
-  26.02,
-  33.62,
-  39.42,
-  43.82,
-  51.02,
-  61.3
- ]
+ "source": "raw.mp3 = generation AkpYv6EdFYDwrdQdiLKi (flow x9243iXOCawoHTsaTd2T, 668.5 credits, one take) + 0.9s silence + ep06 cta.mp3, voice chain; word times from Scribe transcription node (0 credits)",
+ "duration": 96.42,
+ "cta_audio_start": 86.14,
+ "raw_duration": 85.24
 }
