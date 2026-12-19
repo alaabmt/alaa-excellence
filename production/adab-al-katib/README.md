@@ -1,12 +1,14 @@
-# قالب إنتاج «أدب الكاتب» — محلي
+# استوديو «أدب الكاتب» — قالب محلي (الإصدار 1.0.4 من الحزمة)
 
-حالة: **قالب اختباري فقط — لا يحتوي محتوى من الكتاب ولا صوتًا.**
+**الحالة: قالب اختباري فقط. لا يوجد محتوى من الكتاب ولا صوت معتمد.**
 
-- الخط: `fonts/NotoSansArabic-VF.ttf` (رخصة OFL، من مستودع google/fonts). لا يُستخدم Alexandria ولا IBM Plex Sans Arabic.
-- الشعار: `assets/logo-madar.png` مقتطع من `assets/images/madar-logo-final-20260906.png` دون تعديل (يحتاج تأكيد أنه الشعار المعتمد).
-- المشاهد: `template/scene.html`، والوصف في storyboard JSON (أنواع: title / content / quote). أزمنة ظهور العناصر (`at`) تُربط بتوقيت التعليق الصوتي الفعلي.
+المرجع: `reference/MASTER_PROMPT.md` (قواعد الإنتاج الإلزامية 1.0.4). المواصفات المطبقة: 1080×1920 و30 إطارًا/ث وH264+AAC وfaststart، والمحتوى داخل x100..900 وy220..1510، وبلا ترجمة سفلية ولا مستطيلات زخرفية.
+
+- الخطوط: `fonts/NotoSansArabic-VF.ttf` للنصوص و`fonts/NotoNaskhArabic-VF.ttf` للاقتباس (OFL). ممنوع Alexandria وIBM Plex Sans Arabic.
+- الأصول الأصلية: `assets/tamayuz-logo.png`, `adab-al-katib-cover.jpg` (والنسخة المقتطعة من الهوامش البيضاء `-trimmed.jpg`), `dr-alaa-portrait.png`.
+- `reference/current-narration-NOT-APPROVAL-SAMPLE.mp3`: تسجيل حالي، ليس عينة اعتماد صوتية.
+- المشاهد: `template/scene.html` + storyboard JSON (title / content / quote / cover / avatar). كل مشهد له `start`/`end` مطلقان، وعناصره `at` مطلقة من توقيت كلمات الصوت النهائي (لا توزيع متساوٍ).
 - التصيير: `cd scripts && NODE_PATH=$(npm root -g) node render.js ../template/storyboard.test.json ../build/frames 30`
 - التجميع: `scripts/assemble.sh build/frames build/out.mp4 [audio.wav]`
-- الناتج الاختباري: `build/test-template.mp4` (1080p، 30 إطارًا/ث، صمت).
 
-ينقص: النص المصدر، صوت ElevenLabs، الأفاتار، غلاف الكتاب، تلاوة موثقة.
+ينقص قبل الإنتاج النهائي: PDF المصدر (متوفر خارج المستودع)، الحلقة والمدى (صفحات)، اتصال ElevenLabs للصوت (ID في MASTER_PROMPT) والأفاتار، الموسيقى BgPuDFy4f4sijBAcuw1S، تلاوة موثقة إن وردت آيات، وأداة لاستخراج توقيت الكلمات من الصوت.
