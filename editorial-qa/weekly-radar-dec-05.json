@@ -1,0 +1,16 @@
+{
+  "article": "article-agentic-ai-weekly-radar-dec-05.html",
+  "english_pair": "en/article-agentic-ai-weekly-radar-dec-05.html",
+  "headline": "ماذا أعلنت سيلزفورس وأنثروبيك وكوفورج لتجهيز مساعدي الذكاء الاصطناعي للعمل داخل المؤسسات؟",
+  "reviewed_at": "2026-12-06",
+  "reviewer": "AI drafting check (reviewer agents: see delivery report; not a human reader test)",
+  "format": "رصد الأسبوع (29 نوفمبر–5 ديسمبر 2026)",
+  "summary": "ثلاثة أخبار في أسبوع واحد: هوية مستقلة لكل مساعد عند سيلزفورس، وتشغيل مُدار لمساعدي كلود داخل ضوابط أمازون (إصدار تجريبي)، ومراحل اختبار وحوكمة عند كوفورج. مصدر أولي واحد فقط (مدونة أنثروبيك)، ولا تقييم مستقل.",
+  "gates": {"title":"NOT REVIEWED","introduction":"NOT REVIEWED","summary":"NOT REVIEWED","terminology":"PASS (owner-approved term only)","evidence":"PARTIAL (one primary source; Salesforce primaries blocked; limits stated at the end)","mobile":"NOT VERIFIED","language":"NOT REVIEWED"},
+  "source_evidence": [
+    {"claim": "Claude Managed Agents على Bedrock: إصدار تجريبي عام؛ أمازون تشغّل الخدمة؛ الأدوات في حساب العميل؛ عملاء مبكرون", "url": "https://claude.com/blog/claude-managed-agents-for-amazon-bedrock", "assessment": "مدونة أنثروبيك بتاريخ 2 ديسمبر؛ مصدر أولي؛ صفحة أمازون لم تُفتح"},
+    {"claim": "هوية المساعد والوصول المحدود والذاكرة؛ موعد 8 ديسمبر؛ أكثر من مئة جهة مبكرة", "url": "https://itdaily.com/news/software/salesforce-agent-identity-agent-memory/", "assessment": "صحافة متخصصة (4 ديسمبر) تنقل عن سيلزفورس؛ مواقع سيلزفورس الرسمية رفضت الفتح الآلي (403)"},
+    {"claim": "ADLC من كوفورج: سبع مراحل؛ ساحة المساعد؛ الانتقال المرحلي", "url": "https://analyticsindiamag.com/ai-news/coforge-launches-platform-to-move-ai-agents-into-production", "assessment": "صحافة متخصصة (2 ديسمبر) تنقل عن الشركة؛ البيان الأصلي لم يُفتح؛ لا عملاء ولا نتائج"}
+  ],
+  "known_limits": ["مصدر أولي واحد من ثلاثة.","لا تقييم مستقل لأي منتج.","لم يُجرَ اختبار جوال فعلي ولا مراجعة بشرية."]
+}

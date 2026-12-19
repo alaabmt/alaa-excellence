@@ -2,7 +2,7 @@ import functools, hashlib, http.server, json, pathlib, threading, re
 from playwright.sync_api import sync_playwright, expect
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-FILES = ["pmp-profile.html","assets/js/pmp-profile.js","pmp-free.html","pmp-guest.html","pmp-registered.html","assets/js/pmp-mock.js","assets/css/pmp-mock.css","assets/css/cphq.css","assets/js/assessment-auth-client.js","assets/js/auth-config.js","assets/js/unified-navigation.js","pmp-draft-review.html","assets/js/pmp-draft-review.js","assets/css/pmp-draft-review-v4.css","pmp-mock3-draft-review.html","assets/js/pmp-mock3-draft-review.js","assets/js/pmp-concept-evm.js","assets/css/pmp-concept-evm.css","assets/js/pmp-concept-monte-carlo.js","assets/js/pmp-evm-interactive.js","assets/css/pmp-evm-interactive.css","article-pmp-monte-carlo.html","en/article-pmp-monte-carlo.html", "article-pmp-risk-breakdown-structure.html", "en/article-pmp-risk-breakdown-structure.html", "article-pmp-gao-las-vegas-schedule-risk.html", "en/article-pmp-gao-las-vegas-schedule-risk.html", "article-pmp-pizza-party-team-workload.html", "en/article-pmp-pizza-party-team-workload.html", "article-pmp-project-success-benefits-realization.html", "en/article-pmp-project-success-benefits-realization.html", "assets/js/pmp-benefits-article.js", "assets/css/pmp-benefits-article.css","assets/css/pmp-article-risk.css","assets/js/pmp-article-risk-lab.js","assets/js/pmp-cpm-interactive.js","assets/css/pmp-cpm-interactive.css","assets/js/pmp-pert-interactive.js","assets/css/pmp-pert-interactive.css","assets/js/pmp-emv-interactive.js","assets/css/pmp-emv-interactive.css","assets/js/pmp-sensitivity-interactive.js","assets/css/pmp-sensitivity-interactive.css","assets/js/pmp-contract-interactive.js","assets/css/pmp-contract-interactive.css","assets/js/pmp-stakeholder-interactive.js","assets/css/pmp-stakeholder-interactive.css","assets/js/pmp-agile-interactive.js","assets/css/pmp-agile-interactive.css","assets/js/pmp-rca-interactive.js","assets/css/pmp-rca-interactive.css","pmp-mindset.html","en/pmp-mindset.html","pmp-mindset-01.html","en/pmp-mindset-01.html","assets/css/pmp-mindset.css","assets/js/pmp-mindset-lab.js"]
+FILES = ["article-pmp-sailboat.html","en/article-pmp-sailboat.html","article-pmp-product-box.html","en/article-pmp-product-box.html","article-pmp-prune-product-tree.html","en/article-pmp-prune-product-tree.html","article-pmp-remember-the-future.html","en/article-pmp-remember-the-future.html","assets/css/pmp-collaboration-games.css","assets/css/pmp-collaboration-case.css","assets/images/pmp-collaboration-case-sailboat.jpg","assets/images/pmp-collaboration-case-product-box.jpg","assets/images/pmp-collaboration-case-prune-product-tree.jpg","assets/images/pmp-collaboration-case-remember-the-future.jpg","assets/css/pmp-product-tree-article.css","assets/js/pmp-product-tree-article.js","pmp-profile.html","assets/js/pmp-profile.js","pmp-free.html","pmp-guest.html","pmp-registered.html","assets/js/pmp-mock.js","assets/css/pmp-mock.css","assets/css/cphq.css","assets/js/assessment-auth-client.js","assets/js/auth-config.js","assets/js/unified-navigation.js","pmp-draft-review.html","assets/js/pmp-draft-review.js","assets/css/pmp-draft-review-v4.css","pmp-mock3-draft-review.html","assets/js/pmp-mock3-draft-review.js","assets/js/pmp-concept-evm.js","assets/css/pmp-concept-evm.css","assets/js/pmp-concept-monte-carlo.js","assets/js/pmp-evm-interactive.js","assets/css/pmp-evm-interactive.css","article-pmp-monte-carlo.html","en/article-pmp-monte-carlo.html", "article-pmp-risk-breakdown-structure.html", "en/article-pmp-risk-breakdown-structure.html", "article-pmp-gao-las-vegas-schedule-risk.html", "en/article-pmp-gao-las-vegas-schedule-risk.html", "article-pmp-pizza-party-team-workload.html", "en/article-pmp-pizza-party-team-workload.html", "article-pmp-project-success-benefits-realization.html", "en/article-pmp-project-success-benefits-realization.html", "assets/js/pmp-benefits-article.js", "assets/css/pmp-benefits-article.css","assets/css/pmp-article-risk.css","assets/js/pmp-article-risk-lab.js","assets/js/pmp-cpm-interactive.js","assets/css/pmp-cpm-interactive.css","assets/js/pmp-pert-interactive.js","assets/css/pmp-pert-interactive.css","assets/js/pmp-emv-interactive.js","assets/css/pmp-emv-interactive.css","assets/js/pmp-sensitivity-interactive.js","assets/css/pmp-sensitivity-interactive.css","assets/js/pmp-contract-interactive.js","assets/css/pmp-contract-interactive.css","assets/js/pmp-stakeholder-interactive.js","assets/css/pmp-stakeholder-interactive.css","assets/js/pmp-agile-interactive.js","assets/css/pmp-agile-interactive.css","assets/js/pmp-rca-interactive.js","assets/css/pmp-rca-interactive.css","pmp-mindset.html","en/pmp-mindset.html","pmp-mindset-01.html","en/pmp-mindset-01.html","assets/css/pmp-mindset.css","assets/js/pmp-mindset-lab.js"]
 OUT = ROOT / "editorial-qa" / "pmp-shared-ui"
 OUT.mkdir(parents=True, exist_ok=True)
 fingerprint = {f:hashlib.sha256((ROOT/f).read_bytes()).hexdigest() for f in FILES}
@@ -796,6 +796,67 @@ with sync_playwright() as pw:
             if article_lang=="ar": page.locator("header .lang-switch a[href='/en/article-pmp-monte-carlo.html']").first.click()
         page.locator("main .pmp-risk-back").click()
         expect(page.locator("#articles-catalog-title")).to_have_text("Articles and case studies")
+        # Collaboration games: actual bilingual pages, catalog/related navigation, feedback reveal, metadata and responsive layout.
+        games=(("article-pmp-sailboat","pmp-sailboat-article-link"),("article-pmp-product-box","pmp-product-box-article-link"),("article-pmp-prune-product-tree","pmp-product-tree-article-link"),("article-pmp-remember-the-future","pmp-remember-future-article-link"))
+        for slug, link_id in games:
+            for article_lang, prefix, direction, counterpart in (("ar","","rtl","/en"),("en","/en","ltr","")):
+                page.goto(base+f"/pmp-free.html?view=articles&lang={article_lang}")
+                link=page.locator("#"+link_id)
+                expect(link).to_have_attribute("href",prefix+"/"+slug+".html")
+                if slug!="article-pmp-prune-product-tree":
+                    expect(page.locator("#"+link_id+"-alternate")).to_have_attribute("href",counterpart+"/"+slug+".html")
+                card_heading=link.locator("h2").inner_text()
+                link.click()
+                expect(page.locator("html")).to_have_attribute("lang",article_lang)
+                expect(page.locator("html")).to_have_attribute("dir",direction)
+                expect(page.locator("main h1")).to_have_count(1)
+                title=page.locator("main h1").inner_text()
+                assert card_heading==title
+                assert page.locator("meta[property='og:title']").get_attribute("content")==title
+                assert page.locator("meta[name='twitter:title']").get_attribute("content")==title
+                assert page.title().split(" | ")[0]==title
+                assert page.locator("link[rel=canonical]").get_attribute("href").endswith(prefix+"/"+slug+".html")
+                expect(page.locator(f"header .lang-switch a[href='{counterpart}/{slug}.html']").first).to_be_visible()
+                expect(page.locator(".games-related a")).to_have_count(3)
+                case = page.locator("[data-case-study]")
+                expect(case).to_have_count(1)
+                expect(case).to_be_visible()
+                expect(case.locator(".pmp-case-flow li")).to_have_count(4)
+                image = case.locator(".pmp-case-photo img")
+                expect(image).to_have_attribute("src", "/assets/images/pmp-collaboration-case-"+slug.removeprefix("article-pmp-")+".jpg")
+                assert image.get_attribute("alt").strip()
+                image.scroll_into_view_if_needed()
+                page.wait_for_function("() => { const im=document.querySelector('.pmp-case-photo img'); return im && im.complete && im.naturalWidth===768 && im.naturalHeight===512; }")
+                assert case.locator(".pmp-case-source a").get_attribute("href").startswith("https://")
+                if article_lang=="ar":
+                    expect(case.locator("h2[data-tenx-speech]")).to_have_count(1)
+                    expect(case.locator(".pmp-case-flow li[data-tenx-speech]")).to_have_count(4)
+                for related, _ in games:
+                    if related!=slug:
+                        expect(page.locator(f".games-related a[href='{prefix}/{related}.html']")).to_have_count(1)
+                if slug!="article-pmp-prune-product-tree":
+                    expect(page.locator(".games-map .games-tile")).to_have_count(4)
+                    details=page.locator(".games-exercise")
+                    expect(details.locator("p")).not_to_be_visible()
+                    details.locator("summary").focus()
+                    page.keyboard.press("Enter")
+                    expect(details.locator("p")).to_be_visible()
+                    page.keyboard.press("Enter")
+                    expect(details.locator("p")).not_to_be_visible()
+                else:
+                    expect(page.locator("[data-ppt-workshop]")).to_be_visible()
+                    expect(page.locator("[data-ppt-used]")).to_have_text("90 / 100")
+                expect(page.locator(".tenx-author-audio")).to_have_count(1)
+                expect(page.locator(".tenx-share-box")).to_have_count(1)
+                for test_width in (320,390,768,1280):
+                    page.set_viewport_size({"width":test_width,"height":900})
+                    layout(page,article_lang)
+                    assert case.evaluate("(el) => el.scrollWidth <= el.clientWidth + 1")
+                    if test_width==390:
+                        page.screenshot(path=str(OUT/f"{slug}-{article_lang}-390.png"),full_page=True)
+                page.set_viewport_size({"width":width,"height":900})
+                page.locator("main nav a").first.click()
+                expect(page.locator("#articles-catalog")).to_be_visible()
         # New public article pairs: catalog links, directions, metadata, reciprocal navigation and responsive layout.
         for slug, link_id in (("article-pmp-risk-breakdown-structure","pmp-rbs-article-link"),("article-pmp-gao-las-vegas-schedule-risk","pmp-gao-schedule-article-link"),("article-pmp-pizza-party-team-workload","pmp-pizza-workload-article-link"),("article-pmp-project-success-benefits-realization","pmp-benefits-article-link")):
             for article_lang, prefix, direction in (("ar","","rtl"),("en","/en","ltr")):

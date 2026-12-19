@@ -93,6 +93,41 @@ def library_contains(library: str, path: Path) -> bool:
     )
 
 
+class PmpArticleLinkParser(HTMLParser):
+    """Read actual anchors in the dedicated public PMP articles section."""
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.in_articles = False
+        self.section_depth = 0
+        self.hrefs: set[str] = set()
+
+    def handle_starttag(self, tag, attrs):
+        data = dict(attrs)
+        if tag == "section":
+            if self.in_articles:
+                self.section_depth += 1
+            elif data.get("id") == "articles-catalog":
+                self.in_articles = True
+                self.section_depth = 1
+        if self.in_articles and tag == "a" and data.get("href"):
+            self.hrefs.add(data["href"])
+
+    def handle_endtag(self, tag):
+        if self.in_articles and tag == "section":
+            self.section_depth -= 1
+            if not self.section_depth:
+                self.in_articles = False
+
+
+def pmp_article_links() -> set[str]:
+    catalog = Path("pmp-free.html")
+    if not catalog.exists():
+        return set()
+    parser = PmpArticleLinkParser()
+    parser.feed(catalog.read_text(encoding="utf-8"))
+    return parser.hrefs
+
+
 def validate_content_links(rows: list[tuple[str, Path, str]]) -> None:
     libraries = {
         language_dir: [
@@ -102,9 +137,14 @@ def validate_content_links(rows: list[tuple[str, Path, str]]) -> None:
         ]
         for language_dir, library_paths in CONTENT_LIBRARIES.items()
     }
+    pmp_links = pmp_article_links()
     missing: list[str] = []
     for _, path, _ in rows:
         if not path.name.startswith(CONTENT_PREFIXES):
+            continue
+        # The dedicated bilingual PMP catalog is an additional content library,
+        # but only exact, real language-specific anchors can satisfy this gate.
+        if path.name.startswith("article-pmp-") and f"/{path.as_posix()}" in pmp_links:
             continue
         language_libraries = libraries.get(path.parent, [])
         if language_libraries and not any(

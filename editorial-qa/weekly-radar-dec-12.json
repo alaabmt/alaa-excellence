@@ -1,0 +1,18 @@
+{
+  "article": "article-agentic-ai-weekly-radar-dec-12.html",
+  "english_pair": "en/article-agentic-ai-weekly-radar-dec-12.html",
+  "headline": "كم من الوقت تحتاج المؤسسات لإيقاف مساعد الذكاء الاصطناعي إذا اختُرق؟",
+  "reviewed_at": "2026-12-13",
+  "reviewer": "AI drafting check (reviewer agents: see delivery report; not a human reader test)",
+  "format": "رصد الأسبوع (6–12 ديسمبر 2026)",
+  "summary": "استطلاع آر إس إيه (2,551 مسؤولًا في تسع دول) يبيّن أن نحو 80% من المؤسسات تحتاج أكثر من ساعة لإيقاف مساعد مخترَق، وإعلانان: إتش بي Wolf for AI لعزل المساعدين، وأتيو للمساعدين الدائمي العمل. لا تقييم مستقل للمنتجات.",
+  "gates": {"title":"NOT REVIEWED","introduction":"NOT REVIEWED","summary":"NOT REVIEWED","terminology":"PASS (owner-approved term only)","evidence":"PASS (each claim tied to an opened source; limits at the end)","mobile":"NOT VERIFIED","language":"NOT REVIEWED"},
+  "source_evidence": [
+    {"claim": "استطلاع RSA: 2,551 مسؤولًا، تسع دول؛ نحو 80% أكثر من ساعة؛ 40.7%؛ 53.3%؛ 33%؛ 19% إلى 64%؛ 70% مقابل 22%", "url": "https://via.tt.se/pressmeddelande/4676673/rsa-research-nearly-80percent-of-organizations-need-more-than-an-hour-to-stop-a-compromised-agent?publisherId=259167", "assessment": "بيان الشركة (Business Wire عبر TT) بتاريخ 7 ديسمبر؛ شركة تبيع منتجات هوية؛ التقرير الكامل لم يُفتح"},
+    {"claim": "عرض مستقل للتقرير؛ تنبيه بأن بعض المؤسسات ربما حسّنت حصرها بعد الحادثة", "url": "https://helpnetsecurity.com/2026/12/11/rsa-ai-agent-security-risk-report", "assessment": "صحافة متخصصة 11 ديسمبر؛ فُتحت"},
+    {"claim": "HP Wolf for AI: عزل بعتاد الجهاز، اكتشاف، نسخة مجتمعية", "url": "https://www.hp.com/us-en/ai-solutions/wolf-ai-security.html", "assessment": "صفحة الشركة؛ لا موعد تجاري ولا سعر في ما فُتح"},
+    {"claim": "نص إعلان HP (9 ديسمبر)", "url": "https://www.helpnetsecurity.com/2026/12/10/hp-wolf-for-ai/", "assessment": "صحافة متخصصة تنقل عن الشركة؛ فُتحت"},
+    {"claim": "Attio: مساعد دائم العمل لكل موظف؛ اقتراحات يوافق عليها الناس؛ وصول مبكر", "url": "https://attio.com/always-on", "assessment": "صفحة الشركة بلا تاريخ ولا نتائج؛ تاريخ الإعلان من تغطية لم تُفتح"}
+  ],
+  "known_limits": ["استطلاع من شركة تبيع منتجات هوية؛ ارتباطات لا أسباب.","لا تقييم مستقل للمنتجين.","لم يُجرَ اختبار جوال فعلي ولا مراجعة بشرية."]
+}
