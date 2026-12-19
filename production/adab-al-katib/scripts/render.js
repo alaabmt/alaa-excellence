@@ -5,7 +5,7 @@ const {chromium}=require('playwright');const fs=require('fs'),path=require('path
  const [sbPath,out,fpsArg]=process.argv.slice(2);const fps=+fpsArg||30;
  const sb=JSON.parse(fs.readFileSync(sbPath,'utf8'));const base=path.dirname(path.resolve(sbPath));
  const url=p=>'file://'+path.resolve(base,p);
- sb.logo=url(sb.logo);sb.cover=url(sb.cover);sb.portrait=url(sb.portrait);
+ if(sb.assets)for(const k in sb.assets)sb.assets[k]=url(sb.assets[k]);sb.logo=url(sb.logo);sb.cover=url(sb.cover);sb.portrait=url(sb.portrait);
  let prev=0;sb.scenes.forEach((s,i)=>{if(Math.abs(s.start-prev)>1e-6)throw new Error(`scene ${i} not contiguous`);prev=s.end});
  const total=prev;fs.mkdirSync(out,{recursive:true});
  const b=await chromium.launch();const pg=await b.newPage({viewport:{width:1080,height:1920}});
