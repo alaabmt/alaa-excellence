@@ -1,0 +1,19 @@
+{
+  "source": "narration-raw.mp3 (ElevenLabs eleven_v4, voice Alaa 93iNN0m84PmzCA3M11Y7, one take)",
+  "generation_id": "suUucQriStD1t6Hp63li",
+  "flow_id": "x9243iXOCawoHTsaTd2T",
+  "duration": 69.49,
+  "note": "Per-word times are retrievable from creative_get_flow_run_status (free). Scene bounds below are sentence boundaries from those word times.",
+  "scenes": [
+    {"n":1,"name":"hook","start":0.0,"end":8.8},
+    {"n":2,"name":"book","start":8.88,"end":13.52},
+    {"n":3,"name":"plain meaning","start":13.55,"end":20.48},
+    {"n":4,"name":"original phrase","start":20.56,"end":27.52},
+    {"n":5,"name":"not understood","start":27.56,"end":33.12},
+    {"n":6,"name":"ibn qutayba verdict","start":33.15,"end":44.24},
+    {"n":7,"name":"Hasan b. Sahl story","start":44.28,"end":55.76},
+    {"n":8,"name":"he was serious","start":55.8,"end":63.12},
+    {"n":9,"name":"wisdom + closing","start":63.15,"end":69.49}
+  ],
+  "key_words": {"quote_start_okay_word":23.547,"verdict_highlight_start":40.88,"verdict_highlight_end":44.24}
+}
