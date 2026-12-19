@@ -72,10 +72,18 @@ SC.push(
  H.add(r,`<div style="font-size:84px;font-weight:800">العلم وحده لا يكفي</div>`,'left:100px;width:880px;text-align:center;top:930px',64.3,66.2);
  H.add(r,`<div style="font-size:76px;font-weight:800;line-height:1.4">أن يصل ما تعرفه<br>إلى من يقرؤك</div>`,'left:100px;width:880px;text-align:center;top:900px',66.23,null);
  H.add(r,`<div style="font-size:96px;font-weight:800;color:${G}">هذه هي البراعة</div>`,'left:100px;width:880px;text-align:center;top:1130px',69.11,null,.4);
- who(r,68.2);r.lastChild.style.top='1330px';
  return t=>{ // الكفة اليسرى (العلم) ثقيلة ثم تتوازن عند ظهور «الوضوح»
   const k=Math.min(1,Math.max(0,(t-66.23)/1.0)),e=k*k*(3-2*k),ang=L(-9,0,e);
   const b=document.getElementById('beam');if(b)b.setAttribute('transform',`rotate(${ang} 440 120)`);
   const pr=document.getElementById('pr');if(pr)pr.style.opacity=t>=66.23?1:0;
   const pl=document.getElementById('pl');if(pl)pl.style.opacity=1}}}
 );
+SC.push({start:70.51,end:81.33,sec:'',build:(r,c)=>{CFG_=c;
+ H.add(r,`<svg width="170" height="170" viewBox="0 0 170 170"><circle cx="85" cy="85" r="80" fill="none" stroke="#f1d597" stroke-width="5"/><path d="M85 125 C45 98 40 70 54 56 C68 43 82 50 85 62 C88 50 102 43 116 56 C130 70 125 98 85 125 Z" fill="#f1d597"/></svg>`,'left:455px;top:480px',71.37,null,.5);
+ H.add(r,`<div style="font-size:96px;font-weight:800">إعجاب</div>`,'left:100px;width:880px;text-align:center;top:660px',71.37,null);
+ H.add(r,`<div style="font-size:58px;font-weight:700;color:#f1d597">العربية الواضحة حيّة</div>`,'left:100px;width:880px;text-align:center;top:800px',73.7,null);
+ H.add(r,`<svg width="170" height="170" viewBox="0 0 170 170"><circle cx="85" cy="85" r="80" fill="none" stroke="#f1d597" stroke-width="5"/><circle cx="58" cy="85" r="13" fill="#f1d597"/><circle cx="112" cy="58" r="13" fill="#f1d597"/><circle cx="112" cy="112" r="13" fill="#f1d597"/><path d="M58 85 L112 58 M58 85 L112 112" stroke="#f1d597" stroke-width="5"/></svg>`,'left:455px;top:930px',77.5,null,.5);
+ H.add(r,`<div style="font-size:96px;font-weight:800">مشاركة</div>`,'left:100px;width:880px;text-align:center;top:1110px',77.85,null);
+ H.add(r,`<div style="font-size:58px;font-weight:700;color:#f1d597">أهدِها لمن تحب</div>`,'left:100px;width:880px;text-align:center;top:1235px',79.57,null);
+ who(r,79.9);r.lastChild.style.top='1385px';
+ return null}});

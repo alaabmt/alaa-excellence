@@ -2,7 +2,7 @@
  "source": "narration-v2.flac = raw take (suUucQriStD1t6Hp63li) with scenes 3-4 replaced by regenerated block UwsGVE3Ak9CgUSXG3fwv (corrected quote), spliced with 20ms crossfades",
  "generation_id": "suUucQriStD1t6Hp63li",
  "flow_id": "x9243iXOCawoHTsaTd2T",
- "duration": 70.51,
+ "duration": 81.33,
  "note": "Per-word times are retrievable from creative_get_flow_run_status (free). Scene bounds below are sentence boundaries from those word times.",
  "scenes": [
   {
@@ -58,6 +58,12 @@
    "name": "wisdom + closing",
    "start": 64.22,
    "end": 70.51
+  },
+  {
+   "n": 10,
+   "name": "closing CTA",
+   "start": 70.51,
+   "end": 81.33
   }
  ],
  "key_words": {
@@ -65,5 +71,14 @@
   "verdict_highlight_start": 41.95,
   "verdict_highlight_end": 45.31,
   "phrase_start": 24.59
+ },
+ "cta": {
+  "file": "cta.mp3",
+  "generation_id": "OQqNioagqHWQP7yLL5gn",
+  "starts_at": 71.01,
+  "like_word": 71.37,
+  "share_word": 77.85,
+  "gift_word": 79.57,
+  "note": "narration-v3-with-cta.flac = v2 + 0.5s silence + closing CTA; total 81.33s"
  }
 }
