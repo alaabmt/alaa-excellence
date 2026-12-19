@@ -1,0 +1,79 @@
+{
+  "slug": "railway-sensor-cyber-fmea",
+  "source": {
+    "doi": "10.3390/s25237384",
+    "title": "Sensor-Based Cyber Risk Management in Railway Infrastructure Under the NIS2 Directive",
+    "full_text_read": true,
+    "full_text_origin": "MDPI publisher PDF (26 pages)",
+    "supplementary_opened": [],
+    "supplementary_missing": [
+      "No supplementary files; data available on request according to the paper"
+    ],
+    "inventory_updated": "2026-12-15"
+  },
+  "items": [
+    {
+      "id": "Table 1",
+      "type": "table",
+      "title_original": "Risk Priority Numbers (RPN) calculated for representative cyber failure modes in railway sensor networks",
+      "page_or_location": "Sensors 2025;25(23):7384",
+      "importance": "supporting",
+      "license": "CC BY 4.0 (MDPI open access; reuse with attribution)",
+      "placement": null,
+      "treatment": "excluded",
+      "verification": "verified-values",
+      "notes": "Six rows; products checked (432, 392, 360, 336, 360, 432). Used in observation on differing scores for spoofing and firmware.",
+      "exclusion_reason": "Six rows overlap in meaning with Table 2; only the conflicting values are cited."
+    },
+    {
+      "id": "Table 2",
+      "type": "table",
+      "title_original": "Representative subset of cyber failure modes and corresponding RPN values for railway sensor systems",
+      "page_or_location": "Sensors 2025;25(23):7384",
+      "importance": "core",
+      "license": "CC BY 4.0 (MDPI open access; reuse with attribution)",
+      "placement": "source-table-2",
+      "treatment": "translated",
+      "verification": "verified-values",
+      "notes": "All ten rows equal the source; products checked (504, 480, 405, 448, 448, 405, 294, 180, 320, 240); three rows labelled tolerable above the stated 151 cutoff; order not sorted by RPN."
+    },
+    {
+      "id": "Table 3",
+      "type": "table",
+      "title_original": "Key mitigation measures for the most critical sensor-level cyber failure modes",
+      "page_or_location": "Sensors 2025;25(23):7384",
+      "importance": "supporting",
+      "license": "CC BY 4.0 (MDPI open access; reuse with attribution)",
+      "placement": null,
+      "treatment": "summarized",
+      "verification": "opened",
+      "notes": "Opened as a page image; firmware row (secure boot, signed updates, TPM, verified updates per year) used in the example.",
+      "exclusion_reason": "Five rows; the firmware row carries the point."
+    },
+    {
+      "id": "Section 4.2 mapping",
+      "type": "table",
+      "title_original": "Mapping of CVSS exploitability, impact and monitoring maturity to O, S and D",
+      "page_or_location": "Sensors 2025;25(23):7384",
+      "importance": "core",
+      "license": "CC BY 4.0 (MDPI open access; reuse with attribution)",
+      "placement": "source-mapping",
+      "treatment": "reformatted",
+      "verification": "verified-values",
+      "notes": "Built from the text list in section 4.2; ranges copied exactly."
+    },
+    {
+      "id": "Figures 1–2",
+      "type": "figure",
+      "title_original": "Layered architecture; distribution of identified risks across NIS2 criteria",
+      "page_or_location": "Sensors 2025;25(23):7384",
+      "importance": "supporting",
+      "license": "CC BY 4.0 (MDPI open access; reuse with attribution)",
+      "placement": null,
+      "treatment": "excluded",
+      "verification": "not-verified",
+      "notes": "Not opened; numbers (42%, 36%, 22%) not used.",
+      "exclusion_reason": "Not opened; the article says so."
+    }
+  ]
+}
