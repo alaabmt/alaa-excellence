@@ -2914,6 +2914,48 @@
       }
     },
     {
+      "slug": "article-preventive-engineering-flexible-assembly-pfmea",
+      "background": "assets/previews/story-backgrounds/article-preventive-engineering-flexible-assembly-pfmea.jpg",
+      "category": "prevention",
+      "ar": {
+        "title": [
+          "من سجل الأعطال",
+          "إلى الدرجات"
+        ],
+        "subtitle": "خط تجميع مرن",
+        "alt": "غلاف سلسلة منهجية هندسة الوقاية (FMEA) بالكحلي والذهبي بعنوان «من سجل الأعطال إلى الدرجات»، عن خط تجميع مرن."
+      },
+      "en": {
+        "title": [
+          "From Fault Log",
+          "to Scores"
+        ],
+        "subtitle": "Flexible assembly line.",
+        "alt": "Navy and gold FMEA · Failure Mode & Effects Analysis cover titled “From Fault Log to Scores” about a flexible assembly line."
+      }
+    },
+    {
+      "slug": "article-preventive-engineering-prefab-housebuilding-fmea",
+      "background": "assets/previews/story-backgrounds/article-preventive-engineering-prefab-housebuilding-fmea.jpg",
+      "category": "prevention",
+      "ar": {
+        "title": [
+          "متى يُكتشف",
+          "العيب؟"
+        ],
+        "subtitle": "بناء المنازل المُصنَّعة مسبقًا",
+        "alt": "غلاف سلسلة منهجية هندسة الوقاية (FMEA) بالكحلي والذهبي بعنوان «متى يُكتشف العيب؟»، عن بناء المنازل المُصنَّعة مسبقًا."
+      },
+      "en": {
+        "title": [
+          "When Is the",
+          "Defect Found?"
+        ],
+        "subtitle": "Prefabricated housebuilding.",
+        "alt": "Navy and gold FMEA · Failure Mode & Effects Analysis cover titled “When Is the Defect Found?” about prefabricated housebuilding."
+      }
+    },
+    {
       "slug": "case-new-zealand-bowel-screening-early-detection",
       "category": "case",
       "procedural_scene": "community-primary-care",
@@ -3184,6 +3226,111 @@
         ],
         "subtitle": "Building capability across hospital boundaries.",
         "alt": "Symbolic illustration of a connected health institution network, not a documentary photograph."
+      }
+    },
+    {
+      "slug": "article-pmp-sailboat",
+      "category": "article",
+      "procedural_scene": "abstract-transformation",
+      "ar": {
+        "title": [
+          "القارب الشراعي",
+          "اكتشف المخاطر والفرص"
+        ],
+        "subtitle": "ورشة تكشف المعوقات والعوامل الداعمة.",
+        "alt": "غلاف بالكحلي والذهبي يضم شبكة رمزية للعوامل المترابطة في تقدم المشروع."
+      },
+      "en": {
+        "title": [
+          "The Sailboat Game",
+          "Risks and Opportunities"
+        ],
+        "subtitle": "Find barriers and enabling forces together.",
+        "alt": "Navy and gold cover with a symbolic network of interconnected factors affecting project progress."
+      }
+    },
+    {
+      "slug": "article-pmp-product-box",
+      "category": "article",
+      "procedural_scene": "abstract-transformation",
+      "ar": {
+        "title": [
+          "صندوق المنتج",
+          "ما الذي يريده العميل؟"
+        ],
+        "subtitle": "اكتشف المنافع قبل تحديد الخصائص.",
+        "alt": "غلاف بالكحلي والذهبي يضم شبكة رمزية تربط احتياجات العميل بقيمة المنتج."
+      },
+      "en": {
+        "title": [
+          "Product Box",
+          "What Do Customers Value?"
+        ],
+        "subtitle": "Discover benefits before defining features.",
+        "alt": "Navy and gold cover with a symbolic network connecting customer needs and product value."
+      }
+    },
+    {
+      "slug": "article-pmp-remember-the-future",
+      "category": "article",
+      "procedural_scene": "abstract-transformation",
+      "ar": {
+        "title": [
+          "تذكّر المستقبل",
+          "كيف يبدو النجاح؟"
+        ],
+        "subtitle": "حوّل رؤية النجاح إلى نتائج قابلة للقياس.",
+        "alt": "غلاف بالكحلي والذهبي يضم شبكة رمزية تربط خطوات المشروع بنتيجة مستقبلية."
+      },
+      "en": {
+        "title": [
+          "Remember the Future",
+          "What Does Success Look Like?"
+        ],
+        "subtitle": "Turn shared vision into measurable outcomes.",
+        "alt": "Navy and gold cover with a symbolic network connecting project steps to a future outcome."
+      }
+    },
+    {
+      "slug": "article-agentic-ai-weekly-radar-dec-05",
+      "background": "assets/previews/story-backgrounds/article-agentic-ai-weekly-radar-dec-05.jpg",
+      "category": "article",
+      "ar": {
+        "title": [
+          "ماذا أعلنت الشركات",
+          "لضبط المساعدين؟"
+        ],
+        "subtitle": "هوية وصلاحيات واختبارات قبل أن يعمل المساعد وحده، في ثلاثة أخبار.",
+        "alt": "غلاف توضيحي بالكحلي والذهبي لمقال رصد أسبوعي، تظهر فيه شاشة رادار عليها خمس نقاط وإحداها محاطة بدائرة مراجعة."
+      },
+      "en": {
+        "title": [
+          "What Did Companies Announce",
+          "to Control AI Agents?"
+        ],
+        "subtitle": "Identity, limits, and tests before an agent acts alone, in three announcements.",
+        "alt": "Navy and gold illustrative cover for a weekly radar article, showing a radar screen with five blips, one of them circled for review."
+      }
+    },
+    {
+      "slug": "article-agentic-ai-weekly-radar-dec-12",
+      "background": "assets/previews/story-backgrounds/article-agentic-ai-weekly-radar-dec-12.jpg",
+      "category": "article",
+      "ar": {
+        "title": [
+          "كم من الوقت لإيقاف",
+          "المساعد المخترَق؟"
+        ],
+        "subtitle": "استطلاع شمل 2,551 مسؤولًا وخبران عن عزل المساعد وموافقة الإنسان.",
+        "alt": "غلاف توضيحي بالكحلي والذهبي لمقال رصد أسبوعي، تظهر فيه شاشة رادار عليها خمس نقاط وإحداها محاطة بدائرة مراجعة."
+      },
+      "en": {
+        "title": [
+          "How Long to Stop",
+          "a Compromised Agent?"
+        ],
+        "subtitle": "A survey of 2,551 leaders and two announcements on isolating agents.",
+        "alt": "Navy and gold illustrative cover for a weekly radar article, showing a radar screen with five blips, one of them circled for review."
       }
     }
   ]

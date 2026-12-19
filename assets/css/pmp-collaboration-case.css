@@ -1,0 +1,14 @@
+/* Scope to the real-world case additions in the four PMP collaboration game article pairs. */
+article .pmp-real-case{box-sizing:border-box;min-width:0;max-width:100%;margin-block:2rem;padding:clamp(12px,3vw,24px);border:1px solid #d6e0eb;border-inline-start:4px solid #b99456;border-radius:14px;background:#f7f9fc;color:#202e42;overflow-wrap:anywhere}
+article .pmp-real-case h2{margin-block:0 14px;color:#0b2545}
+article .pmp-real-case h3{margin-block:22px 10px;color:#0b2545}
+article .pmp-real-case .pmp-case-photo{margin:18px 0;min-width:0;max-width:100%}
+article .pmp-real-case .pmp-case-photo img{display:block;width:100%;max-width:100%;height:auto;object-fit:contain;border-radius:10px}
+article .pmp-real-case .pmp-case-photo figcaption{font-size:.88rem;line-height:1.65;font-weight:400;color:#43546b;margin-block:8px 0}
+article .pmp-real-case .pmp-case-flow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;list-style:decimal inside;margin:14px 0;padding:0}
+article .pmp-real-case .pmp-case-flow li{box-sizing:border-box;min-width:0;margin:0;background:#fff;border:1px solid #d6e0eb;border-radius:8px;padding:12px;line-height:1.65}
+article .pmp-real-case .pmp-case-flow li::marker{color:#72551e;font-weight:700}
+article .pmp-real-case .pmp-case-source{margin-block:16px 0}
+article .pmp-real-case a{color:#164c89;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+article .pmp-real-case a:focus-visible{outline:3px solid #4776bb;outline-offset:3px}
+@media(max-width:600px){article .pmp-real-case .pmp-case-flow{grid-template-columns:1fr}}
