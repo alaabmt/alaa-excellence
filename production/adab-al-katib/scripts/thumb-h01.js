@@ -15,7 +15,7 @@ const V=`<div class=s style="width:1080px;height:1920px">
 <div style="position:absolute;left:344px;top:170px;width:574px;text-align:right;font-size:46px;font-weight:700">الأربعون النووية – تأمّلات</div>
 <div style="position:absolute;left:102px;top:278px;width:816px;height:2px;background:#4c637a"></div>
 <div style="position:absolute;left:102px;top:277px;width:174px;height:5px;background:#f1d597"></div>
-<div style="position:absolute;left:90px;top:330px;width:900px;text-align:center;font-size:120px;font-weight:800;line-height:1.3">عملُك اليومَ<br>هو عملُك<br><span class=gold>بالأمس؟</span></div>
+<div style="position:absolute;left:90px;top:330px;width:900px;text-align:center;font-size:120px;font-weight:800;line-height:1.3">تعبٌ واحد…<br>فلماذا اختلف<br><span class=gold>الجزاء؟</span></div>
 <div style="position:absolute;left:340px;top:960px;width:400px;height:400px;border-radius:50%;border:8px solid #b18a45;background:rgba(10,20,40,.6);display:flex;flex-direction:column;align-items:center;justify-content:center"><div class=soft style="font-size:50px;font-weight:700">الحديث</div><div class=gold style="font-size:210px;font-weight:800;line-height:1.1">١</div></div>
 <div class=tag style="left:200px;top:1470px;width:680px;padding:18px 20px;font-size:58px;line-height:1.3">«إِنَّما الأَعْمالُ بِالنِّيّاتِ»<div style="font-size:38px;font-weight:600;margin-top:0;line-height:1.3">أول حديث في الأربعين</div></div>
 <img class=por src="${A('assets/dr-alaa-portrait.png')}" style="left:798px;top:1700px;width:120px;height:120px">
@@ -25,7 +25,7 @@ const H=`<div class=s style="width:1280px;height:720px;background:linear-gradien
 <div class=plate style="left:500px;top:36px;width:150px;height:106px"><img src="${A('assets/tamayuz-logo.png')}"></div>
 <div style="position:absolute;left:760px;top:58px;width:460px;text-align:right;font-size:40px;font-weight:700" class=soft>الأربعون النووية – تأمّلات</div>
 <div style="position:absolute;left:90px;top:150px;width:380px;height:380px;border-radius:50%;border:8px solid #b18a45;background:rgba(10,20,40,.6);display:flex;flex-direction:column;align-items:center;justify-content:center"><div class=soft style="font-size:46px;font-weight:700">الحديث</div><div class=gold style="font-size:200px;font-weight:800;line-height:1.1">١</div></div>
-<div style="position:absolute;left:500px;top:150px;width:720px;text-align:right;font-size:70px;font-weight:800;line-height:1.28">عملُك اليومَ<br>هو عملُك<br><span class=gold>بالأمس؟</span></div>
+<div style="position:absolute;left:500px;top:150px;width:720px;text-align:right;font-size:70px;font-weight:800;line-height:1.28">تعبٌ واحد…<br>فلماذا اختلف<br><span class=gold>الجزاء؟</span></div>
 <div class=tag style="left:520px;top:480px;width:620px;padding:12px;font-size:46px;line-height:1.3">«إِنَّما الأَعْمالُ بِالنِّيّاتِ»<div style="font-size:30px;font-weight:600;line-height:1.2">أول حديث في الأربعين</div></div>
 <img class=por src="${A('assets/dr-alaa-portrait.png')}" style="left:1128px;top:612px;width:92px;height:92px">
 <div style="position:absolute;left:788px;top:636px;width:320px;text-align:right;font-size:34px;font-weight:700">د. علاء محمد أحمد</div></div>`;
