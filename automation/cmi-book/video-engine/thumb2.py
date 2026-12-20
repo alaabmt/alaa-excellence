@@ -27,3 +27,4 @@ if __name__=='__main__':
     make('Day20_thumb_9x16.png','Not every<br>new problem','is a complication','Comorbidities vs. hospital-course events, explained.','INSIGHT 20 · LETTER S',fs=86,kt=1575)
     make('Day21_thumb_9x16.png','This note says','almost nothing','What every daily progress note must answer.','INSIGHT 21 · LETTER I',fs=96,kt=1510)
     make('Day22_thumb_9x16.png','Close every','thread you opened','Diagnostic certainty at discharge, explained.','INSIGHT 22 · LETTER B',fs=96,kt=1510)
+    make('Day23_thumb_9x16.png','Diagnoses change','Show the evidence','Link terminology across the stay, explained.','INSIGHT 23 · LETTER L',fs=92,kt=1510)
