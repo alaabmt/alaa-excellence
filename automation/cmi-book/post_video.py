@@ -13,6 +13,9 @@ import post_linkedin as pl  # noqa: E402
 import post_cmi as pc  # noqa: E402
 
 
+APPROVED = set(json.loads((HERE / "videos" / "approved.json").read_text())["approved_days"]) if (HERE / "videos" / "approved.json").exists() else set()
+
+
 def text(n):
     p = pc.DATA["posts"][n - 1]
     tags = " ".join("{hashtag|\\#|" + t + "}" for t in pc.DATA["hashtags"])
@@ -20,9 +23,17 @@ def text(n):
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("cmd", choices=["post"])
-    ap.add_argument("--day", type=int, required=True); ap.add_argument("--dry-run", action="store_true")
+    ap = argparse.ArgumentParser(); ap.add_argument("cmd", choices=["post", "next"])
+    ap.add_argument("--day", type=int); ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args(); n = a.day
+    done = pc.posted_days()
+    if a.cmd == "next":
+        nxt = next((d for d in range(19, 31) if d not in done), 0)
+        ok = nxt in APPROVED
+        print(json.dumps({"next_day": nxt, "approved": ok, "video_exists": (HERE / "videos" / f"Day{nxt:02d}_EN.mp4").exists() if nxt else False}))
+        return
+    if not n: sys.exit("--day is required")
+    if n not in APPROVED: sys.exit(f"Day {n} is not in videos/approved.json: the owner has not approved this video yet. Do not post.")
     vid = HERE / "videos" / f"Day{n:02d}_EN.mp4"; thumb = HERE / "videos" / f"Day{n:02d}_thumb_9x16.png"
     for f in (vid, thumb):
         if not f.exists(): sys.exit(f"Missing {f}")
