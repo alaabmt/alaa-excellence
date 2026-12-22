@@ -50,7 +50,7 @@ ar.append(('dark',f"""<div class="cover-logo">{imgs("logo")}</div>
   <div class="swipe">← اسحب للمتابعة</div>""",NAME))
 ar.append(('',f"""<div class="kicker">الفكرة</div>
   <h2>ما مطابقة الأدوية، ولماذا تهم؟</h2>
-  <p class="lead">أن يبني شخص مدرَّب أدق قائمة ممكنة بأدوية المريض، ويقارنها بالأدوية المطلوبة في المستشفى، ويصحّح ما يختلف ويوثّقه، عند الدخول وعند الخروج.</p>
+  <p class="lead">مطابقة الأدوية أن يبني شخص مدرَّب أدق قائمة ممكنة بأدوية المريض، ويقارنها بالأدوية المطلوبة في المستشفى، ويصحّح ما يختلف ويوثّقه، عند الدخول وعند الخروج.</p>
   <div class="box">
     <p>ويُسمّى كل اختلاف بين ما يتناوله المريض فعلًا وما هو مطلوب أو مدوّن «عدم تطابق في الأدوية». وقد رُبط عدم التطابق بالحوادث الدوائية الضارة، وهي الأذى الذي يسببه دواء. وسؤال هذه الدراسات: كم حالة عدم تطابق توجد؟ وهل يجعل تصحيحها المرضى أكثر أمانًا؟</p>
   </div>""",C2))
@@ -66,11 +66,11 @@ ar.append(('',f"""<div class="kicker">مراجعة كوكرين ({L('2018')})</d
   <div style="margin-top:14px">
     <div class="stat"><span class="n" {SL}>{L('0.53')}</span><p>هي نسبة الخطر في {L('20')} تجربة قارنت نسبة المرضى الذين وقعت لهم حالة واحدة على الأقل: نحو {L('53')} مريضًا مع المطابقة مقابل كل {L('100')} في الرعاية المعتادة.</p></div>
   </div>
-  <p class="small" style="margin-top:14px">كوكرين جهة تنشر مراجعات منهجية للدليل الصحي. وجمعت هذه المراجعة {L('25')} تجربة عشوائية شملت {L('6,995')} مشاركًا. وقدّر الباحثون اليقين بطريقة {L('GRADE')}، وهي طريقة لتقدير مدى الثقة بالدليل، بأنه منخفض جدًا. وفي الحوادث الدوائية الضارة بلغت نسبة الخطر {L('1.09')}، وفترة الثقة، أي المدى الذي يرجَّح أن تقع فيه القيمة الحقيقية، من {L('0.91')} إلى {L('1.30')} تشمل القيمة {L('1')}، أي انعدام الفرق. وخلصوا إلى أنه لا يقين بأثر المطابقة في الحوادث الدوائية الضارة ولا في استخدام الخدمات الصحية.</p>""",C2))
+  <p class="small" style="margin-top:14px">كوكرين جهة تنشر مراجعات منهجية للدليل الصحي. وجمعت هذه المراجعة {L('25')} تجربة عشوائية شملت {L('6,995')} مشاركًا. وقدّر الباحثون اليقين بطريقة {L('GRADE')}، وهي طريقة لتقدير مدى الثقة بالدليل، بأن يقين الدليل على خفض عدم التطابق منخفض جدًا. وفي الحوادث الدوائية الضارة بلغت نسبة الخطر {L('1.09')}، وفترة الثقة، أي المدى الذي يرجَّح أن تقع فيه القيمة الحقيقية، من {L('0.91')} إلى {L('1.30')} تشمل القيمة {L('1')}، أي انعدام الفرق، ويقين هذا الدليل منخفض. وخلصوا إلى أنه لا يقين بأثر المطابقة في الحوادث الدوائية الضارة ولا في استخدام الخدمات الصحية.</p>""",C2))
 ar.append(('',f"""<div class="kicker">استعراض للمراجعات ({L('2019')})</div>
   <h2 style="line-height:1.8">قلّة من المراجعات تتسق خلاصاتها مع أثر للمطابقة وحدها</h2>
   <ul class="clean">
-    <li {LI}>جمع هذا الاستعراض {L('11')} مراجعة منهجية. وضمّت أغلب المراجعات دراسات لحزم من الإجراءات تُعدّ المطابقة عنصرًا مركزيًا فيها.</li>
+    <li {LI}>جمع هذا الاستعراض {L('11')} مراجعة منهجية، صُنّفت تسع منها عالية الجودة. وضمّت أغلب المراجعات دراسات لحزم من الإجراءات تُعدّ المطابقة عنصرًا مركزيًا فيها.</li>
     <li {LI}>وجدت {L('3')} من {L('5')} مراجعات نظرت في كل أنواع عدم التطابق دليلًا منخفض الجودة جدًا على أن التدخلات قلّلته. ولم تجد أي من مراجعتين نظرتا في الحالات المهمة سريريًا أثرًا.</li>
     <li {LI}>ولم تجد أي من {L('4')} مراجعات نظرت في النتائج السريرية أثرًا. وخلص الباحثون إلى أن أقلية من المراجعات التسع عالية الجودة جاءت خلاصاتها متسقة مع أثر للمطابقة وحدها، وأن هذه الخلاصات كلها تقريبًا قامت على دليل منخفض الجودة جدًا.</li>
   </ul>""",C3))
@@ -79,7 +79,7 @@ ar.append(('',f"""<div class="kicker">برنامج في {L('18')} مستشفى</
   <div style="margin-top:14px">
     <div class="stat"><span class="n" dir="rtl" style="font-size:48px;min-width:360px;direction:rtl;unicode-bidi:isolate">من {L('2.85')} إلى {L('0.98')}</span><p>هو انخفاض معدل عدم التطابق في أوامر الدخول أو الخروج لكل مريض خلال البرنامج، في عيّنة من {L('4,947')} مريضًا في دراسة لتحسين الجودة بين عامي {L('2016')} و{L('2018')}.</p></div>
   </div>
-  <p class="small" style="margin-top:14px">قدّم البرنامج للمستشفيات مجموعة أدوات فيها {L('17')} تدخلًا على مستوى النظام، وهي تغييرات في تنظيم العمل، و{L('6')} على مستوى المريض، وهي إجراءات تُقدَّم للمريض نفسه ولم يتلقّها كل المرضى، مع مرشد من الأطباء لكل موقع. وفي تحليل للمواقع السبعة عشر، ارتبط التدخل بانخفاض نسبي قدره {L('5%')} كل شهر مقارنةً بالاتجاه الذي كان قائمًا قبله. لكن الدراسة قارنت المواقع نفسها قبل التغييرات وبعدها، وكان مقياسها عدّ حالات عدم التطابق في الأوامر، لا الضرر الذي يلحق بالمرضى.</p>""",C4))
+  <p class="small" style="margin-top:14px">قدّم البرنامج للمستشفيات مجموعة أدوات فيها {L('17')} تدخلًا على مستوى النظام، وهي تغييرات في تنظيم العمل، و{L('6')} على مستوى المريض، وهي إجراءات تُقدَّم للمريض نفسه ولم يتلقّها كل المرضى، مع مرشد من الأطباء لكل موقع. وفي تحليل للمواقع السبعة عشر التي توافرت فيها بيانات كافية، ارتبط التدخل بانخفاض نسبي قدره {L('5%')} كل شهر مقارنةً بالاتجاه الذي كان قائمًا قبله. لكن الدراسة قارنت المواقع نفسها قبل التغييرات وبعدها، وكان مقياسها عدّ حالات عدم التطابق في الأوامر، لا الضرر الذي يلحق بالمرضى.</p>""",C4))
 ar.append(('',f"""<div class="kicker">ما ارتبط بأكبر انخفاض</div>
   <h2 style="line-height:1.8">أدق قائمة في قسم الطوارئ ارتبطت بأكبر انخفاض</h2>
   <div style="margin-top:14px">
@@ -100,7 +100,7 @@ ar.append(('',f"""<div class="kicker">المصادر وحدود الدليل</di
   <ul class="clean" style="margin-top:2px">
     <li style="font-size:22px;padding:6px 0">وصفت مراجعة كوكرين اليقين على عدم التطابق بأنه منخفض جدًا، وعلى الحوادث الدوائية الضارة بأنه منخفض. ووجد استعراض المراجعات أن أقلية من المراجعات عالية الجودة تتسق خلاصاتها مع أثر للمطابقة وحدها.</li>
     <li style="font-size:22px;padding:6px 0">شملت الدراسة السويسرية {L('100')} مريض في جناح واحد، وقاست عدم التطابق لا الضرر. وقارنت دراسة أمريكا الشمالية المواقع نفسها قبل التغييرات وبعدها، وقارن تحليل 2023 المرضى بحسب ما تلقوه.</li>
-    <li style="font-size:22px;padding:6px 0">ولا تذكر الملخصات أن أيًّا من الدراسات أُجريت في بلد عربي، ولم تختبر أي منها المطابقة خارج الرعاية الصحية.</li>
+    <li style="font-size:22px;padding:6px 0">ولا يذكر ما نُشر من ملخصات هذه الدراسات أن أيًّا من الدراسات أُجريت في بلد عربي، ولم تختبر أي منها المطابقة خارج الرعاية الصحية.</li>
   </ul>
   <p class="small" style="margin-top:6px;font-size:18px;line-height:1.5"><b>تنويه تحريري:</b> الآراء والتحليلات الواردة في هذا المقال تمثل رأي الكاتب وتحليله المهني استنادًا إلى المصادر المشار إليها، ولا تمثل بالضرورة المواقف الرسمية للجهات المذكورة. وللاطلاع على المعلومات والمراجع الأصلية والكاملة والأحدث، يُرجى الرجوع مباشرة إلى المصادر الأصلية والوثائق الرسمية الواردة في قائمة المراجع.</p>
   {REFS}
@@ -109,8 +109,8 @@ ar.append(('',f"""<div class="kicker">المصادر وحدود الدليل</di
 en=[]
 en.append(('dark',f"""<div class="cover-logo">{imgs("logo")}</div>
   <div class="kicker">Operational Excellence · What the research says</div>
-  <h1 style="font-size:52px">When a patient is admitted to the hospital, staff write down the patient's medicines. The list can miss a medicine taken at home or record a wrong dose.</h1>
-  <h1 class="dim" style="margin-top:12px;font-size:35px">On one ward in Switzerland, a pharmacist's lists for 100 patients differed from the physicians' lists in 524 places. Across 18 hospitals or health systems in North America, the rate per patient fell from 2.85 to 0.98 during the program. This was a before-and-after study. Cochrane, an organization that reviews health evidence, found 25 randomized trials. It rated the evidence on discrepancies as very low certainty, and could not say whether reconciliation changes harm from medicines.</h1>
+  <h1 style="font-size:48px">When a patient is admitted to the hospital, staff write down the patient's medicines. The list can miss a medicine taken at home or record a wrong dose.</h1>
+  <h1 class="dim" style="margin-top:10px;font-size:31px">On one ward in Switzerland, a pharmacist's lists for 100 patients differed from the physicians' lists in 524 places, each one a discrepancy. In a quality improvement program at 18 hospitals or health systems in North America, the discrepancy rate per patient fell from 2.85 to 0.98. This was a before-and-after study. Cochrane, an organization that reviews health evidence, found 25 randomized trials (studies that assign patients to groups by chance). It rated the evidence that checking the lists reduces discrepancies as very low certainty, and could not say whether it changes harm from medicines.</h1>
   <p class="lead">So what do five studies published from 2018 to 2023 show?</p>
   <div class="swipe">Swipe →</div>""",EN_NAME))
 en.append(('',f"""<div class="kicker">The idea</div>
@@ -129,9 +129,9 @@ en.append(('',f"""<div class="kicker">The Cochrane review (2018)</div>
   <div style="margin-top:14px">
     <div class="stat"><span class="n" {SL}>0.53</span><p>was the risk ratio across 20 trials that compared patients with at least one discrepancy: about 53 patients with reconciliation for every 100 with usual care.</p></div>
   </div>
-  <p class="small" style="margin-top:14px">Cochrane publishes systematic reviews, which collect and assess the studies on one question. This review included 25 randomized trials with 6,995 participants. The researchers used GRADE, a standard method for judging how much confidence evidence deserves, and rated the certainty as very low. For adverse drug events the risk ratio was 1.09, and its 95% confidence interval, 0.91 to 1.30, includes 1, meaning no difference. They could not say whether reconciliation changes adverse drug events or use of health care.</p>""",C2))
+  <p class="small" style="margin-top:14px">Cochrane publishes systematic reviews, which collect and assess the studies on one question. This review included 25 randomized trials (studies that assign patients to groups by chance) with 6,995 participants. The researchers used GRADE, a standard method for judging how much confidence evidence deserves, and rated the certainty as very low. For adverse drug events the risk ratio was 1.09, and its 95% confidence interval, 0.91 to 1.30, includes 1, meaning no difference. They could not say whether reconciliation changes adverse drug events or use of health care.</p>""",C2))
 en.append(('',f"""<div class="kicker">An overview of systematic reviews (2019)</div>
-  <h2 style="line-height:1.3">Only a minority of reviews found an effect of reconciliation alone</h2>
+  <h2 style="line-height:1.3">Few reviews drew conclusions pointing to an effect of reconciliation alone</h2>
   <ul class="clean">
     <li {LI}>This overview, a review of reviews, gathered 11 systematic reviews. Most of the reviews included studies of bundles of actions in which reconciliation was a central component.</li>
     <li {LI}>Three of the five reviews that counted all discrepancies found very low-quality evidence that interventions reduced them. Neither of two reviews on clinically significant discrepancies found an intervention effect.</li>
