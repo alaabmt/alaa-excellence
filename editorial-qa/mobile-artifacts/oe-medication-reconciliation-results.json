@@ -1,0 +1,58 @@
+[
+  {
+    "viewport": 320,
+    "pageWidth": 320,
+    "h1Visible": true,
+    "direction": "rtl",
+    "tablesScrollable": true,
+    "listenControlVisible": true,
+    "stopControlPresent": true,
+    "speedControlPresent": true,
+    "requestedWidth": 320,
+    "expectedDirection": "rtl",
+    "directionCorrect": true,
+    "pass": true
+  },
+  {
+    "viewport": 375,
+    "pageWidth": 375,
+    "h1Visible": true,
+    "direction": "rtl",
+    "tablesScrollable": true,
+    "listenControlVisible": true,
+    "stopControlPresent": true,
+    "speedControlPresent": true,
+    "requestedWidth": 375,
+    "expectedDirection": "rtl",
+    "directionCorrect": true,
+    "pass": true
+  },
+  {
+    "viewport": 390,
+    "pageWidth": 390,
+    "h1Visible": true,
+    "direction": "rtl",
+    "tablesScrollable": true,
+    "listenControlVisible": true,
+    "stopControlPresent": true,
+    "speedControlPresent": true,
+    "requestedWidth": 390,
+    "expectedDirection": "rtl",
+    "directionCorrect": true,
+    "pass": true
+  },
+  {
+    "viewport": 430,
+    "pageWidth": 430,
+    "h1Visible": true,
+    "direction": "rtl",
+    "tablesScrollable": true,
+    "listenControlVisible": true,
+    "stopControlPresent": true,
+    "speedControlPresent": true,
+    "requestedWidth": 430,
+    "expectedDirection": "rtl",
+    "directionCorrect": true,
+    "pass": true
+  }
+]
