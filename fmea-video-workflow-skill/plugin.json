@@ -1,0 +1,7 @@
+{
+  "name": "fmea-video-workflow",
+  "version": "0.1.0",
+  "description": "دليل عمل لإنتاج فيديوهات منهجية هندسة الوقاية (FMEA) تحت هوية تميّز 10X بمعايير الدكتور علاء محمد أحمد.",
+  "author": {"name": "Dr. Alaa Mohammad Ahmed"},
+  "skills": "./skills/"
+}
