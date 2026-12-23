@@ -2,7 +2,7 @@
 
 | # | المقال (slug) | المصدر العلمي (DOI) | نوع الافتتاح | الإصدار | الحالة | المنصات والروابط |
 |---|---|---|---|---|---|---|
-| 1 | boiler-misfire-fmea | 10.21831/jeatech.v7i01.102648 | سؤال | v3 (1:59.9) | معتمدة 23 ديسمبر 2026؛ هاتف حقيقي: NOT VERIFIED | لينكدإن: https://www.linkedin.com/feed/update/urn:li:ugcPost:7541410457790783488/ — فيسبوك وإنستغرام: ينتظران رمز Meta جديدًا — تيك توك وسناب: رفع يدوي |
+| 1 | boiler-misfire-fmea | 10.21831/jeatech.v7i01.102648 | سؤال | v3 (1:59.9) | معتمدة 23 ديسمبر 2026؛ هاتف حقيقي: NOT VERIFIED | لينكدإن: https://www.linkedin.com/feed/update/urn:li:ugcPost:7541410457790783488/ — فيسبوك وإنستغرام: أفاد المالك بنشرها يدويًا عبر Meta Business Suite في 23 ديسمبر 2026؛ روابط المنشورين لم تصل ولم يُتحقق منها — تيك توك وسناب: رفع يدوي |
 
 مرشحات أولى جاهزة (مقالات منشورة): ICU، prefab-housebuilding-fmea، flexible-assembly-pfmea، railway-sensor-cyber-fmea، boiler-misfire-fmea.
 
