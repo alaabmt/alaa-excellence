@@ -3,7 +3,7 @@
 | # | المقال (slug) | المصدر العلمي (DOI) | نوع الافتتاح | الإصدار | الحالة | المنصات والروابط |
 |---|---|---|---|---|---|---|
 | 1 | boiler-misfire-fmea | 10.21831/jeatech.v7i01.102648 | سؤال | النهائية (1:59.9)، بعد v6 | معتمدة 23 ديسمبر 2026؛ المنشور على لينكدإن هو v3؛ هاتف حقيقي: NOT VERIFIED | لينكدإن: https://www.linkedin.com/feed/update/urn:li:ugcPost:7541410457790783488/ — فيسبوك وإنستغرام: أفاد المالك بنشرها يدويًا عبر Meta Business Suite في 23 ديسمبر 2026؛ روابط المنشورين لم تصل ولم يُتحقق منها — تيك توك وسناب: رفع يدوي |
-| 2 | dairy-wastewater-fmea (مسودة #362) | 10.1007/s11270-026-09460-x | مفارقة | v1 (1:58.2) | اعتمدها المالك 24 ديسمبر 2026؛ هاتف حقيقي: NOT VERIFIED | لينكدإن (بأمر صريح لهذا الفيديو): https://www.linkedin.com/feed/update/urn:li:ugcPost:7541818517298475009/ — يوتيوب: https://youtu.be/tCECBgZPhIQ (رُفع خاصًا على Tamayuz10x في 24 ديسمبر 2026، والمالك يجعله عامًا من Studio) — الموقع: لم تُنشر بعد. عند نشر المقال يُستبدل رابط /fmea في نص المنشور برابط المقال |
+| 2 | dairy-wastewater-fmea | 10.1007/s11270-026-09460-x | مفارقة | v1 (1:58.2) | اعتمدها المالك 24 ديسمبر 2026؛ هاتف حقيقي: NOT VERIFIED | لينكدإن (بأمر صريح لهذا الفيديو): https://www.linkedin.com/feed/update/urn:li:ugcPost:7541818517298475009/ — يوتيوب: https://youtu.be/tCECBgZPhIQ (رُفع خاصًا على Tamayuz10x في 24 ديسمبر 2026، والمالك يجعله عامًا من Studio) — الموقع: https://tamayuz10x.com/article-preventive-engineering-dairy-wastewater-fmea.html (#362، 24 ديسمبر 2026). تعديل نص منشور لينكدإن عبر الواجهة يُرفض من هنا (400 Syntax exception in path variables): يعدّله المالك يدويًا |
 
 مرشحات أولى جاهزة (مقالات منشورة): ICU، prefab-housebuilding-fmea، flexible-assembly-pfmea، railway-sensor-cyber-fmea، boiler-misfire-fmea.
 
