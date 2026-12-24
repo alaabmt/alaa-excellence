@@ -1,0 +1,130 @@
+{
+  "slug": "dairy-wastewater-fmea",
+  "source": {
+    "doi": "10.1007/s11270-026-09460-x",
+    "title": "Integration of Failure Mode and Effects Analysis and Full-Scale Treatment Plant Monitoring for the Management of Dairy Wastewater: Evidence from a Case Study",
+    "full_text_read": true,
+    "full_text_origin": "Publisher PDF in the University of Insubria repository (IrInSubria), 14 pages",
+    "supplementary_opened": [],
+    "supplementary_missing": [
+      "Supplementary file (Figure S1, dissolved oxygen) not opened: the publisher site returned an automated-access challenge"
+    ],
+    "inventory_updated": "2026-12-24"
+  },
+  "items": [
+    {
+      "id": "Table 1",
+      "type": "table",
+      "title_original": "Chemical and biochemical properties of the DWW at SPi compared to urban WW",
+      "page_or_location": "Water, Air, & Soil Pollution 2026;237:816",
+      "importance": "supporting",
+      "license": "CC BY 4.0 (open access; reuse with attribution)",
+      "placement": null,
+      "treatment": "excluded",
+      "verification": "opened",
+      "notes": "Ranges of the incoming dairy wastewater.",
+      "exclusion_reason": "Background water chemistry; not needed for the FMEA reading."
+    },
+    {
+      "id": "Table 2",
+      "type": "table",
+      "title_original": "List of risks and consequences in each phase",
+      "page_or_location": "Water, Air, & Soil Pollution 2026;237:816",
+      "importance": "core",
+      "license": "CC BY 4.0 (open access; reuse with attribution)",
+      "placement": "source-table-3",
+      "treatment": "translated",
+      "verification": "verified-values",
+      "notes": "All ten risks, merged with Table 3 and shortened."
+    },
+    {
+      "id": "Table 3",
+      "type": "table",
+      "title_original": "Results of the FMEA",
+      "page_or_location": "Water, Air, & Soil Pollution 2026;237:816",
+      "importance": "core",
+      "license": "CC BY 4.0 (open access; reuse with attribution)",
+      "placement": "source-table-3",
+      "treatment": "translated",
+      "verification": "verified-values",
+      "notes": "All ten products recomputed and matched; five above 100."
+    },
+    {
+      "id": "Table 4",
+      "type": "table",
+      "title_original": "Results of the updated FMEA on R2, R5, R6 and R10",
+      "page_or_location": "Water, Air, & Soil Pollution 2026;237:816",
+      "importance": "core",
+      "license": "CC BY 4.0 (open access; reuse with attribution)",
+      "placement": "source-table-4",
+      "treatment": "translated",
+      "verification": "verified-values",
+      "notes": "16, 12, 12, 12 recomputed. With severity unchanged: 24, 42, 36, 36 (our calculation)."
+    },
+    {
+      "id": "Figure 1",
+      "type": "figure",
+      "title_original": "Sampling points considered in the study",
+      "page_or_location": "Water, Air, & Soil Pollution 2026;237:816",
+      "importance": "supporting",
+      "license": "CC BY 4.0 (open access; reuse with attribution)",
+      "placement": null,
+      "treatment": "summarized",
+      "verification": "opened",
+      "notes": "Factory to grease trap, sewer, plant, outlet.",
+      "exclusion_reason": "Route described in text; figure not reproduced."
+    },
+    {
+      "id": "Figure 2",
+      "type": "figure",
+      "title_original": "Scheme of the risk assessment",
+      "page_or_location": "Water, Air, & Soil Pollution 2026;237:816",
+      "importance": "core",
+      "license": "CC BY 4.0 (open access; reuse with attribution)",
+      "placement": null,
+      "treatment": "summarized",
+      "verification": "opened",
+      "notes": "Five phases A1–A5 with input, steps, output.",
+      "exclusion_reason": "Described in step 2; figure not reproduced."
+    },
+    {
+      "id": "Figure 3",
+      "type": "figure",
+      "title_original": "Concentrations at SP1, SP2 and SP3",
+      "page_or_location": "Water, Air, & Soil Pollution 2026;237:816",
+      "importance": "supporting",
+      "license": "CC BY 4.0 (open access; reuse with attribution)",
+      "placement": null,
+      "treatment": "excluded",
+      "verification": "opened",
+      "notes": "Bars with 95% CI, n=7.",
+      "exclusion_reason": "Plant chemistry; only the overall result is used."
+    },
+    {
+      "id": "Figure 4",
+      "type": "figure",
+      "title_original": "Removal efficiencies in the WWTP",
+      "page_or_location": "Water, Air, & Soil Pollution 2026;237:816",
+      "importance": "supporting",
+      "license": "CC BY 4.0 (open access; reuse with attribution)",
+      "placement": null,
+      "treatment": "excluded",
+      "verification": "not-verified",
+      "notes": "Values available in the text of Section 3.1.4.",
+      "exclusion_reason": "Not used in the article."
+    },
+    {
+      "id": "Figure 5",
+      "type": "figure",
+      "title_original": "TSS, COD and FAO before and after the upgrade",
+      "page_or_location": "Water, Air, & Soil Pollution 2026;237:816",
+      "importance": "core",
+      "license": "CC BY 4.0 (open access; reuse with attribution)",
+      "placement": null,
+      "treatment": "summarized",
+      "verification": "opened",
+      "notes": "-72.4%, -50.9%, -39.5% match the text; caption says SP2, text says SP1.",
+      "exclusion_reason": "Values given in text; figure not reproduced."
+    }
+  ]
+}
