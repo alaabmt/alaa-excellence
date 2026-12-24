@@ -2,7 +2,7 @@
 import numpy as np, wave, json
 W=json.load(open('ctaw.json'))
 from scipy.signal import butter,sosfilt,sosfiltfilt,fftconvolve
-SR=44100; OFF=2.0; T=116.484; N=int(T*SR); rg=np.random.default_rng(7)
+SR=44100; OFF=2.0; T=118.586; N=int(T*SR); rg=np.random.default_rng(7)
 bed=np.zeros((N,2)); fx=np.zeros((N,2)); mus=np.zeros((N,2))
 def bp(x,a,b,o=2): return sosfilt(butter(o,[a,b],'band',fs=SR,output='sos'),x)
 def lp(x,a,o=2): return sosfilt(butter(o,a,'low',fs=SR,output='sos'),x)
@@ -87,12 +87,13 @@ put(fx,pop(520,.14),wd(3,7),.11,-.5); put(fx,bell(466.2,1.5,.4),wd(3,7)+.02,.06,
 # ---- 4 one hundred children
 a_=wd(4,2)-.25
 for i in range(25): put(fx,pop(560+14*i,.05),a_+.004*i*4,.028,(4.5-i%10)/9)
-n=wd(4,7)
-for i in range(48): put(fx,pop(520+9*i,.06),n+i*.021,.034,(4.5-(2*i)%10)/9)
-put(fx,bell(784,1.8,.5),n+1.05,.08,.4); m=wd(4,13)
+m=wd(4,8)-.05
 for i in range(5): put(fx,pop(430+35*i,.12),m+i*.09,.12,-.3-.08*i)
-put(fx,bell(392,1.8,.5),m+.45,.08,-.4); put(fx,pop(360,.16),wd(4,15),.12)
-put(fx,cloth(),wd(4,19),.06); f=wd(4,22); put(fx,shimmer(.9,784,12),f-.05,.05); put(fx,lp(heart(),220),f+.5,.14); put(fx,lp(heart(),220),f+1.2,.12)
+put(fx,bell(392,1.8,.5),m+.45,.08,-.4); h=wd(4,12)-.12; put(fx,sweep(.45,294,440,1)*env(.45,.03,.25),h,.045,-.4); put(fx,pop(400,.16),h+.05,.12,-.3); put(fx,bell(440,1.6,.4),h+.1,.06,-.3)
+n=wd(4,20)-.1
+for i in range(48): put(fx,pop(520+9*i,.06),n+i*.021,.022,(4.5-(2*i)%10)/9)
+put(fx,bell(784,1.8,.5),n+1.05,.045,.4)
+put(fx,cloth(),wd(4,24),.06); f=wd(4,28); put(fx,shimmer(.9,784,12),f-.05,.05); put(fx,lp(heart(),220),f+.5,.14); put(fx,lp(heart(),220),f+1.2,.12)
 # ---- 5 notice, write, tell
 put(fx,whoosh(.8,500,1700,.6),cut(5)+.5,.06)
 for i,(k,p) in enumerate(((7,.5),(12,-.5),(15,.5))): put(fx,pop((520,470,420)[i],.14),wd(5,k),.13,p); put(fx,bell((587.3,523.3,440)[i],1.5,.5),wd(5,k)+.02,.07,p)
@@ -151,7 +152,7 @@ def pad(fr,d):
 def key(f,d=2.6): t=tt(d); return norm(sum(a*np.sin(2*np.pi*f*h*t)*np.exp(-t*(1.5+h*.9)) for h,a in((1,1),(2,.38),(3,.13),(4,.06),(5,.025))))*np.minimum(1,t/.008)
 M=lambda n:440*2**((n-69)/12)
 Am,F_,C_,G_,Em,Dm=(45,57,60,64),(41,53,57,60),(48,60,64,67),(43,55,59,62),(40,52,55,59),(50,57,62,65)
-c_=cut; seg=[(-2,0,[Am]),(0,wd(1,6),[C_]),(wd(1,6),c_(2),[Am,F_]),(c_(2),wd(2,12),[C_,G_]),(wd(2,12),c_(3),[Am,F_]),(c_(3),c_(4),[Dm,Am,F_,G_]),(c_(4),wd(4,15),[C_,G_,F_]),(wd(4,15),wd(4,22),[Am]),(wd(4,22),c_(5),[C_]),(c_(5),wd(5,17),[Am,F_,Dm]),(wd(5,17),c_(6),[F_,G_]),(c_(6),wd(6,11),[C_,G_]),(wd(6,11),c_(7),[Am,F_]),(c_(7),c_(8),[C_,G_,Am,F_,C_]),(c_(8),wd(8,5),[Am]),(wd(8,5),c_(9),[F_,G_]),(c_(9),S0(10),[C_,G_])]
+c_=cut; seg=[(-2,0,[Am]),(0,wd(1,6),[C_]),(wd(1,6),c_(2),[Am,F_]),(c_(2),wd(2,12),[C_,G_]),(wd(2,12),c_(3),[Am,F_]),(c_(3),c_(4),[Dm,Am,F_,G_]),(c_(4),wd(4,12),[C_,G_]),(wd(4,12),wd(4,18),[Dm]),(wd(4,18),wd(4,24),[F_]),(wd(4,24),wd(4,28),[Am]),(wd(4,28),c_(5),[C_]),(c_(5),wd(5,17),[Am,F_,Dm]),(wd(5,17),c_(6),[F_,G_]),(c_(6),wd(6,11),[C_,G_]),(wd(6,11),c_(7),[Am,F_]),(c_(7),c_(8),[C_,G_,Am,F_,C_]),(c_(8),wd(8,5),[Am]),(wd(8,5),c_(9),[F_,G_]),(c_(9),S0(10),[C_,G_])]
 CH=[]
 for a_,b_,cs in seg:
     L_=(b_-a_)/len(cs)
