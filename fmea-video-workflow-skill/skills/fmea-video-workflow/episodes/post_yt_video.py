@@ -19,10 +19,12 @@ _,v,desc,title=a[:4]; priv=a[a.index('--privacy')+1] if '--privacy' in a else 'u
 assert len(title)<=100 and len(text.encode())<=5000 and not set('<>')&set(title+text) and priv in('unlisted','private','public')
 print(json.dumps({'title':title,'bytes':len(data),'privacy':priv,'description_chars':len(text)},ensure_ascii=False))
 if '--publish' not in a: sys.exit('dry run; nothing sent')
-if not check(): sys.exit('not uploaded')
+if '--unchecked-private' in a:  # read quota exhausted: channel cannot be checked first, so only a private upload is allowed
+    if priv!='private': sys.exit('unchecked upload must be private')
+elif not check(): sys.exit('not uploaded')
 body={'snippet':{'title':title,'description':text,'categoryId':'27','defaultLanguage':'ar','defaultAudioLanguage':'ar'},'status':{'privacyStatus':priv,'selfDeclaredMadeForKids':False}}
 s,h,b=call('POST',API+'/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status',json.dumps(body).encode(),{'Content-Type':'application/json; charset=UTF-8','X-Upload-Content-Type':'video/mp4','X-Upload-Content-Length':str(len(data))})
 loc={k.lower():x for k,x in h.items()}.get('location')
 if s!=200 or not loc: sys.exit(f'upload not started: {s} {b[:300]!r}')
 s,_,b=call('PUT',loc,data,{'Content-Type':'video/mp4'}); d=json.loads(b or b'{}')
-print(json.dumps({'http':s,'id':d.get('id'),'status':d.get('status'),'url':f"https://youtu.be/{d.get('id')}" if d.get('id') else None,'error':d.get('error',{}).get('message')},ensure_ascii=False))
+print(json.dumps({'http':s,'id':d.get('id'),'status':d.get('status'),'right_channel':d.get('snippet',{}).get('channelId')==CHANNEL,'channel':d.get('snippet',{}).get('channelTitle'),'url':f"https://youtu.be/{d.get('id')}" if d.get('id') else None,'error':d.get('error',{}).get('message')},ensure_ascii=False))
