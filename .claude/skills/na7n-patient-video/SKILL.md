@@ -56,6 +56,7 @@ description: Use when writing, voicing or producing Arabic patient-education vid
 - `anim/scene.js`: المشاهد كدالة في الزمن، و`anim/shoot.js`: `sheet` للمراجعة و`full 30 K 4` للتصيير على أربع عمليات متوازية (نحو دقيقة).
 - `anim/sfx.py`: المؤثرات والمزج. يقرأ `../ig/lupus-instagram-amal.mp3` و`../ig/cta.wav` (حوّله من `cta.mp3`)، ويحتاج إلى numpy وscipy.
 - `ig/join.py` و`ig/cta2.py`: ضبط مستوى التسجيل ومعالجته. بعدها `loudnorm` بمرحلتين إلى ‎-14 LUFS.
+- `ep2/`: الحلقة الثانية (التشخيص) مثال على حلقة جديدة فوق المحرّك نفسه: انسخ ملفات `anim/` ثم ملفات `ep2/anim/` فوقها. `ep2.js` يعيد تعريف الغلاف والمشاهد، ويستعمل مشهد الفجر والمصادر والختام كما هي بإزاحة زمنية. توقيت الكلمات في `ep2/voice/tl.json`، والتسجيل في `ep2/voice/amal2.mp3` (حوّله إلى `amal2.wav`). `sfx.py` يقرأ `cta.wav` من `../../ig/`.
 
 ## النص
 - فصحى مبسّطة، وكل مصطلح طبي يُشرح عند أول ذكر.
