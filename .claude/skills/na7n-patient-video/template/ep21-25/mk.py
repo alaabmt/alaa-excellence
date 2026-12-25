@@ -1,0 +1,22 @@
+import re,json,html,importlib.util as u,os
+os.chdir(os.path.dirname(os.path.abspath(__file__)))
+_s=u.spec_from_file_location('sc','scripts.py');_m=u.module_from_spec(_s);_s.loader.exec_module(_m);SRC,E,CLOSE=_m.SRC,_m.E,_m.CLOSE
+css=open('head.html').read()  # page style; needs the two readex-pro-*.woff2 files beside it
+N={21:'الحلقة الحادية والعشرون',22:'الحلقة الثانية والعشرون',23:'الحلقة الثالثة والعشرون',24:'الحلقة الرابعة والعشرون',25:'الحلقة الخامسة والعشرون'}
+r=.1214; let=lambda x:len(re.sub(r'[^\u0621-\u064A]','',x))
+mm=lambda d:f'{int(d+.5)//60}:{int(d+.5)%60:02d}'
+dur={e:sum(let(s[1])*r for s in x['S'])+.42*(len(x['S'])-1)+25.466 for e,x in E.items()}
+h=css+'<h1>نصوص الحلقات من 21 إلى 25</h1><p class=k>نَحْنُ | الذئبة. نصوص مقترحة، لم تُسجَّل بعد. لم يراجعها مختص، ولم تُنشر</p><div class=toc>'
+for e,x in E.items(): h+=f'<p><b>{N[e]}: {x["t"]}</b><br><span>{x["msg"]} | المدة المتوقعة نحو {mm(dur[e])} دقيقة</span></p>'
+h+='</div><div class=box><b>كيف تُقرأ هذه الصفحات؟</b><br>النص المشكّل هو ما ستقوله أمل. تحته فكرة الرسم المقترحة، ثم رقم المصدر والجملة الأصلية التي بُنيت عليها المعلومة. وفي آخر كل حلقة المصادر، وأسئلة للطبيب المراجع.<br>الختام واحد في الحلقات كلها: «'+CLOSE+'»</div>'
+for e,x in E.items():
+    keys=[]
+    for s in x['S']:
+        for a,_ in s[3]:
+            if a not in keys: keys.append(a)
+    assert len(keys)<=9,(e,len(keys))
+    h+=f'<div class=ep><h1>{N[e]}: {x["t"]}</h1><p class=k>المدة المتوقعة نحو {mm(dur[e])} دقيقة، مع الختام والمصادر</p><p class=msg>الرسالة: {x["msg"]}</p>'
+    for i,(t,v,vis,q) in enumerate(x['S'],1):
+        h+=f'<div class=s><p class=v><i>{i}. {t}</i>{v}</p><p class=vis><b>الرسم:</b> {vis}</p>'+''.join(f'<p class="q"><b>[{keys.index(a)+1}]</b> «{html.escape(b,quote=False)}»</p>' for a,b in q)+('' if q else '<p class=n>لا معلومة طبية في هذه الجملة.</p>')+'</div>'
+    h+='<h2>المصادر</h2><ol>'+''.join(f'<li>{SRC[k][0]}. {SRC[k][2]}.<br><span>{SRC[k][1]}</span></li>' for k in keys)+'</ol><div class=box><b>أسئلة للطبيب المراجع</b><br>'+'<br>'.join(x['Q'])+'<br><br>الاسم: .................................... التاريخ: .................... النص صحيح طبيًا: ☐ نعم ☐ يحتاج إلى تعديل</div></div>'
+open('review.html','w').write(h+'</html>')
