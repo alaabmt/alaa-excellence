@@ -1,0 +1,1 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch(),p=await b.newPage();await p.goto('file://'+process.cwd()+'/review.html');await p.evaluate(()=>document.fonts.ready);await p.pdf({path:'na7n-26-30-scripts.pdf',preferCSSPageSize:true,printBackground:true});await b.close()})()
