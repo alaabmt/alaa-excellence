@@ -45,6 +45,14 @@ jobs:
         run: python3 scripts/check_arabic_mobile.py
       - name: Render current or preceding published Qur'anic reflection at actual mobile widths
         run: python3 scripts/check_quran_reflection_mobile.py
+      - name: Render the OE evidence medication reconciliation article at actual mobile widths
+        env:
+          ARABIC_ARTICLE: article-oe-evidence-medication-reconciliation.html
+          EDITORIAL_REPORT: editorial-qa/oe-medication-reconciliation.json
+          MOBILE_ARTIFACT_PREFIX: oe-medication-reconciliation
+        run: python3 scripts/check_arabic_mobile.py
+      - name: Check OE evidence medication reconciliation editorial gates
+        run: python3 scripts/check_arabic_editorial.py article-oe-evidence-medication-reconciliation.html editorial-qa/oe-medication-reconciliation.json
       - name: Render the OE evidence intentional rounding article at actual mobile widths
         env:
           ARABIC_ARTICLE: article-oe-evidence-intentional-rounding.html
@@ -165,6 +173,7 @@ jobs:
             editorial-qa/oe-barcode.json
             editorial-qa/oe-dbn.json
             editorial-qa/oe-triage.json
+            editorial-qa/oe-medication-reconciliation.json
             editorial-qa/oe-rounding.json
             editorial-qa/oe-reminders.json
           if-no-files-found: error
