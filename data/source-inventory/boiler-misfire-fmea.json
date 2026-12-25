@@ -1,0 +1,105 @@
+{
+  "slug": "boiler-misfire-fmea",
+  "source": {
+    "doi": "10.21831/jeatech.v7i01.102648",
+    "title": "Analysis of boiler efficiency using the direct method and an integrated FMEA–fishbone approach: A case study at an automotive manufacturing plant",
+    "full_text_read": true,
+    "full_text_origin": "Journal PDF (11 pages)",
+    "supplementary_opened": [],
+    "supplementary_missing": [
+      "No supplementary files"
+    ],
+    "inventory_updated": "2026-12-20"
+  },
+  "items": [
+    {
+      "id": "Table 1",
+      "type": "table",
+      "title_original": "Operating time and downtime of the five boilers, July–August 2024",
+      "page_or_location": "Journal of Engineering and Applied Technology 2026;7(1):33–43",
+      "importance": "supporting",
+      "license": "CC BY-SA (journal open access; reuse with attribution and share-alike)",
+      "placement": null,
+      "treatment": "summarized",
+      "verification": "verified-values",
+      "notes": "Downtime 990/0/315/340/630 = 2,275 min; shares 43.5/0/13.8/14.9/27.7% recomputed.",
+      "exclusion_reason": "Five rows; the selection of Boiler No. 1 is stated in one sentence."
+    },
+    {
+      "id": "Table 2",
+      "type": "table",
+      "title_original": "Failure history of Boiler No. 1, July–August 2024",
+      "page_or_location": "Journal of Engineering and Applied Technology 2026;7(1):33–43",
+      "importance": "core",
+      "license": "CC BY-SA (journal open access; reuse with attribution and share-alike)",
+      "placement": "source-table-2",
+      "treatment": "translated",
+      "verification": "verified-values",
+      "notes": "Full table; 90 + 720 + 180 = 990 min; shares 9%, 73%, 18% computed by us."
+    },
+    {
+      "id": "Table 3",
+      "type": "table",
+      "title_original": "Daily operating data, enthalpies and direct-method efficiency of Boiler No. 1",
+      "page_or_location": "Journal of Engineering and Applied Technology 2026;7(1):33–43",
+      "importance": "supporting",
+      "license": "CC BY-SA (journal open access; reuse with attribution and share-alike)",
+      "placement": null,
+      "treatment": "summarized",
+      "verification": "verified-values",
+      "notes": "All 28 daily efficiencies recomputed with Eq. (2) and LHV 39,120.46 kJ/m3: match; mean 87.6%, aggregate 87.7%, SD 10.7 points; six days below 75%.",
+      "exclusion_reason": "28 rows of operating data; only the results are used."
+    },
+    {
+      "id": "Table 4",
+      "type": "table",
+      "title_original": "FMEA worksheet for Boiler No. 1",
+      "page_or_location": "Journal of Engineering and Applied Technology 2026;7(1):33–43",
+      "importance": "core",
+      "license": "CC BY-SA (journal open access; reuse with attribution and share-alike)",
+      "placement": "source-table-4",
+      "treatment": "translated",
+      "verification": "verified-values",
+      "notes": "Full table; products 7×7×5=245, 8×3×4=96, 6×4×4=96."
+    },
+    {
+      "id": "Table 5",
+      "type": "table",
+      "title_original": "Proposed maintenance strategy for preventing misfire",
+      "page_or_location": "Journal of Engineering and Applied Technology 2026;7(1):33–43",
+      "importance": "supporting",
+      "license": "CC BY-SA (journal open access; reuse with attribution and share-alike)",
+      "placement": null,
+      "treatment": "summarized",
+      "verification": "verified-values",
+      "notes": "Preventive, corrective and predictive actions for misfire only.",
+      "exclusion_reason": "Long action list; summarized in step 7."
+    },
+    {
+      "id": "Figure 3",
+      "type": "figure",
+      "title_original": "Fishbone diagram of the causes of misfire in Boiler No. 1",
+      "page_or_location": "Journal of Engineering and Applied Technology 2026;7(1):33–43",
+      "importance": "core",
+      "license": "CC BY-SA (journal open access; reuse with attribution and share-alike)",
+      "placement": null,
+      "treatment": "summarized",
+      "verification": "opened",
+      "notes": "Opened as a page image; five groups (man, method, machine, environment, system).",
+      "exclusion_reason": "Described in text; figure not reproduced."
+    },
+    {
+      "id": "Figures 1–2",
+      "type": "figure",
+      "title_original": "Daily efficiency profile; average S, O, D ratings",
+      "page_or_location": "Journal of Engineering and Applied Technology 2026;7(1):33–43",
+      "importance": "supporting",
+      "license": "CC BY-SA (journal open access; reuse with attribution and share-alike)",
+      "placement": null,
+      "treatment": "excluded",
+      "verification": "not-verified",
+      "notes": "Not opened; numbers taken from the text and tables.",
+      "exclusion_reason": "Not opened; the article says so."
+    }
+  ]
+}
