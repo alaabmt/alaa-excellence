@@ -69,3 +69,9 @@ def pour(d):
 def cloth(): return norm(bp(nz(.22),300,2200))*env(.22,.04,.14)
 M0=lambda n:440*2**((n-69)/12)
 cut=lambda i:S0(i)-.25
+
+def B(i,k,f=523.3,g=.07,p=0,u=430): put(fx,pop(u,.14),wd(i,k)-.1,.12,p); put(fx,bell(f,1.6,.5),wd(i,k)-.07,g,p)
+def ring2(t,g=.022,p=0): x=(np.sin(2*np.pi*440*tt(.5))+np.sin(2*np.pi*480*tt(.5)))*env(.5,.02,.06); put(fx,norm(lp(x,1600)),t,g,p)
+def low(t,g=.18): put(fx,lp(thud(1.0),700),t,g)
+def charge(t,d=1.0,up=1,g=.03,p=0): put(fx,sweep(d,262 if up else 523,523 if up else 196,1)*env(d,.08,.35),t,g,p)
+def seaS(d,lo=.15,hi=.55,c=520,s=0): return norm(bp(nz(d),c*.4,c*2.2))*lfo(d,.16,lo,hi,s)*env(d,.8,1.0)
