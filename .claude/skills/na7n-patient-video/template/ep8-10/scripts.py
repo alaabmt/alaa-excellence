@@ -1,9 +1,11 @@
-# Episodes 6 (approved text, one word moved in scene 5), 8, 9, 10. (عنوان المشهد، النص المشكّل، الفكرة المرئية، [(مصدر، اقتباس)])
+# Episodes 6 (approved text, word order changed in scenes 5 and 9), 8, 9, 10. (عنوان المشهد، النص المشكّل، الفكرة المرئية، [(مصدر، اقتباس)])
 import os
 _h=os.path.dirname(os.path.abspath(__file__)); _n={}; exec(open(next(p for p in (_h+'/../ep47/scripts.py',_h+'/../ep4-7/scripts.py') if os.path.exists(p))).read(),_n)
 SRC=dict(_n['SRC']); E={6:_n['E'][6]}; CLOSE=_n['CLOSE']; Q_talk=_n['Q_talk']; Q_team=_n['Q_team']
 # scene 5: same approved words; «أنتِ» moved before «السيارة» so its kasra is not swallowed by the stop
 E[6]['S']=[(t,x.replace('وَلَا تَقُودِي السَّيَّارَةَ أَنْتِ.','وَلَا تَقُودِي أَنْتِ السَّيَّارَة.'),v,q) for t,x,v,q in E[6]['S']]
+# scene 9: same words; «قولي» right after «الطوارئِ» was voiced with an open vowel (qawli) twice, so the sentence starts with «وَقُولِي»
+E[6]['S']=[(t,x.replace('وَفِي الطَّوَارِئِ قُولِي:','وَقُولِي فِي الطَّوَارِئ:'),v,q) for t,x,v,q in E[6]['S']]
 SRC.update({
 "owhsym":("مكتب صحة المرأة الأمريكي: أعراض الذئبة","https://womenshealth.gov/lupus/lupus-symptoms","تحديث 26 سبتمبر 2025","owhsym"),
 "nhslup":("هيئة الصحة البريطانية (NHS): الذئبة","https://www.nhs.uk/conditions/lupus/","مراجعة 19 يوليو 2023","nhslup"),
