@@ -1,10 +1,10 @@
 import sys,re,json,difflib
 from faster_whisper import WhisperModel
-m=WhisperModel('small',device='cpu',compute_type='int8',cpu_threads=2)
+m=WhisperModel('small',device='cpu',compute_type='int8',cpu_threads=1)
 import subprocess,numpy as np
 rd=lambda p:np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',p,'-ac','1','-ar','16000','-f','f32le','-'],capture_output=True).stdout,np.float32)
 n=lambda s:re.sub(r'\s+',' ',re.sub('[أإآٱ]','ا',re.sub('[ًٌٍَُِّْـ]','',re.sub(r'[^\w\s\u064b-\u0652]',' ',s))).replace('ى','ي').replace('ة','ه')).strip().split()
-J=[(e,i) for e in map(int,sys.argv[1].split(',')) for i in range(1,12)]
+J=[(e,i) for e in sys.argv[1].split(',') for i in range(1,14)]
 for e,i in J:
     d=f'ep{e}/voice'; W=json.load(open(d+'/words.json')) 
     if str(i) not in W: continue

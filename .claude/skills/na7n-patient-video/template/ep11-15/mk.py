@@ -1,12 +1,12 @@
 import re,json,html,importlib.util as u,os
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 _s=u.spec_from_file_location('sc','scripts.py');_m=u.module_from_spec(_s);_s.loader.exec_module(_m);SRC,E,CLOSE=_m.SRC,_m.E,_m.CLOSE
-css=open('head.html').read()  # page style; copy the two readex-pro-*.woff2 files from ../anim beside it
+css=open('head.html').read()  # page style; needs the two readex-pro-*.woff2 files beside it
 N={'R':'حلقة خاصة برمضان',11:'الحلقة الحادية عشرة',12:'الحلقة الثانية عشرة',13:'الحلقة الثالثة عشرة',14:'الحلقة الرابعة عشرة',15:'الحلقة الخامسة عشرة'}
 r=.1214; let=lambda x:len(re.sub(r'[^\u0621-\u064A]','',x))
 mm=lambda d:f'{int(d+.5)//60}:{int(d+.5)%60:02d}'
 dur={e:sum(let(s[1])*r for s in x['S'])+.42*(len(x['S'])-1)+25.466 for e,x in E.items()}
-h=css+'<h1>نصوص حلقة رمضان والحلقات من 11 إلى 15</h1><p class=k>نَحْنُ | الذئبة. مسودة للمراجعة، لم تُسجَّل ولم تُنشر</p><div class=toc>'
+h=css+'<h1>نصوص حلقة رمضان والحلقات من 11 إلى 15</h1><p class=k>نَحْنُ | الذئبة. نصوص مطابقة للتسجيل الصوتي بصوت أمل. لم يراجعها مختص ولم تُنشر</p><div class=toc>'
 for e,x in E.items(): h+=f'<p><b>{N[e]}: {x["t"]}</b><br><span>{x["msg"]} | المدة المتوقعة نحو {mm(dur[e])} دقيقة</span></p>'
 h+='</div><div class=box><b>كيف تُقرأ هذه الصفحات؟</b><br>النص المشكّل هو ما ستقوله أمل. تحته فكرة الرسم المقترحة، ثم رقم المصدر والجملة الأصلية التي بُنيت عليها المعلومة. وفي آخر كل حلقة المصادر، وأسئلة للطبيب المراجع.<br>الختام واحد في الحلقات كلها: «'+CLOSE+'»</div>'
 for e,x in E.items():

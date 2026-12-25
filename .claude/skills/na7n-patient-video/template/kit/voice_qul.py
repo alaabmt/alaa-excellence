@@ -2,7 +2,7 @@
 # usage, from the folder that holds epN/: python kit/voice_qul.py 6 8
 import parselmouth,numpy as np,json,sys,os,re
 strip=lambda s:re.sub('[\u064b-\u0652]','',s)
-for e in map(int,sys.argv[1:]):
+for e in sys.argv[1:]:
     p=f'ep{e}/voice/words.json'
     if not os.path.exists(p): continue
     W=json.load(open(p))
