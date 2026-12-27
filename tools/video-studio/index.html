@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>محرر الفيديو التفاعلي | التميّز 10X</title>
+  <link rel="stylesheet" href="studio.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect fill='%234f46dc' width='32' height='32' rx='8'/%3E%3Cpath fill='white' d='M11 7 25 16 11 25Z'/%3E%3C/svg%3E">
+</head>
+<body>
+  <header>
+    <div class="shell bar">
+      <a class="brand" href="../../" title="الصفحة الرئيسية للتميّز 10X">
+        <svg viewBox="0 0 42 42" width="40" height="40" fill="none" aria-hidden="true">
+          <rect x="1" y="1" width="40" height="40" rx="12" fill="#5146DF"/>
+          <path d="m12 11 16 10-16 10Z" fill="#b6b1ff"/>
+          <path d="M18 11.5q0-1.7 1.7-.8l13 9.1q1.5 1.2 0 2.4l-13 9.1Q18 32.2 18 30.5Z" fill="white"/>
+        </svg>
+        <span>التميّز <bdi dir="ltr">10X</bdi></span>
+      </a>
+      <span class="separator"></span>
+      <h1>محرر الفيديو التفاعلي</h1>
+      <div class="spacer"></div>
+      <button id="library" class="flat" data-icon="folder">دروسي</button>
+      <span class="separator"></span>
+      <button id="export" class="outline" data-icon="download">تصدير</button>
+      <button id="preview" class="primary" data-icon="eye">معاينة الدرس</button>
+      <button id="back" class="outline" hidden data-icon="edit">العودة للتحرير</button>
+    </div>
+  </header>
+  <main class="shell">
+    <div class="lessonbar">
+      <button id="rename" title="تعديل عنوان الدرس"><bdi id="lessonName">رحلة في المجموعة الشمسية</bdi><i data-icon="edit"></i></button>
+      <span id="status" role="status"></span>
+      <button class="outline" id="new" data-icon="upload">فيديو جديد</button>
+    </div>
+    <div class="workspace">
+      <section id="player" aria-label="مشغّل الفيديو"></section>
+      <aside class="panel" id="panel">
+        <div class="panelhead">
+          <h2>أسئلة الدرس</h2><span class="count" id="count"></span>
+          <div class="spacer"></div>
+          <button id="settings" class="tool" title="إعدادات الدرس" aria-label="إعدادات الدرس" data-icon="settings"></button>
+        </div>
+        <div id="questions"></div>
+        <div class="panelend"><button id="add" class="primary" data-icon="plus">إضافة سؤال</button></div>
+      </aside>
+    </div>
+    <section id="timeline" class="panel">
+      <div class="row">
+        <h2>الخط الزمني</h2>
+        <button id="time" title="انتقل إلى وقت محدد" dir="ltr">00:00</button>
+        <span class="separator"></span>
+        <button class="tool" id="undo" data-icon="undo" aria-label="تراجع" title="تراجع"></button>
+        <button class="tool" id="redo" data-icon="redo" aria-label="إعادة" title="إعادة"></button>
+        <div class="spacer"></div>
+        <div class="zoom" dir="ltr">
+          <button class="tool" id="out" title="تصغير" aria-label="تصغير" data-icon="minus"></button>
+          <input id="zoom" type="range" min="1" max="6" step=".5" value="1" aria-label="تكبير الخط الزمني">
+          <button class="tool" id="in" aria-label="تكبير" title="تكبير" data-icon="plus"></button>
+          <span class="separator"></span>
+          <button class="tool" id="fit" title="عرض الفيديو كاملًا على الخط الزمني" aria-label="عرض الخط الزمني كاملًا" data-icon="fit"></button>
+        </div>
+      </div>
+      <div class="tracks" dir="ltr">
+        <div id="scroll">
+          <div id="track">
+            <div id="ruler" aria-hidden="true"></div>
+            <canvas id="frames" width="1600" height="62" aria-hidden="true"></canvas>
+            <div id="cues"></div>
+            <div id="needle"></div>
+          </div>
+        </div>
+        <div class="labels">
+          <i data-icon="film" title="الفيديو"></i><i data-icon="question" title="الأسئلة"></i>
+        </div>
+      </div>
+    </section>
+    <div id="studentInfo" hidden></div>
+  </main>
+  <dialog id="modal" aria-labelledby="modalHeading"></dialog>
+  <div id="toast" role="status" hidden></div>
+  <input type="file" id="mediaInput" accept="video/*,.m4v" hidden>
+  <input type="file" id="jsonInput" accept="application/json,.json" hidden>
+  <noscript>فعّل جافاسكربت في المتصفح لفتح المحرر.</noscript>
+  <script src="player.js"></script>
+  <script src="studio.js"></script>
+</body>
+</html>
