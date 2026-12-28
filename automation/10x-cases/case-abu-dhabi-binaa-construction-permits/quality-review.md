@@ -10,3 +10,5 @@
 - Public deployment, final content SHA, public page/index/metadata, actual audio/video and social crawler not yet verified. Reconcile before claiming completion.
 
 Post-release CI: initial English disclaimer used an equivalent synonym but failed exact required wording; corrected acceptance phrase only. Initial run 52255470787 failed; rerun and Pages verification pending.
+
+Final publication CI: repaired exact English disclaimer phrase; corrected-head disclaimer, date integrity, site health, sitemap, social cards and Arabic editorial gate all SUCCESS. Pages SUCCESS at 08d776f948dd3d0d0f5d82485b165276fbb5315b. Live public both pages, indexes, actual loaded covers and video thumbnails verified; speech and actual video playback remain explicitly NOT VERIFIED.

@@ -7,9 +7,9 @@
   "branch": "main",
   "website": "https://tamayuz10x.com",
   "timezone": "Asia/Dubai",
-  "updated_at": "2026-12-28T08:20:22.517Z",
-  "workflow_status": "reconciling",
-  "current_stage": "actions_and_pages",
+  "updated_at": "2026-12-28T08:24:40.102Z",
+  "workflow_status": "completed",
+  "current_stage": "completed",
   "run_lease": null,
   "current_item": {
     "slug": "case-abu-dhabi-binaa-construction-permits",
@@ -33,10 +33,10 @@
       "automation/10x-cases/case-abu-dhabi-binaa-construction-permits/arabic-speech-layer.json",
       "automation/10x-cases/case-abu-dhabi-binaa-construction-permits/manual-release-evidence.json"
     ],
-    "candidate_status": "editorial_technical_visual_pass_audio_and_video_runtime_pending",
+    "candidate_status": "published_live_verified_runtime_followups_open",
     "quality_review": {
       "path": "automation/10x-cases/case-abu-dhabi-binaa-construction-permits/quality-review.md",
-      "status": "editorial_technical_visual_pass_runtime_verification_pending"
+      "status": "editorial_technical_visual_pass_live_verified_runtime_followups_open"
     },
     "manual_candidate": {
       "branch": "tenx-manual/binaa-2026-12-28",
@@ -46,14 +46,14 @@
       "video": "https://www.youtube.com/watch?v=oT9C8BK0AMc"
     },
     "manual_qa": {
-      "status": "released_pending_pages",
+      "status": "released_and_pages_verified",
       "candidate_sha": "a0ae116146e02a531ddeff2b264e8e21349dfe67",
       "qa_run_id": 52254983178,
       "bundle_sha": "c5731b0f3284e7b5dfb42934823524762165f8e9d990424d332d669ef9cace11",
       "base_sha": "469a96cfb6f3b1b50d26eeaed337780403090066"
     },
     "publishing": {
-      "status": "committed_pending_pages",
+      "status": "published_live_bilingual_content_and_indexes_verified_followups_open",
       "date": "2026-12-28",
       "arabic_url": "https://tamayuz10x.com/case-abu-dhabi-binaa-construction-permits.html",
       "english_url": "https://tamayuz10x.com/en/case-abu-dhabi-binaa-construction-permits.html",
@@ -64,6 +64,68 @@
       "ci_repair": {
         "run_id": 52255470787,
         "scope": "Replace English disclaimer synonym reflect with exact approved wording represent; no evidence or narrative change."
+      },
+      "final_content_commit": "08d776f948dd3d0d0f5d82485b165276fbb5315b",
+      "pages": {
+        "head_sha": "08d776f948dd3d0d0f5d82485b165276fbb5315b",
+        "run_id": 52255655289,
+        "conclusion": "success"
+      },
+      "actions": [
+        {
+          "id": 52255657592,
+          "name": "Site health QA",
+          "conclusion": "success",
+          "status": "completed"
+        },
+        {
+          "id": 52255657584,
+          "name": "Generate social share cards",
+          "conclusion": "success",
+          "status": "completed"
+        },
+        {
+          "id": 52255657542,
+          "name": "Validate article editorial disclaimer",
+          "conclusion": "success",
+          "status": "completed"
+        },
+        {
+          "id": 52255657510,
+          "name": "Arabic editorial gate",
+          "conclusion": "success",
+          "status": "completed"
+        },
+        {
+          "id": 52255657494,
+          "name": "Article date integrity",
+          "conclusion": "success",
+          "status": "completed"
+        },
+        {
+          "id": 52255657453,
+          "name": "Maintain sitemap and crawlability",
+          "conclusion": "success",
+          "status": "completed"
+        }
+      ],
+      "live_verification": {
+        "ar_en_page": "PASS live both opened",
+        "ar_en_index": "PASS both cases exactly one visible card per language",
+        "ar_en_loaded_jpeg": "PASS 1200x630",
+        "sitemap": "PASS one URL per language in deployed commit",
+        "canonical_hreflang_og_twitter_schema": "PASS actual live pages",
+        "candidate_mobile": "PASS 340/390/454 both",
+        "video_thumbnail": "PASS 480x360 both",
+        "video_embed_player": "frame rendered 980x551 both after expanding; playback not verified",
+        "video_playback": "NOT VERIFIED",
+        "audible_tts": "NOT VERIFIED (managed browser no speechSynthesis)",
+        "speech_layer": "PASS 49 Arabic elements; both controls present",
+        "http_numeric": "NOT VERIFIED",
+        "live_mobile": "NOT VERIFIED; candidate actual browser mobile PASS",
+        "social_crawler": "NOT VERIFIED",
+        "checked_at": "2026-12-28T08:24:40.102Z",
+        "report_path": "automation/10x-cases/case-abu-dhabi-binaa-construction-permits/publication-report.md"
       }
     }
   },
@@ -106,132 +168,132 @@
     "duplicate_rule": "Check the checkpoint, repository records, intended artifacts and live destination before publication or delivery.",
     "routine_approval": "Continue without routine editorial approval when authorized; stop for confirmations required by the platform."
   },
-  "next_action": "Reconcile initial release commit, final content head, Actions and Pages; verify live bilingual pages, indexes, covers, metadata; record outstanding actual audio/video/crawler tests. Never replay.",
+  "next_action": "Do not publish another case on 2026-12-28. Next normal daily cycle on 2026-12-29, after duplicate/lease checks and prior delivery followups, without date override.",
   "last_run": {
     "mode": "owner_directed",
     "date": "2026-12-28",
     "status": "published_live_bilingual_content_verified_followups_open",
-    "report_path": "automation/10x-cases/case-uk-gov-notify-shared-notifications/publication-report.md",
-    "initial_publication_commit": "edad37be6b9551c235822533f0b05dfc575ef90a",
-    "final_content_commit": "bd6878d79d00c1914f1b26e17b90b63030248643",
-    "qa_run": 52221906147,
-    "pages_run": 52222486135,
-    "final_report_pages": {
-      "head_sha": "b5f7bc9621aae959f0ad4daa49fea02d945fc685",
-      "run_id": 52222955137,
-      "conclusion": "success"
-    }
+    "report_path": "automation/10x-cases/case-abu-dhabi-binaa-construction-permits/publication-report.md",
+    "initial_publication_commit": "b4d84775a4a4108ff6387ab4ac5c21fc2f8c5804",
+    "final_content_commit": "08d776f948dd3d0d0f5d82485b165276fbb5315b",
+    "qa_run": 52254983178,
+    "pages_run": 52255655289
   },
   "last_completed_item": {
-    "slug": "case-uk-gov-notify-shared-notifications",
-    "artifact_root": "automation/10x-cases/case-uk-gov-notify-shared-notifications/",
-    "candidate_status": "editorial_technical_visual_pass_audio_and_video_runtime_pending",
+    "slug": "case-abu-dhabi-binaa-construction-permits",
+    "artifact_root": "automation/10x-cases/case-abu-dhabi-binaa-construction-permits/",
+    "mode": "owner_directed_preparation",
+    "requested_at": "2026-12-28T05:53:50.122Z",
+    "earliest_publish_date": "2026-12-28",
+    "date_guard": "Owner explicitly authorized a distinct same-day release on 2026-12-28; no slug repeat or date falsification.",
     "artifacts": [
-      "automation/10x-cases/case-uk-gov-notify-shared-notifications/candidate-notes.md",
-      "automation/10x-cases/case-uk-gov-notify-shared-notifications/evidence-pack.md",
-      "automation/10x-cases/case-uk-gov-notify-shared-notifications/backcasting-and-10x-analysis.md",
-      "automation/10x-cases/case-uk-gov-notify-shared-notifications/draft-ar.md",
-      "automation/10x-cases/case-uk-gov-notify-shared-notifications/company-insider-critique.md",
-      "automation/10x-cases/case-uk-gov-notify-shared-notifications/draft-en.md",
-      "automation/10x-cases/case-uk-gov-notify-shared-notifications/bilingual-parity.md",
-      "automation/10x-cases/case-uk-gov-notify-shared-notifications/quality-review.md",
-      "automation/10x-cases/case-uk-gov-notify-shared-notifications/arabic-speech-layer.json",
-      "automation/10x-cases/case-uk-gov-notify-shared-notifications/manual-release-evidence.json",
-      "automation/10x-cases/case-uk-gov-notify-shared-notifications/publication-report.md"
+      "automation/10x-cases/case-abu-dhabi-binaa-construction-permits/candidate-notes.md",
+      "automation/10x-cases/case-abu-dhabi-binaa-construction-permits/evidence-pack.md",
+      "automation/10x-cases/case-abu-dhabi-binaa-construction-permits/backcasting-and-10x-analysis.md",
+      "automation/10x-cases/case-abu-dhabi-binaa-construction-permits/draft-ar.md",
+      "automation/10x-cases/case-abu-dhabi-binaa-construction-permits/company-insider-critique.md",
+      "automation/10x-cases/case-abu-dhabi-binaa-construction-permits/draft-en.md",
+      "automation/10x-cases/case-abu-dhabi-binaa-construction-permits/bilingual-parity.md",
+      "automation/10x-cases/case-abu-dhabi-binaa-construction-permits/quality-review.md",
+      "automation/10x-cases/case-abu-dhabi-binaa-construction-permits/publication-spec.json",
+      "automation/10x-cases/case-abu-dhabi-binaa-construction-permits/publication-report.md",
+      "automation/10x-cases/case-abu-dhabi-binaa-construction-permits/flow-metrics.json",
+      "automation/10x-cases/case-abu-dhabi-binaa-construction-permits/arabic-speech-layer.json",
+      "automation/10x-cases/case-abu-dhabi-binaa-construction-permits/manual-release-evidence.json"
     ],
+    "candidate_status": "published_live_verified_runtime_followups_open",
+    "quality_review": {
+      "path": "automation/10x-cases/case-abu-dhabi-binaa-construction-permits/quality-review.md",
+      "status": "editorial_technical_visual_pass_live_verified_runtime_followups_open"
+    },
     "manual_candidate": {
-      "branch": "tenx-manual/notify-2026-12-28",
-      "commit": "5ef69f7936ed19ca6d722fe6f121cee4e1690577",
-      "base": "d3f50eaa5d8ad0fbe35721a4832159c63c4c6bb4",
+      "branch": "tenx-manual/binaa-2026-12-28",
+      "commit": "5f4309656b63866fbeb3db760cede25ceff47873",
+      "base": "d864058b41403b5916cc53f5ed47c49536cd82dd",
       "status": "staged",
-      "video": "https://www.youtube.com/watch?v=_90cv1YgQo4"
+      "video": "https://www.youtube.com/watch?v=oT9C8BK0AMc"
     },
     "manual_qa": {
       "status": "released_and_pages_verified",
-      "candidate_sha": "b316e100cb0b7be4d21c9da3539e3262fa940081",
-      "qa_run_id": 52221906147,
-      "bundle_sha": "77d26d31878f4c3f48f58802c4062b2fa4a21074d613d7b8a07b4999aa7ae78c",
-      "base_sha": "33c12e19857bcfe62e98c3e81bfa07053e08c8a8",
-      "report_path": "automation/10x-handoff/manual-qa/candidate-report.json"
-    },
-    "quality_review": {
-      "path": "automation/10x-cases/case-uk-gov-notify-shared-notifications/quality-review.md",
-      "status": "editorial_candidate_technical_visual_pass_postrelease_runtime_pending"
+      "candidate_sha": "a0ae116146e02a531ddeff2b264e8e21349dfe67",
+      "qa_run_id": 52254983178,
+      "bundle_sha": "c5731b0f3284e7b5dfb42934823524762165f8e9d990424d332d669ef9cace11",
+      "base_sha": "469a96cfb6f3b1b50d26eeaed337780403090066"
     },
     "publishing": {
       "status": "published_live_bilingual_content_and_indexes_verified_followups_open",
       "date": "2026-12-28",
-      "arabic_url": "https://tamayuz10x.com/case-uk-gov-notify-shared-notifications.html",
-      "english_url": "https://tamayuz10x.com/en/case-uk-gov-notify-shared-notifications.html",
-      "candidate_sha": "b316e100cb0b7be4d21c9da3539e3262fa940081",
-      "qa_run_id": 52221906147,
-      "bundle_sha": "77d26d31878f4c3f48f58802c4062b2fa4a21074d613d7b8a07b4999aa7ae78c",
-      "initial_publication_commit": "edad37be6b9551c235822533f0b05dfc575ef90a",
-      "final_content_commit": "bd6878d79d00c1914f1b26e17b90b63030248643",
+      "arabic_url": "https://tamayuz10x.com/case-abu-dhabi-binaa-construction-permits.html",
+      "english_url": "https://tamayuz10x.com/en/case-abu-dhabi-binaa-construction-permits.html",
+      "candidate_sha": "a0ae116146e02a531ddeff2b264e8e21349dfe67",
+      "qa_run_id": 52254983178,
+      "bundle_sha": "c5731b0f3284e7b5dfb42934823524762165f8e9d990424d332d669ef9cace11",
+      "initial_publication_commit": "b4d84775a4a4108ff6387ab4ac5c21fc2f8c5804",
+      "ci_repair": {
+        "run_id": 52255470787,
+        "scope": "Replace English disclaimer synonym reflect with exact approved wording represent; no evidence or narrative change."
+      },
+      "final_content_commit": "08d776f948dd3d0d0f5d82485b165276fbb5315b",
       "pages": {
-        "head_sha": "bd6878d79d00c1914f1b26e17b90b63030248643",
-        "run_id": 52222486135,
+        "head_sha": "08d776f948dd3d0d0f5d82485b165276fbb5315b",
+        "run_id": 52255655289,
         "conclusion": "success"
       },
       "actions": [
         {
-          "id": 52222424972,
-          "name": "Validate article editorial disclaimer",
-          "conclusion": "success"
-        },
-        {
-          "id": 52222424731,
-          "name": "Maintain sitemap and crawlability",
-          "conclusion": "success"
-        },
-        {
-          "id": 52222424698,
-          "name": "Article date integrity",
-          "conclusion": "success"
-        },
-        {
-          "id": 52222424724,
+          "id": 52255657592,
           "name": "Site health QA",
-          "conclusion": "success"
+          "conclusion": "success",
+          "status": "completed"
         },
         {
-          "id": 52222424746,
-          "name": "Qur'anic Reflection Al-Hadid Candidate QA",
-          "conclusion": "success"
-        },
-        {
-          "id": 52222424688,
-          "name": "Preventive Engineering terminology",
-          "conclusion": "success"
-        },
-        {
-          "id": 52222424753,
+          "id": 52255657584,
           "name": "Generate social share cards",
-          "conclusion": "success"
+          "conclusion": "success",
+          "status": "completed"
         },
         {
-          "id": 52222424839,
+          "id": 52255657542,
+          "name": "Validate article editorial disclaimer",
+          "conclusion": "success",
+          "status": "completed"
+        },
+        {
+          "id": 52255657510,
           "name": "Arabic editorial gate",
-          "conclusion": "success"
+          "conclusion": "success",
+          "status": "completed"
+        },
+        {
+          "id": 52255657494,
+          "name": "Article date integrity",
+          "conclusion": "success",
+          "status": "completed"
+        },
+        {
+          "id": 52255657453,
+          "name": "Maintain sitemap and crawlability",
+          "conclusion": "success",
+          "status": "completed"
         }
       ],
       "live_verification": {
-        "ar_en_page": "PASS",
-        "ar_en_index": "PASS exactly one visible card each",
+        "ar_en_page": "PASS live both opened",
+        "ar_en_index": "PASS both cases exactly one visible card per language",
         "ar_en_loaded_jpeg": "PASS 1200x630",
-        "sitemap": "PASS on deployed head",
-        "canonical_hreflang_og_twitter_schema": "PASS",
-        "candidate_mobile": "PASS 340/390/454",
+        "sitemap": "PASS one URL per language in deployed commit",
+        "canonical_hreflang_og_twitter_schema": "PASS actual live pages",
+        "candidate_mobile": "PASS 340/390/454 both",
         "video_thumbnail": "PASS 480x360 both",
-        "video_embed_player": "PASS initialized",
+        "video_embed_player": "frame rendered 980x551 both after expanding; playback not verified",
         "video_playback": "NOT VERIFIED",
-        "audible_tts": "NOT VERIFIED",
-        "speech_layer": "PASS 28 Arabic elements, both controls",
+        "audible_tts": "NOT VERIFIED (managed browser no speechSynthesis)",
+        "speech_layer": "PASS 49 Arabic elements; both controls present",
         "http_numeric": "NOT VERIFIED",
-        "live_mobile": "NOT VERIFIED",
+        "live_mobile": "NOT VERIFIED; candidate actual browser mobile PASS",
         "social_crawler": "NOT VERIFIED",
-        "checked_at": "2026-12-28T04:16:45.200Z",
-        "report_path": "automation/10x-cases/case-uk-gov-notify-shared-notifications/publication-report.md"
+        "checked_at": "2026-12-28T08:24:40.102Z",
+        "report_path": "automation/10x-cases/case-abu-dhabi-binaa-construction-permits/publication-report.md"
       }
     }
   },
@@ -248,7 +310,11 @@
     "english_draft",
     "bilingual_parity",
     "final_quality_gate",
-    "repository_publish"
+    "repository_publish",
+    "actions_and_pages",
+    "live_verification",
+    "completion_report",
+    "completed"
   ],
   "blocker": null,
   "pending_tts": [
@@ -344,13 +410,24 @@
       "verification": "NOT_VERIFIED: managed runtime no speechSynthesis; controls and Arabic speech layer present",
       "next_check": "Next capable browser/device; actual playback, highlight, pause/resume/stop/speed in AR and EN",
       "report_path": "automation/10x-cases/case-uk-gov-notify-shared-notifications/publication-report.md"
+    },
+    {
+      "slug": "case-abu-dhabi-binaa-construction-permits",
+      "status": "published_pending_tts",
+      "arabic_url": "https://tamayuz10x.com/case-abu-dhabi-binaa-construction-permits.html",
+      "english_url": "https://tamayuz10x.com/en/case-abu-dhabi-binaa-construction-permits.html",
+      "publication_commit": "b4d84775a4a4108ff6387ab4ac5c21fc2f8c5804",
+      "final_content_commit": "08d776f948dd3d0d0f5d82485b165276fbb5315b",
+      "verification": "NOT VERIFIED: managed browser no speechSynthesis; visible controls and 49 Arabic speech elements",
+      "next_check": "Actual bilingual audible playback, highlight, pause/resume/stop/speed on capable browser/device",
+      "report_path": "automation/10x-cases/case-abu-dhabi-binaa-construction-permits/publication-report.md"
     }
   ],
-  "content_cycle_resolution": "published_on_main_but_post_release_verification_not_completed_carryover_preserved",
+  "content_cycle_resolution": "published_live_content_verified_followups_open",
   "previous_blocker": {
-    "type": "post_release_environment_verification_unavailable",
+    "type": "post_release_runtime_capability",
     "decision_required": false,
-    "detail": "No usable public HTTP/browser-capable website runner; do not claim HTTP/mobile/TTS/crawler PASS. Revisit on capable runner without republishing."
+    "detail": "Live both pages and indexes verified; audio unsupported in managed browser; video playback and other labeled followups remain open."
   },
   "legacy_checkpoint_before_copenhagen_reconciliation": {
     "run_date": "2026-11-13",
@@ -585,123 +662,153 @@
       ],
       "report_path": "automation/10x-cases/case-uk-gov-notify-shared-notifications/publication-report.md",
       "next_action": "Re-test on capable browser/device; no replay or date change."
+    },
+    {
+      "slug": "case-abu-dhabi-binaa-construction-permits",
+      "publication_date": "2026-12-28",
+      "status": "published_live_bilingual_content_and_indexes_verified_followups_open",
+      "arabic_url": "https://tamayuz10x.com/case-abu-dhabi-binaa-construction-permits.html",
+      "english_url": "https://tamayuz10x.com/en/case-abu-dhabi-binaa-construction-permits.html",
+      "publication_commit": "b4d84775a4a4108ff6387ab4ac5c21fc2f8c5804",
+      "latest_pages_head": "08d776f948dd3d0d0f5d82485b165276fbb5315b",
+      "pages_run_id": 52255655289,
+      "unverified": [
+        "numeric HTTP status",
+        "live mobile viewport bracketing",
+        "audible bilateral TTS",
+        "actual video playback",
+        "social crawler",
+        "postpublication independent critique"
+      ],
+      "report_path": "automation/10x-cases/case-abu-dhabi-binaa-construction-permits/publication-report.md",
+      "next_action": "Re-test on capable runner without replay or date change."
     }
   ],
   "daily_content_cycle": {
     "date": "2026-12-28",
     "status": "published_live_content_verified_followups_open",
-    "slug": "case-uk-gov-notify-shared-notifications"
+    "slug": "case-abu-dhabi-binaa-construction-permits",
+    "slugs": [
+      "case-uk-gov-notify-shared-notifications",
+      "case-abu-dhabi-binaa-construction-permits"
+    ],
+    "owner_single_date_exception": true
   },
   "last_published_item": {
-    "slug": "case-uk-gov-notify-shared-notifications",
-    "artifact_root": "automation/10x-cases/case-uk-gov-notify-shared-notifications/",
-    "candidate_status": "editorial_technical_visual_pass_audio_and_video_runtime_pending",
+    "slug": "case-abu-dhabi-binaa-construction-permits",
+    "artifact_root": "automation/10x-cases/case-abu-dhabi-binaa-construction-permits/",
+    "mode": "owner_directed_preparation",
+    "requested_at": "2026-12-28T05:53:50.122Z",
+    "earliest_publish_date": "2026-12-28",
+    "date_guard": "Owner explicitly authorized a distinct same-day release on 2026-12-28; no slug repeat or date falsification.",
     "artifacts": [
-      "automation/10x-cases/case-uk-gov-notify-shared-notifications/candidate-notes.md",
-      "automation/10x-cases/case-uk-gov-notify-shared-notifications/evidence-pack.md",
-      "automation/10x-cases/case-uk-gov-notify-shared-notifications/backcasting-and-10x-analysis.md",
-      "automation/10x-cases/case-uk-gov-notify-shared-notifications/draft-ar.md",
-      "automation/10x-cases/case-uk-gov-notify-shared-notifications/company-insider-critique.md",
-      "automation/10x-cases/case-uk-gov-notify-shared-notifications/draft-en.md",
-      "automation/10x-cases/case-uk-gov-notify-shared-notifications/bilingual-parity.md",
-      "automation/10x-cases/case-uk-gov-notify-shared-notifications/quality-review.md",
-      "automation/10x-cases/case-uk-gov-notify-shared-notifications/arabic-speech-layer.json",
-      "automation/10x-cases/case-uk-gov-notify-shared-notifications/manual-release-evidence.json",
-      "automation/10x-cases/case-uk-gov-notify-shared-notifications/publication-report.md"
+      "automation/10x-cases/case-abu-dhabi-binaa-construction-permits/candidate-notes.md",
+      "automation/10x-cases/case-abu-dhabi-binaa-construction-permits/evidence-pack.md",
+      "automation/10x-cases/case-abu-dhabi-binaa-construction-permits/backcasting-and-10x-analysis.md",
+      "automation/10x-cases/case-abu-dhabi-binaa-construction-permits/draft-ar.md",
+      "automation/10x-cases/case-abu-dhabi-binaa-construction-permits/company-insider-critique.md",
+      "automation/10x-cases/case-abu-dhabi-binaa-construction-permits/draft-en.md",
+      "automation/10x-cases/case-abu-dhabi-binaa-construction-permits/bilingual-parity.md",
+      "automation/10x-cases/case-abu-dhabi-binaa-construction-permits/quality-review.md",
+      "automation/10x-cases/case-abu-dhabi-binaa-construction-permits/publication-spec.json",
+      "automation/10x-cases/case-abu-dhabi-binaa-construction-permits/publication-report.md",
+      "automation/10x-cases/case-abu-dhabi-binaa-construction-permits/flow-metrics.json",
+      "automation/10x-cases/case-abu-dhabi-binaa-construction-permits/arabic-speech-layer.json",
+      "automation/10x-cases/case-abu-dhabi-binaa-construction-permits/manual-release-evidence.json"
     ],
+    "candidate_status": "published_live_verified_runtime_followups_open",
+    "quality_review": {
+      "path": "automation/10x-cases/case-abu-dhabi-binaa-construction-permits/quality-review.md",
+      "status": "editorial_technical_visual_pass_live_verified_runtime_followups_open"
+    },
     "manual_candidate": {
-      "branch": "tenx-manual/notify-2026-12-28",
-      "commit": "5ef69f7936ed19ca6d722fe6f121cee4e1690577",
-      "base": "d3f50eaa5d8ad0fbe35721a4832159c63c4c6bb4",
+      "branch": "tenx-manual/binaa-2026-12-28",
+      "commit": "5f4309656b63866fbeb3db760cede25ceff47873",
+      "base": "d864058b41403b5916cc53f5ed47c49536cd82dd",
       "status": "staged",
-      "video": "https://www.youtube.com/watch?v=_90cv1YgQo4"
+      "video": "https://www.youtube.com/watch?v=oT9C8BK0AMc"
     },
     "manual_qa": {
       "status": "released_and_pages_verified",
-      "candidate_sha": "b316e100cb0b7be4d21c9da3539e3262fa940081",
-      "qa_run_id": 52221906147,
-      "bundle_sha": "77d26d31878f4c3f48f58802c4062b2fa4a21074d613d7b8a07b4999aa7ae78c",
-      "base_sha": "33c12e19857bcfe62e98c3e81bfa07053e08c8a8",
-      "report_path": "automation/10x-handoff/manual-qa/candidate-report.json"
-    },
-    "quality_review": {
-      "path": "automation/10x-cases/case-uk-gov-notify-shared-notifications/quality-review.md",
-      "status": "editorial_candidate_technical_visual_pass_postrelease_runtime_pending"
+      "candidate_sha": "a0ae116146e02a531ddeff2b264e8e21349dfe67",
+      "qa_run_id": 52254983178,
+      "bundle_sha": "c5731b0f3284e7b5dfb42934823524762165f8e9d990424d332d669ef9cace11",
+      "base_sha": "469a96cfb6f3b1b50d26eeaed337780403090066"
     },
     "publishing": {
       "status": "published_live_bilingual_content_and_indexes_verified_followups_open",
       "date": "2026-12-28",
-      "arabic_url": "https://tamayuz10x.com/case-uk-gov-notify-shared-notifications.html",
-      "english_url": "https://tamayuz10x.com/en/case-uk-gov-notify-shared-notifications.html",
-      "candidate_sha": "b316e100cb0b7be4d21c9da3539e3262fa940081",
-      "qa_run_id": 52221906147,
-      "bundle_sha": "77d26d31878f4c3f48f58802c4062b2fa4a21074d613d7b8a07b4999aa7ae78c",
-      "initial_publication_commit": "edad37be6b9551c235822533f0b05dfc575ef90a",
-      "final_content_commit": "bd6878d79d00c1914f1b26e17b90b63030248643",
+      "arabic_url": "https://tamayuz10x.com/case-abu-dhabi-binaa-construction-permits.html",
+      "english_url": "https://tamayuz10x.com/en/case-abu-dhabi-binaa-construction-permits.html",
+      "candidate_sha": "a0ae116146e02a531ddeff2b264e8e21349dfe67",
+      "qa_run_id": 52254983178,
+      "bundle_sha": "c5731b0f3284e7b5dfb42934823524762165f8e9d990424d332d669ef9cace11",
+      "initial_publication_commit": "b4d84775a4a4108ff6387ab4ac5c21fc2f8c5804",
+      "ci_repair": {
+        "run_id": 52255470787,
+        "scope": "Replace English disclaimer synonym reflect with exact approved wording represent; no evidence or narrative change."
+      },
+      "final_content_commit": "08d776f948dd3d0d0f5d82485b165276fbb5315b",
       "pages": {
-        "head_sha": "bd6878d79d00c1914f1b26e17b90b63030248643",
-        "run_id": 52222486135,
+        "head_sha": "08d776f948dd3d0d0f5d82485b165276fbb5315b",
+        "run_id": 52255655289,
         "conclusion": "success"
       },
       "actions": [
         {
-          "id": 52222424972,
-          "name": "Validate article editorial disclaimer",
-          "conclusion": "success"
-        },
-        {
-          "id": 52222424731,
-          "name": "Maintain sitemap and crawlability",
-          "conclusion": "success"
-        },
-        {
-          "id": 52222424698,
-          "name": "Article date integrity",
-          "conclusion": "success"
-        },
-        {
-          "id": 52222424724,
+          "id": 52255657592,
           "name": "Site health QA",
-          "conclusion": "success"
+          "conclusion": "success",
+          "status": "completed"
         },
         {
-          "id": 52222424746,
-          "name": "Qur'anic Reflection Al-Hadid Candidate QA",
-          "conclusion": "success"
-        },
-        {
-          "id": 52222424688,
-          "name": "Preventive Engineering terminology",
-          "conclusion": "success"
-        },
-        {
-          "id": 52222424753,
+          "id": 52255657584,
           "name": "Generate social share cards",
-          "conclusion": "success"
+          "conclusion": "success",
+          "status": "completed"
         },
         {
-          "id": 52222424839,
+          "id": 52255657542,
+          "name": "Validate article editorial disclaimer",
+          "conclusion": "success",
+          "status": "completed"
+        },
+        {
+          "id": 52255657510,
           "name": "Arabic editorial gate",
-          "conclusion": "success"
+          "conclusion": "success",
+          "status": "completed"
+        },
+        {
+          "id": 52255657494,
+          "name": "Article date integrity",
+          "conclusion": "success",
+          "status": "completed"
+        },
+        {
+          "id": 52255657453,
+          "name": "Maintain sitemap and crawlability",
+          "conclusion": "success",
+          "status": "completed"
         }
       ],
       "live_verification": {
-        "ar_en_page": "PASS",
-        "ar_en_index": "PASS exactly one visible card each",
+        "ar_en_page": "PASS live both opened",
+        "ar_en_index": "PASS both cases exactly one visible card per language",
         "ar_en_loaded_jpeg": "PASS 1200x630",
-        "sitemap": "PASS on deployed head",
-        "canonical_hreflang_og_twitter_schema": "PASS",
-        "candidate_mobile": "PASS 340/390/454",
+        "sitemap": "PASS one URL per language in deployed commit",
+        "canonical_hreflang_og_twitter_schema": "PASS actual live pages",
+        "candidate_mobile": "PASS 340/390/454 both",
         "video_thumbnail": "PASS 480x360 both",
-        "video_embed_player": "PASS initialized",
+        "video_embed_player": "frame rendered 980x551 both after expanding; playback not verified",
         "video_playback": "NOT VERIFIED",
-        "audible_tts": "NOT VERIFIED",
-        "speech_layer": "PASS 28 Arabic elements, both controls",
+        "audible_tts": "NOT VERIFIED (managed browser no speechSynthesis)",
+        "speech_layer": "PASS 49 Arabic elements; both controls present",
         "http_numeric": "NOT VERIFIED",
-        "live_mobile": "NOT VERIFIED",
+        "live_mobile": "NOT VERIFIED; candidate actual browser mobile PASS",
         "social_crawler": "NOT VERIFIED",
-        "checked_at": "2026-12-28T04:16:45.200Z",
-        "report_path": "automation/10x-cases/case-uk-gov-notify-shared-notifications/publication-report.md"
+        "checked_at": "2026-12-28T08:24:40.102Z",
+        "report_path": "automation/10x-cases/case-abu-dhabi-binaa-construction-permits/publication-report.md"
       }
     }
   },
@@ -742,22 +849,24 @@
   "prepared_next_case": {
     "slug": "case-abu-dhabi-binaa-construction-permits",
     "artifact_root": "automation/10x-cases/case-abu-dhabi-binaa-construction-permits/",
-    "status": "candidate_staged_pending_manual_qa",
+    "status": "published_live_verified",
     "earliest_eligible_date": "2026-12-28",
     "requested_by_owner": true,
     "quality_review": "automation/10x-cases/case-abu-dhabi-binaa-construction-permits/quality-review.md",
-    "publication_spec": "automation/10x-cases/case-abu-dhabi-binaa-construction-permits/publication-spec.json"
+    "publication_spec": "automation/10x-cases/case-abu-dhabi-binaa-construction-permits/publication-spec.json",
+    "actual_publication_date": "2026-12-28"
   },
   "one_time_date_exception": {
     "date": "2026-12-28",
     "slug": "case-abu-dhabi-binaa-construction-permits",
-    "status": "consumed_main_release",
+    "status": "consumed_deployed",
     "existing_cases": [
       "case-uk-gov-notify-shared-notifications"
     ],
     "scope": "Current owner explicitly requests all cases prepared today be published today; only BINAA is currently prepared and unpublished. One additional distinct case on 2026-12-28; all other quality and duplicate-slug gates remain; existing daily schedule unchanged.",
     "original_qa_code_restored": true,
-    "qa_run": 52254983178
+    "qa_run": 52254983178,
+    "pages_run": 52255655289
   },
   "previous_date_exceptions": [
     {
