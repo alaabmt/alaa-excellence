@@ -112,5 +112,5 @@
   },
   "audio": "NOT VERIFIED; reviewed Arabic data-tenx-speech layer and visible controls; test after live on supported browser",
   "video": "Official GOV.UK watch page verified relevant; direct playback stalled at 0:00; direct no-referrer embed returned error 153; thumbnail direct URL 480x360 loaded; actual site-context playback not verified. Fallback link present; live test required.",
-  "publication": "NOT YET PUBLISHED"
+  "publication": "Atomic release to main; post-release validation pending"
 }
