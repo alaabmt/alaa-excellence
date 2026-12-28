@@ -7,15 +7,22 @@
   "branch": "main",
   "website": "https://tamayuz10x.com",
   "timezone": "Asia/Dubai",
-  "updated_at": "2026-12-28T03:51:12.478Z",
-  "workflow_status": "completed",
-  "current_stage": "completed",
+  "updated_at": "2026-12-28T03:57:45.876Z",
+  "workflow_status": "in_progress",
+  "current_stage": "evidence_pack",
   "run_lease": {
     "owner": "chat-manual-20261228-2026-12-28T03:48:58.528Z",
     "acquired_at": "2026-12-28T03:48:58.528Z",
     "expires_at": "2026-12-28T05:38:58.528Z"
   },
-  "current_item": null,
+  "current_item": {
+    "slug": "case-uk-gov-notify-shared-notifications",
+    "artifact_root": "automation/10x-cases/case-uk-gov-notify-shared-notifications/",
+    "candidate_status": "selected",
+    "artifacts": [
+      "automation/10x-cases/case-uk-gov-notify-shared-notifications/candidate-notes.md"
+    ]
+  },
   "stage_order": [
     "capability_check",
     "load_checkpoint",
@@ -55,7 +62,7 @@
     "duplicate_rule": "Check the checkpoint, repository records, intended artifacts and live destination before publication or delivery.",
     "routine_approval": "Continue without routine editorial approval when authorized; stop for confirmations required by the platform."
   },
-  "next_action": "Start one distinct case for 2026-12-28 after duplicate check, current standards, and source research. Pending Spain verification-only followups remain separate; never replay.",
+  "next_action": "Build and verify the evidence pack for GOV.UK Notify; do not start another case.",
   "last_run": {
     "mode": "owner_directed",
     "date": "2026-12-28",
@@ -125,20 +132,12 @@
       }
     }
   },
-  "run_date": "2026-12-10",
+  "run_date": "2026-12-28",
   "completed_stages": [
     "capability_check",
     "load_checkpoint",
     "duplicate_check",
-    "candidate_scan",
-    "evidence_pack",
-    "backcasting_and_10x_analysis",
-    "arabic_draft",
-    "company_insider_critique",
-    "english_draft",
-    "bilingual_parity",
-    "final_quality_gate",
-    "repository_publish"
+    "candidate_scan"
   ],
   "blocker": null,
   "pending_tts": [
@@ -448,8 +447,8 @@
   ],
   "daily_content_cycle": {
     "date": "2026-12-28",
-    "status": "prior_delivery_reconciled_no_new_case_yet",
-    "next_action": "Start one distinct case for 2026-12-28 after duplicate check, current standards, and source research. Pending Spain verification-only followups remain separate; never replay."
+    "status": "in_progress",
+    "slug": "case-uk-gov-notify-shared-notifications"
   },
   "last_published_item": {
     "slug": "case-spain-organ-donation-coordination",

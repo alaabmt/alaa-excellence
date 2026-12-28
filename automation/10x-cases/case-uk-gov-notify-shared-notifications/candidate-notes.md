@@ -1,0 +1,7 @@
+# Candidate scan — 28 December 2026 (Asia/Dubai)
+Selected: GOV.UK Notify, United Kingdom. Not listed in the publication date registry or either index; no new case dated today. Spain prior content reconciled, followups preserved separately.
+- Strategic opportunity: replace duplicated transactional notification infrastructure with a centrally operated, reusable component, while service owners retain responsibility for messages and recipient data.
+- Evidence of implementation and realized use: 2016 GDS alpha assessment, 2017 transformation strategy, DVSA use case, 2026 GDS operational account and performance dashboard; independent UCL case study (October 2025) and NAO early audit (March 2017). Distinguish throughput from delivery, readership, satisfaction, savings and causation.
+- UAE: Abu Dhabi Invisible Customs — award/announcement evidence not sufficient for independent outcomes; overlaps prior customs case. Bahrain Sijilat — inconsistent definitions of registration versus licensing and overall business entry; defer. Medellín MetroCable — promising but some secondary figures require reconciliation; defer. UK Notify is preferred for implementation mechanism, documented adoption, measurable usage, independent scrutiny and transferability. No numerical claim of tenfold improvement.
+- Official explanatory video: https://www.youtube.com/watch?v=_90cv1YgQo4 (GOV.UK, 3 Aug 2017, two ways to send; video availability/playback separately verified or explicitly pending).
+- Case selection is not an endorsement. Evidence and editorial gates remain mandatory.
