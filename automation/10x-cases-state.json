@@ -7,14 +7,10 @@
   "branch": "main",
   "website": "https://tamayuz10x.com",
   "timezone": "Asia/Dubai",
-  "updated_at": "2026-12-28T04:07:58.109Z",
+  "updated_at": "2026-12-28T04:08:24.638Z",
   "workflow_status": "in_progress",
   "current_stage": "final_quality_gate",
-  "run_lease": {
-    "owner": "chat-manual-20261228-2026-12-28T03:48:58.528Z",
-    "acquired_at": "2026-12-28T03:48:58.528Z",
-    "expires_at": "2026-12-28T05:38:58.528Z"
-  },
+  "run_lease": null,
   "current_item": {
     "slug": "case-uk-gov-notify-shared-notifications",
     "artifact_root": "automation/10x-cases/case-uk-gov-notify-shared-notifications/",
@@ -29,7 +25,18 @@
       "automation/10x-cases/case-uk-gov-notify-shared-notifications/bilingual-parity.md",
       "automation/10x-cases/case-uk-gov-notify-shared-notifications/quality-review.md",
       "automation/10x-cases/case-uk-gov-notify-shared-notifications/arabic-speech-layer.json"
-    ]
+    ],
+    "manual_candidate": {
+      "branch": "tenx-manual/notify-2026-12-28",
+      "commit": "5ef69f7936ed19ca6d722fe6f121cee4e1690577",
+      "base": "d3f50eaa5d8ad0fbe35721a4832159c63c4c6bb4",
+      "status": "staged",
+      "video": "https://www.youtube.com/watch?v=_90cv1YgQo4"
+    },
+    "manual_qa": {
+      "status": "requested_pending_actions",
+      "date": "2026-12-28"
+    }
   },
   "stage_order": [
     "capability_check",
@@ -70,7 +77,7 @@
     "duplicate_rule": "Check the checkpoint, repository records, intended artifacts and live destination before publication or delivery.",
     "routine_approval": "Continue without routine editorial approval when authorized; stop for confirmations required by the platform."
   },
-  "next_action": "Stage the reviewed seven inputs on a pinned manual QA branch; invoke existing manual_qa handoff; review actual assets.",
+  "next_action": "Wait for exact manual_qa run, read candidate report and actual JPEGs and 390px screenshots; only release if all required gates pass. Reconcile before retrying.",
   "last_run": {
     "mode": "owner_directed",
     "date": "2026-12-28",

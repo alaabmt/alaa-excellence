@@ -1,7 +1,7 @@
 {
   "action": "manual_qa",
-  "slug": "case-spain-organ-donation-coordination",
-  "date": "2026-12-10",
-  "manual_ref": "tenx-manual/spain-2026-12-10-exception",
-  "manual_sha": "2f5761f95ffb2d1466b6f72ded89ceb90e4169e0"
+  "slug": "case-uk-gov-notify-shared-notifications",
+  "date": "2026-12-28",
+  "manual_ref": "tenx-manual/notify-2026-12-28",
+  "manual_sha": "5ef69f7936ed19ca6d722fe6f121cee4e1690577"
 }
