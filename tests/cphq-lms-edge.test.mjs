@@ -3,6 +3,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import { createHandler } from '../supabase/functions/cphq-lms/handler.mjs'
+import { initial, change, valid } from '../assets/cphq-lms/model.mjs'
 
 const id = n => 'i' + String(n).padStart(32,'0')
 const mod = n => 'm' + String(n).padStart(32,'0')
@@ -175,12 +176,57 @@ test('module moves preserve IDs, protect occupied slots and keep edits out of th
   await call('outline',{outline},409)
 })
 
+test('editing a planned title keeps its ID, supports undo, and never duplicates the title',()=>{
+  const original=initial()
+  const {id:mid,items}=original.modules[0]
+  const iid=items[0].id
+  const rename=(data,title)=>change(data,{type:'renameItem',mid,iid,title})
+  const edited=rename(original,'  QA <draft> & مسوّدة  ')
+  assert(valid(JSON.parse(JSON.stringify(edited))))
+  const moved=change(edited,{type:'moveItem',mid,iid,by:1})
+  assert.equal(moved.modules[0].items[1].id,iid)
+  assert.equal(moved.modules[0].items[1].title,'QA <draft> & مسوّدة')
+  const copy=change(edited,{type:'duplicateModule',mid})
+  assert(!copy.modules[1].items.some(x=>x.title))
+  assert.deepEqual(rename(edited,'   '),original)
+  assert.equal(rename(original,'x'.repeat(120)).modules[0].items[0].title.length,120)
+  for(const title of [42,'x'.repeat(121),'a\nb','\u202e'])assert.throws(()=>rename(original,title))
+})
+
+test('private video, reading and quiz titles never reach a learner or authorize media',async()=>{
+  const {call,catalog,db,upload,operations}=fixture()
+  const outline=structuredClone(db.outline)
+  for(const slot of outline.modules[0].items)slot.title='Private '+slot.kind
+  await call('outline',{outline},403,'student')
+  await call('outline',{outline})
+  assert.deepEqual((await call('editor')).outline,outline)
+  assert.deepEqual(db.assets,{})
+  assert.deepEqual((await catalog()).modules,[])
+  await call('media',{itemId:id(1),draft:false},404,'student')
+  await call('publish',{itemId:id(1)},409)
+  assert(!operations.includes('ticket')&&!operations.includes('read'))
+  const {ref}=await upload(mp4)
+  await call('publish',ref)
+  const snapshot=await catalog()
+  assert.equal(snapshot.modules[0].items.length,1)
+  assert.equal(snapshot.modules[0].items[0].title,mp4.title)
+  assert(!JSON.stringify(snapshot).includes('Private'))
+  outline.modules[0].items[0].title='Changed privately'
+  await call('outline',{outline})
+  assert.deepEqual(await catalog(),snapshot)
+})
+
 test('invalid, duplicated, overflowing and out-of-order structures never commit',async()=>{
   const {db,call}=fixture()
   for (const edit of [
     o=>o.modules.push(o.modules[0]),
     o=>o.modules[0].items.reverse(),
     o=>o.modules[0].items[0].url='unexpected',
+    o=>o.modules[0].items[0].title='a'.repeat(121),
+    o=>o.modules[0].items[1].title='  ',
+    o=>o.modules[0].items[2].title='\u202e',
+    o=>o.modules[0].items[2].title={},
+    o=>Object.assign(o.modules[0].items[0],{title:'QA',content:'unexpected'}),
     o=>o.modules[0].title='a'.repeat(81),
     o=>o.modules=Array.from({length:51},(_,i)=>({id:mod(i),title:'',items:[]})),
     o=>o.modules[0].items=Array.from({length:61},(_,i)=>({id:id(i+10),kind:'video'}))

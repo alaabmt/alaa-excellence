@@ -140,7 +140,7 @@ async function load(){
  try{
    const state=await call(admin?'editor':'catalog',{},generation)
    if(generation!==epoch)return
-   const view=admin?await import('./admin.mjs'):await import('./learner.mjs')
+   const view=admin?await import('./admin.mjs?v=2'):await import('./learner.mjs')
    if(generation!==epoch)return
    showHeader(admin||state.owner===true)
    unmount=view.mount(root,state,{t,escape,icon,notify,reload:load,busy:v=>{busy=v},

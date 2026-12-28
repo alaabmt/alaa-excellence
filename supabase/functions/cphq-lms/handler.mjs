@@ -25,7 +25,10 @@ function verifyOutline(next,current){
     register(m.id,'m')
     let order=0
     for(const item of m.items){
-      check(shape(item,['id','kind']))
+      // A private working title is optional, even for quiz placeholders.
+      // Published titles always come from an explicitly released file revision.
+      check(shape(item,['id','kind']) ||
+        (shape(item,['id','kind','title']) && safeTitle(item.title,120) && item.title.trim().length>0))
       register(item.id,'i')
       const rank=['video','reading','quiz'].indexOf(item.kind)
       check(rank>=order)

@@ -1,4 +1,4 @@
-// This schema stores structure only. Never persist lesson data in this draft.
+// Private planning metadata only. Files and published revisions are separate.
 export const LIMIT = 50
 export const MAX_ITEMS = 60
 const kinds = ['video', 'reading', 'quiz']
@@ -27,12 +27,12 @@ function list(value, limit) {
   return Array.isArray(value) && value.length <= limit && Object.keys(value).length === value.length
 }
 
-function plainTitle(s) {
-  return typeof s === 'string' && s.length <= 80 &&
+function plainTitle(s, limit = 80) {
+  return typeof s === 'string' && s.length <= limit &&
     !/[\u0000-\u001f\u007f-\u009f\u2028-\u202e\u2066-\u2069]/u.test(s)
 }
 
-// Validate the full localStorage snapshot, including order and uniqueness.
+// Validate the complete draft, including order and uniqueness.
 export function valid(data) {
   if (!record(data, ['v', 'modules']) || data.v !== 1 || !list(data.modules, LIMIT)) return false
   const ids = new Set()
@@ -46,7 +46,9 @@ export function valid(data) {
         !plainTitle(mod.title) || !list(mod.items, MAX_ITEMS)) return false
     let last = 0
     for (const item of mod.items) {
-      if (!record(item, ['id', 'kind']) || !unique(item.id, 'i')) return false
+      const planned = record(item, ['id', 'kind', 'title']) &&
+        plainTitle(item.title, 120) && item.title.trim().length > 0
+      if ((!planned && !record(item, ['id', 'kind'])) || !unique(item.id, 'i')) return false
       const rank = kinds.indexOf(item.kind)
       if (rank < last) return false
       last = rank
@@ -99,6 +101,13 @@ export function change(data, action) {
       ensure(rank >= 0 && mod.items.length < MAX_ITEMS)
       const next = mod.items.findIndex(item => kinds.indexOf(item.kind) > rank)
       mod.items.splice(next < 0 ? mod.items.length : next, 0, newItem(kind))
+      break
+    }
+    case 'renameItem': {
+      const item = mod.items.find(candidate => candidate.id === iid)
+      ensure(item && plainTitle(title, 120))
+      if (title.trim()) item.title = title.trim()
+      else delete item.title
       break
     }
     case 'removeItem':
