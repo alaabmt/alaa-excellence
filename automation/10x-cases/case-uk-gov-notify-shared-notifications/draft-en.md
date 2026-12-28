@@ -4,7 +4,7 @@ When someone is waiting for an update on a government application, it makes litt
 
 ## Executive snapshot
 
-The UK's Government Digital Service (GDS) developed GOV.UK Notify to send notifications by email, text message and post. An early testing phase took place in 2016, followed by gradual adoption. On 5 February 2026, GDS reported 12 billion messages sent since May 2016. The performance dashboard, accessed on 28 December 2026, showed a rounded cumulative total of 14.3 billion messages and 13,278 services across 1,786 organizations using Notify. [1] [5] [6]
+The UK's Government Digital Service (GDS), a team that develops digital government services, developed the shared service GOV.UK Notify to send notifications by email, text message and post. An early testing phase took place in 2016, followed by gradual adoption. On 5 February 2026, GDS reported 12 billion messages sent since May 2016. The performance dashboard, accessed on 28 December 2026, showed a rounded cumulative total of 14.3 billion messages and 13,278 services across 1,786 organizations using Notify. [1] [5] [6]
 
 What matters about the transformation is not the volume alone, but the conversion of a recurring function into shared infrastructure that can be reused and improved. These figures measure sending and adoption; they do not independently measure savings, receipt of messages or user satisfaction. [2] [6] [7]
 

@@ -1,0 +1,11 @@
+# Pre-candidate quality review — 28 Dec 2026
+Reviewer: editorial simulation by ChatGPT, not human or institutional endorsement. Independent evidence includes UCL and NAO. No direct interviews.
+- Title PASS: names Britain and concrete shared notifications, no superlative. Alternative: كيف أنشأت بريطانيا منصة مشتركة لإرسال الإشعارات الحكومية؟
+- Intro PASS: problem = people have to chase updates; agencies repeatedly build similar systems; change = use one shared capability while agencies keep service responsibility. Opening is hypothetical, not a claimed individual account; second paragraph names the GDS and actual implementation.
+- 20–35 word story summary PASS: طوّرت الحكومة البريطانية منصة مشتركة لإرسال الإشعارات بدل تكرار الأنظمة لدى الجهات، واتسع استخدامها إلى آلاف الخدمات، لكن الأدلة لا تكفي لإثبات وفورات مالية أو رضا المستفيدين.
+- Terminology PASS after revising GDS, Notify, API, DVSA, MOT, NAO and Backcasting at first use; English labels, official pillar terms, Arabic parenthesized functional definitions. Audio text separately vocalized sentence by sentence, including numbers and abbreviations; device playback NOT VERIFIED.
+- Evidence and numbers PASS: source-linked observed reported counts and dates; 14.3 billion rounded, 13,278 services, 1,786 organizations not unique people; 100,000 and 200,000 signups not outcomes. No quantified design capacity or causal impact claim. NAO 2017 not presented as current.
+- Editorial language and bilingual parity PASS (simulated); neutral, original Arabic/English, equivalent citations and numbers, explicit limitations, no inferred formal foresight or multiplier.
+- Independence and rights PASS: paraphrases, original symbolic procedural cover, descriptive links and official video embed only; no copied graphics or video files. Video source and relevance confirmed; direct play stalled, no-referrer embed error 153; actual site-context test NOT VERIFIED. Check again before any final gate decision.
+- Metadata, index/date/sitemap consistency precheck PASS; existing design and engagement scripts preserved; actual candidate technical CI, mobile 340/390/454 and raster visual review NOT VERIFIED, pending exact manual_qa branch.
+- Final Quality Gate: PENDING; no authorization to release until actual technical and visual review and all applicable prerequisites. No new workflow or schedule.

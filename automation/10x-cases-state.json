@@ -7,7 +7,7 @@
   "branch": "main",
   "website": "https://tamayuz10x.com",
   "timezone": "Asia/Dubai",
-  "updated_at": "2026-12-28T04:03:10.732Z",
+  "updated_at": "2026-12-28T04:07:58.109Z",
   "workflow_status": "in_progress",
   "current_stage": "final_quality_gate",
   "run_lease": {
@@ -18,7 +18,7 @@
   "current_item": {
     "slug": "case-uk-gov-notify-shared-notifications",
     "artifact_root": "automation/10x-cases/case-uk-gov-notify-shared-notifications/",
-    "candidate_status": "selected",
+    "candidate_status": "editorially_reviewed_pending_technical_visual_qa",
     "artifacts": [
       "automation/10x-cases/case-uk-gov-notify-shared-notifications/candidate-notes.md",
       "automation/10x-cases/case-uk-gov-notify-shared-notifications/evidence-pack.md",
@@ -26,7 +26,9 @@
       "automation/10x-cases/case-uk-gov-notify-shared-notifications/draft-ar.md",
       "automation/10x-cases/case-uk-gov-notify-shared-notifications/company-insider-critique.md",
       "automation/10x-cases/case-uk-gov-notify-shared-notifications/draft-en.md",
-      "automation/10x-cases/case-uk-gov-notify-shared-notifications/bilingual-parity.md"
+      "automation/10x-cases/case-uk-gov-notify-shared-notifications/bilingual-parity.md",
+      "automation/10x-cases/case-uk-gov-notify-shared-notifications/quality-review.md",
+      "automation/10x-cases/case-uk-gov-notify-shared-notifications/arabic-speech-layer.json"
     ]
   },
   "stage_order": [
@@ -68,7 +70,7 @@
     "duplicate_rule": "Check the checkpoint, repository records, intended artifacts and live destination before publication or delivery.",
     "routine_approval": "Continue without routine editorial approval when authorized; stop for confirmations required by the platform."
   },
-  "next_action": "Resume final_quality_gate for case-uk-gov-notify-shared-notifications; do not start another case.",
+  "next_action": "Stage the reviewed seven inputs on a pinned manual QA branch; invoke existing manual_qa handoff; review actual assets.",
   "last_run": {
     "mode": "owner_directed",
     "date": "2026-12-28",
