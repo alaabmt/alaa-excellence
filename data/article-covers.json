@@ -3416,6 +3416,27 @@
         "subtitle": "From separate functions to a shared capability.",
         "alt": "Symbolic illustration of a connected network representing a shared government notification platform, not a documentary photograph."
       }
+    },
+    {
+      "slug": "case-abu-dhabi-binaa-construction-permits",
+      "category": "case",
+      "procedural_scene": "abstract-transformation",
+      "ar": {
+        "title": [
+          "أبوظبي",
+          "منصة بناء"
+        ],
+        "subtitle": "بيانات مشتركة وفحص هندسي مبكر",
+        "alt": "رسم رمزي لشبكة مترابطة تمثل مشاركة معلومات التصميم بين جهات المراجعة الهندسية، وليس صورة توثيقية."
+      },
+      "en": {
+        "title": [
+          "Abu Dhabi",
+          "BINAA Building Permits"
+        ],
+        "subtitle": "Shared data and earlier technical checks",
+        "alt": "Symbolic illustration of a connected network representing shared design information among technical reviewers, not a documentary photograph."
+      }
     }
   ]
 }
