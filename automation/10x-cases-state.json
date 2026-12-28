@@ -7,14 +7,10 @@
   "branch": "main",
   "website": "https://tamayuz10x.com",
   "timezone": "Asia/Dubai",
-  "updated_at": "2026-12-28T06:02:05.068Z",
-  "workflow_status": "in_progress",
+  "updated_at": "2026-12-28T06:03:54.814Z",
+  "workflow_status": "retry_waiting",
   "current_stage": "final_quality_gate",
-  "run_lease": {
-    "owner": "owner-directed-binaa-preparation-2026-12-28T05:53:50.122Z",
-    "acquired_at": "2026-12-28T05:53:50.122Z",
-    "expires_at": "2026-12-28T07:43:50.122Z"
-  },
+  "run_lease": null,
   "current_item": {
     "slug": "case-abu-dhabi-binaa-construction-permits",
     "artifact_root": "automation/10x-cases/case-abu-dhabi-binaa-construction-permits/",
@@ -29,8 +25,17 @@
       "automation/10x-cases/case-abu-dhabi-binaa-construction-permits/draft-ar.md",
       "automation/10x-cases/case-abu-dhabi-binaa-construction-permits/company-insider-critique.md",
       "automation/10x-cases/case-abu-dhabi-binaa-construction-permits/draft-en.md",
-      "automation/10x-cases/case-abu-dhabi-binaa-construction-permits/bilingual-parity.md"
-    ]
+      "automation/10x-cases/case-abu-dhabi-binaa-construction-permits/bilingual-parity.md",
+      "automation/10x-cases/case-abu-dhabi-binaa-construction-permits/quality-review.md",
+      "automation/10x-cases/case-abu-dhabi-binaa-construction-permits/publication-spec.json",
+      "automation/10x-cases/case-abu-dhabi-binaa-construction-permits/publication-report.md",
+      "automation/10x-cases/case-abu-dhabi-binaa-construction-permits/flow-metrics.json"
+    ],
+    "candidate_status": "editorial_prepared_technical_quality_not_verified",
+    "quality_review": {
+      "path": "automation/10x-cases/case-abu-dhabi-binaa-construction-permits/quality-review.md",
+      "status": "NOT_VERIFIED_technical_candidate_pending"
+    }
   },
   "stage_order": [
     "capability_check",
@@ -71,7 +76,7 @@
     "duplicate_rule": "Check the checkpoint, repository records, intended artifacts and live destination before publication or delivery.",
     "routine_approval": "Continue without routine editorial approval when authorized; stop for confirmations required by the platform."
   },
-  "next_action": "Resume final_quality_gate for case-abu-dhabi-binaa-construction-permits; do not publish on 2026-12-28.",
+  "next_action": "At first eligible Dubai date (not 2026-12-28), resume this exact Binaa case at final_quality_gate, not candidate_scan. Reconcile previous delivery, confirm no distinct case started/published on actual local date, acquire fresh fenced lease and update run_date for actual publication cycle. Verify current standards/changed sources; reuse committed artifact evidence and drafts. Build bilingual candidate with original covers, speech layer, actual dates, indexes, reading times, metadata, video verification and sitemap; run existing manual_qa then authorized release only after required gates PASS; follow Actions, Pages, final head and live verification. Preserve existing schedule and prior publication record.",
   "last_run": {
     "mode": "owner_directed",
     "date": "2026-12-28",
@@ -213,7 +218,11 @@
     "english_draft",
     "bilingual_parity"
   ],
-  "blocker": null,
+  "blocker": {
+    "type": "same_local_date_publication_guard",
+    "decision_required": false,
+    "detail": "Distinct GOV.UK Notify case already published 2026-12-28. Binaa editorial preparation is complete; do not change date gate or assign future publication date. Resume at eligible date."
+  },
   "pending_tts": [
     {
       "slug": "case-brazil-family-health-strategy-community-primary-care",
@@ -702,7 +711,15 @@
       "unattended_scheduler_test": false
     }
   ],
-  "prepared_next_case": null,
+  "prepared_next_case": {
+    "slug": "case-abu-dhabi-binaa-construction-permits",
+    "artifact_root": "automation/10x-cases/case-abu-dhabi-binaa-construction-permits/",
+    "status": "editorial_prepared_technical_candidate_pending",
+    "earliest_eligible_date": "2026-12-29",
+    "requested_by_owner": true,
+    "quality_review": "automation/10x-cases/case-abu-dhabi-binaa-construction-permits/quality-review.md",
+    "publication_spec": "automation/10x-cases/case-abu-dhabi-binaa-construction-permits/publication-spec.json"
+  },
   "one_time_date_exception": {
     "date": "2026-12-10",
     "status": "consumed_main_release",
