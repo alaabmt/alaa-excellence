@@ -7,9 +7,9 @@
   "branch": "main",
   "website": "https://tamayuz10x.com",
   "timezone": "Asia/Dubai",
-  "updated_at": "2026-12-28T03:58:33.217Z",
+  "updated_at": "2026-12-28T03:59:59.070Z",
   "workflow_status": "in_progress",
-  "current_stage": "backcasting_and_10x_analysis",
+  "current_stage": "arabic_draft",
   "run_lease": {
     "owner": "chat-manual-20261228-2026-12-28T03:48:58.528Z",
     "acquired_at": "2026-12-28T03:48:58.528Z",
@@ -21,7 +21,8 @@
     "candidate_status": "selected",
     "artifacts": [
       "automation/10x-cases/case-uk-gov-notify-shared-notifications/candidate-notes.md",
-      "automation/10x-cases/case-uk-gov-notify-shared-notifications/evidence-pack.md"
+      "automation/10x-cases/case-uk-gov-notify-shared-notifications/evidence-pack.md",
+      "automation/10x-cases/case-uk-gov-notify-shared-notifications/backcasting-and-10x-analysis.md"
     ]
   },
   "stage_order": [
@@ -63,7 +64,7 @@
     "duplicate_rule": "Check the checkpoint, repository records, intended artifacts and live destination before publication or delivery.",
     "routine_approval": "Continue without routine editorial approval when authorized; stop for confirmations required by the platform."
   },
-  "next_action": "Complete evidence-bounded backcasting and 10X analysis.",
+  "next_action": "Resume arabic_draft for case-uk-gov-notify-shared-notifications; do not start another case.",
   "last_run": {
     "mode": "owner_directed",
     "date": "2026-12-28",
@@ -139,7 +140,8 @@
     "load_checkpoint",
     "duplicate_check",
     "candidate_scan",
-    "evidence_pack"
+    "evidence_pack",
+    "backcasting_and_10x_analysis"
   ],
   "blocker": null,
   "pending_tts": [
