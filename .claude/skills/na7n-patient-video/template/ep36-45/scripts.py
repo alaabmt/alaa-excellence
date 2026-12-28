@@ -1,4 +1,4 @@
-# نصوص الحلقات 36 إلى 45: سلسلة صفحة الحمل في موقع نحن (na7nlupus.com/pregnancy.html). نصوص مقترحة، لم تُسجَّل، ولم يعتمدها الدكتور علاء بعد.
+# نصوص الحلقات 36 إلى 45: سلسلة صفحة الحمل في موقع نحن (na7nlupus.com/pregnancy.html). سُجّلت بصوت أمل، وأُنتجت فيديوهاتها في 28 ديسمبر 2026. لم يستمع أحد إلى الأصوات بعد، ولم يراجعها مختص، ولم تُنشر.
 import os
 _d0=os.path.dirname(os.path.abspath(__file__))
 _n={'__file__':os.path.join(_d0,'../ep31-35/scripts.py')}; _c=os.getcwd(); os.chdir(os.path.join(_d0,'../ep31-35')); exec(compile(open('scripts.py').read(),'../ep31-35/scripts.py','exec'),_n); os.chdir(_c)

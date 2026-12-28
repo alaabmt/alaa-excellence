@@ -48,7 +48,8 @@ const bolt=(s=1,c=C.gold)=>`<g transform="scale(${s})"><path d="M10 -40L-22 8H-2
 const stressI=(s=1)=>`<g transform="scale(${s})">${at(0,-14,1.1,cloudI('#6d66a8'))}${at(-16,36,.62,bolt(1,C.orange))}${at(22,38,.62,bolt(1,C.orange))}</g>`;
 const thmI=(s=1)=>`<g transform="scale(${s}) rotate(18)"><rect x="-13" y="-56" width="26" height="86" rx="13" fill="#fffdfb" stroke="${C.plum}" stroke-width="7"/><circle cy="38" r="23" fill="${RED}" stroke="${C.plum}" stroke-width="7"/><path d="M0 34V-22" stroke="${RED}" stroke-width="11" stroke-linecap="round"/></g>`;
 const rashI=(s=1)=>`<g transform="scale(${s})"><circle r="46" fill="${C.skin}"/>${[[-16,-14,11],[14,-20,8],[18,12,12],[-10,18,9],[-28,6,6]].map(([a,b,r])=>`<circle cx="${a}" cy="${b}" r="${r}" fill="${RED}" opacity=".8"/>`).join('')}</g>`;
-const painI=(s=1)=>`<g transform="scale(${s})"><path d="M0 -50L13 -18L46 -28L26 0L46 28L13 18L0 50L-13 18L-46 28L-26 0L-46 -28L-13 -18Z" fill="${C.orange}" stroke="${C.orange}" stroke-width="7" stroke-linejoin="round"/><circle r="13" fill="#fffdfb"/></g>`;
+// a pain burst with eight spikes (never six, so that it cannot look like a hexagram)
+const painI=(s=1)=>`<g transform="scale(${s})"><path d="${[...Array(16)].map((_,i)=>{const r=i%2?25:51,a=i*PI/8;return (i?'L':'M')+(r*S(a)).toFixed(1)+' '+(-r*Math.cos(a)).toFixed(1)}).join('')}Z" fill="${C.orange}" stroke="${C.orange}" stroke-width="7" stroke-linejoin="round"/><circle r="13" fill="#fffdfb"/></g>`;
 // a shield with a pointed arch
 const SHLD=(q,b='',c=GRN)=>q<=0?'':`<g transform="scale(${q})"><path d="M0 -270Q110 -196 250 -196V20Q230 220 0 320Q-230 220 -250 20V-196Q-110 -196 0 -270Z" fill="${c}" opacity=".20"/><path d="M0 -270Q110 -196 250 -196V20Q230 220 0 320Q-230 220 -250 20V-196Q-110 -196 0 -270Z" fill="none" stroke="${c}" stroke-width="20" stroke-linejoin="round"/>${b}</g>`;
 // wide card with a large picture on the left and words on the right
