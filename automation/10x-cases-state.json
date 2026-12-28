@@ -7,17 +7,21 @@
   "branch": "main",
   "website": "https://tamayuz10x.com",
   "timezone": "Asia/Dubai",
-  "updated_at": "2026-12-28T06:03:54.814Z",
-  "workflow_status": "retry_waiting",
+  "updated_at": "2026-12-28T08:04:47.653Z",
+  "workflow_status": "in_progress",
   "current_stage": "final_quality_gate",
-  "run_lease": null,
+  "run_lease": {
+    "owner": "owner-requested-binaa-release-2026-12-28T08:04:47.653Z",
+    "acquired_at": "2026-12-28T08:04:47.653Z",
+    "expires_at": "2026-12-28T09:54:47.653Z"
+  },
   "current_item": {
     "slug": "case-abu-dhabi-binaa-construction-permits",
     "artifact_root": "automation/10x-cases/case-abu-dhabi-binaa-construction-permits/",
     "mode": "owner_directed_preparation",
     "requested_at": "2026-12-28T05:53:50.122Z",
-    "earliest_publish_date": "2026-12-29",
-    "date_guard": "A distinct case already published today; prepare only, no date or gate bypass.",
+    "earliest_publish_date": "2026-12-28",
+    "date_guard": "Owner explicitly authorized a distinct same-day release on 2026-12-28; no slug repeat or date falsification.",
     "artifacts": [
       "automation/10x-cases/case-abu-dhabi-binaa-construction-permits/candidate-notes.md",
       "automation/10x-cases/case-abu-dhabi-binaa-construction-permits/evidence-pack.md",
@@ -76,7 +80,7 @@
     "duplicate_rule": "Check the checkpoint, repository records, intended artifacts and live destination before publication or delivery.",
     "routine_approval": "Continue without routine editorial approval when authorized; stop for confirmations required by the platform."
   },
-  "next_action": "At first eligible Dubai date (not 2026-12-28), resume this exact Binaa case at final_quality_gate, not candidate_scan. Reconcile previous delivery, confirm no distinct case started/published on actual local date, acquire fresh fenced lease and update run_date for actual publication cycle. Verify current standards/changed sources; reuse committed artifact evidence and drafts. Build bilingual candidate with original covers, speech layer, actual dates, indexes, reading times, metadata, video verification and sitemap; run existing manual_qa then authorized release only after required gates PASS; follow Actions, Pages, final head and live verification. Preserve existing schedule and prior publication record.",
+  "next_action": "Build exact reviewed Binaa candidate and run existing manual_qa under one-time date exception; all other gates remain.",
   "last_run": {
     "mode": "owner_directed",
     "date": "2026-12-28",
@@ -218,11 +222,7 @@
     "english_draft",
     "bilingual_parity"
   ],
-  "blocker": {
-    "type": "same_local_date_publication_guard",
-    "decision_required": false,
-    "detail": "Distinct GOV.UK Notify case already published 2026-12-28. Binaa editorial preparation is complete; do not change date gate or assign future publication date. Resume at eligible date."
-  },
+  "blocker": null,
   "pending_tts": [
     {
       "slug": "case-brazil-family-health-strategy-community-primary-care",
@@ -721,16 +721,13 @@
     "publication_spec": "automation/10x-cases/case-abu-dhabi-binaa-construction-permits/publication-spec.json"
   },
   "one_time_date_exception": {
-    "date": "2026-12-10",
-    "status": "consumed_main_release",
-    "scope": "Owner explicitly requests another article as exception using Publishing Studio v1.1.0; one additional distinct bilingual case only, normal guard to be restored. No bypass of QA.",
-    "slug": "case-spain-organ-donation-coordination",
+    "date": "2026-12-28",
+    "slug": "case-abu-dhabi-binaa-construction-permits",
+    "status": "authorized_pending_candidate_qa",
     "existing_cases": [
-      "case-south-korea-unipass-digital-customs",
-      "case-bangladesh-cyclone-community-preparedness"
+      "case-uk-gov-notify-shared-notifications"
     ],
-    "qa_run": 48516120544,
-    "original_qa_code_restored": true
+    "scope": "Current owner explicitly requests all cases prepared today be published today; only BINAA is currently prepared and unpublished. One additional distinct case on 2026-12-28; all other quality and duplicate-slug gates remain; existing daily schedule unchanged."
   },
   "previous_date_exceptions": [
     {
@@ -740,6 +737,18 @@
       "status": "consumed_deployed",
       "scope": "One extra bilingual Bangladesh case only. Owner explicit: Make it as exception. Publiish. No relaxation of duplicate slug, date integrity, editorial, candidate, mobile, visual, or deployment checks. Normal daily limit unchanged.",
       "qa_run": 48512888026,
+      "original_qa_code_restored": true
+    },
+    {
+      "date": "2026-12-10",
+      "status": "consumed_main_release",
+      "scope": "Owner explicitly requests another article as exception using Publishing Studio v1.1.0; one additional distinct bilingual case only, normal guard to be restored. No bypass of QA.",
+      "slug": "case-spain-organ-donation-coordination",
+      "existing_cases": [
+        "case-south-korea-unipass-digital-customs",
+        "case-bangladesh-cyclone-community-preparedness"
+      ],
+      "qa_run": 48516120544,
       "original_qa_code_restored": true
     }
   ],
