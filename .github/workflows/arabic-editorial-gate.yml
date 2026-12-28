@@ -43,6 +43,17 @@ jobs:
           MOBILE_ARTIFACT_PREFIX: agent-swelancer-en
           EXPECTED_DIRECTION: ltr
         run: python3 scripts/check_arabic_mobile.py
+      - name: Verify GOV.UK Notify case in both languages at actual mobile widths
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          from automation.agentic_publishing.mobile import check
+          out = Path("editorial-qa/mobile-artifacts/gov-notify")
+          results = check(Path.cwd(), "case-uk-gov-notify-shared-notifications", out)
+          (out / "results.json").write_text(json.dumps(results, indent=2) + "\n")
+          print(json.dumps(results, indent=2))
+          PY
       - name: Render current or preceding published Qur'anic reflection at actual mobile widths
         run: python3 scripts/check_quran_reflection_mobile.py
       - name: Render the OE evidence intentional rounding article at actual mobile widths
