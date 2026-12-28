@@ -1,0 +1,27 @@
+Executive Summary: The 2026 British Society for Rheumatology guideline for the management of children, young people and adults with SLE. Rheumatology 2026. doi:10.1093/rheumatology/keag224. PMC13290299. Full text of executive summary read via PubMed Central.
+Systemic lupus erythematosus (SLE) is a complex, life-long autoimmune disease that causes inflammation and subsequent damage to multiple organs including skin, joints, the kidneys, brain, lungs, and heart if not adequately treated.
+8. Clinical manifestations in people with SLE should be assessed to determine if they are due to disease activity, damage, drug toxicity, infection, thrombosis or the presence of comorbidities (2B, 98.1%).
+11. Validated instruments should be used to categorize disease activity as absent, mild, moderate and severe, with the occurrence of flares (2C, 96.5%).
+12. Urinalysis and blood pressure should be performed at every visit (2C, 97.2%).
+13. In people with SLE with unexplained fever, especially when associated with falling blood counts and high ferritin, evolving HLH/MAS should be considered together with other differentials such as infection or flare.
+15. Those with active disease should be reviewed at least every 1–3 months (2C), with blood pressure (1A), urinalysis (1A) and renal function including proteinuria estimation (1A), anti-dsDNA antibodies (2B), complement levels (2C), inflammatory markers (2C), full blood count (2C) and liver function tests (2D) forming part of the assessment, and further tests as necessary (2D) (SoA 95.0%).
+23. The primary treatment goal should be to achieve remission, or if remission is not possible, Lupus Low Disease Activity State (or cLLDAS in JSLE), following a treat-to-target (T2T) approach (2C, 97.4%).
+24. People with SLE and their parents/carers should be offered age, culture and language-appropriate education and self-management support as part of routine care (1C, 96.9%).
+26. People with SLE should be advised at diagnosis and more frequently as necessary to use high sun protection factor (SPF), broad-spectrum UV-A and UV-B sunscreen (1B) and to consider safe sun exposure strategies such as reduced sun exposure and the use of protective clothing (1D) (SoA 96.9%).
+28. Physical activity should be encouraged as appropriate to disease status in adults (1B) and children (1C) with SLE.
+32. The importance of receiving eligible vaccinations should be emphasized at least annually.
+34. Health professionals should incorporate assessment of fatigue severity, impact and coping strategies alongside disease activity assessment during clinical consultations (1D, 95.4%).
+35. Psychological support should be available to people with SLE, whenever possible as part of the multidisciplinary team (MDT) (1C, 96.7%).
+38. Hydroxychloroquine (HCQ) is recommended for all people with SLE unless contraindicated (1A)
+45. Glucocorticoids (GC) including topical preparations, intra-articular or intra-muscular injections or intravenous methylprednisolone may be used depending on the type and severity of organ involvement, as a bridging therapy to settle a flare and/or while HCQ or a new or increased dose of an immunosuppressant takes effect (2C, 97.5%).
+46. Long-term maintenance treatment with oral GC is not routinely recommended to treat disease activity. If used, target dose should be as low as possible aiming for ≤5 mg/day prednisolone (or equivalent) in adults
+73. Planned GC tapering should be supervised by a physician and adjusted as appropriate to response (2B, 98.7%).
+99. Every individual with SLE should have access to a specialist nurse with understanding and expertise in management of lupus with dedicated time within their job plan, including access to a telephone and/or email advice line (1C, 97.7%).
+100. People with SLE with disease flares or possible drug-related side effects should be able to receive timely advice (ideally within 1–2 working days) of contacting their hospital service (1C, 98.4%).
+Early diagnosis, empowering individuals to manage their condition, instituting appropriate immunosuppression swiftly and limiting toxicity from treatment is key to mitigating organ damage and mortality from SLE, and improving quality of life.
+9. People with SLE should be assessed for manifestations in all systems and relevant clinical examination and investigations performed (2C, 98.9%).
+14. Cognitive impairment affecting daily activities, decisions (and schooling in JSLE), should be assessed in collaboration with a neurologist, neuropsychologist or other experienced professionals (2C, 96.0%).
+30. Clinicians should recommend that people with SLE take a daily vitamin D supplement throughout the year, particularly in autumn and winter (1B).
+53. For remission induction of people with SLE with organ-threatening or life-threatening non-renal disease attributed to disease activity, high dose GC with intravenous cyclophosphamide (2C), rituximab (2C) or combination of cyclophosphamide and rituximab (2C) should be considered.
+56. Scarring and/or refractory cutaneous involvement in SLE should be managed in a timely manner in conjunction with dermatologists (1D, 98.3%).
+64. All people with lupus nephritis should be managed in combined services with rheumatology and renal expertise

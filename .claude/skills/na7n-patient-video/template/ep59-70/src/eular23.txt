@@ -1,0 +1,7 @@
+EULAR recommendations for the management of systemic lupus erythematosus: 2023 update. Ann Rheum Dis 2024;83:15-29. doi:10.1136/ard-2023-224762. PMID 37827694. Abstract read via PubMed, 27 Dec 2026.
+HCQ is recommended for all patients with lupus at a target dose 5 mg/kg real body weight/day, considering the individual's risk for flares and retinal toxicity.
+GC are used as 'bridging therapy' during periods of disease activity; for maintenance treatment, they should be minimised to equal or less than 5 mg/day (prednisone equivalent) and, when possible, withdrawn.
+Prompt initiation of ISDs (methotrexate, azathioprine, mycophenolate) and/or biological agents (anifrolumab, belimumab) should be considered to control the disease and facilitate GC tapering/discontinuation.
+CYC and rituximab should be considered in organ-threatening and refractory disease, respectively.
+For active lupus nephritis, GC, mycophenolate or low-dose intravenous CYC are recommended as anchor drugs, and add-on therapy with belimumab or CNIs (voclosporin or tacrolimus) should be considered.
+Advice is also provided on treatment strategies and targets of therapy, assessment of response, combination and sequential therapies, and tapering of therapy.

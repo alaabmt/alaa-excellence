@@ -1,0 +1,5 @@
+AHRQ Health Literacy Universal Precautions Toolkit, Tool 5: Use the Teach-Back Method. https://www.ahrq.gov/health-literacy/improve/precautions/tool5.html  No date on page. Lines read via WebFetch, 27 Dec 2026.
+The teach-back method is a way of checking understanding by asking patients to state in their own words
+Remember, you are checking how well you explained something, not testing the patient.
+Chunk out information into small segments and have your patient teach it back.
+Patients are likely to answer "yes" whether they understand or not.
