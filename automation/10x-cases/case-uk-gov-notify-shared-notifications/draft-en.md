@@ -26,7 +26,7 @@ In 2024, government policy directed relevant bodies to use the service for notif
 
 At the alpha assessment on 22 March 2016, email and text messaging were in scope for testing; letters were not. The later academic case study describes how the team began with relatively small services before expanding gradually. This progression illustrates why common components should be tested with real users before they are rolled out widely. [1] [2]
 
-For example, the Driver and Vehicle Standards Agency (DVSA) used Notify to remind motorists to renew their MOT, the UK's periodic vehicle safety test. In the agency's account dated 16 November 2017, more than 100,000 people had registered during the beta phase and the total exceeded 200,000 by publication. These numbers show uptake of the reminder service, not that inspection compliance or road safety improved as a result. [4]
+For example, the Driver and Vehicle Standards Agency (DVSA) used Notify to remind motorists to renew their MOT (named after the former Ministry of Transport), the UK's periodic vehicle safety test. In the agency's account dated 16 November 2017, more than 100,000 people had registered during the beta phase and the total exceeded 200,000 by publication. These numbers show uptake of the reminder service, not that inspection compliance or road safety improved as a result. [4]
 
 In February 2026, the Notify team described a support model in which specialists from support, design, product management and engineering handled service teams' enquiries. This contact helps identify usability problems and improve onboarding, but the account comes from the team itself and is not an independent assessment of each improvement's effectiveness. [5]
 
@@ -38,9 +38,9 @@ In an independent 2017 review, the UK's National Audit Office (NAO) examined ear
 
 ## The 10X Excellence lens
 
-Imagine a future in which the right updates reach people when needed, without having to chase multiple agencies. Working backwards from that future points to reliable shared interfaces, clear responsibility for messages and data, supplier-management capability, teams that learn from use, and alternatives when a channel fails. This is our analytical framing of the desired future, not a claim that Britain used a formal foresight method.
+Imagine a future in which the right updates reach people when needed, without having to chase multiple agencies. Working backwards from that future (backcasting) points to reliable shared interfaces, clear responsibility for messages and data, supplier-management capability, teams that learn from use, and alternatives when a channel fails. This is our analytical framing of the desired future, not a claim that Britain used a formal foresight method.
 
-Evidence supports seven pillars of the 10X Excellence Octalogy: redefining value and strategic direction through a shared function; leadership, transformation culture and future governance through policy and a team; multiplying capabilities and empowerment through user and integration interfaces; reinventing the organization and operating model through common sending and retained agency responsibility; innovation and experimentation to accelerate transformation through testing and phased adoption; maximizing institutional and technological intelligence through learning from support and data; and maximizing sustainable value and results in terms of continued and wider use. User outcomes and economic value require further evidence. No tenfold improvement is claimed. [1] [2] [3] [5] [6] [8]
+The evidence supports seven of The Eight Pillars of Tamayuz 10X: Redefining Value and Strategic Direction through a shared function; Leadership, a Culture of Transformation, and Future-Ready Governance through policy and team-based working; Multiplying Capabilities and Empowering People through user and integration interfaces; Reinventing the Organization and Its Business Model through common sending and retained agency responsibility; Innovation and Experimentation to Accelerate Transformation through testing and phased adoption; Maximizing Organizational and Technological Intelligence through learning from support and data; and Maximizing Value and Sustainable Results in terms of continued and wider use. User outcomes and economic value require further evidence. No tenfold improvement is claimed. [1] [2] [3] [5] [6] [8]
 
 ## What can leaders transfer to their own organization?
 
@@ -48,7 +48,7 @@ Start with two functions that recur across units, such as appointment reminders 
 
 Measure available sending and receipt rates, enquiries per transaction, message costs, staff workload, messaging errors, accessibility and privacy incidents before and after the trial. Do not scale just because message volume increases. Scale if the comparison shows better service without compromising users' rights. This is a proposed management approach, not a description of a documented British trial.
 
-## The 10X Excellence question
+## The Tamayuz 10X question
 
 If, ten years from now, we want people to receive reliable updates without having to chase agencies themselves, which shared functions, responsibilities and capabilities should we build today?
 
