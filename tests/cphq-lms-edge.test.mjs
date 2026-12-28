@@ -1,0 +1,199 @@
+// Run with node --test tests/cphq-lms-edge.test.mjs. No credentials, network or real course assets.
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { readFile } from 'node:fs/promises'
+import { createHandler } from '../supabase/functions/cphq-lms/handler.mjs'
+
+const id = n => 'i' + String(n).padStart(32,'0')
+const mod = n => 'm' + String(n).padStart(32,'0')
+const ownerId = '11111111-1111-4111-8111-111111111111'
+const learnerId = '22222222-2222-4222-8222-222222222222'
+const origin = 'https://tamayuz10x.com'
+const mp4 = {itemId:id(1),title:'A',size:3000,mime:'video/mp4'}
+const pdf = {itemId:id(2),title:'B',size:2000,mime:'application/pdf'}
+const enc = s => new TextEncoder().encode(s)
+const signatures = {
+  'video/mp4':{head:enc('0000ftypisom')},
+  'video/webm':{head:Uint8Array.of(26,69,223,163,...enc('webm'))},
+  'application/pdf':{head:enc('%PDF-'),tail:enc('%%EOF')}
+}
+
+function fixture() {
+  const db={version:1,assets:{},released:[],outline:{v:1,modules:[
+    {id:mod(1),title:'M',items:[{id:id(1),kind:'video'},{id:id(2),kind:'reading'},{id:id(3),kind:'quiz'}]},
+    {id:mod(2),title:'N',items:[{id:id(4),kind:'video'}]}
+  ]}}
+  const storage = new Map(), operations=[]
+  const io={
+    async ownerId(){return ownerId},
+    async user(token){
+      const user={id:learnerId,role:'authenticated',user_metadata:{owner:true}}
+      return ({admin:{...user,id:ownerId},student:user,anonymous:{...user,is_anonymous:true},
+        signup:{...user,role:'anon'}})[token]
+    },
+    async state(){operations.push('state');return structuredClone(db)},
+    async catalog(){operations.push('catalog');return structuredClone(db.released)},
+    async ticket(path){operations.push('ticket');return {uploadURL:'https://storage.invalid/'+path}},
+    async inspect(path,size,mime){
+      const object=storage.get(path)
+      return object?.size===size && object.mime===mime ? object.signature : null
+    },
+    async readURL(path){operations.push('read');return 'https://storage.invalid/'+path},
+    async remove(path){operations.push('remove');storage.delete(path)},
+    async save(row){
+      if(row.version!==db.version)return null
+      operations.push('save')
+      Object.assign(db,structuredClone(row),{version:row.version+1})
+      return structuredClone(db)
+    }
+  }
+  const handler=createHandler(io)
+  async function call(action,input={},status=200,token='admin'){
+    const r=await handler(new Request('https://edge.invalid/',{method:'POST',
+      headers:{origin,...(token?{authorization:'Bearer '+token}:{})},
+      body:JSON.stringify({version:db.version,action,...input})}))
+    const result=await r.json()
+    assert.equal(r.status,status,action+' '+JSON.stringify(result))
+    assert.equal(r.headers.get('cache-control'),'private, no-store')
+    return result
+  }
+  async function upload(meta){
+    const {revisionId,path}=await call('prepare',meta)
+    storage.set(path,{...meta,signature:signatures[meta.mime]})
+    const ref={itemId:meta.itemId,revisionId}
+    await call('complete',{...meta,...ref})
+    return {ref,path}
+  }
+  return {db,io,operations,storage,handler,call,upload,catalog:()=>call('catalog',{},200,'student')}
+}
+
+test('preflight has no database side effects and only trusted origins enter',async()=>{
+  const {handler,operations}=fixture()
+  for(const allowed of [origin,'https://www.tamayuz10x.com']){
+    const response=await handler(new Request('https://edge.invalid/',{method:'OPTIONS',headers:{origin:allowed}}))
+    assert.equal(response.status,204)
+    assert.equal(response.headers.get('access-control-allow-origin'),allowed)
+  }
+  const denied=await handler(new Request('https://edge.invalid/',{method:'OPTIONS',headers:{origin:'https://other.invalid'}}))
+  assert.equal(denied.status,403)
+  assert(!denied.headers.has('access-control-allow-origin'))
+  assert.deepEqual(operations,[])
+})
+
+test('signed out, pending signup and anonymous sessions cannot see even the catalog',async()=>{
+  const {call,operations}=fixture()
+  for(const token of ['','expired','signup','anonymous'])await call('catalog',{},401,token)
+  assert.deepEqual(operations,[])
+})
+
+test('registered learners cannot use any authoring action, regardless of metadata',async()=>{
+  const {io,call,catalog,operations}=fixture()
+  for(const action of ['editor','outline','prepare','complete','publish','unpublish','discard','media']){
+    await call(action,{draft:true,owner:true},403,'student')
+  }
+  io.ownerId=async()=>''
+  await call('editor',{},403)
+  assert.deepEqual(operations,[])
+  assert.deepEqual(await catalog(),{modules:[],owner:false})
+  assert.deepEqual(operations,['catalog'])
+})
+
+test('private draft → explicit release → withdrawal, with a sibling PDF kept private',async()=>{
+  const {call,upload,catalog,operations}=fixture()
+  const {ref,path}=await upload(mp4)
+  const sibling=await upload(pdf)
+  assert.deepEqual(await catalog(),{modules:[],owner:false})
+  await call('media',{...ref,draft:false},404,'student')
+  await call('media',{...ref,draft:true},403,'student')
+  assert(!operations.includes('read'))
+  assert((await call('media',{...ref,draft:true})).url.endsWith(path))
+  await call('publish',ref)
+  assert.deepEqual(await catalog(),{owner:false,modules:[{id:mod(1),title:'M',items:[
+    {id:mp4.itemId,kind:'video',revisionId:ref.revisionId,title:'A',size:mp4.size,mime:mp4.mime}
+  ]}]})
+  assert((await call('media',{...ref,draft:false},200,'student')).url.endsWith(path))
+  await call('media',{...sibling.ref,draft:false},404,'student')
+  assert((await call('media',{...sibling.ref,draft:true})).url.endsWith('.pdf'))
+  await call('unpublish',ref)
+  assert.deepEqual((await catalog()).modules,[])
+  await call('media',{...ref,draft:false},404,'student')
+  assert.equal((await call('editor')).assets[id(1)].draft.id,ref.revisionId)
+})
+
+test('replacement keeps previous release until a successful version-checked save',async()=>{
+  const {db,io,storage,operations,upload,call,catalog}=fixture()
+  const first=await upload(mp4)
+  await call('publish',first.ref)
+  const next=await upload({...mp4,title:'C',mime:'video/webm'})
+  await call('unpublish',first.ref,409)
+  await call('prepare',mp4,409)
+  await call('publish',{...next.ref,version:db.version-1},409)
+  const save=io.save
+  io.save=async row=>{db.version++;return save(row)}
+  await call('publish',next.ref,409)
+  assert(storage.has(first.path)&&storage.has(next.path))
+  assert.equal((await catalog()).modules[0].items[0].title,'A')
+  io.save=save
+  await call('publish',next.ref)
+  assert.deepEqual(operations.slice(-2),['save','remove'])
+  assert(!storage.has(first.path)&&storage.has(next.path))
+  assert.equal((await catalog()).modules[0].items[0].title,'C')
+  await call('media',{...first.ref,draft:false},404,'student')
+  await call('unpublish',next.ref)
+  await call('discard',next.ref)
+  assert.equal(storage.size,0)
+})
+
+test('upload type, size and storage signatures checked before attachment',async()=>{
+  const {call,storage,db}=fixture()
+  for(const invalid of [{size:0},{size:50*1024*1024+1},{mime:'text/html'},{mime:pdf.mime},{title:' '},{itemId:id(3)}]){
+    await call('prepare',{...mp4,...invalid},400)
+  }
+  const {revisionId,path}=await call('prepare',pdf)
+  const complete={...pdf,revisionId}
+  await call('complete',complete,422)
+  storage.set(path,{...pdf,signature:signatures[pdf.mime]})
+  await call('complete',{...complete,size:99},422)
+  storage.set(path,{...pdf,signature:{head:enc('%PDF-'),tail:enc('')}})
+  await call('complete',complete,422)
+  assert.deepEqual(db.assets,{})
+  assert.equal(db.version,1)
+})
+
+test('module moves preserve IDs, protect occupied slots and keep edits out of the catalog',async()=>{
+  const {db,upload,call,catalog}=fixture()
+  const {ref}=await upload(pdf)
+  await call('publish',ref)
+  const previous=await catalog()
+  const outline=structuredClone(db.outline)
+  outline.modules.reverse()
+  outline.modules[1].title='Changed'
+  await call('outline',{outline})
+  assert.deepEqual(await catalog(),previous)
+  assert.equal(db.assets[id(2)].live.id,ref.revisionId)
+  outline.modules[1].items.splice(1,1)
+  await call('outline',{outline},409)
+})
+
+test('invalid, duplicated, overflowing and out-of-order structures never commit',async()=>{
+  const {db,call}=fixture()
+  for (const edit of [
+    o=>o.modules.push(o.modules[0]),
+    o=>o.modules[0].items.reverse(),
+    o=>o.modules[0].items[0].url='unexpected',
+    o=>o.modules[0].title='a'.repeat(81),
+    o=>o.modules=Array.from({length:51},(_,i)=>({id:mod(i),title:'',items:[]})),
+    o=>o.modules[0].items=Array.from({length:61},(_,i)=>({id:id(i+10),kind:'video'}))
+  ]){
+    const outline=structuredClone(db.outline)
+    edit(outline)
+    await call('outline',{outline},400)
+  }
+  assert.equal(db.version,1)
+})
+
+test('production adapter is scoped to the course without question bank or attempt operations',async()=>{
+  const src=await readFile(new URL('../supabase/functions/cphq-lms/index.ts',import.meta.url),'utf8')
+  assert.match(src,/db\.from\(['"]cphq_lms_state['"]\)/)
+  assert.doesNotMatch(src,/cphq_(?:questions|attempts|entitlements|guest)|\.rpc\(|cphq-(?:guest|practice)/)
+})
