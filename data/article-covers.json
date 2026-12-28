@@ -3395,6 +3395,27 @@
         "subtitle": "A survey of 2,551 leaders and two announcements on isolating agents.",
         "alt": "Navy and gold illustrative cover for a weekly radar article, showing a radar screen with five blips, one of them circled for review."
       }
+    },
+    {
+      "slug": "case-uk-gov-notify-shared-notifications",
+      "category": "case",
+      "procedural_scene": "abstract-transformation",
+      "ar": {
+        "title": [
+          "بريطانيا",
+          "إشعارات حكومية مشتركة"
+        ],
+        "subtitle": "من وظائف متفرقة إلى قدرة مؤسسية مشتركة.",
+        "alt": "رسم رمزي لشبكة مترابطة تمثل منصة إشعارات حكومية مشتركة، وليس صورة توثيقية."
+      },
+      "en": {
+        "title": [
+          "United Kingdom",
+          "Shared Government Notifications"
+        ],
+        "subtitle": "From separate functions to a shared capability.",
+        "alt": "Symbolic illustration of a connected network representing a shared government notification platform, not a documentary photograph."
+      }
     }
   ]
 }
