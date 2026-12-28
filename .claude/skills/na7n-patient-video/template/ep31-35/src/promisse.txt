@@ -1,0 +1,3 @@
+PATIENTS: 385 patients (49% non-Hispanic white; 31% with prior nephritis) with SLE in the PROMISSE study.
+LIMITATION: Patients with high disease activity were excluded.
+CONCLUSION: In pregnant patients with inactive or stable mild/moderate SLE, severe flares are infrequent and, absent specific risk factors, outcomes are favorable.
