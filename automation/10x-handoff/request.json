@@ -1,7 +1,7 @@
 {
   "action": "manual_qa",
-  "slug": "case-uk-gov-notify-shared-notifications",
+  "slug": "case-abu-dhabi-binaa-construction-permits",
   "date": "2026-12-28",
-  "manual_ref": "tenx-manual/notify-2026-12-28",
-  "manual_sha": "5ef69f7936ed19ca6d722fe6f121cee4e1690577"
+  "manual_ref": "tenx-manual/binaa-2026-12-28",
+  "manual_sha": "5f4309656b63866fbeb3db760cede25ceff47873"
 }

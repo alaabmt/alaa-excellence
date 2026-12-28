@@ -7,14 +7,10 @@
   "branch": "main",
   "website": "https://tamayuz10x.com",
   "timezone": "Asia/Dubai",
-  "updated_at": "2026-12-28T08:04:47.653Z",
+  "updated_at": "2026-12-28T08:16:03.029Z",
   "workflow_status": "in_progress",
   "current_stage": "final_quality_gate",
-  "run_lease": {
-    "owner": "owner-requested-binaa-release-2026-12-28T08:04:47.653Z",
-    "acquired_at": "2026-12-28T08:04:47.653Z",
-    "expires_at": "2026-12-28T09:54:47.653Z"
-  },
+  "run_lease": null,
   "current_item": {
     "slug": "case-abu-dhabi-binaa-construction-permits",
     "artifact_root": "automation/10x-cases/case-abu-dhabi-binaa-construction-permits/",
@@ -33,12 +29,25 @@
       "automation/10x-cases/case-abu-dhabi-binaa-construction-permits/quality-review.md",
       "automation/10x-cases/case-abu-dhabi-binaa-construction-permits/publication-spec.json",
       "automation/10x-cases/case-abu-dhabi-binaa-construction-permits/publication-report.md",
-      "automation/10x-cases/case-abu-dhabi-binaa-construction-permits/flow-metrics.json"
+      "automation/10x-cases/case-abu-dhabi-binaa-construction-permits/flow-metrics.json",
+      "automation/10x-cases/case-abu-dhabi-binaa-construction-permits/arabic-speech-layer.json"
     ],
-    "candidate_status": "editorial_prepared_technical_quality_not_verified",
+    "candidate_status": "candidate_staged_pending_manual_qa",
     "quality_review": {
       "path": "automation/10x-cases/case-abu-dhabi-binaa-construction-permits/quality-review.md",
       "status": "NOT_VERIFIED_technical_candidate_pending"
+    },
+    "manual_candidate": {
+      "branch": "tenx-manual/binaa-2026-12-28",
+      "commit": "5f4309656b63866fbeb3db760cede25ceff47873",
+      "base": "d864058b41403b5916cc53f5ed47c49536cd82dd",
+      "status": "staged",
+      "video": "https://www.youtube.com/watch?v=oT9C8BK0AMc"
+    },
+    "manual_qa": {
+      "status": "requested",
+      "date_exception": "2026-12-28 BINAA only",
+      "date_guard_unit_checks": "7 passed"
     }
   },
   "stage_order": [
@@ -80,7 +89,7 @@
     "duplicate_rule": "Check the checkpoint, repository records, intended artifacts and live destination before publication or delivery.",
     "routine_approval": "Continue without routine editorial approval when authorized; stop for confirmations required by the platform."
   },
-  "next_action": "Build exact reviewed Binaa candidate and run existing manual_qa under one-time date exception; all other gates remain.",
+  "next_action": "Reconcile exact manual QA workflow and candidate branch; inspect actual covers and mobile screenshots before releasing exact bundle. Restore original date guard at release or rejection.",
   "last_run": {
     "mode": "owner_directed",
     "date": "2026-12-28",
@@ -714,8 +723,8 @@
   "prepared_next_case": {
     "slug": "case-abu-dhabi-binaa-construction-permits",
     "artifact_root": "automation/10x-cases/case-abu-dhabi-binaa-construction-permits/",
-    "status": "editorial_prepared_technical_candidate_pending",
-    "earliest_eligible_date": "2026-12-29",
+    "status": "candidate_staged_pending_manual_qa",
+    "earliest_eligible_date": "2026-12-28",
     "requested_by_owner": true,
     "quality_review": "automation/10x-cases/case-abu-dhabi-binaa-construction-permits/quality-review.md",
     "publication_spec": "automation/10x-cases/case-abu-dhabi-binaa-construction-permits/publication-spec.json"
