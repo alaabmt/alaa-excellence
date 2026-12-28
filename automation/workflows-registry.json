@@ -4,7 +4,7 @@
   "branch": "main",
   "website": "https://tamayuz10x.com",
   "timezone": "Asia/Dubai",
-  "updated_at": "2026-12-10",
+  "updated_at": "2026-12-28",
   "coordinator": {
     "automation_id": "Automation_cacced3948c481918f73ff76b779965d",
     "title": "استئناف مهام التميّز 10X",
@@ -30,11 +30,11 @@
       "state_path": "automation/10x-cases-state.json",
       "artifact_root": "automation/10x-cases/",
       "primary_automation_id": "6b079e0cb3e88191a576ae1e1bcfd9a0",
-      "primary_schedule": "hourly production and recovery Asia/Dubai; same existing ordinary Chat task",
+      "primary_schedule": "daily 07:30 Asia/Dubai; same existing dedicated ChatGPT task",
       "recovery_enabled": false,
       "priority": 2,
       "prompt_path": "automation/prompts/10x-cases.md",
-      "recovery_note": "Latest owner decision 10 Dec 2026: one distinct new case per Dubai hour maximum, no daily cap; reconcile prior delivery first; preserve lease/CAS, duplicate and quality gates. General coordinator excluded."
+      "recovery_note": "Latest owner request 28 Dec 2026: one distinct new case maximum per Dubai date, resume unfinished delivery first; preserve lease/CAS, duplicate and quality gates; general coordinator excluded; no extra schedule."
     },
     {
       "workflow_id": "agentic_ai",
