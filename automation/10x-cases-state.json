@@ -7,9 +7,9 @@
   "branch": "main",
   "website": "https://tamayuz10x.com",
   "timezone": "Asia/Dubai",
-  "updated_at": "2026-12-28T04:01:13.341Z",
+  "updated_at": "2026-12-28T04:01:39.181Z",
   "workflow_status": "in_progress",
-  "current_stage": "company_insider_critique",
+  "current_stage": "english_draft",
   "run_lease": {
     "owner": "chat-manual-20261228-2026-12-28T03:48:58.528Z",
     "acquired_at": "2026-12-28T03:48:58.528Z",
@@ -23,7 +23,8 @@
       "automation/10x-cases/case-uk-gov-notify-shared-notifications/candidate-notes.md",
       "automation/10x-cases/case-uk-gov-notify-shared-notifications/evidence-pack.md",
       "automation/10x-cases/case-uk-gov-notify-shared-notifications/backcasting-and-10x-analysis.md",
-      "automation/10x-cases/case-uk-gov-notify-shared-notifications/draft-ar.md"
+      "automation/10x-cases/case-uk-gov-notify-shared-notifications/draft-ar.md",
+      "automation/10x-cases/case-uk-gov-notify-shared-notifications/company-insider-critique.md"
     ]
   },
   "stage_order": [
@@ -65,7 +66,7 @@
     "duplicate_rule": "Check the checkpoint, repository records, intended artifacts and live destination before publication or delivery.",
     "routine_approval": "Continue without routine editorial approval when authorized; stop for confirmations required by the platform."
   },
-  "next_action": "Resume company_insider_critique for case-uk-gov-notify-shared-notifications; do not start another case.",
+  "next_action": "Resume english_draft for case-uk-gov-notify-shared-notifications; do not start another case.",
   "last_run": {
     "mode": "owner_directed",
     "date": "2026-12-28",
@@ -143,7 +144,8 @@
     "candidate_scan",
     "evidence_pack",
     "backcasting_and_10x_analysis",
-    "arabic_draft"
+    "arabic_draft",
+    "company_insider_critique"
   ],
   "blocker": null,
   "pending_tts": [
