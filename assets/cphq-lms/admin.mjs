@@ -1,4 +1,4 @@
-import {change, counts, valid, LIMIT, MAX_ITEMS} from './model.mjs'
+import {change, counts, valid, LIMIT, MAX_ITEMS} from './model.mjs?v=2'
 
 const kinds = ['video', 'reading', 'quiz']
 const formats = {mp4:'video/mp4', webm:'video/webm', pdf:'application/pdf'}
@@ -66,13 +66,14 @@ export function mount(root, initialState, api) {
   }
   function row(item) {
     const {live,draft} = asset(item)
+    const title = (draft || live)?.title || item.title
     const text = live && draft ? t('تحديث خاص','New draft') : draft ? t('مسوّدة','Draft') :
-      live ? t('منشور','Published') : item.kind==='quiz' ? t('فارغة','Empty') : t('رفع ملف','Upload')
-    const badge = draft ? 'draft' : live ? 'live' : item.kind==='quiz' ? 'empty' : 'upload'
-    const rev = draft || live
+      live ? t('منشور','Published') : item.title ? t('في الخطة','Planned') :
+      item.kind==='quiz' ? t('فارغة','Empty') : t('رفع ملف','Upload')
+    const badge = draft ? 'draft' : live ? 'live' : item.title ? 'planned' : item.kind==='quiz' ? 'empty' : 'upload'
     return '<li>'+button('slot',
-      typeIcon(item.kind)+'<span class="item-name">'+label(item)+
-      (rev?'<bdi class="admin-item-title">'+esc(rev.title)+'</bdi>':'')+
+      typeIcon(item.kind)+'<span class="item-name"><span class="item-kind">'+label(item)+'</span>'+
+      (title?'<bdi class="admin-item-title" dir="auto">'+esc(title)+'</bdi>':'')+
       '</span><span class="admin-status '+badge+'">'+text+'</span>'+icon('more'),'row',item.id)+'</li>'
   }
   function editor() {
@@ -83,7 +84,7 @@ export function mount(root, initialState, api) {
     return '<section class="panel editor"><div class="editor-head"><div class="title-block"><div class="inline">'+
       '<h2 id="admin-current" tabindex="-1">'+name(m,state.outline.modules.indexOf(m))+'</h2>'+
       tool('editModule','edit',t('تعديل الوحدة وترتيبها','Edit or move module'))+'</div><p>'+
-      t('اختر خانة لرفع ملف. يبقى الملف خاصًا حتى تنشره.','Choose a slot to upload a file. It stays private until you publish it.')+'</p></div>'+
+      t('اختر خانة لتعديل عنوانها أو رفع ملف. تظلّ الخطة خاصة.','Choose a slot to edit its title or upload a file. The plan stays private.')+'</p></div>'+
       button('newItem',icon('plus')+t('إضافة خانة','Add slot'),'primary','',full)+'</div>'+
       (full?'<p class="admin-note">'+t('بلغت الحد الأقصى للخانات.','Slot limit reached.')+'</p>':'')+
       (m.items.length?'<ol class="items">'+m.items.map(row).join('')+'</ol>':'<div class="blank">'+icon('modules')+'<h3>'+t('الوحدة فارغة','Empty module')+'</h3></div>')+
@@ -165,6 +166,13 @@ export function mount(root, initialState, api) {
       (!draft && other?'<p class="hint">'+t('احذف المسوّدة الجديدة قبل إلغاء نشر هذه النسخة.','Discard the new draft before unpublishing this version.')+'</p>':'')+
       '</section>'
   }
+  function planForm() {
+    return '<form id="plan-form">'+
+      '<label for="plan-title">'+t('العنوان في الخطة','Planned title')+'</label>'+
+      '<input id="plan-title" name="title" dir="auto" maxlength="120" autocomplete="off" aria-describedby="plan-hint">'+
+      '<p id="plan-hint" class="hint">'+t('العنوان خاص بك. لمسحه، اترك الحقل فارغًا واحفظه.','Only you see this title. To remove it, save the field empty.')+'</p>'+
+      '<button class="secondary" type="submit" data-action="savePlan">'+t('حفظ العنوان فقط','Save title only')+'</button></form>'
+  }
   function uploadForm(item,live) {
     const video=item.kind==='video'
     const accept=video?'.mp4,.webm,video/mp4,video/webm':'.pdf,application/pdf'
@@ -172,7 +180,7 @@ export function mount(root, initialState, api) {
     return '<form id="upload-form">'+
       '<p class="hint">'+(live?t('تظل النسخة المنشورة متاحة حتى تنشر البديل.','The current version remains available until you publish its replacement.'):
       t('ارفع ملفًا واحدًا، ثم عاينه قبل النشر.','Upload one file and preview it before publishing.'))+'</p>'+
-      '<label for="asset-title">'+t('عنوان الدرس','Lesson title')+'</label>'+
+      '<label for="asset-title">'+t('عنوان الدرس عند النشر','Title for learners when published')+'</label>'+
       '<input id="asset-title" name="title" dir="auto" maxlength="120" required autocomplete="off">'+
       '<label for="asset-file">'+(video?t('ملف الفيديو','Video file'):t('ملف القراءة','Reading file'))+'</label>'+
       '<input id="asset-file" type="file" name="file" accept="'+accept+'" required aria-describedby="upload-limit">'+
@@ -185,14 +193,16 @@ export function mount(root, initialState, api) {
     editingItem=item
     const {draft,live}=asset(item)
     const siblings=mod().items.filter(i=>i.kind===item.kind), index=siblings.indexOf(item)
-    show(label(item),
+    show(label(item),planForm()+
       (item.kind==='quiz'?'<p class="hint">'+t('هذه الخانة مخصّصة لاختبار الوحدة. لا تقبل ملفات.','This slot is reserved for the module quiz. File uploads are unavailable here.')+'</p>':
        (draft?revisionCard(draft,true,live):'')+(live?revisionCard(live,false,draft):'')+(!draft?uploadForm(item,live):''))+
       '<div class="options">'+option('slotUp','up',t('نقل لأعلى','Move up'),index===0)+
       option('slotDown','down',t('نقل لأسفل','Move down'),index===siblings.length-1)+
       option('deleteItem','remove',t('حذف الخانة','Remove slot'),occupied(item),'danger')+'</div>'+
       (occupied(item)?'<p class="hint">'+t('لا يمكن حذف خانة تحتوي على ملف.','Remove the attached file before deleting this slot.')+'</p>':''))
-    if(live && !draft) dialog.querySelector('#asset-title').value=live.title
+    dialog.querySelector('#plan-title').value=item.title || ''
+    const uploadTitle=dialog.querySelector('#asset-title')
+    if(uploadTitle) uploadTitle.value=live?.title || item.title || ''
   }
   function setBusy(value) {
     pending=value
@@ -271,7 +281,8 @@ export function mount(root, initialState, api) {
       if(action.type==='removeModule') selected=outline.modules[Math.min(index,outline.modules.length-1)]?.id
       if(action.type==='addItem') focusSlot=mod().items.filter(i=>i.kind===action.kind).at(-1).id
       if(action.type==='removeItem') focusSlot=null
-    },reverting?t('تم التراجع عن التعديل.','Edit undone.'):t('تم حفظ الهيكل.','Outline saved.'))
+    },reverting?t('تم التراجع عن التعديل.','Edit undone.'):action.type==='renameItem'?
+       t('حُفظ التعديل في الخطة الخاصة.','Private plan updated.'):t('تم حفظ الهيكل.','Outline saved.'))
   }
   function upload(form) {
     const item=editingItem, title=form.elements.title.value.trim()
@@ -379,7 +390,7 @@ export function mount(root, initialState, api) {
       case 'moduleUp': case 'moduleDown': update({type:'moveModule',by:action==='moduleUp'?-1:1}); break
       case 'deleteModule':
         if(!mod().items.some(occupied)) confirmAction(t('حذف الوحدة','Remove module'),
-          t('ستُحذف الوحدة وجميع خاناتها الفارغة.','The module and its empty slots will be removed.'),
+          t('ستُحذف الوحدة وجميع خاناتها وعناوينها من الخطة.','The module, its slots and all their planned titles will be removed.'),
           ()=>update({type:'removeModule'}),true)
         break
       case 'newItem':
@@ -391,7 +402,7 @@ export function mount(root, initialState, api) {
       case 'slotUp': case 'slotDown': update({type:'moveItem',iid:editingItem.id,by:action==='slotUp'?-1:1}); break
       case 'deleteItem':
         if(!occupied(editingItem)) confirmAction(t('حذف الخانة','Remove slot'),
-          t('ستُحذف هذه الخانة الفارغة.','This empty slot will be removed.'),
+          t('ستُحذف الخانة وعنوانها من الخطة.','This slot and its planned title will be removed.'),
           ()=>update({type:'removeItem',iid:editingItem.id}),true)
         break
       case 'undo': if(undo.length) update({type:'undo'}); break
@@ -408,6 +419,14 @@ export function mount(root, initialState, api) {
     const form=e.target
     if(form.id==='module-form') {
       update({type:form.dataset.add==='true'?'addModule':'renameModule',title:form.elements.title.value.trim()})
+    } else if(form.id==='plan-form') {
+      const title=form.elements.title.value.trim()
+      if(title.length>120 || unsafe.test(title)) {
+        fail(t('أدخل عنوانًا صالحًا لا يتجاوز 120 حرفًا.','Enter a valid title of up to 120 characters.'))
+        return
+      }
+      if(title===(editingItem.title || '')) return close()
+      update({type:'renameItem',iid:editingItem.id,title})
     } else if(form.id==='upload-form') upload(form)
   }
   function dismiss(e) {

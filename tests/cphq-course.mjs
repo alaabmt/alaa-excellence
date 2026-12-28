@@ -58,7 +58,42 @@ export async function checkCourse({page,base,name,practiceState}){
  await action('slot').nth(8).waitFor()
  await page.reload()
  await action('slot').nth(8).waitFor()
+ // Only synthetic placeholders belong in the public test suite.
+ const titles=[
+   [0,'QA video <private> & خطة تجريبية — a long working title to exercise narrow mobile layouts'],
+   [7,'QA reading (private)'],
+   [8,'عنوان تجريبي لاختبار خاص']
+ ]
+ await action('editModule').click()
+ await page.locator('#module-title').fill('QA module with a long name for narrow displays')
+ await page.locator('#module-form [type="submit"]').click()
+ await page.locator('#admin-current').getByText('QA module',{exact:false}).waitFor()
+ for(const [i,title] of titles){
+   await action('slot').nth(i).click()
+   await page.locator('#plan-title').fill(title)
+   if(i===8)assert.equal(await page.locator('#asset-file').count(),0)
+   await action('savePlan').click()
+   await action('slot').nth(i).locator('.admin-status.planned').waitFor()
+ }
+ assert.equal(puts,0)
+ assert.deepEqual(db.released,[])
+ assert.deepEqual(db.assets,{})
+ await page.reload()
+ await page.locator('.admin-status.planned').first().waitFor()
+ for(const [i,title] of titles)assert.equal(await action('slot').nth(i).locator('.admin-item-title').textContent(),title)
+ await shot('plan')
+ await action('slot').nth(8).click()
+ await page.locator('#plan-title').fill('')
+ await action('savePlan').click()
+ await action('slot').nth(8).locator('.admin-status.empty').waitFor()
+ await action('undo').click()
+ await action('slot').nth(8).locator('.admin-status.planned').waitFor()
+ await page.goto(admin.replace('lang=ar','lang=en'))
+ await page.locator('.admin-status.planned').first().waitFor()
+ await overflow()
+ await page.goto(admin)
  await action('slot').nth(7).click()
+ assert.equal(await page.locator('#asset-title').evaluate(el=>el.value),titles[1][1])
  await page.locator('#asset-title').fill('QA <draft>')
  await shot('upload')
  await page.locator('#asset-file').setInputFiles({name:'test.pdf',mimeType:'application/pdf',buffer:Buffer.from('%PDF-%%EOF')})
@@ -69,6 +104,7 @@ export async function checkCourse({page,base,name,practiceState}){
  await page.goto(course)
  await page.locator('.course-empty').waitFor()
  assert(!await page.getByText('QA <draft>').count())
+ for(const [,title] of titles)assert(!await page.getByText(title).count())
  assert.equal(await page.locator('a[href^="/cphq-course-admin"]').count(),0)
  await shot('empty')
  await sign('qa-owner')
@@ -81,6 +117,7 @@ export async function checkCourse({page,base,name,practiceState}){
  await page.goto(course)
  await page.locator('[data-resource]').waitFor()
  assert.equal(await page.locator('[data-resource]').count(),1)
+ for(const [,title] of titles)assert(!await page.getByText(title).count())
  await shot('learner')
  await page.locator('[data-resource]').click()
  await page.locator('#media[open]').waitFor()

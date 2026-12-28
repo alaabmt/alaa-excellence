@@ -1,5 +1,6 @@
-.lms-admin .item-name{min-width:0;overflow-wrap:anywhere}
-.lms-admin .admin-item-title{display:block;max-width:100%;font-size:.93rem;font-weight:500;color:var(--muted)}
+.lms-admin .item-name,.lms-admin .item-kind{min-width:0;overflow-wrap:anywhere}
+.lms-admin .item-name:has(.admin-item-title) .item-kind{font-size:.86rem;color:var(--muted)}
+.lms-admin .admin-item-title{display:block;max-width:100%;font-size:1rem;line-height:1.5;text-align:match-parent;overflow-wrap:anywhere}
 .lms-admin .row>.icon{flex-shrink:0}
 .lms-admin .status-line,.lms-admin .status-line>div{flex-wrap:wrap}
 .lms-admin .editor-head .title-block{min-width:0}
@@ -10,6 +11,7 @@
 .lms-admin .admin-status{margin-inline-start:auto}
 .admin-status.draft{color:#7a4900;background:#fff1d7}
 .admin-status.live{color:#006254;background:#dff7f1}
+.admin-status.planned{color:#435f77;background:#edf3f9}
 .admin-status.empty{color:var(--muted);background:var(--wash)}
 .admin-status.upload{color:var(--teal);border:1px solid #b9d7d1}
 .lms-admin-popup{width:min(485px,94vw);overflow-wrap:anywhere;overscroll-behavior:contain}
@@ -18,6 +20,11 @@
 .lms-admin-popup .danger:disabled{color:var(--muted)}
 .lms-admin-popup .hint{font-size:.93rem}
 .lms-admin-popup label{margin-top:14px;margin-bottom:5px}
+.lms-admin-popup #plan-form{padding:14px;margin-bottom:16px;border-radius:12px;background:var(--wash)}
+.lms-admin-popup #plan-form label{margin-top:0}
+.lms-admin-popup #plan-hint{margin:6px 0 10px;font-size:.875rem}
+.lms-admin-popup #plan-form .secondary{color:var(--teal);border:1px solid #afcfc9;background:white;padding:7px 13px}
+.lms-admin-popup #plan-form .secondary:enabled:hover{background:var(--mint)}
 .lms-admin-popup input{min-width:0;max-width:100%}
 .lms-admin-popup input[type=file]{background:var(--wash);border:1px dashed #7aa9a6;padding:12px 10px;border-radius:10px;font-size:.9rem}
 .lms-admin-popup input::file-selector-button{border:0;background:var(--mint);color:var(--teal);font:inherit;font-weight:600;border-radius:8px;margin-inline-end:10px;padding:8px 10px;cursor:pointer}
@@ -30,6 +37,9 @@
 .admin-error:not([hidden]){background:#fff1ef;color:#922727;font-size:.95rem;border-radius:10px;padding:12px 14px;margin-block:12px}
 .admin-error .link{margin-inline-start:10px}
 @media(max-width:800px){
+ .lms-admin .module:has(.module-name bdi){max-width:min(250px,72vw);gap:8px}
+ .lms-admin .module:has(.module-name bdi) .number{display:grid;width:29px;height:29px;font-size:.8rem}
+ .lms-admin .module-name{white-space:normal;line-height:1.4}
  .lms-admin .editor-head{align-items:start}
  .lms-admin .row .admin-status{padding:4px 8px}
 }
@@ -43,6 +53,8 @@
  .lms-admin .status-line{gap:3px}
  .lms-admin .row{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto}
  .lms-admin .row .icon{width:18px}
- .lms-admin .admin-item-title{font-size:.875rem}
+ .lms-admin .item-name{display:contents}
+ .lms-admin .admin-item-title{grid-row:2;grid-column:1/-1;font-size:.95rem}
+ .lms-admin-popup #plan-form{padding:11px}
  .lms-admin-popup .actions button{flex:auto}
 }
