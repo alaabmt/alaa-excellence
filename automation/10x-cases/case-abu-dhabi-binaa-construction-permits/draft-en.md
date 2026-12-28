@@ -54,7 +54,7 @@ The evidence for this pillar is partial. The cooperation agreement is documented
  
 ### 4. Multiplying Capabilities and Empowering People
  
-Automated checks can take some repetitive work off an engineer's desk, making room for specialist judgement. The department reports workshops involving more than 7,000 consultants and contractors to help them adapt to changing requirements, and its subsequent report records the initial BIM transactions. [2] [4] Attendance does not establish competence; transaction volumes do not establish productivity gains.
+Automated checks can take some repetitive work off an engineer's desk, making room for specialist judgement. The department reports workshops involving more than 7,000 consultants and contractors to help them adapt to changing requirements, and its subsequent report records the initial BIM transactions. [2] [4] BINAA also offers free training modules covering model naming conventions, engineering drawing requirements and submission preparation, with quizzes. [9] Attendance and the availability of training do not establish competence; transaction volumes do not establish productivity gains.
  
 Consultants need to know how to create valid, checkable models, and reviewers must be able to challenge a software result. To establish the effect, compare engineering hours for similar applications, first-pass acceptance and the detection of errors. Include the ability of small consultancies to adapt, rather than assuming every office has the same resources. The pillar is partly supported because measured skills and productivity outcomes are unavailable.
  
@@ -106,3 +106,5 @@ If tomorrow's standard of excellence is a sound, traceable engineering decision 
 6. [Review of rule capture for automated compliance checking of building requirements, 2023](https://doi.org/10.1680/jsmic.23.00005): limitations in interpreting rules.
 7. [UAE Centre for the Fourth Industrial Revolution, October 2026 report, p. 164](https://c4ir.ae/wp-content/uploads/2026/10/DFF-UAE-C4IR-Full-report.pdf#page=164): case synthesis repeating the department's metrics, not independent measurement.
 8. [Emirates News Agency — Circular No. 9 of 2026, 14 October 2026](https://www.wam.ae/en/article/c2qm3pn-uppc-issues-circular-streamline-construction): subsequent regulatory context and responsibilities.
+
+9. [BINAA training platform](https://binaa.dmt.gov.ae/training-platform): training materials, quizzes and model and drawing preparation guidelines, accessed 28 December 2026.
