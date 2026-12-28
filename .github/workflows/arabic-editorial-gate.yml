@@ -3,6 +3,14 @@ name: Arabic editorial gate
 on:
   push:
     branches: [main]
+    # Skip full-site regression only if ALL changed files are clerical 10X artifacts.
+    # Keep case-specific build/release, PR checks and manual dispatch unchanged.
+    paths-ignore:
+      - 'automation/10x-cases-state.json'
+      - 'automation/10x-cases/*/*.md'
+      - 'automation/10x-cases/*/*.json'
+      - 'automation/10x-cases/*/*.txt'
+      - 'automation/10x-handoff/request.json'
   pull_request:
     branches: [main]
   workflow_dispatch:
