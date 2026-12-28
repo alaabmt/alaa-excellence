@@ -121,23 +121,13 @@ def validate_release(req):
     require(isinstance(v,dict) and set(v)=={"ar","en","basis"} and v["ar"]==v["en"]=="PASS" and substantive(v["basis"]),"actual bilingual visual review missing")
     return req["slug"]
 
-def confirm_no_duplicate(root,slug,day,*,manual_exception=False):
+def confirm_no_duplicate(root,slug,day):
     dates=readjson(root/"data/article-publication-dates.json")
     if slug+".html" in dates or "en/"+slug+".html" in dates: raise Invalid("case already registered; reconcile, never replay")
+    require(not any(k.startswith("case-") and v==day for k,v in dates.items()),"another case already published today")
     state=readjson(root/"automation/10x-cases-state.json")
     require(not state.get("run_lease"),"legacy lease still held")
     require(not any((root/p).exists() for p in (slug+".html","en/"+slug+".html")),"case path already exists")
-    existing={k for k,v in dates.items() if v==day and (k.startswith("case-") or k.startswith("en/case-"))}
-    if manual_exception and existing:
-        # Owner-directed, single-case, single-date exception for the existing manual QA only.
-        approved=state.get("one_time_date_exception",{})
-        require(day=="2026-12-28" and slug=="case-abu-dhabi-binaa-construction-permits" and approved.get("date")==day and approved.get("slug")==slug and approved.get("status")=="authorized_pending_candidate_qa" and state.get("current_item",{}).get("slug")==slug and state.get("workflow_status")=="in_progress","manual date exception not authorized")
-        require(approved.get("existing_cases")==["case-uk-gov-notify-shared-notifications"],"unexpected approved existing cases")
-        prior={p+s+".html" for s in approved["existing_cases"] for p in ("","en/")}
-        require(existing==prior,"unexpected existing cases on authorized date")
-        return prior
-    require(not any(k.startswith("case-") and v==day for k,v in dates.items()),"another case already published today")
-    return set()
 
 def remote_ref(root,ref):
     s=textgit(root,"ls-remote","--refs","origin",ref)

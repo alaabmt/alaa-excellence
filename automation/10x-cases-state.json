@@ -7,9 +7,9 @@
   "branch": "main",
   "website": "https://tamayuz10x.com",
   "timezone": "Asia/Dubai",
-  "updated_at": "2026-12-28T08:16:03.029Z",
-  "workflow_status": "in_progress",
-  "current_stage": "final_quality_gate",
+  "updated_at": "2026-12-28T08:19:12.319Z",
+  "workflow_status": "reconciling",
+  "current_stage": "actions_and_pages",
   "run_lease": null,
   "current_item": {
     "slug": "case-abu-dhabi-binaa-construction-permits",
@@ -30,12 +30,13 @@
       "automation/10x-cases/case-abu-dhabi-binaa-construction-permits/publication-spec.json",
       "automation/10x-cases/case-abu-dhabi-binaa-construction-permits/publication-report.md",
       "automation/10x-cases/case-abu-dhabi-binaa-construction-permits/flow-metrics.json",
-      "automation/10x-cases/case-abu-dhabi-binaa-construction-permits/arabic-speech-layer.json"
+      "automation/10x-cases/case-abu-dhabi-binaa-construction-permits/arabic-speech-layer.json",
+      "automation/10x-cases/case-abu-dhabi-binaa-construction-permits/manual-release-evidence.json"
     ],
-    "candidate_status": "candidate_staged_pending_manual_qa",
+    "candidate_status": "editorial_technical_visual_pass_audio_and_video_runtime_pending",
     "quality_review": {
       "path": "automation/10x-cases/case-abu-dhabi-binaa-construction-permits/quality-review.md",
-      "status": "NOT_VERIFIED_technical_candidate_pending"
+      "status": "editorial_technical_visual_pass_runtime_verification_pending"
     },
     "manual_candidate": {
       "branch": "tenx-manual/binaa-2026-12-28",
@@ -45,9 +46,20 @@
       "video": "https://www.youtube.com/watch?v=oT9C8BK0AMc"
     },
     "manual_qa": {
-      "status": "requested",
-      "date_exception": "2026-12-28 BINAA only",
-      "date_guard_unit_checks": "7 passed"
+      "status": "released_pending_pages",
+      "candidate_sha": "a0ae116146e02a531ddeff2b264e8e21349dfe67",
+      "qa_run_id": 52254983178,
+      "bundle_sha": "c5731b0f3284e7b5dfb42934823524762165f8e9d990424d332d669ef9cace11",
+      "base_sha": "469a96cfb6f3b1b50d26eeaed337780403090066"
+    },
+    "publishing": {
+      "status": "committed_pending_pages",
+      "date": "2026-12-28",
+      "arabic_url": "https://tamayuz10x.com/case-abu-dhabi-binaa-construction-permits.html",
+      "english_url": "https://tamayuz10x.com/en/case-abu-dhabi-binaa-construction-permits.html",
+      "candidate_sha": "a0ae116146e02a531ddeff2b264e8e21349dfe67",
+      "qa_run_id": 52254983178,
+      "bundle_sha": "c5731b0f3284e7b5dfb42934823524762165f8e9d990424d332d669ef9cace11"
     }
   },
   "stage_order": [
@@ -89,7 +101,7 @@
     "duplicate_rule": "Check the checkpoint, repository records, intended artifacts and live destination before publication or delivery.",
     "routine_approval": "Continue without routine editorial approval when authorized; stop for confirmations required by the platform."
   },
-  "next_action": "Reconcile exact manual QA workflow and candidate branch; inspect actual covers and mobile screenshots before releasing exact bundle. Restore original date guard at release or rejection.",
+  "next_action": "Reconcile initial release commit, final content head, Actions and Pages; verify live bilingual pages, indexes, covers, metadata; record outstanding actual audio/video/crawler tests. Never replay.",
   "last_run": {
     "mode": "owner_directed",
     "date": "2026-12-28",
@@ -229,7 +241,9 @@
     "arabic_draft",
     "company_insider_critique",
     "english_draft",
-    "bilingual_parity"
+    "bilingual_parity",
+    "final_quality_gate",
+    "repository_publish"
   ],
   "blocker": null,
   "pending_tts": [
@@ -732,11 +746,13 @@
   "one_time_date_exception": {
     "date": "2026-12-28",
     "slug": "case-abu-dhabi-binaa-construction-permits",
-    "status": "authorized_pending_candidate_qa",
+    "status": "consumed_main_release",
     "existing_cases": [
       "case-uk-gov-notify-shared-notifications"
     ],
-    "scope": "Current owner explicitly requests all cases prepared today be published today; only BINAA is currently prepared and unpublished. One additional distinct case on 2026-12-28; all other quality and duplicate-slug gates remain; existing daily schedule unchanged."
+    "scope": "Current owner explicitly requests all cases prepared today be published today; only BINAA is currently prepared and unpublished. One additional distinct case on 2026-12-28; all other quality and duplicate-slug gates remain; existing daily schedule unchanged.",
+    "original_qa_code_restored": true,
+    "qa_run": 52254983178
   },
   "previous_date_exceptions": [
     {
