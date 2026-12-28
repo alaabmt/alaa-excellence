@@ -2,9 +2,9 @@ name: CPHQ free learning QA
 on:
   push:
     branches: [main, feature/cphq-learning-center]
-    paths: ['cphq*.html', 'assets/js/cphq*', 'assets/css/cphq*', 'account/login.html', 'supabase/**', 'tests/cphq*', '.github/workflows/cphq-free-qa.yml']
+    paths: ['cphq*.html', 'assets/cphq-lms/**', 'assets/js/cphq*', 'assets/css/cphq*', 'account/login.html', 'supabase/**', 'tests/cphq*', '.github/workflows/cphq-free-qa.yml']
   pull_request:
-    paths: ['cphq*.html', 'assets/js/cphq*', 'assets/css/cphq*', 'supabase/**', 'tests/cphq*']
+    paths: ['cphq*.html', 'assets/cphq-lms/**', 'assets/js/cphq*', 'assets/css/cphq*', 'supabase/**', 'tests/cphq*']
   workflow_dispatch:
 permissions:
   contents: read
@@ -22,7 +22,7 @@ jobs:
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
       - name: Edge request validation
-        run: node --test tests/cphq-edge.test.mjs
+        run: node --test tests/cphq-edge.test.mjs tests/cphq-lms-edge.test.mjs
       - name: Existing assessment auth regression
         run: python scripts/validate_assessment_auth.py
       - name: CPHQ browser journey and mobile layouts

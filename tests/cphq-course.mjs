@@ -1,127 +1,99 @@
-// Uses the practice suite's local server, synthetic question bank and login.
-import assert from 'node:assert/strict';
-import { readFile, stat } from 'node:fs/promises';
+// Local browser test, real authorization handler, synthetic Auth and Storage. No live calls.
+import assert from 'node:assert/strict'
+import {createHandler} from '../supabase/functions/cphq-lms/handler.mjs'
+import {initial} from '../assets/cphq-lms/model.mjs'
 
-async function checkVideo(page, base, videos, captions) {
-  const video = page.locator('video[controls]');
-  await video.waitFor();
-  // The bundled Chromium build may need VP9/Opus instead of H.264/AAC.
-  // Require decoded frames and caption cues, not just a poster image.
-  await video.evaluate(async node => {
-    node.muted = true;
-    node.textTracks[0].mode = 'hidden';
-    await node.play();
-  });
-  await page.waitForFunction(() => {
-    const node = document.querySelector('video');
-    return node.videoWidth > 0 && node.currentTime > 0.15 && node.textTracks[0]?.cues?.length > 0;
-  }, null, {timeout: 10000});
-  const { movie, track } = await video.evaluate(node => {
-    node.pause();
-    return {movie: node.currentSrc, track: node.querySelector('track[src]').src};
-  });
-  const path = src => {
-    const url = new URL(src);
-    assert.equal(url.origin, base);
-    return '.' + decodeURIComponent(url.pathname);
-  };
-  assert((await stat(path(movie))).size > 0, 'Empty lesson video');
-  assert.match(await readFile(path(track), 'utf8'), /^WEBVTT[\s\S]*-->/);
-  videos.add(path(movie));
-  captions.add(path(track));
-
-  const transcript = page.locator('details#transcript');
-  if (!await transcript.evaluate(node => node.open)) await transcript.locator('summary').click();
-  await page.locator('#transcript[open]').waitFor();
-  assert((await transcript.innerText()).trim().length > 100, 'Missing lesson transcript');
-}
-
-export async function checkCourse({page, base, name, overflow, resetPractice, practiceState}) {
-  const course = base + '/cphq-course.html';
-  const quiz = page.locator('.course-quiz');
-  const button = label => quiz.getByRole('button', {name: label, exact: true});
-  const progress = count => page.locator('#progress-count').filter({hasText: count + ' of 9'}).waitFor();
-  const overview = async () => {
-    await page.locator('a[href="#overview"]:visible').first().click();
-    await page.waitForURL(course + '#overview');
-    await page.locator('#progress-count').waitFor();
-  };
-
-  for (const registered of [false, true]) {
-    resetPractice();
-    // Keep all guest marks while signing in. A different learner must start fresh.
-    if (!registered) await page.evaluate(() => {localStorage.clear(); sessionStorage.clear();});
-    if (registered) {
-      await page.goto(base + '/account/login.html?lang=en&next=%2Fcphq-free.html');
-      await page.locator('#email').fill('qa@tests.invalid');
-      await page.locator('#password').fill('qa-valid-password');
-      await page.locator('#submit').click();
-      await page.waitForURL(base + '/cphq-free.html');
-    } else {
-      await page.goto(base + '/cphq-free.html');
-    }
-    const screenshot = async step => {
-      if (!registered) await page.screenshot({path: `test-results/cphq/${name}-course-${step}.png`, fullPage: true});
-    };
-    await page.locator('a[href="/cphq-course.html"]').first().click();
-    await page.waitForURL(course);
-    await page.waitForFunction(() => Object.keys(localStorage).some(key =>
-      key.startsWith('tamayuz-cphq:module-1:') && key.endsWith(localStorage.getItem('qa-session') ? ':qa-user' : ':guest')));
-    await progress(0);
-    const modules = page.locator('details.course-module');
-    assert.equal(await modules.count(), 7);
-    assert(await modules.first().evaluate(node => node.open), 'Module 1 should start expanded');
-    await overflow();
-    await screenshot('overview');
-    await page.locator('#course-start').click();
-    const videos = new Set(), captions = new Set();
-    for (const activity of ['video-1','video-2','video-3','video-4','video-5','video-6','reading-1','reading-2']) {
-      await page.waitForURL(course + '#module-1/' + activity);
-      await page.locator('#complete').waitFor();
-      if (activity === 'video-2') {
-        await overview();
-        await progress(1);
-        await page.reload();
-        await progress(1);
-        await page.locator('#course-start').click();
-        await page.waitForURL(course + '#module-1/video-2');
-      }
-      if (activity.startsWith('video-')) await checkVideo(page, base, videos, captions);
-      if (activity === 'video-1' || activity === 'reading-1') await screenshot(activity);
-      await overflow();
-      await page.locator('#complete').click();
-    }
-    assert.equal(videos.size, 6);
-    assert.equal(captions.size, 6);
-    await page.waitForURL(course + '#module-1/quiz');
-    await button('Start quiz').waitFor();
-    await quiz.getByText(registered ? /Learner account.*20 of 20/ : /Guest.*5 of 5/).waitFor();
-    assert.equal(practiceState().delivered, 0, 'Opening the module must not use a question');
-    await overflow();
-    await button('Start quiz').click();
-    for (let i = 1; i <= 3; i++) {
-      await quiz.getByRole('heading', {name: `Question ${i} of 3`, exact: true}).waitFor();
-      assert.equal(practiceState().pending.domain, 1);
-      assert.equal(await quiz.getByRole('radio').count(), 4);
-      if (i === 1) await screenshot('quiz');
-      await overflow();
-      await quiz.getByRole('radio').nth(i === 2 ? 1 : 0).check();
-      await button('Submit answer').click();
-      await quiz.getByRole('heading', {name: i === 2 ? 'Review the correct answer' : 'Correct', exact: true}).waitFor();
-      assert.equal(await quiz.locator('.cq-explanation').count(), 4);
-      await overflow();
-      await button(i === 3 ? 'View results' : 'Next question').click();
-    }
-    await quiz.locator('.cq-result').filter({hasText: '2 of 3'}).waitFor();
-    await overflow();
-    await page.reload();
-    await quiz.locator('.cq-result').filter({hasText: '2 of 3'}).waitFor();
-    await overview();
-    await page.reload();
-    await progress(9);
-    await overflow();
-    await screenshot('complete');
-    assert.deepEqual(practiceState(), {delivered: 3, submitted: 3, pending: null});
-    console.log(`${name} ${registered ? 'learner' : 'guest'} course: PASS (seven modules, six video playbacks with captions, two readings, quiz, resume, completion)`);
-  }
+export async function checkCourse({page,base,name,practiceState}){
+ const account='11111111-1111-4111-8111-111111111111'
+ const learner='22222222-2222-4222-8222-222222222222'
+ const db={outline:initial(),version:1,assets:{},released:[]}
+ const saved=practiceState()
+ let puts=0
+ const service='https://dqrsjhcfmpjhcxvtxosy.supabase.co'
+ const mock=createHandler({
+   ownerId:async()=>account,
+   user:async token=>({role:'authenticated',id:token==='qa-owner'?account:learner}),
+   state:async()=>structuredClone(db),
+   catalog:async()=>structuredClone(db.released),
+   save:async row=>{assert.equal(row.version,db.version);Object.assign(db,row,{version:row.version+1});return db},
+   remove:async()=>{},readURL:async path=>service+'/storage/v1/object/sign/cphq-lms-private/'+path+'?token=fake',
+   ticket:async path=>({uploadURL:service+'/storage/v1/object/upload/sign/cphq-lms-private/'+path+'?token=fake'}),
+   inspect:async()=>{assert(puts>0);return {head:Buffer.from('%PDF-'),tail:Buffer.from('%%EOF')}}
+ })
+ const headers={'Access-Control-Allow-Origin':base,'Access-Control-Allow-Headers':'authorization,content-type,x-upsert','Access-Control-Allow-Methods':'POST,PUT,OPTIONS,GET'}
+ await page.route(service+'/functions/v1/cphq-lms',async route=>{
+   const req=route.request()
+   if(req.method()==='OPTIONS')return route.fulfill({status:204,headers})
+   const r=await mock(new Request(req.url(),{method:'POST',body:req.postData(),headers:{origin:'https://tamayuz10x.com',authorization:req.headers().authorization}}))
+   return route.fulfill({status:r.status,headers,contentType:'application/json',body:await r.text()})
+ })
+ await page.route(service+'/storage/**',async route=>{
+   const req=route.request()
+   if(req.method()==='PUT'){assert(req.url().includes('/object/upload/sign/'));puts++}
+   return route.fulfill({status:req.method()==='OPTIONS'?204:200,headers})
+ })
+ const admin=base+'/cphq-course-admin.html?lang=ar'
+ const course=base+'/cphq-course.html?lang=en'
+ const sign=async token=>page.evaluate(token=>localStorage.setItem('qa-session',JSON.stringify({user:{id:token},access_token:token})),token)
+ const overflow=async()=>{
+   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1 || [...document.querySelectorAll('dialog[open]')].some(d=>d.scrollWidth>d.clientWidth+2)),false,name+' overflow')
+ }
+ const shot=async path=>{await overflow();await page.screenshot({path:'test-results/cphq/'+name+'-lms-'+path+'.png',fullPage:true})}
+ const action=a=>page.locator('[data-action="'+a+'"]')
+ page.setDefaultTimeout(6000)
+ await page.goto(course)
+ await page.locator('main a[href^="/account/login"]').waitFor()
+ await overflow()
+ await sign('qa-student')
+ await page.goto(admin)
+ await page.locator('.gate a[href^="/cphq-course.html"]').waitFor()
+ assert.equal(await action('slot').count(),0)
+ await sign('qa-owner')
+ await page.goto(admin)
+ await action('slot').first().waitFor()
+ assert.equal(await action('slot').count(),8)
+ await shot('editor')
+ await action('newItem').click()
+ await page.locator('[data-action="insert"][data-id="video"]').click()
+ await action('slot').nth(8).waitFor()
+ await page.reload()
+ await action('slot').nth(8).waitFor()
+ await action('slot').nth(7).click()
+ await page.locator('#asset-title').fill('QA <draft>')
+ await shot('upload')
+ await page.locator('#asset-file').setInputFiles({name:'test.pdf',mimeType:'application/pdf',buffer:Buffer.from('%PDF-%%EOF')})
+ await action('upload').click()
+ await page.locator('.admin-status.draft').waitFor()
+ assert.equal(puts,1)
+ await sign('qa-student')
+ await page.goto(course)
+ await page.locator('.course-empty').waitFor()
+ assert(!await page.getByText('QA <draft>').count())
+ assert.equal(await page.locator('a[href^="/cphq-course-admin"]').count(),0)
+ await shot('empty')
+ await sign('qa-owner')
+ await page.goto(admin)
+ await action('slot').nth(7).click()
+ await action('publish').click()
+ await action('confirm').click()
+ await page.locator('.admin-status.live').waitFor()
+ await sign('qa-student')
+ await page.goto(course)
+ await page.locator('[data-resource]').waitFor()
+ assert.equal(await page.locator('[data-resource]').count(),1)
+ await shot('learner')
+ await page.locator('[data-resource]').click()
+ await page.locator('#media[open]').waitFor()
+ assert.equal(await page.locator('#resource-title').textContent(),'QA <draft>')
+ await page.keyboard.press('Escape')
+ await sign('qa-owner')
+ await page.goto(admin)
+ await action('slot').nth(7).click()
+ await action('unpublish').click()
+ await action('confirm').click()
+ await page.locator('.admin-status.draft').waitFor()
+ await page.goto(course)
+ await page.locator('.course-empty').waitFor()
+ assert.deepEqual(practiceState(),saved)
+ console.log(name+': editor, roles, empty catalog, upload, publish, view, withdraw and practice isolation passed')
 }

@@ -1,0 +1,40 @@
+.course-learner .course-empty{margin-top:24px;min-height:320px}
+.course-learner .course-empty p{max-width:38ch}
+.course-learner .course-tools{display:flex;justify-content:flex-end;padding:8px 0}
+.course-learner .course-refresh{min-height:44px;padding:9px 13px;color:var(--teal);border-radius:10px}
+.course-learner .course-refresh:hover{background:var(--mint)}
+.course-learner .course-empty .course-refresh{background:var(--teal);color:white;padding-inline:19px;margin-top:9px}
+.course-learner .course-empty .course-refresh:hover{background:#00504c}
+.course-learner .single-unit{display:block}
+.course-learner .learner-panel{min-width:0}
+.course-learner #current-unit{overflow-wrap:anywhere;scroll-margin-top:12px;border-bottom:0}
+.course-learner #current-unit:focus-visible{outline:2px solid var(--teal);outline-offset:-5px}
+.course-learner .resource-filters{display:flex;gap:7px;flex-wrap:wrap;padding:0 25px 19px}
+.course-learner [data-filter]{border:1px solid var(--line);border-radius:10px;color:var(--muted);padding:7px 16px;min-height:42px}
+.course-learner [data-filter]:hover{background:var(--wash)}
+.course-learner [data-filter][aria-pressed=true]{background:var(--mint);color:var(--teal);border-color:#9bd8ce}
+.course-learner .row{min-height:83px}
+.course-learner .row[aria-busy=true]{cursor:progress;background:var(--wash)}
+.course-learner .resource-name{flex:1;min-width:0;overflow-wrap:anywhere}
+.course-learner .resource-name small{display:block;font:500 .86rem/1.5 system-ui,sans-serif;color:var(--muted);margin-top:3px}
+.course-learner .resource-action{color:var(--teal);font-size:.9rem;flex:none}
+.course-learner .row:hover .resource-action{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:800px){
+  .course-learner .student .module{min-height:44px}
+  .course-learner .resource-filters{padding-inline:20px}
+}
+@media(max-width:570px){
+  .course-learner .course-empty{margin-top:15px}
+  .course-learner .course-tools{padding-block:5px}
+  .course-learner .resource-filters{padding:0 15px 15px}
+  .course-learner [data-filter]{font-size:.88rem;padding:6px 11px}
+  .course-learner .stats{grid-template-columns:1fr 1fr 1fr}
+  .course-learner .stats span{flex-wrap:wrap}
+  .course-learner .stats .icon{display:none}
+  .course-learner .hero:has(.stats) .heading{margin-block-end:24px}
+  .course-learner .hero:not(:has(.stats)) .books{top:50%;transform:translateY(-50%);height:auto}
+}
+@media(max-width:375px){
+  .course-learner .stats{grid-template-columns:auto auto}
+  .course-learner [data-filter]{padding-inline:8px}
+}
