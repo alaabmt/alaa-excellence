@@ -7,64 +7,15 @@
   "branch": "main",
   "website": "https://tamayuz10x.com",
   "timezone": "Asia/Dubai",
-  "updated_at": "2026-12-28T03:48:58.528Z",
-  "workflow_status": "reconciling",
-  "current_stage": "actions_and_pages",
+  "updated_at": "2026-12-28T03:51:12.478Z",
+  "workflow_status": "completed",
+  "current_stage": "completed",
   "run_lease": {
     "owner": "chat-manual-20261228-2026-12-28T03:48:58.528Z",
     "acquired_at": "2026-12-28T03:48:58.528Z",
     "expires_at": "2026-12-28T05:38:58.528Z"
   },
-  "current_item": {
-    "slug": "case-spain-organ-donation-coordination",
-    "artifact_root": "automation/10x-cases/case-spain-organ-donation-coordination/",
-    "candidate_status": "editorial_drafts_reviewed",
-    "artifacts": [
-      "automation/10x-cases/case-spain-organ-donation-coordination/candidate-notes.md",
-      "automation/10x-cases/case-spain-organ-donation-coordination/evidence-pack.md",
-      "automation/10x-cases/case-spain-organ-donation-coordination/backcasting-and-10x-analysis.md",
-      "automation/10x-cases/case-spain-organ-donation-coordination/draft-ar.md",
-      "automation/10x-cases/case-spain-organ-donation-coordination/draft-en.md",
-      "automation/10x-cases/case-spain-organ-donation-coordination/editorial-review.md"
-    ],
-    "plugin_version": "1.1.0",
-    "manual_candidate": {
-      "branch": "tenx-manual/spain-2026-12-10-exception",
-      "commit": "2f5761f95ffb2d1466b6f72ded89ceb90e4169e0",
-      "base": "a4b3667b96054da8cbfe84e30eff43b82688b246",
-      "status": "staged",
-      "video": "https://www.youtube.com/watch?v=28oA4UChuyM"
-    },
-    "manual_qa": {
-      "status": "approved_released_to_main_pending_deploy",
-      "candidate_sha": "6d9f35ef0b6fb7c46191288a767978eabbaa93db",
-      "qa_run_id": 48516120544,
-      "bundle_sha": "87d74d20012b02a46cc44e501588f20df7bc914fed1c29d47be659b433a1cb1a",
-      "receipt": "automation/10x-cases/case-spain-organ-donation-coordination/manual-release-evidence.json"
-    },
-    "quality_review": {
-      "path": "automation/10x-cases/case-spain-organ-donation-coordination/manual-release-evidence.json",
-      "status": "editorial_candidate_technical_visual_pass_postrelease_pending"
-    },
-    "publishing": {
-      "status": "pages_success_public_http_unverified",
-      "date": "2026-12-10",
-      "arabic_url": "https://tamayuz10x.com/case-spain-organ-donation-coordination.html",
-      "english_url": "https://tamayuz10x.com/en/case-spain-organ-donation-coordination.html",
-      "candidate_sha": "6d9f35ef0b6fb7c46191288a767978eabbaa93db",
-      "qa_run_id": 48516120544,
-      "pages": {
-        "head_sha": "e6d2a9640c62687578813bd710a7a754146e93d6",
-        "run_id": 48525006653,
-        "conclusion": "success"
-      },
-      "editorial": {
-        "run_id": 48525008775,
-        "conclusion": "success"
-      },
-      "public_http": "NOT_VERIFIED: public URL access unavailable via web tool for both languages"
-    }
-  },
+  "current_item": null,
   "stage_order": [
     "capability_check",
     "load_checkpoint",
@@ -104,155 +55,74 @@
     "duplicate_rule": "Check the checkpoint, repository records, intended artifacts and live destination before publication or delivery.",
     "routine_approval": "Continue without routine editorial approval when authorized; stop for confirmations required by the platform."
   },
-  "next_action": "Verify public Spain HTTP, indexes and images using capable runner; reconcile before selecting next distinct case. Locate native handoff code and check daily guard.",
+  "next_action": "Start one distinct case for 2026-12-28 after duplicate check, current standards, and source research. Pending Spain verification-only followups remain separate; never replay.",
   "last_run": {
-    "mode": "owner_directed_chat_github_publication",
-    "status": "deployed_pages_success_public_http_and_runtime_not_verified",
-    "date": "2026-12-02",
-    "publication_commit": "679b05abb78be103d991043add594eb8780d4ae4",
-    "content_head": "c637a2266152b6a4ef4f42288d5f77d03772ea9a",
-    "pages_run_id": 46813072183,
-    "site_health_run_id": 46813072928,
-    "report_path": "automation/10x-cases/case-new-zealand-bowel-screening-early-detection/publication-report.md",
-    "notes": "Static editorial and two languages delivered; actual website HTTP, mobile, TTS and social crawler not tested. No LinkedIn submitted."
+    "mode": "owner_directed",
+    "date": "2026-12-28",
+    "status": "prior_spain_content_reconciled",
+    "report_path": "automation/10x-cases/case-spain-organ-donation-coordination/live-reconciliation-2026-12-28.md"
   },
   "last_completed_item": {
-    "slug": "case-brazil-family-health-strategy-community-primary-care",
-    "publication_date": "2026-11-12",
-    "title_working_ar": "كيف نقلت البرازيل الرعاية الأولية من انتظار المريض إلى فرق مسؤولة عن الأحياء؟",
-    "title_working_en": "How Brazil Moved Primary Care from Waiting Rooms into Communities",
-    "candidate_status": "evidence_passed",
-    "artifact_root": "automation/10x-cases/case-brazil-family-health-strategy-community-primary-care/",
-    "candidate_notes": {
-      "path": "automation/10x-cases/case-brazil-family-health-strategy-community-primary-care/candidate-notes.md",
-      "commit": "73c7d42e24ab88f6fbeaabd5bb5788ae1aad87d4"
+    "slug": "case-spain-organ-donation-coordination",
+    "artifact_root": "automation/10x-cases/case-spain-organ-donation-coordination/",
+    "candidate_status": "editorial_drafts_reviewed",
+    "artifacts": [
+      "automation/10x-cases/case-spain-organ-donation-coordination/candidate-notes.md",
+      "automation/10x-cases/case-spain-organ-donation-coordination/evidence-pack.md",
+      "automation/10x-cases/case-spain-organ-donation-coordination/backcasting-and-10x-analysis.md",
+      "automation/10x-cases/case-spain-organ-donation-coordination/draft-ar.md",
+      "automation/10x-cases/case-spain-organ-donation-coordination/draft-en.md",
+      "automation/10x-cases/case-spain-organ-donation-coordination/editorial-review.md"
+    ],
+    "plugin_version": "1.1.0",
+    "manual_candidate": {
+      "branch": "tenx-manual/spain-2026-12-10-exception",
+      "commit": "2f5761f95ffb2d1466b6f72ded89ceb90e4169e0",
+      "base": "a4b3667b96054da8cbfe84e30eff43b82688b246",
+      "status": "staged",
+      "video": "https://www.youtube.com/watch?v=28oA4UChuyM"
     },
-    "evidence_pack": {
-      "status": "passed_with_explicit_causal_measurement_and_equity_limits",
-      "path": "automation/10x-cases/case-brazil-family-health-strategy-community-primary-care/evidence-pack.md",
-      "commit": "6fca6db1aba14189400afabeca4be03fe851bca3",
-      "confidence": {
-        "operating_model": "high",
-        "implementation_scale": "high_reported_definitions_vary",
-        "infant_mortality_contribution": "medium_high",
-        "cardiovascular_amenable_mortality": "medium_high",
-        "avoidable_hospitalization_reduction": "rejected",
-        "uniform_quality_equity": "rejected"
-      }
+    "manual_qa": {
+      "status": "approved_released_to_main_pending_deploy",
+      "candidate_sha": "6d9f35ef0b6fb7c46191288a767978eabbaa93db",
+      "qa_run_id": 48516120544,
+      "bundle_sha": "87d74d20012b02a46cc44e501588f20df7bc914fed1c29d47be659b433a1cb1a",
+      "receipt": "automation/10x-cases/case-spain-organ-donation-coordination/manual-release-evidence.json"
     },
-    "analysis": {
-      "status": "passed",
-      "path": "automation/10x-cases/case-brazil-family-health-strategy-community-primary-care/backcasting-and-10x-analysis.md",
-      "commit": "58a96bbcd72cac04a2257977c652d3eb9a8f5cd3",
-      "pillars_supported": [
-        1,
-        2,
-        3,
-        4,
-        5,
-        7,
-        8
-      ],
-      "pillar_gap": [
-        6
-      ]
-    },
-    "arabic_draft": {
-      "status": "revised_after_critique",
-      "path": "automation/10x-cases/case-brazil-family-health-strategy-community-primary-care/draft-ar.md",
-      "commit": "497d341266916ebb9256c0cd779b6e49fbdeb11a"
-    },
-    "company_insider_critique": {
-      "status": "passed_with_required_revisions_applied",
-      "path": "automation/10x-cases/case-brazil-family-health-strategy-community-primary-care/company-insider-critique.md",
-      "commit": "ac7f0d3f654bfe4cd223b0694e8d8dde5ebf3a8d",
-      "required_revisions": 8,
-      "remaining_gaps": 6
-    },
-    "english_draft": {
-      "status": "drafted_with_critique_applied",
-      "path": "automation/10x-cases/case-brazil-family-health-strategy-community-primary-care/draft-en.md",
-      "commit": "657ce3d2e9577e699e69b1d27e2634380d11fd7d"
-    },
-    "bilingual_parity": {
-      "status": "passed",
-      "path": "automation/10x-cases/case-brazil-family-health-strategy-community-primary-care/bilingual-parity-review.md",
-      "commit": "c41417e7bc59431c98729919b1be41d3f4c56884"
-    },
-    "final_quality_gate": {
-      "status": "passed_for_repository_publication_postdeploy_gates_pending",
-      "score": 96,
-      "path": "automation/10x-cases/case-brazil-family-health-strategy-community-primary-care/quality-review.md",
-      "commit": "a200f99f1d56f439e800ed8000871e35e38b0c5e",
-      "blocking_errors": [],
-      "postdeploy_blockers": [
-        "functional_tts_playback"
-      ]
+    "quality_review": {
+      "path": "automation/10x-cases/case-spain-organ-donation-coordination/manual-release-evidence.json",
+      "status": "editorial_candidate_technical_visual_pass_postrelease_pending"
     },
     "publishing": {
-      "status": "published_live_content_verified_tts_blocked",
-      "arabic_url": "https://tamayuz10x.com/case-brazil-family-health-strategy-community-primary-care.html",
-      "english_url": "https://tamayuz10x.com/en/case-brazil-family-health-strategy-community-primary-care.html",
-      "initial_publication_commit": "053104d35c05fd5a3a4f5c79f9a5788f684d420c",
-      "sitemap_commit": "1415361332507d0cec05e7c30f15b58e9437ed6e",
-      "social_manifest_fix_commit": "bbedcc231ec640067a05585063b3f508dc921407",
-      "social_card_workflow": {
-        "status": "success",
-        "run_id": 43150948784,
-        "run_number": 556,
-        "head_sha": "bbedcc231ec640067a05585063b3f508dc921407",
-        "generated_commit": "8fac4b71ee8e045a165331d59c521c98cb1ed848",
-        "arabic_asset": "assets/previews/story/case-brazil-family-health-strategy-community-primary-care-ar.jpg",
-        "english_asset": "assets/previews/story/case-brazil-family-health-strategy-community-primary-care-en.jpg",
-        "arabic_image": "1200x630_109677_bytes",
-        "english_image": "1200x630_113360_bytes",
-        "metadata_indexes": "passed_ar_en_pages_and_indexes_deduplicated"
+      "status": "published_live_bilingual_content_and_indexes_verified_followups_open",
+      "date": "2026-12-10",
+      "arabic_url": "https://tamayuz10x.com/case-spain-organ-donation-coordination.html",
+      "english_url": "https://tamayuz10x.com/en/case-spain-organ-donation-coordination.html",
+      "candidate_sha": "6d9f35ef0b6fb7c46191288a767978eabbaa93db",
+      "qa_run_id": 48516120544,
+      "pages": {
+        "head_sha": "e6d2a9640c62687578813bd710a7a754146e93d6",
+        "run_id": 48525006653,
+        "conclusion": "success"
       },
-      "exact_head_actions_pages": {
-        "head_sha": "1c41e6a858cb1da3f6038b532a4fa8c9b6c341b5",
-        "site_health": {
-          "run_id": 43181491034,
-          "conclusion": "success"
-        },
-        "pages": {
-          "run_id": 43181490172,
-          "conclusion": "success"
-        },
-        "arabic_editorial_gate": {
-          "run_id": 43181490915,
-          "conclusion": "success"
-        }
+      "editorial": {
+        "run_id": 48525008775,
+        "conclusion": "success"
       },
-      "latest_exact_head_actions_pages": {
-        "head_sha": "20bd8f7e464c3c65191243d51254ca561729cf73",
-        "site_health": {
-          "run_id": 43182247092,
-          "conclusion": "success"
-        },
-        "pages": {
-          "run_id": 43182246081,
-          "conclusion": "success"
-        },
-        "arabic_editorial_gate": {
-          "run_id": 43182246953,
-          "conclusion": "success"
-        }
-      },
+      "public_http": "Both public URLs opened in Chrome and complete content rendered; exact HTTP status not exposed.",
       "live_verification": {
-        "arabic_url": "http_200_live_metadata_h1_and_1200x630_social_image_verified",
-        "english_url": "http_200_live_metadata_h1_and_1200x630_social_image_verified",
-        "mobile_viewport": "passed_real_391px_chromium_target_390px_rounding_no_horizontal_overflow_ar_en",
-        "responsive_bracketing": "passed_340px_and_454px_no_horizontal_overflow_ar_en",
-        "tts_controls": "visible_ar_en",
-        "tts_actual_playback": "blocked_browser_has_no_speechSynthesis_and_click_produced_no_audio_state",
-        "duplicate_verification": "passed_one_ar_index_card_one_en_index_card_one_ar_sitemap_url_one_en_sitemap_url",
-        "tts_retry_2026_11_13": "failed_environment_has_no_speechSynthesis_no_voices_no_playback_state_no_highlighting"
+        "date": "2026-12-28",
+        "ar_en_page": "PASS",
+        "ar_en_index": "PASS",
+        "ar_en_loaded_jpeg": "PASS 1200x630",
+        "canonical_hreflang_og_twitter_schema": "PASS",
+        "sitemap_on_main": "PASS",
+        "candidate_mobile": "PASS per receipt",
+        "live_mobile": "NOT_VERIFIED",
+        "audible_tts": "NOT_VERIFIED",
+        "video_playback": "NOT_VERIFIED",
+        "report_path": "automation/10x-cases/case-spain-organ-donation-coordination/live-reconciliation-2026-12-28.md"
       }
-    },
-    "publication_report": {
-      "path": "automation/10x-cases/case-brazil-family-health-strategy-community-primary-care/publication-report.md",
-      "commit": "7f1bc9ece75c86eee61953207fe6fad614efd138",
-      "status": "partial_blocked_tts"
     }
   },
   "run_date": "2026-12-10",
@@ -556,65 +426,93 @@
         "social",
         "post_publication_review"
       ]
+    },
+    {
+      "slug": "case-spain-organ-donation-coordination",
+      "publication_date": "2026-12-10",
+      "status": "published_live_content_verified_followups_open",
+      "arabic_url": "https://tamayuz10x.com/case-spain-organ-donation-coordination.html",
+      "english_url": "https://tamayuz10x.com/en/case-spain-organ-donation-coordination.html",
+      "pages_run_id": 48525006653,
+      "latest_pages_head": "e6d2a9640c62687578813bd710a7a754146e93d6",
+      "unverified": [
+        "numeric HTTP code",
+        "live viewport bracketing",
+        "audible TTS",
+        "video playback",
+        "social crawler",
+        "postpublication critique and promotion"
+      ],
+      "report_path": "automation/10x-cases/case-spain-organ-donation-coordination/live-reconciliation-2026-12-28.md"
     }
   ],
   "daily_content_cycle": {
-    "date": "2026-12-10",
-    "status": "exception_main_release_pending_deployment",
-    "next_action": "Verify public Spain HTTP, indexes and images using capable runner; reconcile before selecting next distinct case. Locate native handoff code and check daily guard."
+    "date": "2026-12-28",
+    "status": "prior_delivery_reconciled_no_new_case_yet",
+    "next_action": "Start one distinct case for 2026-12-28 after duplicate check, current standards, and source research. Pending Spain verification-only followups remain separate; never replay."
   },
   "last_published_item": {
-    "slug": "case-bangladesh-cyclone-community-preparedness",
-    "artifact_root": "automation/10x-cases/case-bangladesh-cyclone-community-preparedness/",
-    "candidate_status": "prepared_bilingual_drafts_reviewed",
-    "prepared_artifacts": [
-      "automation/10x-cases/case-bangladesh-cyclone-community-preparedness/candidate-notes.md",
-      "automation/10x-cases/case-bangladesh-cyclone-community-preparedness/evidence-pack.md",
-      "automation/10x-cases/case-bangladesh-cyclone-community-preparedness/backcasting-and-10x-analysis.md",
-      "automation/10x-cases/case-bangladesh-cyclone-community-preparedness/draft-ar.md",
-      "automation/10x-cases/case-bangladesh-cyclone-community-preparedness/draft-en.md",
-      "automation/10x-cases/case-bangladesh-cyclone-community-preparedness/editorial-review.md"
+    "slug": "case-spain-organ-donation-coordination",
+    "artifact_root": "automation/10x-cases/case-spain-organ-donation-coordination/",
+    "candidate_status": "editorial_drafts_reviewed",
+    "artifacts": [
+      "automation/10x-cases/case-spain-organ-donation-coordination/candidate-notes.md",
+      "automation/10x-cases/case-spain-organ-donation-coordination/evidence-pack.md",
+      "automation/10x-cases/case-spain-organ-donation-coordination/backcasting-and-10x-analysis.md",
+      "automation/10x-cases/case-spain-organ-donation-coordination/draft-ar.md",
+      "automation/10x-cases/case-spain-organ-donation-coordination/draft-en.md",
+      "automation/10x-cases/case-spain-organ-donation-coordination/editorial-review.md"
     ],
+    "plugin_version": "1.1.0",
     "manual_candidate": {
-      "branch": "tenx-manual/bangladesh-2026-12-10-exception",
-      "commit": "c2b149d27dacd206d5c26fcab2e6d9dfd1ea696d",
-      "base": "f54f25a16c21cbfb5b4c7c6766274b8123bb4dfa",
+      "branch": "tenx-manual/spain-2026-12-10-exception",
+      "commit": "2f5761f95ffb2d1466b6f72ded89ceb90e4169e0",
+      "base": "a4b3667b96054da8cbfe84e30eff43b82688b246",
       "status": "staged",
-      "video": "https://www.youtube.com/watch?v=8Q3ed0vqeY0"
+      "video": "https://www.youtube.com/watch?v=28oA4UChuyM"
     },
     "manual_qa": {
       "status": "approved_released_to_main_pending_deploy",
-      "candidate_sha": "466a29604c03162b50bf1fc5877aa44afe113867",
-      "qa_run_id": 48512888026,
-      "bundle_sha": "4a2ad53315f5ae14976ce3d0124ebc7a7652b686aa7cda8023d3a95538efbe72",
-      "receipt": "automation/10x-cases/case-bangladesh-cyclone-community-preparedness/manual-release-evidence.json"
+      "candidate_sha": "6d9f35ef0b6fb7c46191288a767978eabbaa93db",
+      "qa_run_id": 48516120544,
+      "bundle_sha": "87d74d20012b02a46cc44e501588f20df7bc914fed1c29d47be659b433a1cb1a",
+      "receipt": "automation/10x-cases/case-spain-organ-donation-coordination/manual-release-evidence.json"
     },
     "quality_review": {
-      "path": "automation/10x-cases/case-bangladesh-cyclone-community-preparedness/manual-release-evidence.json",
+      "path": "automation/10x-cases/case-spain-organ-donation-coordination/manual-release-evidence.json",
       "status": "editorial_candidate_technical_visual_pass_postrelease_pending"
     },
     "publishing": {
-      "status": "deployed_on_github_pages_live_http_not_verified",
+      "status": "published_live_bilingual_content_and_indexes_verified_followups_open",
       "date": "2026-12-10",
-      "arabic_url": "https://tamayuz10x.com/case-bangladesh-cyclone-community-preparedness.html",
-      "english_url": "https://tamayuz10x.com/en/case-bangladesh-cyclone-community-preparedness.html",
-      "candidate_sha": "466a29604c03162b50bf1fc5877aa44afe113867",
-      "qa_run_id": 48512888026,
-      "publication_commit": "7696b28f4806e5fababd7d533c3072c89391f015",
-      "content_head": "6d827b44b6ea1e84caafa38a2b02d0fba2c9740b",
+      "arabic_url": "https://tamayuz10x.com/case-spain-organ-donation-coordination.html",
+      "english_url": "https://tamayuz10x.com/en/case-spain-organ-donation-coordination.html",
+      "candidate_sha": "6d9f35ef0b6fb7c46191288a767978eabbaa93db",
+      "qa_run_id": 48516120544,
       "pages": {
-        "run_id": 48513403577,
-        "status": "success"
+        "head_sha": "e6d2a9640c62687578813bd710a7a754146e93d6",
+        "run_id": 48525006653,
+        "conclusion": "success"
       },
-      "arabic_editorial_gate": {
-        "run_id": 48513343314,
-        "status": "success"
+      "editorial": {
+        "run_id": 48525008775,
+        "conclusion": "success"
       },
-      "live_http": "NOT_VERIFIED",
-      "tts": "NOT_VERIFIED",
-      "video_playback": "NOT_VERIFIED"
-    },
-    "publication_date": "2026-12-10"
+      "public_http": "Both public URLs opened in Chrome and complete content rendered; exact HTTP status not exposed.",
+      "live_verification": {
+        "date": "2026-12-28",
+        "ar_en_page": "PASS",
+        "ar_en_index": "PASS",
+        "ar_en_loaded_jpeg": "PASS 1200x630",
+        "canonical_hreflang_og_twitter_schema": "PASS",
+        "sitemap_on_main": "PASS",
+        "candidate_mobile": "PASS per receipt",
+        "live_mobile": "NOT_VERIFIED",
+        "audible_tts": "NOT_VERIFIED",
+        "video_playback": "NOT_VERIFIED",
+        "report_path": "automation/10x-cases/case-spain-organ-donation-coordination/live-reconciliation-2026-12-28.md"
+      }
+    }
   },
   "zero_cost_migration": {
     "status": "native_rehearsal_passed_live_case_pending",
