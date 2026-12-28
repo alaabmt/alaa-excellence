@@ -7,7 +7,7 @@
   "branch": "main",
   "website": "https://tamayuz10x.com",
   "timezone": "Asia/Dubai",
-  "updated_at": "2026-12-28T08:19:12.319Z",
+  "updated_at": "2026-12-28T08:20:22.517Z",
   "workflow_status": "reconciling",
   "current_stage": "actions_and_pages",
   "run_lease": null,
@@ -59,7 +59,12 @@
       "english_url": "https://tamayuz10x.com/en/case-abu-dhabi-binaa-construction-permits.html",
       "candidate_sha": "a0ae116146e02a531ddeff2b264e8e21349dfe67",
       "qa_run_id": 52254983178,
-      "bundle_sha": "c5731b0f3284e7b5dfb42934823524762165f8e9d990424d332d669ef9cace11"
+      "bundle_sha": "c5731b0f3284e7b5dfb42934823524762165f8e9d990424d332d669ef9cace11",
+      "initial_publication_commit": "b4d84775a4a4108ff6387ab4ac5c21fc2f8c5804",
+      "ci_repair": {
+        "run_id": 52255470787,
+        "scope": "Replace English disclaimer synonym reflect with exact approved wording represent; no evidence or narrative change."
+      }
     }
   },
   "stage_order": [

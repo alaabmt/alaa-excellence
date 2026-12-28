@@ -94,7 +94,7 @@ If tomorrow's standard of excellence is a sound, traceable engineering decision 
  
 **Disclaimer:** This article expresses professional analysis and opinion based on the cited sources. Please refer to the original sources and official documents for complete or updated details.
  
-**Editorial disclaimer:** The views and analyses expressed in this article represent the author's professional opinion and analysis based on the cited sources and do not necessarily reflect the official positions of the organizations mentioned. For the original, complete and latest information and references, please refer directly to the original sources and official documents listed in the references.
+**Editorial disclaimer:** The views and analyses expressed in this article represent the author's professional opinion and analysis based on the cited sources and do not necessarily represent the official positions of the organizations mentioned. For the original, complete and latest information and references, please refer directly to the original sources and official documents listed in the references.
  
 ## References
  
