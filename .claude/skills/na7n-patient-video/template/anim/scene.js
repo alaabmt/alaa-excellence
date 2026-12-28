@@ -25,7 +25,7 @@ const stars=(t,o=.7,n=26,yb=560)=>{let s='';for(let i=0;i<n;i++)if(!(rnd(i+50)*1
 const bg=c=>`<rect x="-600" y="-900" width="2300" height="3800" fill="${c}"/>`;
 const sparks=(x,y,u,n,c,R=170,seed=0,r0=9)=>{if(u<=0||u>=1)return'';let s='';for(let i=0;i<n;i++){const a=i/n*2*PI+rnd(i+seed),q=R*(.55+.6*rnd(i+seed+9))*(1-(1-u)**2.4);s+=`<circle cx="${x+Math.cos(a)*q}" cy="${y+S(a)*q+60*u*u}" r="${r0*(1-u)*(.6+.8*rnd(i+3))}" fill="${c}"/>`}return s};
 const ring=(x,y,u,R,c,w=16)=>u<=0||u>=1?'':`<circle cx="${x}" cy="${y}" r="${R*(1-(1-u)**2)}" fill="none" stroke="${c}" stroke-width="${w*(1-u)}" opacity="${1-u}"/>`;
-const win=(x,y,w,h,c)=>`<path d="M${x} ${y+h}V${y+w/2}a${w/2} ${w/2} 0 0 1 ${w} 0V${y+h}Z" fill="${c}"/><path d="M${x+w/2} ${y}V${y+h}M${x} ${y+h*.58}H${x+w}" stroke="${C.plum}" stroke-width="8"/>`;
+const win=(x,y,w,h,c)=>`<path d="M${x} ${y+h}V${y+w/2}a${w/2} ${w/2} 0 0 1 ${w} 0V${y+h}Z" fill="${c}"/><path d="M${x+w/2} ${y}V${y+h}" stroke="${C.plum}" stroke-width="8"/>`;
 const F={};
 F[1]=t=>{const k=ss(.95,1.3,t),fl=Math.exp(-(((t-1.22)/.14)**2)),lc=mix(C.gold,C.orange,k),z=ss(3.25,4.25,t),zz=Math.pow(9.5,z*z*.35+z*.65),s0=lerp(1.06,1.0,eo(0,3.2,t)),jx=6*S(t*60)*Math.exp(-Math.max(0,t-1.1)*5)*(t>1.1);
  const wc=i=>mix(C.gold,'#c9604a',ss(1.6+i*.3,1.9+i*.3,t)),W=t=>{let s='';for(let i=0;i<5;i++){const a=(t*.22+i/5)%1;s+=`<circle cx="${549+26*S(a*6+i)+a*50}" cy="${735-a*260}" r="${14+a*40}" fill="${C.lilac}" opacity="${.20*(1-a)*ss(0,.15,a)}"/>`}return s};
