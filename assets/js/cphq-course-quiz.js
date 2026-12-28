@@ -70,13 +70,36 @@ function userId(session) {
   return session?.user && !session.user.is_anonymous ? session.user.id : null;
 }
 
+// A single client tracks the signed-in learner for both the course and quiz.
+export async function watchLearner(onChange) {
+  let timer;
+  try {
+    sharedClient ??= import('/assets/js/assessment-auth-client.js').then(api => api.createAuthClient());
+    const timeout = new Promise((_, reject) => {
+      timer = setTimeout(() => reject(new Error('account_unavailable')), 12000);
+    });
+    const { auth } = await Promise.race([sharedClient, timeout]);
+    const { data, error } = await Promise.race([auth.getSession(), timeout]);
+    if (error) throw error;
+    const { data: { subscription } } = auth.onAuthStateChange((_, session) => {
+      setTimeout(() => onChange(userId(session)), 0);
+    });
+    return { auth, subscription, id: userId(data.session) };
+  } catch (error) {
+    sharedClient = null;
+    throw error;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 function validFour(values) {
   return Array.isArray(values) && values.length === 4 &&
     values.every(text => typeof text === 'string');
 }
 
 /** Mount one module quiz. Call the returned cleanup function when leaving the lesson. */
-export function mountQuiz(element, { domain = 1, onComplete, onProgress } = {}) {
+export function mountQuiz(element, { domain = 1, onComplete, onProgress, onIdentity } = {}) {
   const root = el('section', undefined, 'course-quiz');
   root.setAttribute('aria-label', 'Module quiz');
   const status = el('p', '', 'cq-status');
@@ -303,6 +326,7 @@ export function mountQuiz(element, { domain = 1, onComplete, onProgress } = {}) 
     controller?.abort();
     controller = null;
     account = id;
+    onIdentity?.(id);
     try {
       token = account ? null : guestIdentity();
     } catch (error) {
@@ -318,31 +342,18 @@ export function mountQuiz(element, { domain = 1, onComplete, onProgress } = {}) 
   async function connect() {
     status.textContent = 'Checking your learner account…';
     body.replaceChildren();
-    let timer;
     try {
-      sharedClient ??= import('/assets/js/assessment-auth-client.js').then(api => api.createAuthClient());
-      const timeout = new Promise((_, reject) => {
-        timer = setTimeout(() => reject(new Error('account_unavailable')), 12000);
-      });
-      const client = await Promise.race([sharedClient, timeout]);
-      if (closed) return;
-      auth = client.auth;
-      const { data, error } = await Promise.race([auth.getSession(), timeout]);
-      if (closed) return;
-      if (error) throw error;
-      subscription = auth.onAuthStateChange((_, session) => {
-        setTimeout(() => setIdentity(userId(session)), 0);
-      }).data?.subscription;
-      setIdentity(userId(data.session));
+      const learner = await watchLearner(setIdentity);
+      if (closed) return learner.subscription.unsubscribe();
+      auth = learner.auth;
+      subscription = learner.subscription;
+      setIdentity(learner.id);
     } catch {
       if (closed) return;
-      sharedClient = null;
       display('Module ' + domain + ' quiz', [
         notice('We couldn’t check your account. Try again or use your guest allowance.'),
         button('Try again', connect), button('Continue as guest', () => setIdentity(null)),
       ], false);
-    } finally {
-      clearTimeout(timer);
     }
   }
 

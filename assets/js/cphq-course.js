@@ -1,9 +1,9 @@
 import { videos } from './cphq-lessons.js';
-import { mountQuiz } from './cphq-course-quiz.js';
+import { mountQuiz, watchLearner } from './cphq-course-quiz.js';
 
 const $ = id => document.getElementById(id);
 const homeTitle = document.title;
-const storageKey = 'tamayuz-cphq:module-1:v1';
+let storageKey;
 const kinds = {
   video: { label: 'Video lessons', icon: 'video' },
   reading: { label: 'Readings', icon: 'read' },
@@ -47,21 +47,29 @@ function icon(id) {
 
 // Only browser-local activity marks and video positions belong in this record.
 // The practice service and its dedicated quiz client own all scoring.
-function readProgress() {
+function readProgress(restoreLast = false) {
   try {
     const saved = JSON.parse(localStorage.getItem(storageKey) || '{}');
-    if (Array.isArray(saved?.done)) done = new Set(saved.done.filter(id => byId.has(id)));
-    last = byId.get(saved?.last);
+    if (Array.isArray(saved?.done)) {
+      for (const id of saved.done) if (byId.has(id)) done.add(id);
+    }
+    if (restoreLast) last = byId.get(saved?.last) || last;
     for (const { id, duration } of activities) {
+      if (done.has(id)) {
+        delete positions[id];
+        continue;
+      }
       const time = saved?.positions?.[id];
-      if (Number.isFinite(time) && time > 0 && time < duration) positions[id] = time;
+      if ((current?.id !== id || positions[id] === undefined) &&
+          Number.isFinite(time) && time > 0 && time < duration) positions[id] = time;
     }
   } catch {
     // Ignore an unreadable record. A failed write will show a local-only notice.
   }
 }
 function save() {
-  if (!canSave) return;
+  if (!canSave || !storageKey) return;
+  readProgress();
   try {
     localStorage.setItem(storageKey, JSON.stringify({ done: [...done], last: last?.id, positions }));
   } catch {
@@ -71,6 +79,36 @@ function save() {
       hint.classList.add('problem');
     }
   }
+}
+
+function selectProgress(id) {
+  const key = 'tamayuz-cphq:module-1:v1:' + (id || 'guest');
+  if (key === storageKey) return;
+  const changed = Boolean(storageKey);
+  if (changed && current?.kind === 'video') {
+    leaveActivity?.();
+    leaveActivity = null;
+  }
+  if (changed) {
+    done.clear();
+    positions = {};
+    last = null;
+  }
+  storageKey = key;
+  readProgress(!current && !last);
+  if (current && changed && current.kind === 'video') {
+    render(true);
+    return;
+  }
+  if (current) {
+    last = current;
+    const player = document.querySelector('#activity-content video');
+    if (player?.readyState && !player.currentTime && player.paused && positions[current.id]) {
+      player.currentTime = positions[current.id];
+    }
+  }
+  save();
+  updateProgress();
 }
 
 function activityRow(item, compact) {
@@ -151,7 +189,13 @@ function showVideo(item, parent) {
   transcript.id = 'transcript';
   transcript.append(make('summary', 'Video transcript'), make('p', item.transcript));
   parent.append(player, note, transcript);
+  const formats = player.canPlayType('video/mp4; codecs="avc1.42E01E, mp4a.40.2"') ?
+    ['.mp4', '.webm'] : ['.webm', '.mp4'];
   const onError = () => {
+    if (formats.length) {
+      player.src = item.file + formats.shift();
+      return;
+    }
     note.textContent = 'The video could not play. Read the transcript below or reload to try again.';
     transcript.open = true;
   };
@@ -161,7 +205,7 @@ function showVideo(item, parent) {
     if (time && time < player.duration - 1) player.currentTime = time;
   }, {once: true});
   function bookmark() {
-    if (player.ended || done.has(item.id) || !player.readyState) return;
+    if (player.ended || done.has(item.id) || !player.readyState || !player.currentTime) return;
     const time = Math.floor(player.currentTime);
     if (time !== positions[item.id]) {
       positions[item.id] = time;
@@ -174,9 +218,9 @@ function showVideo(item, parent) {
     completeActivity(item);
     note.textContent = 'Video complete. Continue when you’re ready.';
   });
-  player.src = item.file + '.mp4';
+  player.src = item.file + formats.shift();
   leaveActivity = () => {
-    bookmark();
+    if (player.currentTime > 0) bookmark();
     player.pause();
     player.removeEventListener('error', onError);
     player.removeEventListener('timeupdate', bookmark);
@@ -204,6 +248,7 @@ function showActivity(item) {
   if (item.kind === 'quiz') {
     leaveActivity = mountQuiz(content, {
       domain: 1,
+      onIdentity: selectProgress,
       onComplete: () => completeActivity(item),
     });
   }
@@ -253,6 +298,12 @@ document.querySelector('.skip').addEventListener('click', event => {
   $('main').focus();
   $('main').scrollIntoView();
 });
-readProgress();
 render(true);
+watchLearner(selectProgress).then(learner => selectProgress(learner.id), () => selectProgress(null));
+window.addEventListener('storage', event => {
+  if (event.key !== storageKey) return;
+  const count = done.size;
+  readProgress(!current);
+  if (count !== done.size || !current) updateProgress();
+});
 window.addEventListener('hashchange', () => render());

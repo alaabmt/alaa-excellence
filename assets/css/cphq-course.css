@@ -96,6 +96,7 @@ svg {
 .site-header #tx-unified-nav.tx-open .tx-nav-panel {display: block !important}
 .site-header #tx-unified-nav :is(a, summary) {font-size: .94rem}
 .site-header #tx-unified-nav .tx-submenu {position: static; min-width: 0; box-shadow: none}
+.site-header #tx-unified-nav .tx-submenu a {white-space: normal; overflow-wrap: anywhere}
 .hero {background: #052344; overflow: hidden; color: white}
 .cover {position: relative}
 .cover img {

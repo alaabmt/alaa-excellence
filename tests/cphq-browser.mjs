@@ -11,7 +11,7 @@ const server=createServer(async(req,res)=>{
   const pathname=decodeURIComponent(new URL(req.url,base).pathname);
   const path=resolve(root,'.'+(pathname.endsWith('/')?pathname+'index.html':pathname));
   if(!path.startsWith(root+'/'))throw Error();
-  const mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.png':'image/png','.webp':'image/webp','.mp4':'video/mp4','.vtt':'text/vtt'};
+  const mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.png':'image/png','.webp':'image/webp','.mp4':'video/mp4','.webm':'video/webm','.vtt':'text/vtt'};
   res.setHeader('Content-Type',mime[extname(path)]||'application/octet-stream');res.end(await readFile(path));
  }catch{res.statusCode=404;res.end('Not found')}
 });

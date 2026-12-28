@@ -5,12 +5,21 @@ import { readFile, stat } from 'node:fs/promises';
 async function checkVideo(page, base, videos, captions) {
   const video = page.locator('video[controls]');
   await video.waitFor();
-  const { movie, track } = await video.evaluate(node => ({
-    movie: node.src || node.querySelector('source')?.src,
-    track: node.querySelector('track[src]')?.src,
-  }));
-  // CI Chromium builds may lack an H.264 decoder. Verify the referenced files
-  // and their uniqueness without depending on codec support or autoplay.
+  // The bundled Chromium build may need VP9/Opus instead of H.264/AAC.
+  // Require decoded frames and caption cues, not just a poster image.
+  await video.evaluate(async node => {
+    node.muted = true;
+    node.textTracks[0].mode = 'hidden';
+    await node.play();
+  });
+  await page.waitForFunction(() => {
+    const node = document.querySelector('video');
+    return node.videoWidth > 0 && node.currentTime > 0.15 && node.textTracks[0]?.cues?.length > 0;
+  }, null, {timeout: 10000});
+  const { movie, track } = await video.evaluate(node => {
+    node.pause();
+    return {movie: node.currentSrc, track: node.querySelector('track[src]').src};
+  });
   const path = src => {
     const url = new URL(src);
     assert.equal(url.origin, base);
@@ -40,7 +49,8 @@ export async function checkCourse({page, base, name, overflow, resetPractice, pr
 
   for (const registered of [false, true]) {
     resetPractice();
-    await page.evaluate(() => {localStorage.clear(); sessionStorage.clear();});
+    // Keep all guest marks while signing in. A different learner must start fresh.
+    if (!registered) await page.evaluate(() => {localStorage.clear(); sessionStorage.clear();});
     if (registered) {
       await page.goto(base + '/account/login.html?lang=en&next=%2Fcphq-free.html');
       await page.locator('#email').fill('qa@tests.invalid');
@@ -55,6 +65,8 @@ export async function checkCourse({page, base, name, overflow, resetPractice, pr
     };
     await page.locator('a[href="/cphq-course.html"]').first().click();
     await page.waitForURL(course);
+    await page.waitForFunction(() => Object.keys(localStorage).some(key =>
+      key.startsWith('tamayuz-cphq:module-1:') && key.endsWith(localStorage.getItem('qa-session') ? ':qa-user' : ':guest')));
     await progress(0);
     const modules = page.locator('details.course-module');
     assert.equal(await modules.count(), 7);
@@ -110,6 +122,6 @@ export async function checkCourse({page, base, name, overflow, resetPractice, pr
     await overflow();
     await screenshot('complete');
     assert.deepEqual(practiceState(), {delivered: 3, submitted: 3, pending: null});
-    console.log(`${name} ${registered ? 'learner' : 'guest'} course: PASS (seven modules, six videos, two readings, quiz, resume, completion)`);
+    console.log(`${name} ${registered ? 'learner' : 'guest'} course: PASS (seven modules, six video playbacks with captions, two readings, quiz, resume, completion)`);
   }
 }
