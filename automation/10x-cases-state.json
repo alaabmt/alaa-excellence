@@ -7,10 +7,14 @@
   "branch": "main",
   "website": "https://tamayuz10x.com",
   "timezone": "Asia/Dubai",
-  "updated_at": "2026-12-10",
+  "updated_at": "2026-12-28T03:48:58.528Z",
   "workflow_status": "reconciling",
   "current_stage": "actions_and_pages",
-  "run_lease": null,
+  "run_lease": {
+    "owner": "chat-manual-20261228-2026-12-28T03:48:58.528Z",
+    "acquired_at": "2026-12-28T03:48:58.528Z",
+    "expires_at": "2026-12-28T05:38:58.528Z"
+  },
   "current_item": {
     "slug": "case-spain-organ-donation-coordination",
     "artifact_root": "automation/10x-cases/case-spain-organ-donation-coordination/",
