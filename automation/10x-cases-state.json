@@ -7,9 +7,9 @@
   "branch": "main",
   "website": "https://tamayuz10x.com",
   "timezone": "Asia/Dubai",
-  "updated_at": "2026-12-28T05:59:51.572Z",
+  "updated_at": "2026-12-28T06:01:07.804Z",
   "workflow_status": "in_progress",
-  "current_stage": "english_draft",
+  "current_stage": "bilingual_parity",
   "run_lease": {
     "owner": "owner-directed-binaa-preparation-2026-12-28T05:53:50.122Z",
     "acquired_at": "2026-12-28T05:53:50.122Z",
@@ -27,7 +27,8 @@
       "automation/10x-cases/case-abu-dhabi-binaa-construction-permits/evidence-pack.md",
       "automation/10x-cases/case-abu-dhabi-binaa-construction-permits/backcasting-and-10x-analysis.md",
       "automation/10x-cases/case-abu-dhabi-binaa-construction-permits/draft-ar.md",
-      "automation/10x-cases/case-abu-dhabi-binaa-construction-permits/company-insider-critique.md"
+      "automation/10x-cases/case-abu-dhabi-binaa-construction-permits/company-insider-critique.md",
+      "automation/10x-cases/case-abu-dhabi-binaa-construction-permits/draft-en.md"
     ]
   },
   "stage_order": [
@@ -69,7 +70,7 @@
     "duplicate_rule": "Check the checkpoint, repository records, intended artifacts and live destination before publication or delivery.",
     "routine_approval": "Continue without routine editorial approval when authorized; stop for confirmations required by the platform."
   },
-  "next_action": "Resume english_draft for case-abu-dhabi-binaa-construction-permits; do not publish on 2026-12-28.",
+  "next_action": "Resume bilingual_parity for case-abu-dhabi-binaa-construction-permits; do not publish on 2026-12-28.",
   "last_run": {
     "mode": "owner_directed",
     "date": "2026-12-28",
@@ -207,7 +208,8 @@
     "evidence_pack",
     "backcasting_and_10x_analysis",
     "arabic_draft",
-    "company_insider_critique"
+    "company_insider_critique",
+    "english_draft"
   ],
   "blocker": null,
   "pending_tts": [
