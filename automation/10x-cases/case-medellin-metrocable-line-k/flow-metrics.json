@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "local_date": "2026-12-29",
+  "slug": "case-medellin-metrocable-line-k",
+  "timezone": "Asia/Dubai",
+  "outcome": "retry_waiting_not_published",
+  "starting_head": "34d48f663176bda0a41c67ad35376152433fa110",
+  "standards_sha": "34d48f663176bda0a41c67ad35376152433fa110",
+  "started_at": "2026-12-29T03:25:24Z",
+  "lease_acquired_at": "2026-12-29T03:28:24.482Z",
+  "lease_expires_at": "2026-12-29T05:18:24.482Z",
+  "closure_checkpoint_prepared_at": "2026-12-29T03:42:56.148Z",
+  "stage_checkpoints": [
+    {
+      "stage": "capability_check_load_checkpoint_duplicate_check",
+      "started_at": "2026-12-29T03:25:24Z",
+      "completed_at": "2026-12-29T03:28:24.482Z"
+    },
+    {
+      "stage": "candidate_scan_preliminary_evidence",
+      "started_at": "2026-12-29T03:28:24.482Z",
+      "completed_at": null,
+      "commit": "9b992e765f5a667b569b7714c11f7317ae97ea21"
+    },
+    {
+      "stage": "evidence_backcasting",
+      "started_at": null,
+      "completed_at": "2026-12-29T03:33:28.656Z",
+      "commit": "7ab8807b5a5562052ae00a8c00116472dd880903"
+    },
+    {
+      "stage": "bilingual_drafts",
+      "started_at": null,
+      "completed_at": "2026-12-29T03:35:27.018Z",
+      "commit": "7fe00ea1541a4c1333115c11ec4ac8cd4f7a48fe"
+    },
+    {
+      "stage": "simulated_critique_parity_revision",
+      "started_at": null,
+      "completed_at": "2026-12-29T03:37:14.466Z",
+      "commit": "05890934e62c799ba7c920c5a66f95c81443cf48"
+    },
+    {
+      "stage": "speech_and_publication_spec",
+      "started_at": null,
+      "completed_at": "2026-12-29T03:40:57.306Z",
+      "commit": "6e951b5d9b31e43451b168170b7512cee8f2d5e7"
+    },
+    {
+      "stage": "final_quality_gate",
+      "started_at": "2026-12-29T03:37:14.466Z",
+      "completed_at": null,
+      "result": "NOT VERIFIED"
+    }
+  ],
+  "timing": {
+    "start_to_checkpoint_seconds": 1052,
+    "lease_to_checkpoint_seconds": 872,
+    "lease_to_live_seconds": null,
+    "start_to_live_seconds": null,
+    "observed_wait_seconds": null,
+    "observed_work_seconds": null,
+    "value_added_seconds": null,
+    "pce": null,
+    "notes": "Checkpoint timestamps are observed boundaries, not measured net work or wait. Closure commit not yet made when metrics prepared. No live timing for incomplete cycle."
+  },
+  "ci": {
+    "scope": "push workflow queries for six observed administrative commits, prior to closure",
+    "queried_heads": [
+      "d5db55a6cbf8926484b6af55cd8182b6bf23b7c4",
+      "9b992e765f5a667b569b7714c11f7317ae97ea21",
+      "7ab8807b5a5562052ae00a8c00116472dd880903",
+      "7fe00ea1541a4c1333115c11ec4ac8cd4f7a48fe",
+      "05890934e62c799ba7c920c5a66f95c81443cf48",
+      "6e951b5d9b31e43451b168170b7512cee8f2d5e7"
+    ],
+    "returned_runs": 0,
+    "completed_count": null,
+    "cancelled_count": null,
+    "ids": [],
+    "case_candidate_run_id": null,
+    "case_release_run_id": null,
+    "final_pages_run_id": null,
+    "notes": "Empty push API responses do not establish absence of other event types or final outcomes."
+  },
+  "build_requested_at": null,
+  "release_requested_at": null,
+  "pages_verified_at": null,
+  "public_verified_at": null,
+  "rework": [
+    {
+      "scope": "prepublication editorial revision",
+      "cause": "Clarify reported cumulative usage, exact approved English disclaimer, add corroborated October disruption and actionable transfer, update titles and terminology; no postpublication rework."
+    }
+  ],
+  "postpublication_rework_count": 0,
+  "gates": {
+    "duplicate_topic_date": "checked_initial",
+    "evidence": "bounded_text_review_completed",
+    "eight_pillar_analysis": "completed_bilingual",
+    "drafts": "completed_bilingual",
+    "company_insider_critique": "simulated_completed",
+    "bilingual_parity": "text_review_completed",
+    "arabic_speech_layer": "38_segments_prepared_unverified_audio",
+    "video_metadata": "VERIFIED",
+    "video_playback": "NOT VERIFIED",
+    "video_embedding": "NOT VERIFIED",
+    "final_quality_gate": "NOT VERIFIED",
+    "candidate_visual_jpeg": "NOT RUN",
+    "candidate_mobile": "NOT RUN",
+    "reading_time_parity": "NOT RUN",
+    "publication": "NOT RUN",
+    "public_http": "NOT RUN",
+    "social": "NOT APPLICABLE"
+  },
+  "blocker": "Direct YouTube watch/embed/oEmbed retrieval not accessible in web tool; local curl DNS error HTTP 000. Verified official metadata but no playback/content beyond metadata/embedding proof. Native build cannot accept a suitable video; manual QA requires verified video. Speech layer prepared; audio, visual, reading-time and final quality gates remain open. No release.",
+  "followups": {
+    "barcelona": "English indexed content retrieved by web tool (crawl two weeks old); Arabic inaccessible. No fresh exact head HTTP/browser result. Preserve existing followup, no replay.",
+    "binaa": "Prior recorded exact Pages success; new web public checks inaccessible. No republish.",
+    "post24h": "No new independent critique completed; GOV Notify and BINAA prior published 28 Dec, not yet due at start per recorded timestamps. Other followups remain open."
+  }
+}

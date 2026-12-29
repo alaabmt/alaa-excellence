@@ -7,20 +7,16 @@
   "branch": "main",
   "website": "https://tamayuz10x.com",
   "timezone": "Asia/Dubai",
-  "updated_at": "2026-12-29T03:40:57.306Z",
-  "workflow_status": "in_progress",
+  "updated_at": "2026-12-29T03:42:56.148Z",
+  "workflow_status": "retry_waiting",
   "current_stage": "final_quality_gate",
-  "run_lease": {
-    "owner": "daily-2026-12-29-medellin",
-    "acquired_at": "2026-12-29T03:28:24.482Z",
-    "expires_at": "2026-12-29T05:18:24.482Z"
-  },
+  "run_lease": null,
   "current_item": {
     "slug": "case-medellin-metrocable-line-k",
     "artifact_root": "automation/10x-cases/case-medellin-metrocable-line-k/",
     "mode": "daily_production",
     "requested_at": "2026-12-29T03:25:24Z",
-    "candidate_status": "evidence_pack_preliminary",
+    "candidate_status": "bilingual_editorial_prepared_final_gate_pending",
     "artifacts": [
       "automation/10x-cases/case-medellin-metrocable-line-k/candidate-notes.md",
       "automation/10x-cases/case-medellin-metrocable-line-k/evidence-pack.md",
@@ -29,7 +25,9 @@
       "automation/10x-cases/case-medellin-metrocable-line-k/draft-en.md",
       "automation/10x-cases/case-medellin-metrocable-line-k/editorial-review.md",
       "automation/10x-cases/case-medellin-metrocable-line-k/speech-ar.json",
-      "automation/10x-cases/case-medellin-metrocable-line-k/publication-spec.json"
+      "automation/10x-cases/case-medellin-metrocable-line-k/publication-spec.json",
+      "automation/10x-cases/case-medellin-metrocable-line-k/flow-metrics.json",
+      "automation/10x-cases/case-medellin-metrocable-line-k/cycle-report-2026-12-29.md"
     ],
     "standards_sha": "34d48f663176bda0a41c67ad35376152433fa110"
   },
@@ -72,16 +70,20 @@
     "duplicate_rule": "Check the checkpoint, repository records, intended artifacts and live destination before publication or delivery.",
     "routine_approval": "Continue without routine editorial approval when authorized; stop for confirmations required by the platform."
   },
-  "next_action": "Validate the relevant official video in a capable environment and review prepared Arabic speech layer; then assemble manual QA branch on eligible local date, inspect actual JPEG/screenshots/read times and complete quality gates. Do not release or publish until verified.",
+  "next_action": "Resume same Medellin case, not a new candidate. Verify video playback/embedding and review prepared Arabic speech layer; complete final quality gate, stage manual QA on eligible local date, inspect actual JPEGs/screenshots/rendered reading time, release only after PASS. Preserve date and previous followups.",
   "last_run": {
-    "mode": "owner_directed",
-    "date": "2026-12-28",
-    "status": "published_live_bilingual_content_verified_followups_open",
-    "report_path": "automation/10x-cases/case-abu-dhabi-binaa-construction-permits/publication-report.md",
-    "initial_publication_commit": "b4d84775a4a4108ff6387ab4ac5c21fc2f8c5804",
-    "final_content_commit": "08d776f948dd3d0d0f5d82485b165276fbb5315b",
-    "qa_run": 52254983178,
-    "pages_run": 52255655289
+    "mode": "daily_primary",
+    "date": "2026-12-29",
+    "status": "retry_waiting_not_published",
+    "started_at": "2026-12-29T03:25:24Z",
+    "checkpoint_prepared_at": "2026-12-29T03:42:56.148Z",
+    "starting_head": "34d48f663176bda0a41c67ad35376152433fa110",
+    "last_checkpoint": "final_quality_gate",
+    "current_item": "case-medellin-metrocable-line-k",
+    "report_path": "automation/10x-cases/case-medellin-metrocable-line-k/cycle-report-2026-12-29.md",
+    "flow_metrics_path": "automation/10x-cases/case-medellin-metrocable-line-k/flow-metrics.json",
+    "qa_run": null,
+    "pages_run": null
   },
   "last_completed_item": {
     "slug": "case-abu-dhabi-binaa-construction-permits",
@@ -212,9 +214,16 @@
     "drafts",
     "company_insider_critique",
     "bilingual_parity",
-    "editorial_review"
+    "editorial_review",
+    "arabic_draft",
+    "english_draft"
   ],
-  "blocker": null,
+  "blocker": {
+    "code": "VIDEO_VERIFICATION_AND_FINAL_GATE_PENDING",
+    "stage": "final_quality_gate",
+    "detail": "Direct YouTube watch/embed/oEmbed retrieval not accessible in web tool; local curl DNS error HTTP 000. Verified official metadata but no playback/content beyond metadata/embedding proof. Native build cannot accept a suitable video; manual QA requires verified video. Speech layer prepared; audio, visual, reading-time and final quality gates remain open. No release.",
+    "observed_at": "2026-12-29T03:42:56.148Z"
+  },
   "pending_tts": [
     {
       "slug": "case-brazil-family-health-strategy-community-primary-care",
@@ -439,7 +448,14 @@
         "social_crawler_raster",
         "optional_video"
       ],
-      "next_action": "On an HTTP/browser-capable runner, verify both Barcelona public URLs HTTP 200, body/H1, mobile 340/390/454 RTL/LTR, actual bilingual TTS/Arabic vocalized layer and hover/scroll controls, image meta and social crawler. If a real failure is found, fix without republishing another article or changing datePublished. Prior exact asset head a54b2d8 successfully deployed via Pages run 46656430662. Inspect the final state/report-commit Pages run too."
+      "next_action": "On an HTTP/browser-capable runner, verify both Barcelona public URLs HTTP 200, body/H1, mobile 340/390/454 RTL/LTR, actual bilingual TTS/Arabic vocalized layer and hover/scroll controls, image meta and social crawler. If a real failure is found, fix without republishing another article or changing datePublished. Prior exact asset head a54b2d8 successfully deployed via Pages run 46656430662. Inspect the final state/report-commit Pages run too.",
+      "last_observed_followup": {
+        "at": "2026-12-29T03:42:56.148Z",
+        "english": "indexed content retrieved, crawl two weeks old; not fresh exact HTTP/head",
+        "arabic": "not accessible via web tool",
+        "mobile_audio_social": "NOT VERIFIED",
+        "replayed": false
+      }
     },
     {
       "slug": "case-new-zealand-bowel-screening-early-detection",
@@ -584,9 +600,12 @@
   ],
   "daily_content_cycle": {
     "date": "2026-12-29",
-    "status": "in_progress",
+    "status": "retry_waiting",
     "slug": "case-medellin-metrocable-line-k",
-    "slugs": []
+    "slugs": [],
+    "published": false,
+    "report": "automation/10x-cases/case-medellin-metrocable-line-k/cycle-report-2026-12-29.md",
+    "flow_metrics": "automation/10x-cases/case-medellin-metrocable-line-k/flow-metrics.json"
   },
   "last_published_item": {
     "slug": "case-abu-dhabi-binaa-construction-permits",
@@ -807,6 +826,19 @@
       "public_http": "NOT_VERIFIED",
       "new_case": false,
       "blocker": "Public URLs inaccessible via available web tool; prior release not fully reconciled."
+    }
+  ],
+  "daily_cycle_evaluation": [
+    {
+      "date": "2026-12-29",
+      "slug": "case-medellin-metrocable-line-k",
+      "result": "retry_waiting_not_published",
+      "published_count": 0,
+      "lease_to_checkpoint_seconds": 872,
+      "lease_to_live_seconds": null,
+      "flow_metrics": "automation/10x-cases/case-medellin-metrocable-line-k/flow-metrics.json",
+      "quality": "final_gate_not_verified",
+      "pilot": "first seven actual daily cycles; include incomplete outcomes, no median yet"
     }
   ]
 }
