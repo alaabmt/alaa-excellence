@@ -114,6 +114,15 @@ export function createHandler(io) {
         check(extra && typeof extra.path==='string' && extra.path.startsWith('course/'),'not_available',404)
         return reply(200,{url:await io.readURL(extra.path),mime:extra.mime,title:extra.title})
       }
+      if(action==='lesson'){
+        const modules=await io.catalog()
+        const current=modules.flatMap(m=>m.items).find(i=>i.id===itemId && i.revisionId===revisionId)
+        check(current?.kind==='reading' && uuid.test(revisionId),'not_available',404)
+        const page=await io.lesson?.(current.revisionId)
+        if(!page && !current.info?.format)return reply(200,{format:'source'})
+        check(page && ['article','case','map'].includes(page.format) && page.content,'not_available',404)
+        return reply(200,{format:page.format,content:page.content})
+      }
       if(action==='media' && input.draft===false){
         const modules=await io.catalog()
         const item=modules.flatMap(m=>m.items).find(i=>i.id===itemId && i.revisionId===revisionId)
@@ -124,7 +133,10 @@ export function createHandler(io) {
           tracks.poster ? io.readURL(tracks.poster) : undefined,
           tracks.captions ? io.readURL(tracks.captions) : undefined
         ])
-        return reply(200,{url,mime:item.mime,title:item.title,posterURL,captionsURL})
+        const still=item.info?.still ? await io.lesson(item.revisionId) : null
+        return reply(200,{url,mime:item.mime,title:item.title,posterURL,captionsURL,
+          ...(still?.poster?{still:still.poster}:{}),
+          ...(item.info?.chapters?{chapters:item.info.chapters}:{})})
       }
       const row=await io.state()
       if(action==='editor')return reply(200,admin(row))

@@ -11,12 +11,17 @@ const video = {
   kind: 'video', mime: 'video/mp4', title: 'Example', tracks: { captions: 'course/sample.vtt' }
 }
 
+const reading = {
+  id: 'i' + '2'.repeat(32), revisionId: '44444444-4444-4444-8444-444444444444',
+  kind: 'reading', mime: 'application/pdf', title: 'Sample', info: { format: 'article' }
+}
 function fixture(user) {
   const reads = []
   const handler = createHandler({
     user: () => user,
     ownerId: identity => identity.email === owner.email ? owner.id : null,
-    catalog() { reads.push('catalog'); return [{ items: [video] }] },
+    catalog() { reads.push('catalog'); return [{ items: [video, reading] }] },
+    lesson(id) { reads.push(id); return { format: 'article', content: { title: 'Sample' }, internal: true } },
     state() { reads.push('state'); return {} },
     materials() { reads.push('materials'); return {} },
     readURL(key) { reads.push(key); return 'fixture-url' }
@@ -40,7 +45,7 @@ test('All course operations require a verified owner before accessing content', 
     [{ ...owner, id: '33333333-3333-4333-8333-333333333333' }, 403]
   ]) {
     const { post, reads } = fixture(user)
-    for (const action of ['catalog', 'editor', 'media', 'extras', 'attachment', 'practice', 'explain',
+    for (const action of ['catalog', 'editor', 'media', 'lesson', 'extras', 'attachment', 'practice', 'explain',
       'outline', 'prepare', 'complete', 'publish', 'unpublish', 'discard']) {
       const response = await post({ action, draft: false, itemId: video.id, revisionId: video.revisionId })
       assert.equal(response.status, status, action)
@@ -62,4 +67,16 @@ test('Owner can open a released video, with signing restricted to the current re
   assert.equal(response.status, 200)
   assert.equal(response.data.captionsURL, 'fixture-url')
   assert.deepEqual(reads.slice(-2), [`course/${video.id}/${video.revisionId}.mp4`, video.tracks.captions])
+})
+
+test('A page is only available for its released reading and never signs a source file', async () => {
+  const { post, reads } = fixture(owner)
+  const request = { action: 'lesson', itemId: reading.id, revisionId: reading.revisionId }
+  for (const other of [
+    { itemId: video.id }, { revisionId: video.revisionId },
+    { itemId: video.id, revisionId: video.revisionId }
+  ]) assert.equal((await post({ ...request, ...other })).status, 404)
+  assert.deepEqual(reads, ['catalog', 'catalog', 'catalog'])
+  assert.deepEqual(await post(request), { status: 200, data: { format: 'article', content: { title: 'Sample' } } })
+  assert.deepEqual(reads.slice(3), ['catalog', reading.revisionId])
 })
