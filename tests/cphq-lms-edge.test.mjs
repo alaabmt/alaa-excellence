@@ -1,5 +1,6 @@
 // Run with node --test tests/cphq-lms-edge.test.mjs. No credentials, network or real course assets.
 import test from 'node:test'
+import './cphq-private-access.test.mjs'
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import { createHandler } from '../supabase/functions/cphq-lms/handler.mjs'
@@ -28,7 +29,7 @@ function fixture() {
   const io={
     async ownerId(){return ownerId},
     async user(token){
-      const user={id:learnerId,role:'authenticated',user_metadata:{owner:true}}
+      const user={id:learnerId,role:'authenticated',email:'fixture@example.org',email_confirmed_at:'2026-01-01T00:00:00Z',user_metadata:{owner:true}}
       return ({admin:{...user,id:ownerId},student:user,anonymous:{...user,is_anonymous:true},
         signup:{...user,role:'anon'}})[token]
     },
@@ -65,7 +66,7 @@ function fixture() {
     await call('complete',{...meta,...ref})
     return {ref,path}
   }
-  return {db,io,operations,storage,handler,call,upload,catalog:()=>call('catalog',{},200,'student')}
+  return {db,io,operations,storage,handler,call,upload,catalog:()=>call('catalog',{},200,'admin')}
 }
 
 test('preflight has no database side effects and only trusted origins enter',async()=>{
@@ -95,29 +96,32 @@ test('registered learners cannot use any authoring action, regardless of metadat
   io.ownerId=async()=>''
   await call('editor',{},403)
   assert.deepEqual(operations,[])
-  assert.deepEqual(await catalog(),{modules:[],owner:false})
-  assert.deepEqual(operations,['catalog'])
+  await call('catalog',{},403,'student')
+  await call('catalog',{},403,'admin')
+  assert.deepEqual(operations,[])
 })
 
 test('private draft → explicit release → withdrawal, with a sibling PDF kept private',async()=>{
   const {call,upload,catalog,operations}=fixture()
   const {ref,path}=await upload(mp4)
   const sibling=await upload(pdf)
-  assert.deepEqual(await catalog(),{modules:[],owner:false})
-  await call('media',{...ref,draft:false},404,'student')
+  assert.deepEqual(await catalog(),{modules:[],owner:true})
+  await call('media',{...ref,draft:false},404,'admin')
   await call('media',{...ref,draft:true},403,'student')
   assert(!operations.includes('read'))
   assert((await call('media',{...ref,draft:true})).url.endsWith(path))
   await call('publish',ref)
-  assert.deepEqual(await catalog(),{owner:false,modules:[{id:mod(1),title:'M',items:[
+  assert.deepEqual(await catalog(),{owner:true,modules:[{id:mod(1),title:'M',items:[
     {id:mp4.itemId,kind:'video',revisionId:ref.revisionId,title:'A',size:mp4.size,mime:mp4.mime}
   ]}]})
-  assert((await call('media',{...ref,draft:false},200,'student')).url.endsWith(path))
-  await call('media',{...sibling.ref,draft:false},404,'student')
+  await call('catalog',{},403,'student')
+  await call('media',{...ref,draft:false},403,'student')
+  assert((await call('media',{...ref,draft:false},200,'admin')).url.endsWith(path))
+  await call('media',{...sibling.ref,draft:false},404,'admin')
   assert((await call('media',{...sibling.ref,draft:true})).url.endsWith('.pdf'))
   await call('unpublish',ref)
   assert.deepEqual((await catalog()).modules,[])
-  await call('media',{...ref,draft:false},404,'student')
+  await call('media',{...ref,draft:false},404,'admin')
   assert.equal((await call('editor')).assets[id(1)].draft.id,ref.revisionId)
 })
 
@@ -139,7 +143,7 @@ test('replacement keeps previous release until a successful version-checked save
   assert.deepEqual(operations.slice(-2),['save','remove'])
   assert(!storage.has(first.path)&&storage.has(next.path))
   assert.equal((await catalog()).modules[0].items[0].title,'C')
-  await call('media',{...first.ref,draft:false},404,'student')
+  await call('media',{...first.ref,draft:false},404,'admin')
   await call('unpublish',next.ref)
   await call('discard',next.ref)
   assert.equal(storage.size,0)
@@ -202,7 +206,7 @@ test('private video, reading and quiz titles never reach a learner or authorize 
   assert.deepEqual((await call('editor')).outline,outline)
   assert.deepEqual(db.assets,{})
   assert.deepEqual((await catalog()).modules,[])
-  await call('media',{itemId:id(1),draft:false},404,'student')
+  await call('media',{itemId:id(1),draft:false},404,'admin')
   await call('publish',{itemId:id(1)},409)
   assert(!operations.includes('ticket')&&!operations.includes('read'))
   const {ref}=await upload(mp4)
