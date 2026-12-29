@@ -1,8 +1,8 @@
 import {outline,practiceCount} from './outline.mjs?v=quiz3'
-import {mountVideo,clock} from './watch.mjs?v=path2'
+import {mountVideo,clock} from './watch.mjs?v=player4'
 import {checkedURL} from './transfer.mjs'
 import {mountPractice} from './practice.mjs?v=quiz3'
-import {mountMaterials} from './materials.mjs?v=path2'
+import {mountMaterials} from './materials.mjs?v=player4'
 
 const pages={
   article:async()=> (await import('./article.mjs?v=lesson1')).mountArticle,

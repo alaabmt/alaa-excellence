@@ -139,7 +139,8 @@ async function checkPrivateCourse(width, lang, owner) {
   const token = owner ? 'fixture-owner' : 'fixture-other';
   const first = {
     id: 'i' + '1'.repeat(32), revisionId: '00000000-0000-4000-8000-000000000001',
-    kind: 'video', title: lang === 'ar' ? 'مقدمة الدورة' : 'Course introduction', size: 49778964, mime: 'video/mp4'
+    kind: 'video', title: lang === 'ar' ? 'مقدمة الدورة' : 'Course introduction', size: 49778964, mime: 'video/mp4',
+    info: { duration: 90, chapters: [{ time: 0, title: 'Legacy cue title' }] }
   };
   const reading = {
     id: 'i' + '2'.repeat(32), revisionId: '00000000-0000-4000-8000-000000000002',
@@ -228,6 +229,10 @@ async function checkPrivateCourse(width, lang, owner) {
       const box = await checkWidth(video);
       assert(box.width >= width * (width < 600 ? 0.8 : 0.4), 'Video is too small for the page');
       assert.equal(await page.locator('dialog[open], #main iframe').count(), 0);
+      assert.equal(await page.locator('#main .film-chapters, #main [data-cue], #main track[kind="chapters"]').count(), 0);
+      assert(!(await page.locator('#main').textContent()).includes('Legacy cue title'));
+      assert.equal(await page.locator('#main [data-skip]').count(), 2);
+      assert.equal(await page.locator('#main [data-full]').count(), 1);
       assert.equal(await video.getAttribute('src'), media.url);
       assert.equal(await video.getAttribute('poster'), media.posterURL);
       assert.equal(await video.getAttribute('crossorigin'), 'anonymous');

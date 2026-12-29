@@ -20,10 +20,10 @@ body[data-view=learner] #course-header{width:min(1360px,95%);min-height:65px;pad
 [dir=ltr] .backtrack .to-next,[dir=rtl] .advance .to-next{transform:scaleX(-1)}
 .lesson-body{display:grid;grid-template-columns:clamp(275px,25vw,344px) minmax(0,1fr);gap:var(--gap);align-items:start}
 .lesson-stage,.lesson-surface,.lesson-head,.lesson-bottom,.lesson-page,.page-sheet{min-width:0}
-.toc,.lesson-page,.film-chapters:not(:empty),.course-empty{background:#fff;border-radius:18px;border:1px solid var(--stroke)}
+.toc,.lesson-page,.course-empty{background:#fff;border-radius:18px;border:1px solid var(--stroke)}
 .toc{position:sticky;top:12px;overflow:auto;max-height:calc(100dvh - 24px);scrollbar-width:thin;scrollbar-color:#c5d2e0 transparent;scrollbar-gutter:stable}
 .toc-head{position:sticky;top:0;z-index:2;background:white;justify-content:space-between;padding:8px 14px 8px 19px;border-bottom:1px solid var(--stroke)}
-.toc-head h2,.film-chapters h2{font-size:1.1rem;font-weight:700}
+.toc-head h2{font-size:1.1rem;font-weight:700}
 .toc-head button{font-size:1.25rem;width:40px;height:40px;border-radius:12px;color:var(--blue)}
 .toc-head button:hover{background:var(--soft)}
 .toc-group,.toc-more{padding:10px}
@@ -54,14 +54,6 @@ body[data-view=learner] #course-header{width:min(1360px,95%);min-height:65px;pad
 .speed select{cursor:pointer}
 .seek-buttons{gap:5px}
 .seek-buttons button{font:600 .95rem/1.1 system-ui;white-space:nowrap}
-.film-chapters:not(:empty){padding:16px 20px}
-.film-chapters h2{padding:0 4px 9px}
-.film-chapters ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:3px 14px}
-.film-chapters li{border-top:1px solid #eef2f6}
-.film-chapters button{width:100%;padding:10px 7px;min-height:48px;justify-content:flex-start;text-align:start;gap:12px;border-radius:8px;color:#29465f}
-.film-chapters time{background:#edf2f6;color:#284764;border-radius:6px;min-width:53px;text-align:center;font:650 .85rem/1.9 system-ui;font-variant-numeric:tabular-nums}
-.film-chapters button:hover,.film-chapters button[aria-current]{background:#eef4fa;color:var(--blue)}
-.film-chapters button[aria-current] time{background:#205b83;color:white}
 .film-issue,.page-error,.source-action,.book-loading{padding:26px;text-align:center}
 .film-issue button,.page-error button{margin:10px auto;color:var(--blue)}
 .page-sheet{padding:clamp(16px,3vw,36px)}
@@ -93,11 +85,10 @@ body[data-view=learner] #course-header{width:min(1360px,95%);min-height:65px;pad
 }
 @media(max-width:680px){
  body[data-view=learner] main{width:100%;padding-bottom:24px}
- .lesson-top,.lesson-head,.film-tools,.lesson-bottom,.lesson-links,.toc,.film-chapters{margin-inline:14px}
+ .lesson-top,.lesson-head,.film-tools,.lesson-bottom,.lesson-links,.toc{margin-inline:14px}
  .lesson-frame{border-radius:0}
  .lesson-page{border-radius:0;border-inline:0}
  .page-sheet{padding:16px}
- .film-chapters:not(:empty){padding:14px 10px}
  .lesson-head{padding-bottom:13px}
  #lesson-title{font-size:1.31rem;line-height:1.6;margin-top:7px}
  .lesson-context{font-size:.83rem}
@@ -132,7 +123,7 @@ body[data-view=learner] #course-header{width:min(1360px,95%);min-height:65px;pad
  .film-tools .seek-buttons{gap:3px}
 }
 @media(max-width:365px){
- .lesson-top,.lesson-head,.film-tools,.lesson-bottom,.lesson-links,.toc,.film-chapters{margin-inline:9px}
+ .lesson-top,.lesson-head,.film-tools,.lesson-bottom,.lesson-links,.toc{margin-inline:9px}
  .quick-nav a,#contents-toggle{font-size:.81rem;padding-inline:6px;gap:2px}
  .quick-nav .to-next{width:14px}
  .lesson-bottom a{padding:9px 6px}

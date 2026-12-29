@@ -2,10 +2,25 @@
 import { chromium } from 'playwright';
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
-import { readFile, mkdir } from 'node:fs/promises';
+import { readFile, readdir, mkdir } from 'node:fs/promises';
 import { resolve, extname } from 'node:path';
 import { checkCourse } from './cphq-course.mjs';
 const root=resolve('.'), port=8173, base=`http://127.0.0.1:${port}`;
+// Keep the retired list out of all site templates and shared players, in both languages.
+async function checkVideoUI(dir) {
+  const excluded = new Set(['node_modules','tests','scripts','test-results','supabase'])
+  for (const entry of await readdir(dir,{withFileTypes:true})) {
+    if (entry.name.startsWith('.') || excluded.has(entry.name)) continue
+    const path = resolve(dir,entry.name)
+    if (entry.isDirectory()) await checkVideoUI(path)
+    else if (entry.isFile() && /\.(html?|css|m?js|tsx?)$/i.test(entry.name)) {
+      const source = await readFile(path,'utf8')
+      assert(!/film-chapters|فصول\s+الفيديو|<track\b[^>]*\bkind\s*=\s*['"]?chapters\b|<h[1-6]\b[^>]*>\s*(?:video\s+)?chapters\s*<\/h/i.test(source),
+        'Remove the video chapter panel from '+path)
+    }
+  }
+}
+await checkVideoUI(root)
 const server=createServer(async(req,res)=>{
  try{
   const pathname=decodeURIComponent(new URL(req.url,base).pathname);

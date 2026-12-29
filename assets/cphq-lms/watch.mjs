@@ -11,7 +11,7 @@ function safeLink(value){
 
 // Only a position is kept on this device, scoped to account and released revision.
 export function mountVideo(host,item,api,source) {
-  const {t,escape,viewer}=api
+  const {t,viewer}=api
   const parts=item.parts?.length>1 ? item.parts : [item]
   const split=parts.length>1
   const key=p=>p.id+'.'+p.revisionId
@@ -21,11 +21,10 @@ export function mountVideo(host,item,api,source) {
   for(const p of parts)offsets.push(offsets.at(-1)+(Number(p.info?.duration)||0))
   const total=offsets.at(-1)
   const partAt=time=>parts.reduce((match,p,i)=>time>=offsets[i]?i:match,0)
-  const chapters=parts.flatMap((part,i)=>(part.info?.chapters||[]).map(c=>({...c,time:offsets[i]+c.time})))
-  // Use the complete timeline for bookmarks, chapter times and jumps. The
+  // Use the complete timeline for bookmarks and seeking. The
   // media element only uses time relative to the currently loaded source.
   let last=0, disposed=false, loading=false, retryAt=0, wasPlaying=false, speed=1
-  let savedTime=-1, captionMode, previous=-1
+  let savedTime=-1, captionMode
   try{
     const saved=localStorage.getItem(storageKey)
     last=Math.max(0,Number(saved)||0)
@@ -59,10 +58,9 @@ export function mountVideo(host,item,api,source) {
       ${parts.map((p,i)=>`<button type="button" data-part="${i}" aria-pressed="${i===part}">${t('الجزء ','Part ')}${i+1}</button>`).join('')}
       <bdi dir="ltr" class="film-time"></bdi>
     </div>`:''}
-    <div class="film-issue" hidden role="status"><span></span><button type="button" data-retry>${t('إعادة المحاولة','Retry')}</button></div>
-    <div class="film-chapters"></div>`
+    <div class="film-issue" hidden role="status"><span></span><button type="button" data-retry>${t('إعادة المحاولة','Retry')}</button></div>`
   const video=host.querySelector('video'), error=host.querySelector('.film-issue')
-  const spinner=host.querySelector('.loading-film'), list=host.querySelector('.film-chapters')
+  const spinner=host.querySelector('.loading-film')
   const full=host.querySelector('[data-full]')
   const timeLabel=host.querySelector('.film-time')
   const choices=host.querySelectorAll('[data-part]')
@@ -82,20 +80,11 @@ export function mountVideo(host,item,api,source) {
     error.hidden=false
     error.querySelector('span').textContent=text
   }
-  function highlight(time) {
+  function updateTime(time){
     if(timeLabel)timeLabel.textContent=clock(time)+' / '+clock(total)
-    let current=-1
-    for(const [i,step] of chapters.entries())if(step.time<=time+.05)current=i
-    if(current===previous)return
-    list.querySelector('[aria-current]')?.removeAttribute('aria-current')
-    list.querySelector('[data-cue="'+current+'"]')?.setAttribute('aria-current','true')
-    previous=current
   }
-  if(chapters.length){
-    list.innerHTML=`<h2>${t('فصول الفيديو','Chapters')}</h2><ol>${chapters.map((c,i)=>`<li><button type="button" data-cue="${i}"><time dir="ltr">${clock(c.time)}</time><bdi>${escape(c.title)}</bdi></button></li>`).join('')}</ol>`
-  }
-  highlight(last)
-  const needsSource=host.querySelectorAll('[data-cue],[data-skip],[data-full],[data-part]')
+  updateTime(last)
+  const needsSource=host.querySelectorAll('[data-skip],[data-full],[data-part]')
   function enable(enabled){for(const el of needsSource)el.disabled=!enabled}
   async function renew(){
     if(disposed||loading)return
@@ -141,7 +130,7 @@ export function mountVideo(host,item,api,source) {
     if(!loading && video.readyState>0 && !video.ended && !video.error){
       last=offsets[part]+video.currentTime
       if(Math.abs(last-savedTime)>5)save()
-      highlight(last)
+      updateTime(last)
     }
   }
   video.onplay=()=>{wasPlaying=true;error.hidden=true}
@@ -149,7 +138,7 @@ export function mountVideo(host,item,api,source) {
   video.onended=()=>{
     if(loading)return
     if(part+1<parts.length){seek(offsets[part+1],true);return}
-    wasPlaying=false;last=0;save();highlight(0)
+    wasPlaying=false;last=0;save();updateTime(0)
   }
   video.onerror=()=>{
     if(disposed||loading)return
@@ -161,7 +150,7 @@ export function mountVideo(host,item,api,source) {
   function seek(time,play){
     if(loading||disposed)return
     const next=partAt(time)
-    last=time;highlight(time);save()
+    last=time;updateTime(time);save()
     if(next!==part){
       video.pause()
       part=next;wasPlaying=play;retryAt=0
@@ -177,13 +166,6 @@ export function mountVideo(host,item,api,source) {
     const now=video.readyState?offsets[part]+video.currentTime:last
     const limit=split?total:(video.duration||Infinity)
     seek(Math.max(0,Math.min(limit,now+Number(b.dataset.skip))),!video.paused)
-  }
-  list.onclick=e=>{
-    const button=e.target.closest('[data-cue]')
-    if(!button)return
-    const time=chapters[Number(button.dataset.cue)].time
-    seek(time,true)
-    if(video.getBoundingClientRect().top<0)video.scrollIntoView({block:'center'})
   }
   full.onclick=async()=>{
     try{
