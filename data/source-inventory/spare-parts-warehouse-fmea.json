@@ -1,0 +1,131 @@
+{
+  "slug": "spare-parts-warehouse-fmea",
+  "source": {
+    "doi": "10.32502/integrasi.v10i2.1142",
+    "title": "Risk Assessment of Inventory Discrepancy in Warehouse Processes Using FMEA-QFD at PT XYZ",
+    "full_text_read": true,
+    "full_text_origin": "Journal PDF (13 pages)",
+    "supplementary_opened": [],
+    "supplementary_missing": [
+      "No supplementary files"
+    ],
+    "inventory_updated": "2026-12-29"
+  },
+  "items": [
+    {
+      "id": "Table 1",
+      "type": "table",
+      "title_original": "Criteria for Severity, Occurrence, and Detection in FMEA",
+      "page_or_location": "Integrasi 2025;10(2):127-139",
+      "importance": "supporting",
+      "license": "CC BY-SA 4.0 (open access; reuse with attribution and share-alike)",
+      "placement": null,
+      "treatment": "summarized",
+      "verification": "opened",
+      "notes": "1-10 scale.",
+      "exclusion_reason": "Scale stated in one sentence."
+    },
+    {
+      "id": "Table 2",
+      "type": "table",
+      "title_original": "RPN's Number of FMEA",
+      "page_or_location": "Integrasi 2025;10(2):127-139",
+      "importance": "core",
+      "license": "CC BY-SA 4.0 (open access; reuse with attribution and share-alike)",
+      "placement": "source-table-2",
+      "treatment": "translated",
+      "verification": "verified-values",
+      "notes": "Eight rows; all products recomputed."
+    },
+    {
+      "id": "Table 4",
+      "type": "table",
+      "title_original": "Weight Importance Score",
+      "page_or_location": "Integrasi 2025;10(2):127-139",
+      "importance": "core",
+      "license": "CC BY-SA 4.0 (open access; reuse with attribution and share-alike)",
+      "placement": null,
+      "treatment": "summarized",
+      "verification": "verified-values",
+      "notes": "2368+1912+1437+1052+768=7537.",
+      "exclusion_reason": "Stage totals given in the selection passage."
+    },
+    {
+      "id": "Table 6",
+      "type": "table",
+      "title_original": "Priority Number Rank",
+      "page_or_location": "Integrasi 2025;10(2):127-139",
+      "importance": "supporting",
+      "license": "CC BY-SA 4.0 (open access; reuse with attribution and share-alike)",
+      "placement": null,
+      "treatment": "summarized",
+      "verification": "opened",
+      "notes": "Ranks differ from Figure 3.",
+      "exclusion_reason": "Used in the observations."
+    },
+    {
+      "id": "Table 7",
+      "type": "table",
+      "title_original": "Risk Priority Number Order; and Achievement of Customer Requirement (KPI) (both numbered 7)",
+      "page_or_location": "Integrasi 2025;10(2):127-139",
+      "importance": "core",
+      "license": "CC BY-SA 4.0 (open access; reuse with attribution and share-alike)",
+      "placement": "source-table-7",
+      "treatment": "translated",
+      "verification": "verified-values",
+      "notes": "RPN rows merged with Table 2 (16 of 25 modes published); KPI table reproduced in full."
+    },
+    {
+      "id": "Table 8",
+      "type": "table",
+      "title_original": "Pearson's correlation CR and TR",
+      "page_or_location": "Integrasi 2025;10(2):127-139",
+      "importance": "supporting",
+      "license": "CC BY-SA 4.0 (open access; reuse with attribution and share-alike)",
+      "placement": null,
+      "treatment": "excluded",
+      "verification": "opened",
+      "notes": "TR1 and TR2 have identical coefficients in all five columns; five monthly points.",
+      "exclusion_reason": "Five data points cannot support a causal reading."
+    },
+    {
+      "id": "Figure 1",
+      "type": "figure",
+      "title_original": "Discrepancies Sparepart at 2024",
+      "page_or_location": "Integrasi 2025;10(2):127-139",
+      "importance": "core",
+      "license": "CC BY-SA 4.0 (open access; reuse with attribution and share-alike)",
+      "placement": null,
+      "treatment": "summarized",
+      "verification": "opened",
+      "notes": "Read from the image: 0, 0, .25, 1.16, .25, .08, .41, 1.57, .33, .17, .08, 2.07; mean 0.53; seven months below 0.32.",
+      "exclusion_reason": "Values used in the observations; figure not reproduced."
+    },
+    {
+      "id": "Figure 2",
+      "type": "figure",
+      "title_original": "Root Cause Analysis of Inventory Discrepancies",
+      "page_or_location": "Integrasi 2025;10(2):127-139",
+      "importance": "supporting",
+      "license": "CC BY-SA 4.0 (open access; reuse with attribution and share-alike)",
+      "placement": null,
+      "treatment": "summarized",
+      "verification": "opened",
+      "notes": "Counts per stage 17, 8, 8, 6, 6.",
+      "exclusion_reason": "Counts given in text."
+    },
+    {
+      "id": "Figure 3",
+      "type": "figure",
+      "title_original": "House of QFD",
+      "page_or_location": "Integrasi 2025;10(2):127-139",
+      "importance": "supporting",
+      "license": "CC BY-SA 4.0 (open access; reuse with attribution and share-alike)",
+      "placement": null,
+      "treatment": "summarized",
+      "verification": "opened",
+      "notes": "Ranks TR3 1, TR6 2, TR1 3, TR2 4, TR5 5.",
+      "exclusion_reason": "Used in the observations."
+    }
+  ]
+}
