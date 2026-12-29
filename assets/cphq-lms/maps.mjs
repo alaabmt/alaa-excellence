@@ -137,7 +137,7 @@ function syllabus(root,data){
     updateLabel()
   }
 }
-function lesson(root,data){
+function lesson(root,data,activities){
   const trail=element('ol','tm-path')
   trail.setAttribute('aria-label','موقع الدرس في الدورة')
   for(const part of data.path){
@@ -147,13 +147,21 @@ function lesson(root,data){
   }
   const steps=element('ol','tm-steps')
   steps.setAttribute('aria-label','خطوات الدرس')
-  for(const step of data.steps){
+  const stepsToShow=activities?.length?activities:data.steps
+  for(const step of stepsToShow){
     const row=element('li','tm-step')
     const icon=element('span','tm-mark')
     icon.append(symbol(step.icon))
     const body=element('div','tm-main')
     const title=element('h3')
-    title.append(pair(step))
+    if(step.url){
+      const link=element('a','tm-jump')
+      link.href=step.url
+      link.dataset.go=step.id
+      link.append(pair(step))
+      title.append(link)
+      if(step.optional)body.append(element('span','tm-tag','اختياري'))
+    }else title.append(pair(step))
     body.append(title,element('p','',step.text))
     if(step.focus){
       const meta=element('div','tm-meta')
@@ -170,12 +178,12 @@ function lesson(root,data){
   }
   root.append(trail,steps)
 }
-export function mountMap(root,data){
+export function mountMap(root,data,activities){
   const page=element('div','tx-map')
   page.lang='ar'
   page.dir='rtl'
   if(data.type==='course-map')syllabus(page,data)
-  else if(data.type==='lesson-map')lesson(page,data)
+  else if(data.type==='lesson-map')lesson(page,data,activities)
   else throw new Error('Unknown reading format')
   const source=element('div','tm-source')
   if(data.credit)source.append(element('strong','',data.credit))

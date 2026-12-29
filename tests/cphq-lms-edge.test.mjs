@@ -1,5 +1,6 @@
 // Run with node --test tests/cphq-lms-edge.test.mjs. No credentials, network or real course assets.
 import test from 'node:test'
+import {outline} from '../assets/cphq-lms/outline.mjs'
 import './cphq-private-access.test.mjs'
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
@@ -246,4 +247,32 @@ test('production adapter is scoped to the course without question bank or attemp
   const src=await readFile(new URL('../supabase/functions/cphq-lms/index.ts',import.meta.url),'utf8')
   assert.match(src,/db\.from\(['"]cphq_lms_state['"]\)/)
   assert.doesNotMatch(src,/cphq_(?:questions|attempts|entitlements|guest)|\.rpc\(|cphq-(?:guest|practice)/)
+})
+
+test('An authored lesson counts activities once and keeps tools and old readings off the path', () => {
+  const steps = [
+    {items:['part1','part2'], ar:'Video'},
+    {items:['optional'], ar:'Example', optional:true},
+    {items:['reading'], ar:'Article'},
+    {items:['review'], ar:'Review', optional:true},
+    {items:['role'], ar:'Role', optional:true},
+    {items:['clinic'], ar:'Workshop'},
+    {items:[],set:'hqp',ar:'Practice'},
+    {items:[],set:'a1',ar:'Conversation',optional:true},
+    {items:['unpublished'], ar:'No access'}
+  ]
+  const plan = {steps,open:['intro'],tools:['map','case'],archive:['earlier','copy']}
+  const items = ['intro','part1','part2','optional','clinic','map','reading','review','role','case','earlier','copy']
+    .map(id=>({id,info:id==='map'?{plan}:{duration:5}}))
+  const resolved = outline([{items}],ar=>ar)
+  assert.deepEqual(resolved.steps.map(i=>i.id),['part1','optional','reading','review','role','clinic','practice','dialogue'])
+  assert.deepEqual(resolved.steps.filter(i=>i.spec.optional).map(i=>i.step),[2,4,5,8])
+  assert.deepEqual(resolved.steps[0].parts.map(i=>i.id),['part1','part2'])
+  assert.equal(resolved.steps[0].info.duration,10)
+  assert.deepEqual(resolved.opening.map(i=>i.id),['intro'])
+  assert.deepEqual(resolved.tools.map(i=>i.id),['map','case'])
+  assert.deepEqual(resolved.archive.map(i=>i.id),['earlier','copy'])
+  assert.equal(resolved.other.length,0)
+  assert(!resolved.sequence.some(i=>i.id==='unpublished'))
+  assert.deepEqual(outline([{items:[{id:'standalone'}]}],ar=>ar).sequence.map(i=>i.id),['standalone','practice','resources'])
 })
