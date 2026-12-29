@@ -8,3 +8,6 @@ Simulated editorial review only; not endorsement. Previous candidate, evidence, 
 - Actual 1200×630 AR/EN covers and full-page 390px screenshots visually reviewed: PASS. Native browser tests 340/390/454 both languages: PASS. Reading times 9 minutes AR and 8 minutes EN.
 - Official Metro video identity, share/embed and thumbnail confirmed; actual playback stalled in managed browser and is NOT VERIFIED. Audible TTS NOT VERIFIED under documented continuity exception. No confirmed site defect.
 - Release exact QA candidate blobs only; publication not yet verified.
+
+## Public publication verification — 2026-12-29T04:06:26.601Z
+Core editorial, technical, visual, and public content gates PASS. Exact final Pages run 52445740301 success. Both live links, metadata, JPEGs, indexes and durations verified. Runtime audio/video playback NOT VERIFIED; official thumbnails and embedded frames verified. No duplicate. Refer to publication-report.md for evidence and followups.
