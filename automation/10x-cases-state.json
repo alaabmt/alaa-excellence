@@ -7,16 +7,20 @@
   "branch": "main",
   "website": "https://tamayuz10x.com",
   "timezone": "Asia/Dubai",
-  "updated_at": "2026-12-29T03:58:44.156Z",
+  "updated_at": "2026-12-29T04:02:37.524Z",
   "workflow_status": "in_progress",
-  "current_stage": "actions_and_pages",
-  "run_lease": null,
+  "current_stage": "repository_publish",
+  "run_lease": {
+    "owner": "chat-owner-medellin-release-20261229",
+    "acquired_at": "2026-12-29T04:02:37.524Z",
+    "expires_at": "2026-12-29T05:52:37.524Z"
+  },
   "current_item": {
     "slug": "case-medellin-metrocable-line-k",
     "artifact_root": "automation/10x-cases/case-medellin-metrocable-line-k/",
     "mode": "daily_production",
     "requested_at": "2026-12-29T03:25:24Z",
-    "candidate_status": "editorial_ready_manual_qa_pending",
+    "candidate_status": "editorial_technical_visual_pass_runtime_followups_open",
     "artifacts": [
       "automation/10x-cases/case-medellin-metrocable-line-k/candidate-notes.md",
       "automation/10x-cases/case-medellin-metrocable-line-k/evidence-pack.md",
@@ -28,7 +32,8 @@
       "automation/10x-cases/case-medellin-metrocable-line-k/publication-spec.json",
       "automation/10x-cases/case-medellin-metrocable-line-k/flow-metrics.json",
       "automation/10x-cases/case-medellin-metrocable-line-k/cycle-report-2026-12-29.md",
-      "automation/10x-cases/case-medellin-metrocable-line-k/quality-review.md"
+      "automation/10x-cases/case-medellin-metrocable-line-k/quality-review.md",
+      "automation/10x-cases/case-medellin-metrocable-line-k/manual-release-evidence.json"
     ],
     "standards_sha": "34d48f663176bda0a41c67ad35376152433fa110",
     "manual_candidate": {
@@ -39,7 +44,15 @@
       "video": "https://www.youtube.com/watch?v=vc-7qTdmhzg"
     },
     "manual_qa": {
-      "status": "requested"
+      "status": "passed_visual_review",
+      "candidate_sha": "2a0d6998e9c3dee0ae1704329dafd17926c057de",
+      "qa_run_id": 52445119316,
+      "bundle_sha": "a84a3358b68983a0bea4567218b1266a31e9fb4f35931b8b737429343c90a88f",
+      "base_sha": "c8e4cd4f4c19d0b63bf5f94437361134a17d7328"
+    },
+    "quality_review": {
+      "path": "automation/10x-cases/case-medellin-metrocable-line-k/quality-review.md",
+      "status": "editorial_technical_visual_pass_runtime_followups_open"
     }
   },
   "stage_order": [
@@ -81,7 +94,7 @@
     "duplicate_rule": "Check the checkpoint, repository records, intended artifacts and live destination before publication or delivery.",
     "routine_approval": "Continue without routine editorial approval when authorized; stop for confirmations required by the platform."
   },
-  "next_action": "Await exact native manual QA run; inspect actual two JPEGs and 390px screenshots for reading time and visual quality; release only after PASS.",
+  "next_action": "Release exact nine candidate blobs after comparing main and state; verify push Actions, Pages and public URLs; do not replay if ref update uncertain.",
   "last_run": {
     "mode": "daily_primary",
     "date": "2026-12-29",
@@ -227,7 +240,8 @@
     "bilingual_parity",
     "editorial_review",
     "arabic_draft",
-    "english_draft"
+    "english_draft",
+    "final_quality_gate"
   ],
   "blocker": null,
   "pending_tts": [
