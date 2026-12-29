@@ -12,7 +12,7 @@ export async function checkCourse({page,base,name,practiceState}){
  const service='https://dqrsjhcfmpjhcxvtxosy.supabase.co'
  const mock=createHandler({
    ownerId:async()=>account,
-   user:async token=>({role:'authenticated',id:token==='qa-owner'?account:learner}),
+   user:async token=>({role:'authenticated',email:'fixture@example.org',email_confirmed_at:'2026-01-01T00:00:00Z',id:token==='qa-owner'?account:learner}),
    state:async()=>structuredClone(db),
    catalog:async()=>structuredClone(db.released),
    save:async row=>{assert.equal(row.version,db.version);Object.assign(db,row,{version:row.version+1});return db},
@@ -46,7 +46,7 @@ export async function checkCourse({page,base,name,practiceState}){
  await overflow()
  await sign('qa-student')
  await page.goto(admin)
- await page.locator('.gate a[href^="/cphq-course.html"]').waitFor()
+ await page.locator('.gate a[href^="/account/"]').waitFor()
  assert.equal(await action('slot').count(),0)
  await sign('qa-owner')
  await page.goto(admin)
@@ -102,18 +102,29 @@ export async function checkCourse({page,base,name,practiceState}){
  assert.equal(puts,1)
  await sign('qa-student')
  await page.goto(course)
- await page.locator('.course-empty').waitFor()
+ await page.locator('.gate a[href^="/account/"]').waitFor()
+ assert.equal(await page.locator('[data-resource]').count(),0)
  assert(!await page.getByText('QA <draft>').count())
  for(const [,title] of titles)assert(!await page.getByText(title).count())
  assert.equal(await page.locator('a[href^="/cphq-course-admin"]').count(),0)
- await shot('empty')
+ await shot('denied')
  await sign('qa-owner')
+ await page.goto(course)
+ await page.locator('.course-empty').waitFor()
+ assert(!await page.getByText('QA <draft>').count())
+ await shot('empty')
  await page.goto(admin)
  await action('slot').nth(7).click()
  await action('publish').click()
  await action('confirm').click()
  await page.locator('.admin-status.live').waitFor()
  await sign('qa-student')
+ await page.goto(course)
+ await page.locator('.gate a[href^="/account/"]').waitFor()
+ assert.equal(await page.locator('[data-resource]').count(),0)
+ assert.equal(await page.locator('#media[open]').count(),0)
+ assert(!await page.getByText('QA <draft>').count())
+ await sign('qa-owner')
  await page.goto(course)
  await page.locator('[data-resource]').waitFor()
  assert.equal(await page.locator('[data-resource]').count(),1)

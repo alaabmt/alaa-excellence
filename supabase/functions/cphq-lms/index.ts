@@ -26,9 +26,10 @@ async function range(path:string, start:number, end:number, size:number, mime:st
 }
 
 Deno.serve(createHandler({
-  async ownerId(){
-    const {data,error}=await table().select('owner_id').eq('course','cphq').single()
+  async ownerId(user:{email?:string,email_confirmed_at?:string}){
+    const {data,error}=await table().select('owner_id,owner_email').eq('course','cphq').single()
     if(error)throw error
+    if(!user.email_confirmed_at || !data.owner_email || user.email?.trim().toLowerCase()!==data.owner_email)return null
     return data.owner_id
   },
   async user(token:string) {
@@ -41,6 +42,11 @@ Deno.serve(createHandler({
     const {data,error}=await table().select('released').eq('course','cphq').single()
     if(error)throw error
     return data.released
+  },
+  async materials(){
+    const {data,error}=await table().select('supplements').eq('course','cphq').single()
+    if(error)throw error
+    return data.supplements
   },
   async state(){
     const {data,error}=await table().select('version,outline,assets,released').eq('course','cphq').single()

@@ -102,11 +102,12 @@ async function checkAcademy(viewport, lang, owner) {
     await page.goto(base + '/account/?lang=' + lang);
     await page.locator('#history .empty-actions').waitFor({ timeout: 5000 });
     assert.equal(await page.evaluate(() => window.catalogRequested), true);
-    const links = page.locator('a[href^="https://academy.tamayuz10x.com/"]');
+    const links = page.locator('#tx-private-academy a');
     if (owner) {
       assert.deepEqual(await links.evaluateAll(nodes => nodes.map(a => a.href)),
-        ['https://academy.tamayuz10x.com/course.html', 'https://academy.tamayuz10x.com/']);
+        [new URL('/cphq-course.html?lang=' + lang, base).href, new URL('/cphq-course-admin.html?lang=' + lang, base).href]);
       assert.equal(await links.first().textContent(), lang === 'ar' ? 'افتح الدورة' : 'Open course');
+      assert.equal(await links.last().textContent(), lang === 'ar' ? 'لوحة الإدارة' : 'Manage course');
       for (const link of await links.all()) {
         const box = await link.boundingBox();
         assert(box && box.x >= 0 && box.x + box.width <= viewport.width);
@@ -114,8 +115,9 @@ async function checkAcademy(viewport, lang, owner) {
       await page.evaluate(() => window.sessionChanged('SIGNED_OUT', null));
     }
     assert.equal(await links.count(), 0);
+    assert.equal(await page.locator('#tx-private-academy').count(), 0);
     assert.deepEqual(errors, []);
-    console.log('Account academy check passed', viewport.width, lang, owner ? 'owner and sign-out' : 'other user');
+    console.log('Account CPHQ course check passed', viewport.width, lang, owner ? 'owner and sign-out' : 'other user');
   } finally {
     await page.close();
   }
@@ -124,6 +126,118 @@ async function checkAcademy(viewport, lang, owner) {
 for (const width of [320, 390, 1440]) {
   for (const lang of ['ar', 'en']) {
     for (const owner of [true, false]) await checkAcademy({ width, height: 844 }, lang, owner);
+  }
+}
+
+// Use the real learner and player modules. Auth, API calls and storage stay inside this context.
+async function checkPrivateCourse(width, lang, owner) {
+  const page = await browser.newPage({ viewport: { width, height: 844 }, javaScriptEnabled: true, serviceWorkers: 'block' });
+  page.setDefaultTimeout(6000);
+  const errors = [], requests = [];
+  page.on('pageerror', error => errors.push(error.message));
+  const origin = new URL(base).origin;
+  const token = owner ? 'fixture-owner' : 'fixture-other';
+  const first = {
+    id: 'i' + '1'.repeat(32), revisionId: '00000000-0000-4000-8000-000000000001',
+    kind: 'video', title: lang === 'ar' ? 'مقدمة الدورة' : 'Course introduction', size: 49778964, mime: 'video/mp4'
+  };
+  const modules = [
+    { title: 'CPHQ', items: [first] },
+    { title: 'Domain 1', items: [{ ...first, id: 'i' + '2'.repeat(32), revisionId: '00000000-0000-4000-8000-000000000002', title: 'Next lesson' }] }
+  ];
+  const signed = ext => origin + '/storage/v1/object/sign/cphq-lms-private/course/' + first.id + '/' + first.revisionId + '.' + ext + '?token=fixture';
+  const media = { title: first.title, mime: first.mime, url: signed('mp4'), posterURL: signed('jpg'), captionsURL: signed('vtt') };
+  const script = body => ({ contentType: 'application/javascript', body });
+  // Hold the video request open until sign-out so decoder errors cannot cause unrelated renewals.
+  let releaseVideo;
+  const pendingVideo = new Promise(resolve => { releaseVideo = resolve; });
+  await page.route('**/*', async route => {
+    const request = route.request(), url = new URL(request.url());
+    if (url.origin !== origin) return route.abort();
+    if (url.pathname === '/assets/js/unified-navigation.js') return route.fulfill(script(''));
+    if (url.pathname === '/assets/js/auth-config.js') return route.fulfill(script(`
+      window.TAMAYUZ_AUTH_CONFIG = { publicConfigEndpoint: location.origin + '/functions/v1/config', loginPath: '/account/login.html' };
+    `));
+    if (url.pathname === '/assets/js/assessment-auth-client.js') return route.fulfill(script(`
+      let session = { user: { id: '${token}' }, access_token: '${token}' }, changed;
+      window.fixtureSignOut = async () => { session = null; changed('SIGNED_OUT', null); return {error:null}; };
+      export async function createAuthClient() {
+        return { auth: {
+          getSession: async () => ({data:{ session }}),
+          onAuthStateChange: callback => { changed = callback; },
+          signOut: window.fixtureSignOut
+        } };
+      }
+    `));
+    if (url.pathname === '/functions/v1/cphq-lms') {
+      if (request.method() !== 'POST' || request.headers().authorization !== 'Bearer ' + token) {
+        return route.fulfill({ status: 401, json: { error: 'sign_in' } });
+      }
+      const params = request.postDataJSON();
+      requests.push(params);
+      if (!owner) return route.fulfill({ status: 403, json: { error: 'owner_only' } });
+      if (params.action === 'catalog') return route.fulfill({ json: { owner: true, modules } });
+      if (params.action === 'media') return route.fulfill({ json: media });
+      return route.fulfill({ status: 400, json: { error: 'invalid_request' } });
+    }
+    if (url.href === media.url) {
+      await pendingVideo;
+      return route.abort().catch(() => {});
+    }
+    if (url.href === media.posterURL) return route.fulfill({
+      contentType: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg" width="160" height="90"/>'
+    });
+    if (url.href === media.captionsURL) return route.fulfill({
+      contentType: 'text/vtt', body: 'WEBVTT\n\n00:00:00.000 --> 00:00:02.000\nمقدمة الدورة\n'
+    });
+    if (url.pathname.startsWith('/storage/') || url.pathname.startsWith('/functions/')) return route.abort();
+    return route.continue();
+  });
+  try {
+    const path = '/cphq-course.html?lang=' + lang;
+    await page.goto(base + path);
+    assert.equal(await page.locator('html').getAttribute('lang'), lang);
+    const rows = page.locator('#main .row[data-resource]');
+    const privateElements = page.locator('#main .row[data-resource], #course-header .switch, #media[open], #media video, #media track');
+    if (owner) {
+      const row = rows.first();
+      await row.waitFor();
+      assert((await row.textContent()).includes(first.title));
+      const box = await row.boundingBox();
+      assert(box && box.x >= 0 && box.x + box.width <= width);
+      assert.deepEqual(requests, [{ action: 'catalog' }]);
+      await row.click();
+      const video = page.locator('#media[open] video');
+      await video.waitFor();
+      assert.equal(await video.getAttribute('src'), media.url);
+      assert.equal(await video.getAttribute('poster'), media.posterURL);
+      assert.equal(await video.getAttribute('crossorigin'), 'anonymous');
+      assert.equal(await video.locator('track[kind="subtitles"][srclang="ar"][default]').getAttribute('src'), media.captionsURL);
+      assert.deepEqual(requests[1], { action: 'media', itemId: first.id, revisionId: first.revisionId, draft: false });
+      await page.evaluate(() => window.fixtureSignOut());
+    } else {
+      await page.locator('#main .gate a[href="/account/?lang=' + lang + '"]').waitFor();
+      assert.match(await page.locator('#main .gate [role=status]').textContent(), lang === 'ar' ? /للمالك/ : /owner/);
+      assert.equal(await privateElements.count(), 0);
+      await page.locator('#course-header #logout').click();
+    }
+    const login = page.locator('#main .gate a[href^="/account/login.html"]');
+    await login.waitFor();
+    assert.equal(new URL(await login.getAttribute('href'), base).searchParams.get('next'), path);
+    assert.equal(await privateElements.count(), 0);
+    assert.equal(await page.locator('#course-header #logout').count(), 0);
+    assert.deepEqual(requests.map(r => r.action), owner ? ['catalog', 'media'] : ['catalog']);
+    assert.deepEqual(errors, []);
+    console.log('Private CPHQ learner check passed', width, lang, owner ? 'owner and media sign-out' : 'denied');
+  } finally {
+    releaseVideo();
+    await page.close();
+  }
+}
+
+for (const width of [320, 390, 1280]) {
+  for (const lang of ['ar', 'en']) {
+    for (const owner of [true, false]) await checkPrivateCourse(width, lang, owner);
   }
 }
 

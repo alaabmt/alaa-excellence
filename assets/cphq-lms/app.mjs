@@ -13,8 +13,8 @@ const endpoint=new URL('cphq-lms',cfg.publicConfigEndpoint).href
 const accountNext=encodeURIComponent(location.pathname+'?lang='+lang)
 let client, identity, epoch=0, unmount, timer, busy=false, playing=0
 const messages={
- sign_in:t('سجّل الدخول بحساب تميّز لفتح الكورس.','Sign in with your Tamayuz account to open the course.'),
- owner_only:t('إدارة الكورس متاحة للمالك فقط.','Only the course owner can open the editor.'),
+ sign_in:t('هذه الدورة خاصة. سجّل الدخول بحساب تميّز المصرّح له لفتحها.','This course is private. Sign in with the authorized Tamayuz account to open it.'),
+ owner_only:t('هذه الدورة متاحة للمالك فقط. لا يملك حسابك الحالي صلاحية الوصول إليها.','This course is private to its owner. Your current account does not have access.'),
  conflict:t('تغيّر الكورس في نافذة أخرى. حدّث البيانات قبل إعادة المحاولة.','The course changed elsewhere. Reload it before trying again.'),
  occupied:t('تحتوي الخانة على ملف. أزل الملف أولًا.','Remove the attached file before deleting its slot.'),
  draft_exists:t('هناك مسوّدة لهذه الخانة. راجعها أولًا.','This slot already has a draft. Review it first.'),
@@ -35,30 +35,36 @@ function showHeader(owner=false){
  const switcher=owner?'<nav class="switch" aria-label="'+t('عرض الكورس','Course views')+'">'+
    [['cphq-course-admin','admin',t('إدارة الكورس','Course admin')],['cphq-course','cap',t('واجهة المتعلّم','Learner view')]].map(([slug,i,txt],n)=>
     '<a href="/'+slug+'.html?lang='+lang+'" aria-current="'+(admin===(n===0)?'page':'false')+'">'+icon(i)+txt+'</a>').join('')+'</nav>':''
- header.innerHTML='<a href="/cphq-free.html" class="brand" dir="ltr"><img src="/assets/cphq-lms/studio.svg" alt="" width="43" height="43"><div>Tamayuz <strong>10X</strong><small>'+ (admin?'LMS STUDIO':'CPHQ')+'</small></div></a>'+
+ header.innerHTML='<a href="/cphq-free.html" class="brand" dir="ltr"><img src="/assets/cphq-lms/studio.svg?v=owner3" alt="" width="43" height="43"><div>Tamayuz <strong>10X</strong><small>'+ (admin?'LMS STUDIO':'CPHQ')+'</small></div></a>'+
    switcher+'<div class="utils"><a href="?lang='+t('en','ar')+'" class="language">'+icon('language')+t('English','العربية')+'</a>'+
    (identity?'<button id="logout" class="link">'+t('خروج','Sign out')+'</button>':'')+'</div>'
 }
 function reset(){
- epoch++;playing++;busy=false
+ epoch++;busy=false
  unmount?.();unmount=null
+ endMedia()
  if(dialog.open)dialog.close()
- dialog.replaceChildren();root.replaceChildren()
+ root.replaceChildren()
  clearTimeout(timer);notice.classList.remove('show');notice.textContent=''
 }
 function gate(code){
+ if(code==='sign_in')identity=null
  reset();showHeader()
  const login=code==='sign_in',denied=code==='owner_only'
- const authLink=(path,label,style)=>'<a class="'+style+'" href="'+path+'?lang='+lang+'&amp;next='+accountNext+'">'+label+'</a>'
  root.innerHTML='<section class="panel blank gate">'+icon(admin?'admin':'cap')+'<h1 dir="ltr">CPHQ</h1><p role="status">'+(messages[code]||messages.unavailable)+'</p><div class="actions">'+
-   (login?authLink(cfg.loginPath,t('تسجيل الدخول','Sign in'),'primary')+(admin?'':authLink(cfg.registerPath,t('إنشاء حساب','Create account'),'secondary')):denied?
-   '<a class="primary" href="/cphq-course.html?lang='+lang+'">'+t('واجهة المتعلّم','Learner view')+'</a>':
+   (login?'<a class="primary" href="'+cfg.loginPath+'?lang='+lang+'&amp;next='+accountNext+'">'+t('تسجيل الدخول','Sign in')+'</a>':denied?
+   '<a class="primary" href="/account/?lang='+lang+'">'+t('حسابي','My account')+'</a>':
    '<button class="primary" id="retry">'+t('إعادة المحاولة','Try again')+'</button>')+'</div></section>'
  root.querySelector('#retry')?.addEventListener('click',()=>location.reload())
 }
 async function call(action,params={},generation=epoch){
- const {data:{session}}=await client.auth.getSession()
- if(generation!==epoch||!session||session.user.id!==identity)throw new Error(messages.sign_in)
+ const {data,error}=await client.auth.getSession()
+ if(generation!==epoch)throw new Error(messages.sign_in)
+ const session=data?.session
+ if(error||!session?.access_token||session.user?.id!==identity){
+   gate('sign_in')
+   throw new Error(messages.sign_in)
+ }
  const res=await fetch(endpoint,{method:'POST',mode:'cors',credentials:'omit',cache:'no-store',redirect:'error',
   headers:{'Content-Type':'application/json',Authorization:'Bearer '+session.access_token},body:JSON.stringify({...params,action})}).catch(()=>null)
  if(!res)throw new Error(messages.unavailable)
@@ -85,10 +91,14 @@ async function upload({itemId,title,file,version,signal,onProgress},generation){
 function endMedia(){
  playing++
  const video=dialog.querySelector('video')
- if(video){video.pause();video.removeAttribute('src');video.load()}
+ if(video){
+   video.pause()
+   video.removeAttribute('src');video.removeAttribute('poster')
+   video.replaceChildren();video.load()
+ }
  dialog.replaceChildren()
 }
-dialog.addEventListener('close',endMedia)
+dialog.addEventListener('close',()=>{if(!dialog.open)endMedia()})
 async function media(params,generation){
  const play=++playing
  const data=await call('media',params,generation)
@@ -96,17 +106,42 @@ async function media(params,generation){
  const url=checkedURL(data.url,'get')
  const pdf=data.mime==='application/pdf'
  dialog.innerHTML='<div class="dialog-head"><h2 id="resource-title" dir="auto"></h2><button type="button" class="icon-btn" aria-label="'+t('إغلاق','Close')+'">'+icon('close')+'</button></div>'+
-  (pdf?'<iframe referrerpolicy="no-referrer"></iframe><a target="_blank" rel="noopener noreferrer" class="link">'+t('فتح ملف PDF في نافذة جديدة','Open PDF in a new window')+'</a>':'<video controls playsinline preload="metadata"></video>')+
+  (pdf?'<iframe referrerpolicy="no-referrer"></iframe><a target="_blank" rel="noopener noreferrer" class="link">'+t('فتح ملف PDF في نافذة جديدة','Open PDF in a new window')+'</a>':'<video controls playsinline crossorigin="anonymous" preload="metadata"></video>')+
   '<p class="hint" role="status"></p><button class="secondary renew">'+t('تجديد رابط العرض','Refresh viewing link')+'</button>'
  dialog.querySelector('h2').textContent=data.title
  dialog.querySelector('.icon-btn').onclick=()=>dialog.close()
  const viewer=dialog.querySelector(pdf?'iframe':'video')
  viewer.title=data.title
  const note=dialog.querySelector('p'), refresh=dialog.querySelector('.renew')
- let lastTime=0, automatic=0
- const setURL=value=>{
+ let lastTime=0, lastRetry=0, resume=false
+ function optionalURL(raw){
+   if(!raw)return null
+   try{return checkedURL(raw,'get')}catch{return null}
+ }
+ const setURL=(value,resource)=>{
    if(pdf)dialog.querySelector('a').href=value
-   else if(lastTime>0)viewer.onloadedmetadata=()=>{viewer.currentTime=Math.min(lastTime,viewer.duration||lastTime)}
+   else{
+     const position=lastTime, wasPlaying=resume
+     const poster=optionalURL(resource.posterURL), captions=optionalURL(resource.captionsURL)
+     if(poster)viewer.poster=poster
+     else viewer.removeAttribute('poster')
+     const previous=viewer.querySelector('track')
+     const mode=previous?.track.mode
+     previous?.remove()
+     if(captions){
+       const track=document.createElement('track')
+       track.kind='subtitles';track.srclang='ar';track.label='العربية'
+       track.default=mode===undefined||mode==='showing'
+       track.src=captions
+       viewer.append(track)
+       if(mode)track.track.mode=mode
+     }
+     viewer.onloadedmetadata=()=>{
+       if(play!==playing||!dialog.open)return
+       if(position>0)viewer.currentTime=Math.min(position,viewer.duration||position)
+       if(wasPlaying)void viewer.play().catch(()=>{})
+     }
+   }
    viewer.src=value
  }
  async function renew(){
@@ -116,21 +151,24 @@ async function media(params,generation){
      const next=await call('media',params,generation)
      if(play!==playing)return
      note.textContent=''
-     setURL(checkedURL(next.url,'get'))
+     setURL(checkedURL(next.url,'get'),next)
    }catch(e){
      if(play===playing){dialog.close();notify(e.message)}
    }finally{refresh.disabled=false}
  }
  refresh.onclick=renew
  if(!pdf){
+   viewer.onplay=()=>{resume=true}
+   viewer.onpause=()=>{if(!viewer.error)resume=false}
    viewer.ontimeupdate=()=>{if(viewer.currentTime>0)lastTime=viewer.currentTime}
    viewer.onerror=()=>{
      if(!dialog.open||play!==playing)return
-     if(!automatic++)void renew()
+     // A later range request may outlive the signed URL. Throttle failures on invalid media.
+     if(Date.now()-lastRetry>60000){lastRetry=Date.now();void renew()}
      else note.textContent=t('تعذّر تشغيل الفيديو. جرّب تجديد الرابط أو تحقّق من صيغة الفيديو.','Playback failed. Refresh the link or check the video format.')
    }
  }
- setURL(url);dialog.showModal()
+ setURL(url,data);dialog.showModal()
 }
 async function load(){
  reset();showHeader()
@@ -140,9 +178,11 @@ async function load(){
  try{
    const state=await call(admin?'editor':'catalog',{},generation)
    if(generation!==epoch)return
-   const view=admin?await import('./admin.mjs?v=2'):await import('./learner.mjs')
+   // The editor endpoint checks ownership before returning its private outline.
+   if(admin?state.owner===false:state.owner!==true)return gate('owner_only')
+   const view=admin?await import('./admin.mjs?v=2'):await import('./learner.mjs?v=owner3')
    if(generation!==epoch)return
-   showHeader(admin||state.owner===true)
+   showHeader(true)
    unmount=view.mount(root,state,{t,escape,icon,notify,reload:load,busy:v=>{busy=v},
      media:p=>media(p,generation),request:(a,p)=>call(a,p,generation),upload:p=>upload(p,generation)})
  }catch{if(generation===epoch)gate('unavailable')}

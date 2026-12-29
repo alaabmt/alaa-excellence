@@ -1,3 +1,5 @@
+import {mountPractice} from './practice.mjs?v=owner3'
+import {mountMaterials} from './materials.mjs?v=owner3'
 // This view consumes the server's published projection only. Never pass an editor snapshot.
 export function mount(root, state, api) {
   const { t, icon, escape } = api
@@ -79,7 +81,8 @@ export function mount(root, state, api) {
       ${bothTypes ? `<div class="resource-filters" role="group" aria-label="${t('نوع المادة', 'Filter by type')}">
       ${Object.entries(filters).map(([k, label]) =>
         `<button type="button" data-filter="${k}" aria-pressed="${filter === k}">${label}</button>`).join('')}</div>` : ''}
-      <div class="resource-list" aria-live="polite">${list()}</div>`
+      <div class="resource-list" aria-live="polite">${list()}</div>
+      ${selected+1 < modules.length ? `<button type="button" class="next-group" data-next-unit="${selected+1}">${t('التالي','Next')} · ${name(selected+1)}</button>` : ''}`
   }
 
   function course() {
@@ -90,7 +93,10 @@ export function mount(root, state, api) {
         <p>${t('ستجد هنا الفيديوهات وملفات القراءة فور نشرها.', 'Videos and readings will appear here as they are published.')}</p>
         ${refresh}</section>`
     }
-    return `<div class="course-tools">${refresh}</div>
+    return `<div class="course-tools"><nav aria-label="${t('انتقل إلى','Jump to')}">
+        <a href="#lesson-practice">${t('التدريب والحوار','Practice and dialogue')}</a>
+        <a href="#course-files" data-files>${t('المرفقات','Attachments')}</a>
+      </nav>${refresh}</div>
       <div class="student ${modules.length === 1 ? 'single-unit' : ''}">
         ${modules.length > 1 ? navigation() : ''}
         <section class="panel learner-panel" aria-labelledby="current-unit">${panel()}</section>
@@ -101,6 +107,12 @@ export function mount(root, state, api) {
     const b = event.target.closest('button')
     if (!b || !root.contains(b) || disposed || opening) return
     if (b.hasAttribute('data-refresh')) return api.reload()
+    if (b.hasAttribute('data-next-unit')) {
+      const next = root.querySelector('[data-unit="'+b.dataset.nextUnit+'"]')
+      next?.click()
+      root.querySelector('#current-unit')?.scrollIntoView({block:'start'})
+      return
+    }
     if (b.hasAttribute('data-unit')) {
       selected = Number(b.dataset.unit)
       filter = 'all'
@@ -135,9 +147,17 @@ export function mount(root, state, api) {
   }
 
   root.innerHTML = `<div class="course-learner">${hero()}${course()}</div>`
+  const parent = root.querySelector('.course-learner')
+  const stopPractice = modules.length && mountPractice(parent, api)
+  const stopFiles = modules.length && mountMaterials(parent, api)
+  if (modules.length) {
+    parent.querySelector('.tx-study').id='lesson-practice'
+    parent.querySelector('[data-files]').onclick=()=>{parent.querySelector('#course-files').open=true}
+  }
   root.addEventListener('click', click)
   return () => {
     disposed = true
+    if(modules.length){ stopPractice(); stopFiles() }
     root.removeEventListener('click', click)
   }
 }

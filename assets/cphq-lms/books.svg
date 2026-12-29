@@ -1,43 +1,43 @@
 <svg viewBox="0 0 480 200" xmlns="http://www.w3.org/2000/svg" width="480" height="200" fill="none">
  <defs>
   <linearGradient id="t" x1="0" y1="0" x2="1" y2="1">
-   <stop stop-color="#43d9c4"/><stop offset="1" stop-color="#109388"/>
+   <stop stop-color="#8dc2f2"/><stop offset="1" stop-color="#2f5f9f"/>
   </linearGradient>
   <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
-   <stop stop-color="#ffc259"/><stop offset="1" stop-color="#e98a33"/>
+   <stop stop-color="#cba565"/><stop offset="1" stop-color="#cba565"/>
   </linearGradient>
-  <linearGradient id="p"><stop stop-color="#b1ccd0"/><stop offset=".6" stop-color="#f6ffff"/><stop offset="1" stop-color="#bfe6ed"/></linearGradient>
+  <linearGradient id="p"><stop stop-color="#b9cde3"/><stop offset=".6" stop-color="#f8fafc"/><stop offset="1" stop-color="#bfe6ed"/></linearGradient>
   <g id="book">
    <path d="M0 48L103 1l85 33q8 4 1 8L86 89q-5 2-10 0L0 59" fill="currentColor"/>
    <path d="M1 33L104-6l83 28q-5 10 0 17L85 85q-6 2-11-1L1 55" fill="url(#p)"/>
    <path d="M85 77l100-44M85 81l100-45" stroke="#9bbcc4" stroke-width="1" opacity=".8"/>
    <path d="M4 27l102-45q4-2 8 0l75 32q7 3 1 6L83 68q-5 2-11-1L3 38" fill="currentColor"/>
    <path d="M6 27Q-8 38 1 58l75 32q5 2 9 0-7-12 1-23L8 32Z" fill="currentColor"/>
-   <path d="M6 27Q-8 38 1 58l75 32q5 2 9 0-7-12 1-23L8 32Z" fill="#002635" opacity=".3"/>
+   <path d="M6 27Q-8 38 1 58l75 32q5 2 9 0-7-12 1-23L8 32Z" fill="#0b2545" opacity=".3"/>
    <path d="m17 32 91-40q2-1 5 0l63 26-94 42z" stroke="white" opacity=".45"/>
    <path d="M13 46l52 22" stroke="white" stroke-width="2" stroke-linecap="round" opacity=".55"/>
   </g>
-  <path id="star" d="M0-12Q2-2 11 0Q2 2 0 12Q-2 2-11 0Q-2-2 0-12" fill="#ffcb66"/>
+  <path id="star" d="M0-12Q2-2 11 0Q2 2 0 12Q-2 2-11 0Q-2-2 0-12" fill="#ffda94"/>
  </defs>
- <g stroke="#8bebe4" opacity=".36">
+ <g stroke="#c5dff8" opacity=".36">
   <ellipse cx="233" cy="104" rx="186" ry="58" transform="rotate(-13 233 104)" stroke-dasharray="4 7"/>
   <ellipse cx="233" cy="104" rx="147" ry="70" transform="rotate(16 233 104)"/>
  </g>
- <ellipse cx="219" cy="156" rx="121" ry="29" fill="#002a36" opacity=".35"/>
+ <ellipse cx="219" cy="156" rx="121" ry="29" fill="#0b2545" opacity=".35"/>
  <g transform="translate(121 95)" color="#5289ca"><use href="#book"/></g>
- <g transform="translate(139 66)" color="#ffbf57"><use href="#book"/></g>
- <g transform="translate(116 36)" color="#22beaa">
+ <g transform="translate(139 66)" color="#cba565"><use href="#book"/></g>
+ <g transform="translate(116 36)" color="#8dc2f2">
   <use href="#book"/>
   <path d="M4 27l102-45q4-2 8 0l75 32q7 3 1 6L83 68q-5 2-11-1L3 38" fill="url(#t)" opacity=".65"/>
-  <path d="m43 19 47 21 26-11-47-21L56 14z" fill="#115e69" opacity=".36"/>
+  <path d="m43 19 47 21 26-11-47-21L56 14z" fill="#205b83" opacity=".36"/>
   <path d="m142 43 12-6v26l-6-2-6 8z" fill="url(#g)"/>
   <g transform="translate(102 23) scale(1 .57)">
-   <circle r="27" fill="#087770" opacity=".8"/>
+   <circle r="27" fill="#205b83" opacity=".8"/>
    <circle r="26" stroke="#fff" stroke-width="2.5"/>
    <path d="m-7-13 19 13-19 13z" fill="#fff"/>
   </g>
  </g>
  <use href="#star" transform="translate(98 52)"/><use href="#star" transform="translate(364 119) scale(.75)"/>
  <use href="#star" transform="translate(119 25) scale(.46)"/><use href="#star" transform="translate(69 132) scale(.6)"/>
- <circle cx="337" cy="32" r="4.5" fill="#9fece2"/><circle cx="115" cy="163" r="4" fill="#ffc358"/>
+ <circle cx="337" cy="32" r="4.5" fill="#c5dff8"/><circle cx="115" cy="163" r="4" fill="#ffda94"/>
 </svg>

@@ -66,7 +66,7 @@ function startColourRecovery(attempt,state){
   };
   window.addEventListener('message',handler);
 }
-// The CPHQ service verifies the current user. The academy separately enforces its own private audience.
+// The CPHQ service verifies ownership again for every course and media request.
 function connectAcademy(client, accountId) {
   let revision=0;
   let card;
@@ -90,12 +90,12 @@ function connectAcademy(client, accountId) {
       section.innerHTML=`
         <div class="row">
           <div>
-            <h2 id="tx-academy-title" style="margin:0 0 6px;color:#0b2545">${lang==='ar'?'أكاديمية تميّز <bdi dir="ltr">10X</bdi>':'Tamayuz 10X Academy'}</h2>
-            <p style="margin:0;color:#745d34">${lang==='ar'?'دورة التحضير لشهادة <bdi dir="ltr">CPHQ</bdi>':'CPHQ preparation course'}</p>
+            <h2 id="tx-academy-title" style="margin:0 0 6px;color:#0b2545">${lang==='ar'?'دورة التحضير لشهادة <bdi dir="ltr">CPHQ</bdi>':'CPHQ preparation course'}</h2>
+            <p style="margin:0;color:#745d34">${lang==='ar'?'دورة خاصة · متاحة لحسابك فقط':'Private course · Only your account has access'}</p>
           </div>
           <div class="attempt-actions">
-            <a class="btn" referrerpolicy="no-referrer" href="https://academy.tamayuz10x.com/course.html">${lang==='ar'?'افتح الدورة':'Open course'}</a>
-            <a class="btn secondary" referrerpolicy="no-referrer" href="https://academy.tamayuz10x.com/">${lang==='ar'?'لوحة الإدارة':'Manage course'}</a>
+            <a class="btn" referrerpolicy="no-referrer" href="/cphq-course.html?lang=${lang}">${lang==='ar'?'افتح الدورة':'Open course'}</a>
+            <a class="btn secondary" referrerpolicy="no-referrer" href="/cphq-course-admin.html?lang=${lang}">${lang==='ar'?'لوحة الإدارة':'Manage course'}</a>
           </div>
         </div>`;
       identityEl.closest('.card').after(section);
