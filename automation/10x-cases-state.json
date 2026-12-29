@@ -7,10 +7,14 @@
   "branch": "main",
   "website": "https://tamayuz10x.com",
   "timezone": "Asia/Dubai",
-  "updated_at": "2026-12-29T03:42:56.148Z",
-  "workflow_status": "retry_waiting",
+  "updated_at": "2026-12-29T03:52:14.729Z",
+  "workflow_status": "in_progress",
   "current_stage": "final_quality_gate",
-  "run_lease": null,
+  "run_lease": {
+    "owner": "manual-resume-2026-12-29-medellin",
+    "acquired_at": "2026-12-29T03:52:14.729Z",
+    "expires_at": "2026-12-29T05:42:14.729Z"
+  },
   "current_item": {
     "slug": "case-medellin-metrocable-line-k",
     "artifact_root": "automation/10x-cases/case-medellin-metrocable-line-k/",
@@ -70,7 +74,7 @@
     "duplicate_rule": "Check the checkpoint, repository records, intended artifacts and live destination before publication or delivery.",
     "routine_approval": "Continue without routine editorial approval when authorized; stop for confirmations required by the platform."
   },
-  "next_action": "Resume same Medellin case, not a new candidate. Verify video playback/embedding and review prepared Arabic speech layer; complete final quality gate, stage manual QA on eligible local date, inspect actual JPEGs/screenshots/rendered reading time, release only after PASS. Preserve date and previous followups.",
+  "next_action": "Verify video and speech layer, then stage and inspect manual QA candidate before release.",
   "last_run": {
     "mode": "daily_primary",
     "date": "2026-12-29",
@@ -600,7 +604,7 @@
   ],
   "daily_content_cycle": {
     "date": "2026-12-29",
-    "status": "retry_waiting",
+    "status": "in_progress",
     "slug": "case-medellin-metrocable-line-k",
     "slugs": [],
     "published": false,
