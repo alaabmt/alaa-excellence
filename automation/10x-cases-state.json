@@ -7,14 +7,10 @@
   "branch": "main",
   "website": "https://tamayuz10x.com",
   "timezone": "Asia/Dubai",
-  "updated_at": "2026-12-29T03:58:12.789Z",
+  "updated_at": "2026-12-29T03:58:44.156Z",
   "workflow_status": "in_progress",
-  "current_stage": "final_quality_gate",
-  "run_lease": {
-    "owner": "manual-resume-2026-12-29-medellin",
-    "acquired_at": "2026-12-29T03:52:14.729Z",
-    "expires_at": "2026-12-29T05:42:14.729Z"
-  },
+  "current_stage": "actions_and_pages",
+  "run_lease": null,
   "current_item": {
     "slug": "case-medellin-metrocable-line-k",
     "artifact_root": "automation/10x-cases/case-medellin-metrocable-line-k/",
@@ -34,7 +30,17 @@
       "automation/10x-cases/case-medellin-metrocable-line-k/cycle-report-2026-12-29.md",
       "automation/10x-cases/case-medellin-metrocable-line-k/quality-review.md"
     ],
-    "standards_sha": "34d48f663176bda0a41c67ad35376152433fa110"
+    "standards_sha": "34d48f663176bda0a41c67ad35376152433fa110",
+    "manual_candidate": {
+      "branch": "tenx-manual/medellin-2026-12-29",
+      "commit": "7b5fd5c744ec6a002975ae6750a20f8ee3d52236",
+      "base": "57bb0327b01f9be008ed2a63b61b153951c56bfc",
+      "status": "staged",
+      "video": "https://www.youtube.com/watch?v=vc-7qTdmhzg"
+    },
+    "manual_qa": {
+      "status": "requested"
+    }
   },
   "stage_order": [
     "capability_check",
@@ -75,7 +81,7 @@
     "duplicate_rule": "Check the checkpoint, repository records, intended artifacts and live destination before publication or delivery.",
     "routine_approval": "Continue without routine editorial approval when authorized; stop for confirmations required by the platform."
   },
-  "next_action": "Stage pinned manual QA branch; send native manual_qa request atomically; inspect candidate reports, JPEGs and actual mobile screenshots before any release.",
+  "next_action": "Await exact native manual QA run; inspect actual two JPEGs and 390px screenshots for reading time and visual quality; release only after PASS.",
   "last_run": {
     "mode": "daily_primary",
     "date": "2026-12-29",
@@ -223,12 +229,7 @@
     "arabic_draft",
     "english_draft"
   ],
-  "blocker": {
-    "code": "VIDEO_VERIFICATION_AND_FINAL_GATE_PENDING",
-    "stage": "final_quality_gate",
-    "detail": "Direct YouTube watch/embed/oEmbed retrieval not accessible in web tool; local curl DNS error HTTP 000. Verified official metadata but no playback/content beyond metadata/embedding proof. Native build cannot accept a suitable video; manual QA requires verified video. Speech layer prepared; audio, visual, reading-time and final quality gates remain open. No release.",
-    "observed_at": "2026-12-29T03:42:56.148Z"
-  },
+  "blocker": null,
   "pending_tts": [
     {
       "slug": "case-brazil-family-health-strategy-community-primary-care",
