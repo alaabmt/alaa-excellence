@@ -7,9 +7,9 @@
   "branch": "main",
   "website": "https://tamayuz10x.com",
   "timezone": "Asia/Dubai",
-  "updated_at": "2026-12-29T03:28:24.482Z",
+  "updated_at": "2026-12-29T03:29:49.571Z",
   "workflow_status": "in_progress",
-  "current_stage": "candidate_scan",
+  "current_stage": "evidence_pack",
   "run_lease": {
     "owner": "daily-2026-12-29-medellin",
     "acquired_at": "2026-12-29T03:28:24.482Z",
@@ -20,8 +20,11 @@
     "artifact_root": "automation/10x-cases/case-medellin-metrocable-line-k/",
     "mode": "daily_production",
     "requested_at": "2026-12-29T03:25:24Z",
-    "candidate_status": "research_pending",
-    "artifacts": [],
+    "candidate_status": "evidence_pack_preliminary",
+    "artifacts": [
+      "automation/10x-cases/case-medellin-metrocable-line-k/candidate-notes.md",
+      "automation/10x-cases/case-medellin-metrocable-line-k/evidence-pack.md"
+    ],
     "standards_sha": "34d48f663176bda0a41c67ad35376152433fa110"
   },
   "stage_order": [
@@ -63,7 +66,7 @@
     "duplicate_rule": "Check the checkpoint, repository records, intended artifacts and live destination before publication or delivery.",
     "routine_approval": "Continue without routine editorial approval when authorized; stop for confirmations required by the platform."
   },
-  "next_action": "Complete candidate scan and independent evidence for Medellín Line K (BINAA already published 28 Dec); save candidate notes and checkpoint. No publication until all gates.",
+  "next_action": "Complete evidence review and video verification; then bilingual eight-pillar Backcasting analysis. Candidate notes and preliminary Evidence Pack saved.",
   "last_run": {
     "mode": "owner_directed",
     "date": "2026-12-28",
@@ -196,7 +199,8 @@
   "completed_stages": [
     "capability_check",
     "load_checkpoint",
-    "duplicate_check"
+    "duplicate_check",
+    "candidate_scan"
   ],
   "blocker": null,
   "pending_tts": [
