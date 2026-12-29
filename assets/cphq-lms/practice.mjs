@@ -1,5 +1,5 @@
 // Practice stays in this learner view. Question text and feedback are fetched only on demand.
-export function mountPractice(root, { t, escape, request: send, call = ({ action, ...params }) => send(action, params) }) {
+export function mountPractice(root, { t, escape, request: send, call = ({ action, ...params }) => send(action, params) }, initialSet) {
   const sets = {
     hqp: { title: t('أسئلة تدريبية', 'Practice questions'), count: t('٢٠ سؤالًا', '20 questions') },
     a1: { title: t('حوار مع القيادة', 'Leadership conversations'), count: t('٥ مواقف', '5 scenarios') }
@@ -12,7 +12,8 @@ export function mountPractice(root, { t, escape, request: send, call = ({ action
   host.setAttribute('aria-label', label)
   root.append(host)
 
-  let selected = ''
+  let selected = Object.hasOwn(sets,initialSet) ? initialSet : ''
+  const standalone = !!selected
   let language = t('ar', 'en')
   let revision = 0
   let disposed = false
@@ -23,6 +24,7 @@ export function mountPractice(root, { t, escape, request: send, call = ({ action
     return `<button type="button" data-study="${cmd}" ${opts}>${text}</button>`
   }
   function menu() {
+    if (standalone) return ''
     const rows = Object.entries(sets).map(([key, group]) => {
       const progress = group.records?.length
         ? `<bdi dir="ltr">${group.records.length} / ${group.items.length}</bdi>`
@@ -142,7 +144,7 @@ export function mountPractice(root, { t, escape, request: send, call = ({ action
         if (!Array.isArray(items) || !items.length || !items.every(q => q?.id && Array.isArray(q.choices) &&
           q.choices.length === 4 && (q.task || q.ask))) throw new Error()
         Object.assign(group, { items, records: [], index: 0, pick: null, finished: false })
-        focus = 'h3'
+        focus = standalone ? null : 'h3'
       }
     } catch {
       if (disposed || generation !== revision) return
@@ -197,7 +199,8 @@ export function mountPractice(root, { t, escape, request: send, call = ({ action
 
   host.addEventListener('click', click)
   host.addEventListener('change', change)
-  render()
+  if (standalone) void request(sets[selected],false)
+  else render()
   return () => {
     disposed = true
     revision++

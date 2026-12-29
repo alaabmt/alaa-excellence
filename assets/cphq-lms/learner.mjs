@@ -1,12 +1,13 @@
-import {mountVideo,clock} from './watch.mjs?v=lesson1'
+import {outline} from './outline.mjs?v=path2'
+import {mountVideo,clock} from './watch.mjs?v=path2'
 import {checkedURL} from './transfer.mjs'
-import {mountPractice} from './practice.mjs?v=owner3'
-import {mountMaterials} from './materials.mjs?v=lesson1'
+import {mountPractice} from './practice.mjs?v=path2'
+import {mountMaterials} from './materials.mjs?v=path2'
 
 const pages={
   article:async()=> (await import('./article.mjs?v=lesson1')).mountArticle,
   case:async()=> (await import('./case.mjs?v=lesson1')).mountCase,
-  map:async()=> (await import('./maps.mjs?v=lesson1')).mountMap
+  map:async()=> (await import('./maps.mjs?v=path2')).mountMap
 }
 const caret='<svg aria-hidden="true" class="to-next" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m7 4 6 6-6 6"/></svg>'
 function arabicTitle(input){
@@ -23,19 +24,34 @@ export function mount(root,state,api){
     return ()=>{}
   }
   let index=0, retired=false, version=0, cleanup
-  const sequence=modules.flatMap((m,group)=>m.items.map(i=>({...i,group})))
-  const count=sequence.length
-  const practice={id:'practice',kind:'practice',title:t('التدريب والحوار','Practice and dialogue')}
-  const extras={id:'resources',kind:'extras',title:t('التسجيلات والمواد المرفقة','Audio and resources')}
-  sequence.push(practice,extras)
+  const {plan,sequence,steps,opening,tools,archive,other,practice,extras}=outline(modules,t)
+  const count=plan?opening.length+steps.length+other.length:sequence.length-2
+  const code=plan?'<bdi dir="ltr">'+escape(plan.code)+'</bdi>':''
+  const map=tools.find(i=>i.info?.format==='map' && i.info.plan)
+  const study=tools.find(i=>i.info?.format==='case')
+  const byId=id=>sequence.findIndex(i=>i.id===id||i.parts?.some(p=>p.id===id))
   const urlFor=(item,l=lang)=>'/cphq-course.html?lang='+l+'&lesson='+encodeURIComponent(item.id)
   const label=item=>item.info?.label || item.title
   const title=item=>escape(arabicTitle(label(item)))
   const ref=item=>` data-go="${item.id}" href="${escape(urlFor(item))}"`
-  const meta=item=>item.kind==='video' ? (item.info?.duration ? clock(item.info.duration) : t('فيديو','Video')) :
+  const meta=item=>item.set ? (item.spec.count+t(item.set==='hqp'?' سؤالًا':' مواقف',item.set==='hqp'?' questions':' scenarios')) : item.kind==='video' ? (item.info?.duration ? clock(item.info.duration) : t('فيديو','Video')) :
     item.info?.minutes ? item.info.minutes+t(' د',' min') : t('قراءة','Reading')
-  const menuItem=item=>`<a class="toc-row" data-resource="${item.id}" ${ref(item)}>
-    ${icon(item.kind==='video'?'video':'book')}<bdi>${title(item)}</bdi><small dir="auto">${meta(item)}</small></a>`
+  const menuItem=item=>{
+    const symbol=item.kind==='video'?'video':item.kind==='practice'?'quiz':item.kind==='extras'?'download':'book'
+    const marker=item.step?`<span class="step-no">${item.step}</span>`:icon(symbol)
+    const duration=item.kind==='extras'?'':meta(item)
+    const option=item.spec?.optional?`<em class="optional">${t('اختياري','Optional')}</em>`:''
+    const detail=item.step?`<span class="step-meta">${icon(symbol)}<small dir="auto">${duration}</small>${option}</span>`:''
+    return `<a class="toc-row${item.step?' step-row':''}" ${item.revisionId?'data-resource="'+item.id+'"':''} ${ref(item)}>
+      ${marker}<span><bdi>${title(item)}</bdi>${detail}</span>${item.step?'':'<small dir="auto">'+duration+'</small>'}</a>`
+  }
+  const section=(text,list)=>list.length?`<div class="toc-group"><h3>${text}</h3>${list.map(menuItem).join('')}</div>`:''
+  const navContent=plan?
+    section(t('قبل الدرس','Getting started'),opening)+
+    section(t('الدرس ','Lesson ')+code+' · '+t('التخطيط الاستراتيجي','Strategic planning'),steps)+
+    section(t('دروس أخرى','More lessons'),other)+
+    section(t('الخرائط والتطبيق والمرفقات','Maps, case study and resources'),[...tools,extras])
+    :null
   const topic=m=>escape(m.title||t('دروس الدورة','Course lessons'))
   root.innerHTML=`<div class="lesson-shell">
     <nav class="lesson-top" aria-label="${t('التنقل بين الدروس','Lesson navigation')}">
@@ -48,14 +64,14 @@ export function mount(root,state,api){
     <div class="lesson-body">
       <nav id="course-index" class="toc" aria-label="${t('محتوى الدورة','Contents')}">
         <div class="toc-head"><h2>${t('محتوى الدورة','Contents')}</h2><button type="button" data-refresh aria-label="${t('تحديث الدروس','Refresh course')}" title="${t('تحديث الدروس','Refresh course')}">↻</button></div>
-        ${modules.map(m=>`<div class="toc-group"><h3><bdi>${topic(m)}</bdi></h3>${m.items.map(menuItem).join('')}</div>`).join('')}
-        <div class="toc-more">${[practice,extras].map(i=>`<a class="toc-row" ${ref(i)}>${icon(i===practice?'quiz':'download')}<span>${title(i)}</span></a>`).join('')}</div>
+        ${navContent??`${modules.map(m=>`<div class="toc-group"><h3><bdi>${topic(m)}</bdi></h3>${m.items.map(menuItem).join('')}</div>`).join('')}
+        <div class="toc-more">${[practice,extras].map(i=>`<a class="toc-row" ${ref(i)}>${icon(i===practice?'quiz':'download')}<span>${title(i)}</span></a>`).join('')}</div>`}
       </nav>
       <div class="lesson-stage">
         <div class="lesson-head"></div>
         <div class="lesson-surface"></div>
         <nav class="lesson-bottom" aria-label="${t('متابعة الدورة','Continue course')}"></nav>
-        <div class="lesson-links"><a ${ref(practice)}>${icon('quiz')}${t('التدريب والحوار','Practice')}</a><a ${ref(extras)}>${icon('download')}${t('المرفقات','Resources')}</a></div>
+        <div class="lesson-links"></div>
       </div>
     </div>
   </div>`
@@ -68,9 +84,10 @@ export function mount(root,state,api){
   const infer=()=>{
     const url=new URL(location.href)
     const id=url.searchParams.get('lesson')||({'#lesson-practice':'practice','#course-files':'resources'}[url.hash])
-    return Math.max(0,sequence.findIndex(m=>m.id===id))
+    return Math.max(0,byId(id))
   }
   function jumpLink(i,next,compact){
+    if(plan&&(i>=count||index>=count))return ''
     const lesson=sequence[i],text=next?t('التالي','Next'):t('السابق','Previous')
     if(!lesson)return ''
     return `<a class="${next?'advance':'backtrack'}" ${ref(lesson)}>
@@ -82,12 +99,17 @@ export function mount(root,state,api){
     const curr=sequence[index],isVideo=curr.kind==='video'
     sideOpen(false)
     const alive=()=>!retired && v===version
-    const where=index<count?t('الدرس','Lesson')+' '+(index+1)+t(' من ',' of ')+count:label(curr)
+    const optional=curr.spec?.optional?t(' · اختياري',' · Optional'):''
+    const where=curr.step?t('النشاط ','Activity ')+curr.step+t(' من ',' of ')+steps.length+optional
+      :plan?opening.includes(curr)?t('قبل الدرس','Getting started'):archive.includes(curr)?t('للمراجعة','Review'):t('مواد مساندة','Resources')
+      :index<count?t('الدرس','Lesson')+' '+(index+1)+t(' من ',' of ')+count:label(curr)
     const group=modules[curr.group]
     for(const el of root.querySelectorAll('.toc-row[data-go]')){
       if(el.dataset.go===curr.id)el.setAttribute('aria-current','page')
       else el.removeAttribute('aria-current')
     }
+    const selected=archive.includes(curr)?extras.id:curr.id
+    if(selected!==curr.id)menu.querySelector('[data-go="resources"]')?.setAttribute('aria-current','page')
     const chosen=menu.querySelector('[aria-current="page"]')
     if(chosen&&menu.clientHeight){
       const a=chosen.getBoundingClientRect(),b=menu.getBoundingClientRect()
@@ -96,19 +118,36 @@ export function mount(root,state,api){
     document.title=label(curr)+' | CPHQ · Tamayuz 10X'
     const language=document.querySelector('#course-header .language')
     if(language)language.href=urlFor(curr,t('en','ar'))
-    root.querySelector('.quick-nav').innerHTML=jumpLink(index-1,false,true)+jumpLink(index+1,true,true)
-    root.querySelector('.lesson-bottom').innerHTML=jumpLink(index-1,false,false)+jumpLink(index+1,true,false)
-    head.innerHTML=`<div class="lesson-context"><span>${escape(where)}</span>${group?`<bdi>${topic(group)}</bdi>`:''}</div>
+    const link=(i,text,style='')=>i&&i!==curr?`<a ${ref(i)} class="${style}">${text}</a>`:''
+    const returning=archive.includes(curr)?extras:curr===tools[0]?opening[0]:curr===study?map:steps[0]
+    const utility=plan&&index>=count
+    const resume=link(returning,returning===extras?t('المرفقات','Resources'):returning===map?t('خريطة الدرس','Lesson map'):returning===opening[0]?t('مقدمة الدورة','Introduction'):t('ابدأ الدرس','Start lesson'),'advance')
+    root.querySelector('.quick-nav').innerHTML=utility?resume:jumpLink(index-1,false,true)+jumpLink(index+1,true,true)
+    root.querySelector('.lesson-bottom').innerHTML=utility?resume:jumpLink(index-1,false,false)+jumpLink(index+1,true,false)
+    const links=root.querySelector('.lesson-links')
+    links.innerHTML=plan?
+      link(map,t('خريطة الدرس','Lesson map'))+link(study,t('دراسة الحالة','Case study'))+link(extras,t('المرفقات','Resources'))
+      :link(practice,t('التدريب والحوار','Practice'))+link(extras,t('المرفقات','Resources'))
+    const context=curr.step?t('الدرس ','Lesson ')+code:plan?'':group?'<bdi>'+topic(group)+'</bdi>':''
+    head.innerHTML=`<div class="lesson-context"><span>${escape(where)}</span>${context}</div>
       <h1 tabindex="-1" id="lesson-title" dir="auto">${title(curr)}</h1>`
     if(focus){window.scrollTo({top:0,behavior:'instant'});head.querySelector('h1').focus({preventScroll:true})}
     surface.className='lesson-surface '+(isVideo?'lesson-film':'lesson-page')
     surface.replaceChildren()
     const params={itemId:curr.id,revisionId:curr.revisionId}
-    const media=()=>request('media',{...params,draft:false})
+    const media=(part=curr)=>request('media',{itemId:part.id,revisionId:part.revisionId,draft:false})
     try{
-      if(isVideo){cleanup=mountVideo(surface,curr,api,media);return}
-      if(curr===practice){cleanup=mountPractice(surface,api);return}
-      if(curr===extras){cleanup=mountMaterials(surface,api);return}
+      if(isVideo){
+        const id=new URL(location.href).searchParams.get('lesson')
+        const part=curr.parts?.findIndex(p=>p.id===id)
+        cleanup=mountVideo(surface,part>0?{...curr,startPart:part}:curr,api,media)
+        return
+      }
+      if(curr.kind==='practice'){cleanup=mountPractice(surface,api,curr.set);return}
+      if(curr===extras){
+        if(archive.length)surface.innerHTML=`<details class="review-copies"><summary>${t('للمراجعة بالعربية والإنجليزية','Bilingual review material')}</summary>${archive.map(menuItem).join('')}</details>`
+        cleanup=mountMaterials(surface,api);return
+      }
       surface.innerHTML=`<p class="book-loading" role="status">${t('جارٍ فتح الدرس…','Opening lesson…')}</p>`
       const page=await request('lesson',params)
       if(!alive())return
@@ -130,7 +169,8 @@ export function mount(root,state,api){
       const sheet=document.createElement('div')
       sheet.dir='rtl';sheet.lang='ar';sheet.className='page-sheet'
       surface.append(sheet)
-      cleanup=reader(sheet,page.content)
+      const entries=curr===map?steps.map(i=>({...i.spec,id:i.id,url:urlFor(i)})):undefined
+      cleanup=reader(sheet,page.content,entries)
     }catch(err){
       if(!alive())return
       surface.innerHTML=`<div class="page-error" role="alert"><p>${t('تعذّر فتح الدرس.','This lesson could not be opened.')}</p><button type="button" class="secondary">${t('أعد المحاولة','Try again')}</button></div>`
@@ -140,7 +180,7 @@ export function mount(root,state,api){
   const navigate=e=>{
     const link=e.target.closest('a[data-go]')
     if(!link||e.defaultPrevented||e.metaKey||e.altKey||e.ctrlKey||e.shiftKey||e.button!==0)return
-    const pos=sequence.findIndex(el=>el.id===link.dataset.go)
+    const pos=byId(link.dataset.go)
     if(pos===-1)return
     e.preventDefault()
     if(pos===index){sideOpen(false);window.scrollTo(0,0);return}

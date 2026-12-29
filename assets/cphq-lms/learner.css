@@ -143,3 +143,26 @@ body[data-view=learner] #course-header{width:min(1360px,95%);min-height:65px;pad
 @media(max-height:540px) and (orientation:landscape){
  .lesson-frame{border-radius:0;max-height:100dvh}
 }
+
+/* The numbered list describes activities, independently of stored files. */
+.toc .step-row{grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start;padding:10px}
+.step-no{display:grid;place-items:center;background:var(--soft);color:var(--blue);border:1px solid var(--stroke);border-radius:50%;width:27px;height:27px;font:650 .86rem/1 system-ui}
+[aria-current=page] .step-no{color:#fff;background:var(--blue);border-color:var(--blue)}
+.step-meta{display:flex;align-items:center;gap:6px;margin-top:4px;color:var(--blue)}
+.step-meta .optional{margin-inline-start:6px;background:#f6f0e4;border-radius:6px;padding:0 7px;color:#705622;font-weight:600;line-height:1.7;font-style:normal;font-size:.8rem}
+.toc .step-meta svg{width:16px;height:16px}
+.toc .step-meta small{font-size:.81rem}
+.toc-group h3 bdi{font-family:system-ui}
+.review-copies{margin:16px 18px 0;background:#f6f8fb;border-radius:12px;padding:10px 14px}
+.review-copies summary{cursor:pointer;min-height:40px;padding:6px;font-weight:650}
+.review-copies .toc-row{display:flex;gap:10px;align-items:center;padding:12px 6px;border-top:1px solid var(--stroke);text-decoration:none}
+.review-copies .toc-row small{margin-inline-start:auto}
+.review-copies svg{width:20px;height:20px;flex:none}
+.tm-jump{display:block;text-decoration:none}
+.tm-jump:hover strong,.tm-jump:focus-visible strong{text-decoration:underline}
+.lesson-shell .film-parts{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:0 0 14px}
+.film-parts button{background:white;border:1px solid var(--stroke);min-height:44px;border-radius:10px;padding:7px 15px;color:var(--blue)}
+.film-parts button[aria-pressed=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
+.film-parts .film-time{margin-inline-start:auto;color:var(--muted);font:550 .81rem/1.5 system-ui;font-variant-numeric:tabular-nums}
+@media(max-width:680px){.lesson-shell .film-parts{margin-inline:14px}.lesson-links a{padding-inline:9px;font-size:.86rem}}
+@media(max-width:365px){.film-parts button{padding-inline:9px}.film-parts .film-time{font-size:.73rem}.lesson-links a{font-size:.8rem;padding-inline:6px}}
