@@ -19,6 +19,7 @@ def check_text(label: str, text: str) -> None:
         "Enhancing FMEA with ChatGPT: Structured Outputs, Qualitative Evaluations, and AI-Human Hybrid FMEA",
         "Failure modes and effects analysis (FMEA and FMECA)",
         "AIAG–VDA FMEA Handbook",
+        "Risk Assessment of Inventory Discrepancy in Warehouse Processes Using FMEA-QFD at PT XYZ",
         "Analysis of boiler efficiency using the direct method and an integrated FMEA–fishbone approach: A case study at an automotive manufacturing plant",
         "Data-Driven Process FMEA for Flexible Manufacturing Systems: Framework and Industrial Case Study",
         "Failure Mode and Effects Analysis and Action (FMEA²)",
