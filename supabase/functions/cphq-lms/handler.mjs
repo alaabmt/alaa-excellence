@@ -50,7 +50,7 @@ function admin(row){
 function refreshModule(row,m){
   const items=m.items.flatMap(({id,kind})=>{
     const rev=row.assets[id]?.live
-    return rev?[{id,kind,revisionId:rev.id,title:rev.title,size:rev.size,mime:rev.mime}]:[]
+    return rev?[{id,kind,revisionId:rev.id,title:rev.title,size:rev.size,mime:rev.mime,...(rev.tracks?{tracks:rev.tracks}:{})}]:[]
   })
   const order=new Map(row.outline.modules.map((v,i)=>[v.id,i]))
   row.released=row.released.filter(x=>x.id!==m.id)
@@ -83,22 +83,49 @@ export function createHandler(io) {
       check(Number(request.headers.get('content-length')||0)<512000,'too_large',413)
       const user=await io.user(auth.slice(7))
       check(user && uuid.test(user.id) && user.role==='authenticated' && user.is_anonymous!==true,'sign_in',401)
-      const ownerId=await io.ownerId()
+      const ownerId=await io.ownerId(user)
       const owner=uuid.test(ownerId) && user.id===ownerId
+      check(owner && user.email_confirmed_at && user.email,'owner_only',403)
       const input=await request.json().catch(()=>null)
       check(input && typeof input.action==='string')
       const {action,itemId,revisionId}=input
       if(action==='catalog'){
-        return reply(200,{modules:await io.catalog(),owner})
+        const modules=(await io.catalog()).map(m=>({...m,items:m.items.map(({tracks,...item})=>item)}))
+        return reply(200,{modules,owner})
+      }
+      if(['practice','explain','extras','attachment'].includes(action)){
+        const materials=await io.materials()
+        if(action==='practice'){
+          check(input.set==='hqp'||input.set==='a1')
+          return reply(200,{questions:materials.questions?.[input.set] || []})
+        }
+        if(action==='explain'){
+          check(typeof input.id==='string' && /^(HQP|A1)-[0-9]{2}$/.test(input.id))
+          check(Number.isInteger(input.choice) && input.choice>=0 && input.choice<4)
+          const answer=materials.answers?.[input.id]
+          check(answer,'not_available',404)
+          return reply(200,answer)
+        }
+        const files=materials.files||[]
+        if(action==='extras'){
+          return reply(200,{files:files.map(({id,title,en,mime,size})=>({id,title,en,mime,size}))})
+        }
+        const extra=files.find(f=>f.id===input.id)
+        check(extra && typeof extra.path==='string' && extra.path.startsWith('course/'),'not_available',404)
+        return reply(200,{url:await io.readURL(extra.path),mime:extra.mime,title:extra.title})
       }
       if(action==='media' && input.draft===false){
         const modules=await io.catalog()
         const item=modules.flatMap(m=>m.items).find(i=>i.id===itemId && i.revisionId===revisionId)
         check(item,'not_available',404)
-        const url=await io.readURL(keyFor(item.id,{id:item.revisionId,mime:item.mime}))
-        return reply(200,{url,mime:item.mime,title:item.title})
+        const tracks = item.tracks || {}
+        const [url,posterURL,captionsURL]=await Promise.all([
+          io.readURL(keyFor(item.id,{id:item.revisionId,mime:item.mime})),
+          tracks.poster ? io.readURL(tracks.poster) : undefined,
+          tracks.captions ? io.readURL(tracks.captions) : undefined
+        ])
+        return reply(200,{url,mime:item.mime,title:item.title,posterURL,captionsURL})
       }
-      check(owner,'owner_only',403)
       const row=await io.state()
       if(action==='editor')return reply(200,admin(row))
       let removed
