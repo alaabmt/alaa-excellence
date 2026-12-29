@@ -141,9 +141,20 @@ async function checkPrivateCourse(width, lang, owner) {
     id: 'i' + '1'.repeat(32), revisionId: '00000000-0000-4000-8000-000000000001',
     kind: 'video', title: lang === 'ar' ? 'مقدمة الدورة' : 'Course introduction', size: 49778964, mime: 'video/mp4'
   };
+  const reading = {
+    id: 'i' + '2'.repeat(32), revisionId: '00000000-0000-4000-8000-000000000002',
+    kind: 'reading', title: 'QA reading', size: 90000, mime: 'application/pdf'
+  };
+  const article = {
+    format: 'article',
+    content: {
+      intro: 'مقدمة قراءة تجريبية.',
+      sections: [{label: 'مثال', title: 'مثال', blocks: ['نص تجريبي يظهر داخل صفحة الدرس.']}]
+    }
+  };
   const modules = [
     { title: 'CPHQ', items: [first] },
-    { title: 'Domain 1', items: [{ ...first, id: 'i' + '2'.repeat(32), revisionId: '00000000-0000-4000-8000-000000000002', title: 'Next lesson' }] }
+    { title: 'Domain 1', items: [reading] }
   ];
   const signed = ext => origin + '/storage/v1/object/sign/cphq-lms-private/course/' + first.id + '/' + first.revisionId + '.' + ext + '?token=fixture';
   const media = { title: first.title, mime: first.mime, url: signed('mp4'), posterURL: signed('jpg'), captionsURL: signed('vtt') };
@@ -177,7 +188,10 @@ async function checkPrivateCourse(width, lang, owner) {
       requests.push(params);
       if (!owner) return route.fulfill({ status: 403, json: { error: 'owner_only' } });
       if (params.action === 'catalog') return route.fulfill({ json: { owner: true, modules } });
-      if (params.action === 'media') return route.fulfill({ json: media });
+      if (params.action === 'media' && params.itemId === first.id) return route.fulfill({ json: media });
+      if (params.action === 'lesson' && params.itemId === reading.id && params.revisionId === reading.revisionId) {
+        return route.fulfill({ json: article });
+      }
       return route.fulfill({ status: 400, json: { error: 'invalid_request' } });
     }
     if (url.href === media.url) {
@@ -193,27 +207,51 @@ async function checkPrivateCourse(width, lang, owner) {
     if (url.pathname.startsWith('/storage/') || url.pathname.startsWith('/functions/')) return route.abort();
     return route.continue();
   });
+  const checkWidth = async locator => {
+    const box = await locator.boundingBox();
+    assert(box && box.x >= -1 && box.x + box.width <= width + 1, 'Lesson content must fit the viewport');
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+    return box;
+  };
   try {
     const path = '/cphq-course.html?lang=' + lang;
-    await page.goto(base + path);
+    const popups = [];
+    page.on('popup', popup => popups.push(popup));
+    await page.goto(base + path, { waitUntil: 'domcontentloaded' });
     assert.equal(await page.locator('html').getAttribute('lang'), lang);
-    const rows = page.locator('#main .row[data-resource]');
-    const privateElements = page.locator('#main .row[data-resource], #course-header .switch, #media[open], #media video, #media track');
+    const rows = page.locator('#main a[data-resource]');
+    const privateElements = page.locator('#main a[data-resource], #course-header .switch, #lesson-title, #main video, #main track, .lesson-article, #media[open]');
     if (owner) {
-      const row = rows.first();
-      await row.waitFor();
-      assert((await row.textContent()).includes(first.title));
-      const box = await row.boundingBox();
-      assert(box && box.x >= 0 && box.x + box.width <= width);
-      assert.deepEqual(requests, [{ action: 'catalog' }]);
-      await row.click();
-      const video = page.locator('#media[open] video');
+      // A playable, full-width lesson must already be present without any click.
+      const video = page.locator('#main .lesson-frame video[controls][playsinline][src]');
       await video.waitFor();
+      const box = await checkWidth(video);
+      assert(box.width >= width * (width < 600 ? 0.8 : 0.4), 'Video is too small for the page');
+      assert.equal(await page.locator('dialog[open], #main iframe').count(), 0);
       assert.equal(await video.getAttribute('src'), media.url);
       assert.equal(await video.getAttribute('poster'), media.posterURL);
       assert.equal(await video.getAttribute('crossorigin'), 'anonymous');
-      assert.equal(await video.locator('track[kind="subtitles"][srclang="ar"][default]').getAttribute('src'), media.captionsURL);
+      assert.equal(await video.locator('track[srclang="ar"]').getAttribute('src'), media.captionsURL);
+      assert((await page.locator('#lesson-title').textContent()).includes(first.title));
+      assert.deepEqual(requests[0], { action: 'catalog' });
       assert.deepEqual(requests[1], { action: 'media', itemId: first.id, revisionId: first.revisionId, draft: false });
+      const menu = page.locator('#contents-toggle');
+      if (width < 600) {
+        assert.equal(await rows.first().isVisible(), false);
+        await menu.click();
+      }
+      await rows.first().waitFor();
+      assert.equal(await rows.count(), 2);
+      assert((await rows.first().textContent()).includes(first.title));
+      await checkWidth(rows.first());
+      const readingURL = new URL(await rows.nth(1).getAttribute('href'), page.url());
+      assert.equal(readingURL.pathname, '/cphq-course.html');
+      assert.equal(readingURL.searchParams.get('lang'), lang);
+      assert.equal(readingURL.searchParams.get('lesson'), reading.id);
+      if (width < 600) {
+        await menu.click();
+        await rows.first().waitFor({ state: 'hidden' });
+      }
       await page.evaluate(() => window.fixtureSignOut());
     } else {
       await page.locator('#main .gate a[href="/account/?lang=' + lang + '"]').waitFor();
@@ -227,8 +265,25 @@ async function checkPrivateCourse(width, lang, owner) {
     assert.equal(await privateElements.count(), 0);
     assert.equal(await page.locator('#course-header #logout').count(), 0);
     assert.deepEqual(requests.map(r => r.action), owner ? ['catalog', 'media'] : ['catalog']);
+    if (owner) {
+      // A separate deep link must render the reading directly, without a document viewer.
+      await page.goto(base + path + '&lesson=' + reading.id, { waitUntil: 'domcontentloaded' });
+      const native = page.locator('#main .lesson-article');
+      await native.waitFor();
+      assert((await native.textContent()).includes(article.content.sections[0].blocks[0]));
+      assert.equal(await page.locator('dialog[open], #main iframe, #main embed, #main object, #main video').count(), 0);
+      assert.deepEqual(requests.map(r => r.action), ['catalog', 'media', 'catalog', 'lesson']);
+      await checkWidth(native);
+      await native.locator('.ar-size').click();
+      assert.equal(await native.locator('.ar-size').getAttribute('aria-pressed'), 'true');
+      await checkWidth(native);
+      await page.evaluate(() => window.fixtureSignOut());
+      await login.waitFor();
+      assert.equal(await privateElements.count(), 0);
+    }
+    assert.equal(popups.length, 0);
     assert.deepEqual(errors, []);
-    console.log('Private CPHQ learner check passed', width, lang, owner ? 'owner and media sign-out' : 'denied');
+    console.log('Private CPHQ learner check passed', width, lang, owner ? 'inline video, reading, sign-out' : 'denied');
   } finally {
     releaseVideo();
     await page.close();

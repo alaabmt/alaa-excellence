@@ -39,14 +39,26 @@ Deno.serve(createHandler({
     return r.json()
   },
   async catalog(){
-    const {data,error}=await table().select('released').eq('course','cphq').single()
+    const {data,error}=await table().select('released,guides:supplements->guides').eq('course','cphq').single()
     if(error)throw error
-    return data.released
+    return data.released.map((section:any)=>({
+      ...section,items:section.items.map((item:any)=>{
+        const info=data.guides?.[item.revisionId]
+        return info ? {...item,info} : item
+      })
+    }))
+  },
+  async lesson(id:string){
+    // A validated revision, never a caller-supplied PostgREST path.
+    if(!/^[a-f0-9-]{36}$/i.test(id))return null
+    const {data,error}=await table().select('pages:supplements->pages').eq('course','cphq').single()
+    if(error)throw error
+    return data.pages?.[id]??null
   },
   async materials(){
-    const {data,error}=await table().select('supplements').eq('course','cphq').single()
+    const {data,error}=await table().select('files:supplements->files,questions:supplements->questions,answers:supplements->answers').eq('course','cphq').single()
     if(error)throw error
-    return data.supplements
+    return data
   },
   async state(){
     const {data,error}=await table().select('version,outline,assets,released').eq('course','cphq').single()

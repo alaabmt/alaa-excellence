@@ -15,6 +15,7 @@ export async function checkCourse({page,base,name,practiceState}){
    user:async token=>({role:'authenticated',email:'fixture@example.org',email_confirmed_at:'2026-01-01T00:00:00Z',id:token==='qa-owner'?account:learner}),
    state:async()=>structuredClone(db),
    catalog:async()=>structuredClone(db.released),
+   lesson:async()=>null,
    save:async row=>{assert.equal(row.version,db.version);Object.assign(db,row,{version:row.version+1});return db},
    remove:async()=>{},readURL:async path=>service+'/storage/v1/object/sign/cphq-lms-private/'+path+'?token=fake',
    ticket:async path=>({uploadURL:service+'/storage/v1/object/upload/sign/cphq-lms-private/'+path+'?token=fake'}),
@@ -126,14 +127,22 @@ export async function checkCourse({page,base,name,practiceState}){
  assert(!await page.getByText('QA <draft>').count())
  await sign('qa-owner')
  await page.goto(course)
- await page.locator('[data-resource]').waitFor()
- assert.equal(await page.locator('[data-resource]').count(),1)
+ // A freshly uploaded file has no authored reading yet. Only its explicit source action
+ // should be available. The viewer must never open a PDF automatically.
+ const source=page.locator('#main [data-open-source]')
+ await source.waitFor()
+ const links=page.locator('#main a[data-resource]')
+ assert.equal(await links.count(),1)
+ const target=new URL(await links.first().getAttribute('href'),page.url())
+ assert.equal(target.pathname,'/cphq-course.html')
+ assert.equal(target.searchParams.get('lesson'),db.released[0].items[0].id)
+ assert.equal(target.searchParams.get('lang'),'en')
+ assert.equal((await page.locator('#lesson-title').textContent()).trim(),'QA <draft>')
+ assert.equal(await page.locator('dialog[open], #main iframe, #main object, #main embed').count(),0)
+ const sourceBox=await source.boundingBox()
+ assert(sourceBox&&sourceBox.x>=-1&&sourceBox.x+sourceBox.width<=page.viewportSize().width+1)
  for(const [,title] of titles)assert(!await page.getByText(title).count())
  await shot('learner')
- await page.locator('[data-resource]').click()
- await page.locator('#media[open]').waitFor()
- assert.equal(await page.locator('#resource-title').textContent(),'QA <draft>')
- await page.keyboard.press('Escape')
  await sign('qa-owner')
  await page.goto(admin)
  await action('slot').nth(7).click()

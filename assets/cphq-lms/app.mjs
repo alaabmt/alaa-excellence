@@ -10,7 +10,9 @@ const dialog=document.getElementById('media'), notice=document.getElementById('n
 const escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
 const cfg=window.TAMAYUZ_AUTH_CONFIG
 const endpoint=new URL('cphq-lms',cfg.publicConfigEndpoint).href
-const accountNext=encodeURIComponent(location.pathname+'?lang='+lang)
+const requestedLesson=new URLSearchParams(location.search).get('lesson')
+const accountNext=encodeURIComponent(location.pathname+'?lang='+lang+
+  (!admin && /^(i[a-z0-9]{32}|resources|practice)$/.test(requestedLesson||'')?'&lesson='+requestedLesson:''))
 let client, identity, epoch=0, unmount, timer, busy=false, playing=0
 const messages={
  sign_in:t('هذه الدورة خاصة. سجّل الدخول بحساب تميّز المصرّح له لفتحها.','This course is private. Sign in with the authorized Tamayuz account to open it.'),
@@ -43,11 +45,12 @@ function reset(){
  epoch++;busy=false
  unmount?.();unmount=null
  endMedia()
- if(dialog.open)dialog.close()
+ if(dialog?.open)dialog.close()
  root.replaceChildren()
  clearTimeout(timer);notice.classList.remove('show');notice.textContent=''
 }
 function gate(code){
+ document.title=(admin?t('إدارة كورس CPHQ','CPHQ course editor'):t('كورس CPHQ','CPHQ course'))+' | Tamayuz 10X'
  if(code==='sign_in')identity=null
  reset();showHeader()
  const login=code==='sign_in',denied=code==='owner_only'
@@ -90,6 +93,7 @@ async function upload({itemId,title,file,version,signal,onProgress},generation){
 }
 function endMedia(){
  playing++
+ if(!dialog)return
  const video=dialog.querySelector('video')
  if(video){
    video.pause()
@@ -98,8 +102,16 @@ function endMedia(){
  }
  dialog.replaceChildren()
 }
-dialog.addEventListener('close',()=>{if(!dialog.open)endMedia()})
+dialog?.addEventListener('close',()=>{if(!dialog.open)endMedia()})
 async function media(params,generation){
+ if(!params.draft){
+   const next=new URL('/cphq-course.html',location.origin)
+   next.searchParams.set('lang',lang)
+   next.searchParams.set('lesson',params.itemId)
+   location.assign(next.href)
+   return
+ }
+ if(!admin||!dialog)return
  const play=++playing
  const data=await call('media',params,generation)
  if(play!==playing)return
@@ -180,10 +192,10 @@ async function load(){
    if(generation!==epoch)return
    // The editor endpoint checks ownership before returning its private outline.
    if(admin?state.owner===false:state.owner!==true)return gate('owner_only')
-   const view=admin?await import('./admin.mjs?v=2'):await import('./learner.mjs?v=owner3')
+   const view=admin?await import('./admin.mjs?v=2'):await import('./learner.mjs?v=lesson1')
    if(generation!==epoch)return
    showHeader(true)
-   unmount=view.mount(root,state,{t,escape,icon,notify,reload:load,busy:v=>{busy=v},
+   unmount=view.mount(root,state,{t,escape,icon,notify,viewer:identity,reload:load,busy:v=>{busy=v},
      media:p=>media(p,generation),request:(a,p)=>call(a,p,generation),upload:p=>upload(p,generation)})
  }catch{if(generation===epoch)gate('unavailable')}
 }
