@@ -1,0 +1,39 @@
+{
+  "slug": "case-medellin-metrocable-line-k",
+  "publication_date": null,
+  "standards_sha": "34d48f663176bda0a41c67ad35376152433fa110",
+  "status": "draft_manual_candidate_preparation",
+  "arabic": {
+    "title": "كيف ربطت ميديين أحياءها الجبلية بشبكة المترو عبر النقل المعلق؟",
+    "description": "كيف ربطت ميديين أحياءها الجبلية بالمترو عبر الخط كي، وما الذي تكشفه نتائج الوصول والسلامة؟",
+    "cover_title": [
+      "ميديين",
+      "ربط الأحياء الجبلية بالمترو"
+    ],
+    "cover_subtitle": "نقل معلّق متصل بالشبكة؛ الوصول والسلامة معاً",
+    "cover_alt": "رسم رمزي لشبكة نقل تربط المرتفعات بالمدينة؛ ليس صورة توثيقية."
+  },
+  "english": {
+    "title": "How Medellín connected hillside neighborhoods to its metro with cable cars",
+    "description": "How Medellín integrated hillside cable cars with its metro, and what evidence on access and safety reveals.",
+    "cover_title": [
+      "Medellín",
+      "Connecting hillside neighborhoods"
+    ],
+    "cover_subtitle": "Network access and safety, together",
+    "cover_alt": "Symbolic illustration of a transport network connecting hillsides to the city; not a documentary photograph."
+  },
+  "video": {
+    "url": "https://www.youtube.com/watch?v=vc-7qTdmhzg",
+    "channel": "Metro de Medellín",
+    "published": "2024-08-15",
+    "metadata": "VERIFIED",
+    "playback": "NOT VERIFIED",
+    "embed": "NOT VERIFIED",
+    "disposition": "relevant candidate; do not omit to use native renderer; verify before final gate"
+  },
+  "speech": "speech-ar.json",
+  "cover_claim": "No numerical claim on cover",
+  "gate": "NOT VERIFIED",
+  "next_action": "Validate video and speech review; construct date-specific manual branch only after eligible date check, then actual QA."
+}

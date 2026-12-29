@@ -1,4 +1,4 @@
-# Connecting hillside neighborhoods to the city: Medellín’s transport redesign
+# How Medellín connected hillside neighborhoods to its metro with cable cars
 In Medellín, Colombia, geographical proximity to the city did not necessarily give hillside residents easy access to its opportunities. Could the transport network reach them instead of leaving them to overcome the terrain every day?
 
 ## Executive snapshot
@@ -15,7 +15,7 @@ Bocarejo and colleagues published a before-and-after study in the Journal of Tra
 ## Safety is part of the value proposition
 A fatal incident on June 26, 2024 led to a suspension. The operator reported inspecting 500 grips across six cable lines, and Line K resumed service on July 19, 2024. Independent news reporting corroborates the reopening and describes mobility difficulties during the closure. An independent safety certificate and final investigation report were not available for inspection; service restoration is not proof that risk has been eliminated. [6,7]
 Independent coverage of another technical incident in October 2024 records the line returning to service on October 3 after an electrical fault, as explained by the operator, with no casualties in that incident. Neither event alone nor the two together establish a failure rate or the performance of the entire safety system. [9]
-A service that connects a neighborhood to the city can also become something residents depend upon. Success must therefore include operational safety, contingency transport and safe recovery time, without creating pressure to restart prematurely.
+Residents may become heavily dependent on the service that connects their neighborhood to the city. Success must therefore include operational safety, contingency transport and safe recovery time, without creating pressure to restart prematurely.
 
 ## Backcasting: start from the desired outcome
 Imagine a city where hillside residents can reach employment and services safely, affordably and reliably. Working backward identifies the necessary capabilities: network interchange, terrain-appropriate transport, convenient transfers, qualified maintenance, substitute service during disruption, and neighborhood-focused coordination. The sequence of alternative studies and commercial opening documents part of that trajectory. The complete chain is an analytical reconstruction, not a claim that Medellín formally applied Tamayuz 10X. [1,3,4,6]

@@ -7,7 +7,7 @@
   "branch": "main",
   "website": "https://tamayuz10x.com",
   "timezone": "Asia/Dubai",
-  "updated_at": "2026-12-29T03:37:14.466Z",
+  "updated_at": "2026-12-29T03:40:57.306Z",
   "workflow_status": "in_progress",
   "current_stage": "final_quality_gate",
   "run_lease": {
@@ -27,7 +27,9 @@
       "automation/10x-cases/case-medellin-metrocable-line-k/backcasting-and-10x-analysis.md",
       "automation/10x-cases/case-medellin-metrocable-line-k/draft-ar.md",
       "automation/10x-cases/case-medellin-metrocable-line-k/draft-en.md",
-      "automation/10x-cases/case-medellin-metrocable-line-k/editorial-review.md"
+      "automation/10x-cases/case-medellin-metrocable-line-k/editorial-review.md",
+      "automation/10x-cases/case-medellin-metrocable-line-k/speech-ar.json",
+      "automation/10x-cases/case-medellin-metrocable-line-k/publication-spec.json"
     ],
     "standards_sha": "34d48f663176bda0a41c67ad35376152433fa110"
   },
@@ -70,7 +72,7 @@
     "duplicate_rule": "Check the checkpoint, repository records, intended artifacts and live destination before publication or delivery.",
     "routine_approval": "Continue without routine editorial approval when authorized; stop for confirmations required by the platform."
   },
-  "next_action": "Complete full diacritized Arabic speech layer and video playback/embedding verification (official candidate found); finish final quality gate and stage manual QA candidate, then inspect actual artifacts; no release until PASS.",
+  "next_action": "Validate the relevant official video in a capable environment and review prepared Arabic speech layer; then assemble manual QA branch on eligible local date, inspect actual JPEG/screenshots/read times and complete quality gates. Do not release or publish until verified.",
   "last_run": {
     "mode": "owner_directed",
     "date": "2026-12-28",

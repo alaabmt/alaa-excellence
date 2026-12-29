@@ -14,3 +14,6 @@ Eight names match master sequence in both drafts, each with evidence, mechanism,
 - JPEG / mobile snapshots / visible reading time / final release / public HTTP / images / indexes / CI / Pages for this case: NOT RUN. No PASS.
 - Final quality gate: NOT VERIFIED; no publish approval or release request.
 Next: verify video playback or obtain a defensible exclusion decision; prepare the Arabic speech layer and final check; assemble manual QA candidate without writing public pages to main; actual QA and visual review required. 
+
+## Additional preparation
+Replaced narrative title in both editions with a concrete question/description naming cable transport and metro, clarified the dependence sentence, and prepared a manually diacritized speech mapping of 38 elements. Structural alignment count checked; audio/linguistic validation remains pending. Shell oEmbed test returned curl DNS resolution error (HTTP 000), consistent with web access failure, not evidence the video is broken. No release requested.
