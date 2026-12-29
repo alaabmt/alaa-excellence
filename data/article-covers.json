@@ -3458,6 +3458,27 @@
         "subtitle": "Shared data and earlier technical checks",
         "alt": "Symbolic illustration of a connected network representing shared design information among technical reviewers, not a documentary photograph."
       }
+    },
+    {
+      "slug": "case-medellin-metrocable-line-k",
+      "category": "case",
+      "procedural_scene": "abstract-transformation",
+      "ar": {
+        "title": [
+          "ميديين",
+          "الأحياء تتصل بالمترو"
+        ],
+        "subtitle": "النقل المعلق: الوصول والسلامة",
+        "alt": "رسم رمزي لشبكة نقل تربط المرتفعات بالمدينة؛ ليس صورة توثيقية."
+      },
+      "en": {
+        "title": [
+          "Medellín",
+          "Hillsides meet the metro"
+        ],
+        "subtitle": "Cable cars: access and safety",
+        "alt": "Symbolic illustration of a transport network connecting hillsides to the city; not a documentary photograph."
+      }
     }
   ]
 }

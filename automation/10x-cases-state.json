@@ -7,128 +7,11 @@
   "branch": "main",
   "website": "https://tamayuz10x.com",
   "timezone": "Asia/Dubai",
-  "updated_at": "2026-12-28T08:24:40.102Z",
+  "updated_at": "2026-12-29T04:07:27.665Z",
   "workflow_status": "completed",
   "current_stage": "completed",
   "run_lease": null,
-  "current_item": {
-    "slug": "case-abu-dhabi-binaa-construction-permits",
-    "artifact_root": "automation/10x-cases/case-abu-dhabi-binaa-construction-permits/",
-    "mode": "owner_directed_preparation",
-    "requested_at": "2026-12-28T05:53:50.122Z",
-    "earliest_publish_date": "2026-12-28",
-    "date_guard": "Owner explicitly authorized a distinct same-day release on 2026-12-28; no slug repeat or date falsification.",
-    "artifacts": [
-      "automation/10x-cases/case-abu-dhabi-binaa-construction-permits/candidate-notes.md",
-      "automation/10x-cases/case-abu-dhabi-binaa-construction-permits/evidence-pack.md",
-      "automation/10x-cases/case-abu-dhabi-binaa-construction-permits/backcasting-and-10x-analysis.md",
-      "automation/10x-cases/case-abu-dhabi-binaa-construction-permits/draft-ar.md",
-      "automation/10x-cases/case-abu-dhabi-binaa-construction-permits/company-insider-critique.md",
-      "automation/10x-cases/case-abu-dhabi-binaa-construction-permits/draft-en.md",
-      "automation/10x-cases/case-abu-dhabi-binaa-construction-permits/bilingual-parity.md",
-      "automation/10x-cases/case-abu-dhabi-binaa-construction-permits/quality-review.md",
-      "automation/10x-cases/case-abu-dhabi-binaa-construction-permits/publication-spec.json",
-      "automation/10x-cases/case-abu-dhabi-binaa-construction-permits/publication-report.md",
-      "automation/10x-cases/case-abu-dhabi-binaa-construction-permits/flow-metrics.json",
-      "automation/10x-cases/case-abu-dhabi-binaa-construction-permits/arabic-speech-layer.json",
-      "automation/10x-cases/case-abu-dhabi-binaa-construction-permits/manual-release-evidence.json"
-    ],
-    "candidate_status": "published_live_verified_runtime_followups_open",
-    "quality_review": {
-      "path": "automation/10x-cases/case-abu-dhabi-binaa-construction-permits/quality-review.md",
-      "status": "editorial_technical_visual_pass_live_verified_runtime_followups_open"
-    },
-    "manual_candidate": {
-      "branch": "tenx-manual/binaa-2026-12-28",
-      "commit": "5f4309656b63866fbeb3db760cede25ceff47873",
-      "base": "d864058b41403b5916cc53f5ed47c49536cd82dd",
-      "status": "staged",
-      "video": "https://www.youtube.com/watch?v=oT9C8BK0AMc"
-    },
-    "manual_qa": {
-      "status": "released_and_pages_verified",
-      "candidate_sha": "a0ae116146e02a531ddeff2b264e8e21349dfe67",
-      "qa_run_id": 52254983178,
-      "bundle_sha": "c5731b0f3284e7b5dfb42934823524762165f8e9d990424d332d669ef9cace11",
-      "base_sha": "469a96cfb6f3b1b50d26eeaed337780403090066"
-    },
-    "publishing": {
-      "status": "published_live_bilingual_content_and_indexes_verified_followups_open",
-      "date": "2026-12-28",
-      "arabic_url": "https://tamayuz10x.com/case-abu-dhabi-binaa-construction-permits.html",
-      "english_url": "https://tamayuz10x.com/en/case-abu-dhabi-binaa-construction-permits.html",
-      "candidate_sha": "a0ae116146e02a531ddeff2b264e8e21349dfe67",
-      "qa_run_id": 52254983178,
-      "bundle_sha": "c5731b0f3284e7b5dfb42934823524762165f8e9d990424d332d669ef9cace11",
-      "initial_publication_commit": "b4d84775a4a4108ff6387ab4ac5c21fc2f8c5804",
-      "ci_repair": {
-        "run_id": 52255470787,
-        "scope": "Replace English disclaimer synonym reflect with exact approved wording represent; no evidence or narrative change."
-      },
-      "final_content_commit": "08d776f948dd3d0d0f5d82485b165276fbb5315b",
-      "pages": {
-        "head_sha": "08d776f948dd3d0d0f5d82485b165276fbb5315b",
-        "run_id": 52255655289,
-        "conclusion": "success"
-      },
-      "actions": [
-        {
-          "id": 52255657592,
-          "name": "Site health QA",
-          "conclusion": "success",
-          "status": "completed"
-        },
-        {
-          "id": 52255657584,
-          "name": "Generate social share cards",
-          "conclusion": "success",
-          "status": "completed"
-        },
-        {
-          "id": 52255657542,
-          "name": "Validate article editorial disclaimer",
-          "conclusion": "success",
-          "status": "completed"
-        },
-        {
-          "id": 52255657510,
-          "name": "Arabic editorial gate",
-          "conclusion": "success",
-          "status": "completed"
-        },
-        {
-          "id": 52255657494,
-          "name": "Article date integrity",
-          "conclusion": "success",
-          "status": "completed"
-        },
-        {
-          "id": 52255657453,
-          "name": "Maintain sitemap and crawlability",
-          "conclusion": "success",
-          "status": "completed"
-        }
-      ],
-      "live_verification": {
-        "ar_en_page": "PASS live both opened",
-        "ar_en_index": "PASS both cases exactly one visible card per language",
-        "ar_en_loaded_jpeg": "PASS 1200x630",
-        "sitemap": "PASS one URL per language in deployed commit",
-        "canonical_hreflang_og_twitter_schema": "PASS actual live pages",
-        "candidate_mobile": "PASS 340/390/454 both",
-        "video_thumbnail": "PASS 480x360 both",
-        "video_embed_player": "frame rendered 980x551 both after expanding; playback not verified",
-        "video_playback": "NOT VERIFIED",
-        "audible_tts": "NOT VERIFIED (managed browser no speechSynthesis)",
-        "speech_layer": "PASS 49 Arabic elements; both controls present",
-        "http_numeric": "NOT VERIFIED",
-        "live_mobile": "NOT VERIFIED; candidate actual browser mobile PASS",
-        "social_crawler": "NOT VERIFIED",
-        "checked_at": "2026-12-28T08:24:40.102Z",
-        "report_path": "automation/10x-cases/case-abu-dhabi-binaa-construction-permits/publication-report.md"
-      }
-    }
-  },
+  "current_item": null,
   "stage_order": [
     "capability_check",
     "load_checkpoint",
@@ -168,136 +51,150 @@
     "duplicate_rule": "Check the checkpoint, repository records, intended artifacts and live destination before publication or delivery.",
     "routine_approval": "Continue without routine editorial approval when authorized; stop for confirmations required by the platform."
   },
-  "next_action": "Do not publish another case on 2026-12-28. Next normal daily cycle on 2026-12-29, after duplicate/lease checks and prior delivery followups, without date override.",
+  "next_action": "Next eligible local date only: check daily status and pending independent post-publication review/runtime followups, never duplicate this published case.",
   "last_run": {
-    "mode": "owner_directed",
-    "date": "2026-12-28",
-    "status": "published_live_bilingual_content_verified_followups_open",
-    "report_path": "automation/10x-cases/case-abu-dhabi-binaa-construction-permits/publication-report.md",
-    "initial_publication_commit": "b4d84775a4a4108ff6387ab4ac5c21fc2f8c5804",
-    "final_content_commit": "08d776f948dd3d0d0f5d82485b165276fbb5315b",
-    "qa_run": 52254983178,
-    "pages_run": 52255655289
+    "mode": "daily_primary",
+    "date": "2026-12-29",
+    "status": "completed_published_live_verified_followups_open",
+    "started_at": "2026-12-29T03:25:24Z",
+    "checkpoint_prepared_at": "2026-12-29T03:42:56.148Z",
+    "starting_head": "34d48f663176bda0a41c67ad35376152433fa110",
+    "last_checkpoint": "completed",
+    "current_item": "case-medellin-metrocable-line-k",
+    "report_path": "automation/10x-cases/case-medellin-metrocable-line-k/publication-report.md",
+    "flow_metrics_path": "automation/10x-cases/case-medellin-metrocable-line-k/flow-metrics.json",
+    "qa_run": 52445119316,
+    "pages_run": 52445740301,
+    "completed_at": "2026-12-29T04:07:27.665Z",
+    "initial_publication_commit": "8f5be0c9d27b6a419c5857f2a419a6a1ab9852ab",
+    "final_content_commit": "d66386e896c38c48c1717a28457f348d49c4f445"
   },
   "last_completed_item": {
-    "slug": "case-abu-dhabi-binaa-construction-permits",
-    "artifact_root": "automation/10x-cases/case-abu-dhabi-binaa-construction-permits/",
-    "mode": "owner_directed_preparation",
-    "requested_at": "2026-12-28T05:53:50.122Z",
-    "earliest_publish_date": "2026-12-28",
-    "date_guard": "Owner explicitly authorized a distinct same-day release on 2026-12-28; no slug repeat or date falsification.",
-    "artifacts": [
-      "automation/10x-cases/case-abu-dhabi-binaa-construction-permits/candidate-notes.md",
-      "automation/10x-cases/case-abu-dhabi-binaa-construction-permits/evidence-pack.md",
-      "automation/10x-cases/case-abu-dhabi-binaa-construction-permits/backcasting-and-10x-analysis.md",
-      "automation/10x-cases/case-abu-dhabi-binaa-construction-permits/draft-ar.md",
-      "automation/10x-cases/case-abu-dhabi-binaa-construction-permits/company-insider-critique.md",
-      "automation/10x-cases/case-abu-dhabi-binaa-construction-permits/draft-en.md",
-      "automation/10x-cases/case-abu-dhabi-binaa-construction-permits/bilingual-parity.md",
-      "automation/10x-cases/case-abu-dhabi-binaa-construction-permits/quality-review.md",
-      "automation/10x-cases/case-abu-dhabi-binaa-construction-permits/publication-spec.json",
-      "automation/10x-cases/case-abu-dhabi-binaa-construction-permits/publication-report.md",
-      "automation/10x-cases/case-abu-dhabi-binaa-construction-permits/flow-metrics.json",
-      "automation/10x-cases/case-abu-dhabi-binaa-construction-permits/arabic-speech-layer.json",
-      "automation/10x-cases/case-abu-dhabi-binaa-construction-permits/manual-release-evidence.json"
-    ],
+    "slug": "case-medellin-metrocable-line-k",
+    "artifact_root": "automation/10x-cases/case-medellin-metrocable-line-k/",
+    "mode": "daily_production",
+    "requested_at": "2026-12-29T03:25:24Z",
     "candidate_status": "published_live_verified_runtime_followups_open",
-    "quality_review": {
-      "path": "automation/10x-cases/case-abu-dhabi-binaa-construction-permits/quality-review.md",
-      "status": "editorial_technical_visual_pass_live_verified_runtime_followups_open"
-    },
+    "artifacts": [
+      "automation/10x-cases/case-medellin-metrocable-line-k/candidate-notes.md",
+      "automation/10x-cases/case-medellin-metrocable-line-k/evidence-pack.md",
+      "automation/10x-cases/case-medellin-metrocable-line-k/backcasting-and-10x-analysis.md",
+      "automation/10x-cases/case-medellin-metrocable-line-k/draft-ar.md",
+      "automation/10x-cases/case-medellin-metrocable-line-k/draft-en.md",
+      "automation/10x-cases/case-medellin-metrocable-line-k/editorial-review.md",
+      "automation/10x-cases/case-medellin-metrocable-line-k/speech-ar.json",
+      "automation/10x-cases/case-medellin-metrocable-line-k/publication-spec.json",
+      "automation/10x-cases/case-medellin-metrocable-line-k/flow-metrics.json",
+      "automation/10x-cases/case-medellin-metrocable-line-k/cycle-report-2026-12-29.md",
+      "automation/10x-cases/case-medellin-metrocable-line-k/quality-review.md",
+      "automation/10x-cases/case-medellin-metrocable-line-k/manual-release-evidence.json",
+      "automation/10x-cases/case-medellin-metrocable-line-k/publication-report.md"
+    ],
+    "standards_sha": "34d48f663176bda0a41c67ad35376152433fa110",
     "manual_candidate": {
-      "branch": "tenx-manual/binaa-2026-12-28",
-      "commit": "5f4309656b63866fbeb3db760cede25ceff47873",
-      "base": "d864058b41403b5916cc53f5ed47c49536cd82dd",
+      "branch": "tenx-manual/medellin-2026-12-29",
+      "commit": "7b5fd5c744ec6a002975ae6750a20f8ee3d52236",
+      "base": "57bb0327b01f9be008ed2a63b61b153951c56bfc",
       "status": "staged",
-      "video": "https://www.youtube.com/watch?v=oT9C8BK0AMc"
+      "video": "https://www.youtube.com/watch?v=vc-7qTdmhzg"
     },
     "manual_qa": {
       "status": "released_and_pages_verified",
-      "candidate_sha": "a0ae116146e02a531ddeff2b264e8e21349dfe67",
-      "qa_run_id": 52254983178,
-      "bundle_sha": "c5731b0f3284e7b5dfb42934823524762165f8e9d990424d332d669ef9cace11",
-      "base_sha": "469a96cfb6f3b1b50d26eeaed337780403090066"
+      "candidate_sha": "2a0d6998e9c3dee0ae1704329dafd17926c057de",
+      "qa_run_id": 52445119316,
+      "bundle_sha": "a84a3358b68983a0bea4567218b1266a31e9fb4f35931b8b737429343c90a88f",
+      "base_sha": "c8e4cd4f4c19d0b63bf5f94437361134a17d7328"
+    },
+    "quality_review": {
+      "path": "automation/10x-cases/case-medellin-metrocable-line-k/quality-review.md",
+      "status": "editorial_technical_visual_pass_live_verified_runtime_followups_open"
     },
     "publishing": {
       "status": "published_live_bilingual_content_and_indexes_verified_followups_open",
-      "date": "2026-12-28",
-      "arabic_url": "https://tamayuz10x.com/case-abu-dhabi-binaa-construction-permits.html",
-      "english_url": "https://tamayuz10x.com/en/case-abu-dhabi-binaa-construction-permits.html",
-      "candidate_sha": "a0ae116146e02a531ddeff2b264e8e21349dfe67",
-      "qa_run_id": 52254983178,
-      "bundle_sha": "c5731b0f3284e7b5dfb42934823524762165f8e9d990424d332d669ef9cace11",
-      "initial_publication_commit": "b4d84775a4a4108ff6387ab4ac5c21fc2f8c5804",
-      "ci_repair": {
-        "run_id": 52255470787,
-        "scope": "Replace English disclaimer synonym reflect with exact approved wording represent; no evidence or narrative change."
-      },
-      "final_content_commit": "08d776f948dd3d0d0f5d82485b165276fbb5315b",
+      "date": "2026-12-29",
+      "arabic_url": "https://tamayuz10x.com/case-medellin-metrocable-line-k.html",
+      "english_url": "https://tamayuz10x.com/en/case-medellin-metrocable-line-k.html",
+      "candidate_sha": "2a0d6998e9c3dee0ae1704329dafd17926c057de",
+      "qa_run_id": 52445119316,
+      "bundle_sha": "a84a3358b68983a0bea4567218b1266a31e9fb4f35931b8b737429343c90a88f",
+      "initial_publication_commit": "8f5be0c9d27b6a419c5857f2a419a6a1ab9852ab",
+      "final_content_commit": "d66386e896c38c48c1717a28457f348d49c4f445",
       "pages": {
-        "head_sha": "08d776f948dd3d0d0f5d82485b165276fbb5315b",
-        "run_id": 52255655289,
+        "head_sha": "d66386e896c38c48c1717a28457f348d49c4f445",
+        "run_id": 52445740301,
         "conclusion": "success"
       },
       "actions": [
         {
-          "id": 52255657592,
+          "id": 52445673009,
           "name": "Site health QA",
-          "conclusion": "success",
-          "status": "completed"
+          "status": "completed",
+          "conclusion": "success"
         },
         {
-          "id": 52255657584,
+          "id": 52445673110,
+          "name": "Preventive Engineering terminology",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 52445672986,
+          "name": "Qur'anic Reflection Al-Hadid Candidate QA",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 52445673061,
           "name": "Generate social share cards",
-          "conclusion": "success",
-          "status": "completed"
+          "status": "completed",
+          "conclusion": "success"
         },
         {
-          "id": 52255657542,
-          "name": "Validate article editorial disclaimer",
-          "conclusion": "success",
-          "status": "completed"
-        },
-        {
-          "id": 52255657510,
-          "name": "Arabic editorial gate",
-          "conclusion": "success",
-          "status": "completed"
-        },
-        {
-          "id": 52255657494,
+          "id": 52445672988,
           "name": "Article date integrity",
-          "conclusion": "success",
-          "status": "completed"
+          "status": "completed",
+          "conclusion": "success"
         },
         {
-          "id": 52255657453,
+          "id": 52445672896,
           "name": "Maintain sitemap and crawlability",
-          "conclusion": "success",
-          "status": "completed"
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 52445672930,
+          "name": "Validate article editorial disclaimer",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 52445673013,
+          "name": "Arabic editorial gate",
+          "status": "completed",
+          "conclusion": "success"
         }
       ],
       "live_verification": {
-        "ar_en_page": "PASS live both opened",
-        "ar_en_index": "PASS both cases exactly one visible card per language",
-        "ar_en_loaded_jpeg": "PASS 1200x630",
-        "sitemap": "PASS one URL per language in deployed commit",
-        "canonical_hreflang_og_twitter_schema": "PASS actual live pages",
-        "candidate_mobile": "PASS 340/390/454 both",
-        "video_thumbnail": "PASS 480x360 both",
-        "video_embed_player": "frame rendered 980x551 both after expanding; playback not verified",
-        "video_playback": "NOT VERIFIED",
-        "audible_tts": "NOT VERIFIED (managed browser no speechSynthesis)",
-        "speech_layer": "PASS 49 Arabic elements; both controls present",
-        "http_numeric": "NOT VERIFIED",
-        "live_mobile": "NOT VERIFIED; candidate actual browser mobile PASS",
+        "checked_at": "2026-12-29T04:06:26.601Z",
+        "ar_en_page": "PASS opened public pages with correct body/title/date and 8 pillars each",
+        "ar_en_index": "PASS each one visible first card, AR 9 min EN 8 min",
+        "ar_en_loaded_jpeg": "PASS actual both 1200×630",
+        "sitemap": "PASS one canonical URL per language on exact deployed head",
+        "canonical_hreflang_og_twitter_schema": "PASS actual public DOM Article/BreadcrumbList and image metadata",
+        "candidate_mobile": "PASS native 340/390/454 both; 390 actual visual review",
+        "video_thumbnail": "PASS 480×360 both",
+        "video_embed_player": "PASS actual public both 980×551 official YouTube frame with Play control",
+        "video_playback": "NOT VERIFIED earlier direct and embed stalled 0:00; no confirmed site defect",
+        "audible_tts": "NOT VERIFIED managed browser speechSynthesis undefined; controls visible",
+        "speech_layer": "38 aligned Arabic elements",
+        "http_numeric": "NOT VERIFIED (browser did not expose numeric navigation status)",
+        "live_mobile": "NOT VERIFIED; native candidate mobile PASS",
         "social_crawler": "NOT VERIFIED",
-        "checked_at": "2026-12-28T08:24:40.102Z",
-        "report_path": "automation/10x-cases/case-abu-dhabi-binaa-construction-permits/publication-report.md"
+        "report_path": "automation/10x-cases/case-medellin-metrocable-line-k/publication-report.md"
       }
     }
   },
-  "run_date": "2026-12-28",
+  "run_date": "2026-12-29",
   "completed_stages": [
     "capability_check",
     "load_checkpoint",
@@ -305,10 +202,12 @@
     "candidate_scan",
     "evidence_pack",
     "backcasting_and_10x_analysis",
-    "arabic_draft",
+    "drafts",
     "company_insider_critique",
-    "english_draft",
     "bilingual_parity",
+    "editorial_review",
+    "arabic_draft",
+    "english_draft",
     "final_quality_gate",
     "repository_publish",
     "actions_and_pages",
@@ -421,13 +320,24 @@
       "verification": "NOT VERIFIED: managed browser no speechSynthesis; visible controls and 49 Arabic speech elements",
       "next_check": "Actual bilingual audible playback, highlight, pause/resume/stop/speed on capable browser/device",
       "report_path": "automation/10x-cases/case-abu-dhabi-binaa-construction-permits/publication-report.md"
+    },
+    {
+      "slug": "case-medellin-metrocable-line-k",
+      "status": "published_pending_tts",
+      "arabic_url": "https://tamayuz10x.com/case-medellin-metrocable-line-k.html",
+      "english_url": "https://tamayuz10x.com/en/case-medellin-metrocable-line-k.html",
+      "publication_commit": "8f5be0c9d27b6a419c5857f2a419a6a1ab9852ab",
+      "final_content_commit": "d66386e896c38c48c1717a28457f348d49c4f445",
+      "verification": "NOT VERIFIED: managed browser lacks speechSynthesis; controls and 38 Arabic speech elements present",
+      "next_check": "Actual bilingual audible playback, highlighting and pause/resume/stop/speed on capable browser/device",
+      "report_path": "automation/10x-cases/case-medellin-metrocable-line-k/publication-report.md"
     }
   ],
   "content_cycle_resolution": "published_live_content_verified_followups_open",
   "previous_blocker": {
     "type": "post_release_runtime_capability",
     "decision_required": false,
-    "detail": "Live both pages and indexes verified; audio unsupported in managed browser; video playback and other labeled followups remain open."
+    "detail": "Both public pages and indexes verified; audio unavailable in managed browser, video playback not verified, other explicitly listed followups open."
   },
   "legacy_checkpoint_before_copenhagen_reconciliation": {
     "run_date": "2026-11-13",
@@ -541,7 +451,14 @@
         "social_crawler_raster",
         "optional_video"
       ],
-      "next_action": "On an HTTP/browser-capable runner, verify both Barcelona public URLs HTTP 200, body/H1, mobile 340/390/454 RTL/LTR, actual bilingual TTS/Arabic vocalized layer and hover/scroll controls, image meta and social crawler. If a real failure is found, fix without republishing another article or changing datePublished. Prior exact asset head a54b2d8 successfully deployed via Pages run 46656430662. Inspect the final state/report-commit Pages run too."
+      "next_action": "On an HTTP/browser-capable runner, verify both Barcelona public URLs HTTP 200, body/H1, mobile 340/390/454 RTL/LTR, actual bilingual TTS/Arabic vocalized layer and hover/scroll controls, image meta and social crawler. If a real failure is found, fix without republishing another article or changing datePublished. Prior exact asset head a54b2d8 successfully deployed via Pages run 46656430662. Inspect the final state/report-commit Pages run too.",
+      "last_observed_followup": {
+        "at": "2026-12-29T03:42:56.148Z",
+        "english": "indexed content retrieved, crawl two weeks old; not fresh exact HTTP/head",
+        "arabic": "not accessible via web tool",
+        "mobile_audio_social": "NOT VERIFIED",
+        "replayed": false
+      }
     },
     {
       "slug": "case-new-zealand-bowel-screening-early-detection",
@@ -682,133 +599,161 @@
       ],
       "report_path": "automation/10x-cases/case-abu-dhabi-binaa-construction-permits/publication-report.md",
       "next_action": "Re-test on capable runner without replay or date change."
+    },
+    {
+      "slug": "case-medellin-metrocable-line-k",
+      "publication_date": "2026-12-29",
+      "status": "published_live_bilingual_content_and_indexes_verified_followups_open",
+      "arabic_url": "https://tamayuz10x.com/case-medellin-metrocable-line-k.html",
+      "english_url": "https://tamayuz10x.com/en/case-medellin-metrocable-line-k.html",
+      "publication_commit": "8f5be0c9d27b6a419c5857f2a419a6a1ab9852ab",
+      "latest_pages_head": "d66386e896c38c48c1717a28457f348d49c4f445",
+      "pages_run_id": 52445740301,
+      "unverified": [
+        "numeric HTTP code",
+        "live mobile viewport bracketing",
+        "audible bilingual TTS",
+        "actual video playback",
+        "social crawler",
+        "independent post-publication critique"
+      ],
+      "report_path": "automation/10x-cases/case-medellin-metrocable-line-k/publication-report.md",
+      "next_action": "Re-test on capable runner and perform independent postpublication critique when due. No replay or date change."
     }
   ],
   "daily_content_cycle": {
-    "date": "2026-12-28",
-    "status": "published_live_content_verified_followups_open",
-    "slug": "case-abu-dhabi-binaa-construction-permits",
+    "date": "2026-12-29",
+    "status": "completed",
+    "slug": "case-medellin-metrocable-line-k",
     "slugs": [
-      "case-uk-gov-notify-shared-notifications",
-      "case-abu-dhabi-binaa-construction-permits"
+      "case-medellin-metrocable-line-k"
     ],
-    "owner_single_date_exception": true
+    "published": true,
+    "report": "automation/10x-cases/case-medellin-metrocable-line-k/publication-report.md",
+    "flow_metrics": "automation/10x-cases/case-medellin-metrocable-line-k/flow-metrics.json"
   },
   "last_published_item": {
-    "slug": "case-abu-dhabi-binaa-construction-permits",
-    "artifact_root": "automation/10x-cases/case-abu-dhabi-binaa-construction-permits/",
-    "mode": "owner_directed_preparation",
-    "requested_at": "2026-12-28T05:53:50.122Z",
-    "earliest_publish_date": "2026-12-28",
-    "date_guard": "Owner explicitly authorized a distinct same-day release on 2026-12-28; no slug repeat or date falsification.",
-    "artifacts": [
-      "automation/10x-cases/case-abu-dhabi-binaa-construction-permits/candidate-notes.md",
-      "automation/10x-cases/case-abu-dhabi-binaa-construction-permits/evidence-pack.md",
-      "automation/10x-cases/case-abu-dhabi-binaa-construction-permits/backcasting-and-10x-analysis.md",
-      "automation/10x-cases/case-abu-dhabi-binaa-construction-permits/draft-ar.md",
-      "automation/10x-cases/case-abu-dhabi-binaa-construction-permits/company-insider-critique.md",
-      "automation/10x-cases/case-abu-dhabi-binaa-construction-permits/draft-en.md",
-      "automation/10x-cases/case-abu-dhabi-binaa-construction-permits/bilingual-parity.md",
-      "automation/10x-cases/case-abu-dhabi-binaa-construction-permits/quality-review.md",
-      "automation/10x-cases/case-abu-dhabi-binaa-construction-permits/publication-spec.json",
-      "automation/10x-cases/case-abu-dhabi-binaa-construction-permits/publication-report.md",
-      "automation/10x-cases/case-abu-dhabi-binaa-construction-permits/flow-metrics.json",
-      "automation/10x-cases/case-abu-dhabi-binaa-construction-permits/arabic-speech-layer.json",
-      "automation/10x-cases/case-abu-dhabi-binaa-construction-permits/manual-release-evidence.json"
-    ],
+    "slug": "case-medellin-metrocable-line-k",
+    "artifact_root": "automation/10x-cases/case-medellin-metrocable-line-k/",
+    "mode": "daily_production",
+    "requested_at": "2026-12-29T03:25:24Z",
     "candidate_status": "published_live_verified_runtime_followups_open",
-    "quality_review": {
-      "path": "automation/10x-cases/case-abu-dhabi-binaa-construction-permits/quality-review.md",
-      "status": "editorial_technical_visual_pass_live_verified_runtime_followups_open"
-    },
+    "artifacts": [
+      "automation/10x-cases/case-medellin-metrocable-line-k/candidate-notes.md",
+      "automation/10x-cases/case-medellin-metrocable-line-k/evidence-pack.md",
+      "automation/10x-cases/case-medellin-metrocable-line-k/backcasting-and-10x-analysis.md",
+      "automation/10x-cases/case-medellin-metrocable-line-k/draft-ar.md",
+      "automation/10x-cases/case-medellin-metrocable-line-k/draft-en.md",
+      "automation/10x-cases/case-medellin-metrocable-line-k/editorial-review.md",
+      "automation/10x-cases/case-medellin-metrocable-line-k/speech-ar.json",
+      "automation/10x-cases/case-medellin-metrocable-line-k/publication-spec.json",
+      "automation/10x-cases/case-medellin-metrocable-line-k/flow-metrics.json",
+      "automation/10x-cases/case-medellin-metrocable-line-k/cycle-report-2026-12-29.md",
+      "automation/10x-cases/case-medellin-metrocable-line-k/quality-review.md",
+      "automation/10x-cases/case-medellin-metrocable-line-k/manual-release-evidence.json",
+      "automation/10x-cases/case-medellin-metrocable-line-k/publication-report.md"
+    ],
+    "standards_sha": "34d48f663176bda0a41c67ad35376152433fa110",
     "manual_candidate": {
-      "branch": "tenx-manual/binaa-2026-12-28",
-      "commit": "5f4309656b63866fbeb3db760cede25ceff47873",
-      "base": "d864058b41403b5916cc53f5ed47c49536cd82dd",
+      "branch": "tenx-manual/medellin-2026-12-29",
+      "commit": "7b5fd5c744ec6a002975ae6750a20f8ee3d52236",
+      "base": "57bb0327b01f9be008ed2a63b61b153951c56bfc",
       "status": "staged",
-      "video": "https://www.youtube.com/watch?v=oT9C8BK0AMc"
+      "video": "https://www.youtube.com/watch?v=vc-7qTdmhzg"
     },
     "manual_qa": {
       "status": "released_and_pages_verified",
-      "candidate_sha": "a0ae116146e02a531ddeff2b264e8e21349dfe67",
-      "qa_run_id": 52254983178,
-      "bundle_sha": "c5731b0f3284e7b5dfb42934823524762165f8e9d990424d332d669ef9cace11",
-      "base_sha": "469a96cfb6f3b1b50d26eeaed337780403090066"
+      "candidate_sha": "2a0d6998e9c3dee0ae1704329dafd17926c057de",
+      "qa_run_id": 52445119316,
+      "bundle_sha": "a84a3358b68983a0bea4567218b1266a31e9fb4f35931b8b737429343c90a88f",
+      "base_sha": "c8e4cd4f4c19d0b63bf5f94437361134a17d7328"
+    },
+    "quality_review": {
+      "path": "automation/10x-cases/case-medellin-metrocable-line-k/quality-review.md",
+      "status": "editorial_technical_visual_pass_live_verified_runtime_followups_open"
     },
     "publishing": {
       "status": "published_live_bilingual_content_and_indexes_verified_followups_open",
-      "date": "2026-12-28",
-      "arabic_url": "https://tamayuz10x.com/case-abu-dhabi-binaa-construction-permits.html",
-      "english_url": "https://tamayuz10x.com/en/case-abu-dhabi-binaa-construction-permits.html",
-      "candidate_sha": "a0ae116146e02a531ddeff2b264e8e21349dfe67",
-      "qa_run_id": 52254983178,
-      "bundle_sha": "c5731b0f3284e7b5dfb42934823524762165f8e9d990424d332d669ef9cace11",
-      "initial_publication_commit": "b4d84775a4a4108ff6387ab4ac5c21fc2f8c5804",
-      "ci_repair": {
-        "run_id": 52255470787,
-        "scope": "Replace English disclaimer synonym reflect with exact approved wording represent; no evidence or narrative change."
-      },
-      "final_content_commit": "08d776f948dd3d0d0f5d82485b165276fbb5315b",
+      "date": "2026-12-29",
+      "arabic_url": "https://tamayuz10x.com/case-medellin-metrocable-line-k.html",
+      "english_url": "https://tamayuz10x.com/en/case-medellin-metrocable-line-k.html",
+      "candidate_sha": "2a0d6998e9c3dee0ae1704329dafd17926c057de",
+      "qa_run_id": 52445119316,
+      "bundle_sha": "a84a3358b68983a0bea4567218b1266a31e9fb4f35931b8b737429343c90a88f",
+      "initial_publication_commit": "8f5be0c9d27b6a419c5857f2a419a6a1ab9852ab",
+      "final_content_commit": "d66386e896c38c48c1717a28457f348d49c4f445",
       "pages": {
-        "head_sha": "08d776f948dd3d0d0f5d82485b165276fbb5315b",
-        "run_id": 52255655289,
+        "head_sha": "d66386e896c38c48c1717a28457f348d49c4f445",
+        "run_id": 52445740301,
         "conclusion": "success"
       },
       "actions": [
         {
-          "id": 52255657592,
+          "id": 52445673009,
           "name": "Site health QA",
-          "conclusion": "success",
-          "status": "completed"
+          "status": "completed",
+          "conclusion": "success"
         },
         {
-          "id": 52255657584,
+          "id": 52445673110,
+          "name": "Preventive Engineering terminology",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 52445672986,
+          "name": "Qur'anic Reflection Al-Hadid Candidate QA",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 52445673061,
           "name": "Generate social share cards",
-          "conclusion": "success",
-          "status": "completed"
+          "status": "completed",
+          "conclusion": "success"
         },
         {
-          "id": 52255657542,
-          "name": "Validate article editorial disclaimer",
-          "conclusion": "success",
-          "status": "completed"
-        },
-        {
-          "id": 52255657510,
-          "name": "Arabic editorial gate",
-          "conclusion": "success",
-          "status": "completed"
-        },
-        {
-          "id": 52255657494,
+          "id": 52445672988,
           "name": "Article date integrity",
-          "conclusion": "success",
-          "status": "completed"
+          "status": "completed",
+          "conclusion": "success"
         },
         {
-          "id": 52255657453,
+          "id": 52445672896,
           "name": "Maintain sitemap and crawlability",
-          "conclusion": "success",
-          "status": "completed"
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 52445672930,
+          "name": "Validate article editorial disclaimer",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 52445673013,
+          "name": "Arabic editorial gate",
+          "status": "completed",
+          "conclusion": "success"
         }
       ],
       "live_verification": {
-        "ar_en_page": "PASS live both opened",
-        "ar_en_index": "PASS both cases exactly one visible card per language",
-        "ar_en_loaded_jpeg": "PASS 1200x630",
-        "sitemap": "PASS one URL per language in deployed commit",
-        "canonical_hreflang_og_twitter_schema": "PASS actual live pages",
-        "candidate_mobile": "PASS 340/390/454 both",
-        "video_thumbnail": "PASS 480x360 both",
-        "video_embed_player": "frame rendered 980x551 both after expanding; playback not verified",
-        "video_playback": "NOT VERIFIED",
-        "audible_tts": "NOT VERIFIED (managed browser no speechSynthesis)",
-        "speech_layer": "PASS 49 Arabic elements; both controls present",
-        "http_numeric": "NOT VERIFIED",
-        "live_mobile": "NOT VERIFIED; candidate actual browser mobile PASS",
+        "checked_at": "2026-12-29T04:06:26.601Z",
+        "ar_en_page": "PASS opened public pages with correct body/title/date and 8 pillars each",
+        "ar_en_index": "PASS each one visible first card, AR 9 min EN 8 min",
+        "ar_en_loaded_jpeg": "PASS actual both 1200×630",
+        "sitemap": "PASS one canonical URL per language on exact deployed head",
+        "canonical_hreflang_og_twitter_schema": "PASS actual public DOM Article/BreadcrumbList and image metadata",
+        "candidate_mobile": "PASS native 340/390/454 both; 390 actual visual review",
+        "video_thumbnail": "PASS 480×360 both",
+        "video_embed_player": "PASS actual public both 980×551 official YouTube frame with Play control",
+        "video_playback": "NOT VERIFIED earlier direct and embed stalled 0:00; no confirmed site defect",
+        "audible_tts": "NOT VERIFIED managed browser speechSynthesis undefined; controls visible",
+        "speech_layer": "38 aligned Arabic elements",
+        "http_numeric": "NOT VERIFIED (browser did not expose numeric navigation status)",
+        "live_mobile": "NOT VERIFIED; native candidate mobile PASS",
         "social_crawler": "NOT VERIFIED",
-        "checked_at": "2026-12-28T08:24:40.102Z",
-        "report_path": "automation/10x-cases/case-abu-dhabi-binaa-construction-permits/publication-report.md"
+        "report_path": "automation/10x-cases/case-medellin-metrocable-line-k/publication-report.md"
       }
     }
   },
@@ -913,6 +858,19 @@
       "public_http": "NOT_VERIFIED",
       "new_case": false,
       "blocker": "Public URLs inaccessible via available web tool; prior release not fully reconciled."
+    }
+  ],
+  "daily_cycle_evaluation": [
+    {
+      "date": "2026-12-29",
+      "slug": "case-medellin-metrocable-line-k",
+      "result": "published_live_verified_runtime_followups_open",
+      "published_count": 1,
+      "lease_to_live_seconds": 2282,
+      "start_to_live_seconds": 2463,
+      "flow_metrics": "automation/10x-cases/case-medellin-metrocable-line-k/flow-metrics.json",
+      "quality": "core editorial technical visual and live PASS; audio and playback NOT VERIFIED",
+      "pilot": "one measured elapsed observation; no net work/wait measure"
     }
   ]
 }
