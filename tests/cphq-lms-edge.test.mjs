@@ -1,6 +1,6 @@
 // Run with node --test tests/cphq-lms-edge.test.mjs. No credentials, network or real course assets.
 import test from 'node:test'
-import {outline} from '../assets/cphq-lms/outline.mjs'
+import {outline,practiceCount} from '../assets/cphq-lms/outline.mjs'
 import './cphq-private-access.test.mjs'
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
@@ -275,4 +275,16 @@ test('An authored lesson counts activities once and keeps tools and old readings
   assert.equal(resolved.other.length,0)
   assert(!resolved.sequence.some(i=>i.id==='unpublished'))
   assert.deepEqual(outline([{items:[{id:'standalone'}]}],ar=>ar).sequence.map(i=>i.id),['standalone','practice','resources'])
+})
+
+test('A short practice set ends the lesson without adding a second exercise', () => {
+  const ar=(a,e)=>a, en=(a,e)=>e
+  const steps=[{items:['clip'],ar:'Clip'}, {items:[],set:'hqp',count:5,ar:'Practice'}]
+  const items=[{id:'clip'},{id:'map',info:{plan:{steps,tools:['map']}}}]
+  const result=outline([{items}],ar)
+  assert.deepEqual(result.steps.map(i=>i.id),['clip','practice'])
+  assert.equal(result.sequence.some(i=>i.id==='dialogue'),false)
+  assert.equal(practiceCount(result.practice.spec.count,'hqp',ar),'٥ أسئلة')
+  assert.equal(practiceCount(result.practice.spec.count,'hqp',en),'5 questions')
+  assert.equal(outline([{items:[{id:'clip'}]}],ar).practice.title,'أسئلة تدريبية')
 })

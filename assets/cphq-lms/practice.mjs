@@ -1,9 +1,6 @@
 // Practice stays in this learner view. Question text and feedback are fetched only on demand.
-export function mountPractice(root, { t, escape, request: send, call = ({ action, ...params }) => send(action, params) }, initialSet) {
-  const sets = {
-    hqp: { title: t('أسئلة تدريبية', 'Practice questions'), count: t('٢٠ سؤالًا', '20 questions') },
-    a1: { title: t('حوار مع القيادة', 'Leadership conversations'), count: t('٥ مواقف', '5 scenarios') }
-  }
+export function mountPractice(root, { t, escape, request: send, call = ({ action, ...params }) => send(action, params) }, selected='hqp', title) {
+  const group = { title: title || t('أسئلة تدريبية', 'Practice questions') }
   const letters = 'ABCD'
   const label = t('تدريبات الدرس', 'Lesson practice')
   const e = value => escape(String(value ?? ''))
@@ -12,8 +9,6 @@ export function mountPractice(root, { t, escape, request: send, call = ({ action
   host.setAttribute('aria-label', label)
   root.append(host)
 
-  let selected = Object.hasOwn(sets,initialSet) ? initialSet : ''
-  const standalone = !!selected
   let language = t('ar', 'en')
   let revision = 0
   let disposed = false
@@ -22,17 +17,6 @@ export function mountPractice(root, { t, escape, request: send, call = ({ action
 
   function action(cmd, text, opts = '') {
     return `<button type="button" data-study="${cmd}" ${opts}>${text}</button>`
-  }
-  function menu() {
-    if (standalone) return ''
-    const rows = Object.entries(sets).map(([key, group]) => {
-      const progress = group.records?.length
-        ? `<bdi dir="ltr">${group.records.length} / ${group.items.length}</bdi>`
-        : group.count
-      return action(key, `<span>${group.title}</span><small>${progress}</small>`,
-        `aria-expanded="${key === selected}"`)
-    })
-    return `<h2>${label}</h2><div class="tx-study-sets">${rows.join('')}</div>`
   }
   function result(record) {
     const { choice, correct_index: answer, lesson, rationales, term } = record
@@ -56,7 +40,7 @@ export function mountPractice(root, { t, escape, request: send, call = ({ action
         `data-index="${i}" class="${correct ? 'tx-study-right' : 'tx-study-wrong'}"
         aria-label="${t('مراجعة السؤال', 'Review question')} ${i + 1}، ${correct ? t('صحيح', 'correct') : t('غير صحيح', 'incorrect')}"`)
     })
-    return `<h3 tabindex="-1">${group.title}</h3>
+    return `<h3 tabindex="-1">${e(group.title)}</h3>
       <p>${t('عدد الإجابات الصحيحة', 'Correct answers')} <strong><bdi dir="ltr">${score} / ${total}</bdi></strong></p>
       <p>${t('اختر رقمًا لمراجعة إجابتك والشرح.', 'Choose a number to review your answer and the explanation.')}</p>
       <div class="tx-study-review">${rows.join('')}</div>
@@ -106,14 +90,11 @@ export function mountPractice(root, { t, escape, request: send, call = ({ action
   }
   function render(focus) {
     if (disposed) return
-    const group = sets[selected]
     let contents = ''
-    if (group) {
-      if (group.items) contents = group.finished ? summary(group) : question(group)
-      else if (error) contents = `<p role="alert" tabindex="-1">${error}</p>${action('retry',t('أعد المحاولة','Try again'))}`
-      else contents = `<p role="status">${t('جارٍ تحميل التدريب…', 'Loading practice…')}</p>`
-    }
-    host.innerHTML = menu() + (contents ? `<div class="tx-study-body">${contents}</div>` : '')
+    if (group.items) contents = group.finished ? summary(group) : question(group)
+    else if (error) contents = `<p role="alert" tabindex="-1">${error}</p>${action('retry',t('أعد المحاولة','Try again'))}`
+    else contents = `<p role="status">${t('جارٍ تحميل التدريب…', 'Loading practice…')}</p>`
+    host.innerHTML = `<div class="tx-study-body">${contents}</div>`
     const target = focus && host.querySelector(focus)
     if (target) {
       target.focus({ preventScroll: true })
@@ -144,7 +125,6 @@ export function mountPractice(root, { t, escape, request: send, call = ({ action
         if (!Array.isArray(items) || !items.length || !items.every(q => q?.id && Array.isArray(q.choices) &&
           q.choices.length === 4 && (q.task || q.ask))) throw new Error()
         Object.assign(group, { items, records: [], index: 0, pick: null, finished: false })
-        focus = standalone ? null : 'h3'
       }
     } catch {
       if (disposed || generation !== revision) return
@@ -156,7 +136,6 @@ export function mountPractice(root, { t, escape, request: send, call = ({ action
     render(focus)
   }
   function change(event) {
-    const group = sets[selected]
     if (!group?.items || pending || group.records[group.index] || event.target.name !== 'tx-study-answer') return
     group.pick = Number(event.target.value)
     host.querySelector('[data-study="check"]').disabled = false
@@ -165,16 +144,7 @@ export function mountPractice(root, { t, escape, request: send, call = ({ action
     const button = event.target.closest('button[data-study]')
     if (!button || button.disabled || disposed) return
     const cmd = button.dataset.study
-    if (cmd === 'hqp' || cmd === 'a1') {
-      revision++
-      pending = false
-      error = ''
-      selected = selected === cmd ? '' : cmd
-      if (selected && !sets[selected].items) return void request(sets[selected], false)
-      return render(selected ? 'h3' : `[data-study="${cmd}"]`)
-    }
-    const group = sets[selected]
-    if (!group || pending) return
+    if (pending) return
     error = ''
     if (cmd === 'retry') return void request(group, false)
     if (cmd === 'check' && group.pick != null && !group.records[group.index]) return void request(group, true)
@@ -199,8 +169,7 @@ export function mountPractice(root, { t, escape, request: send, call = ({ action
 
   host.addEventListener('click', click)
   host.addEventListener('change', change)
-  if (standalone) void request(sets[selected],false)
-  else render()
+  void request(group,false)
   return () => {
     disposed = true
     revision++

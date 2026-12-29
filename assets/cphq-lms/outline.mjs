@@ -6,7 +6,7 @@ export function outline(modules,t){
   const plan=all.find(i=>i.info?.plan?.steps)?.info.plan
   const extras={id:'resources',kind:'extras',title:t('التسجيلات والمواد المرفقة','Audio and resources')}
   if(!plan){
-    const practice={id:'practice',kind:'practice',title:t('التدريب والحوار','Practice and dialogue')}
+    const practice={id:'practice',kind:'practice',title:t('أسئلة تدريبية','Practice questions')}
     return {sequence:[...all,practice,extras],steps:[],opening:[],tools:[],archive:[],other:[],practice,extras}
   }
   function take(ids=[]){
@@ -32,4 +32,17 @@ export function outline(modules,t){
   const tools=take(plan.tools),archive=take(plan.archive),other=[...available.values()]
   const sequence=[...opening,...steps,...other,...tools,extras,...archive]
   return {plan,sequence,opening,steps,tools,archive,other,practice:steps.find(i=>i.set==='hqp'),extras}
+}
+
+export function practiceCount(value,set,t){
+  const count=Number(value)
+  if(!Number.isSafeInteger(count)||count<1)return ''
+  const questions=set==='hqp'
+  const singular=t(questions?'سؤال واحد':'موقف واحد',questions?'1 question':'1 scenario')
+  if(count===1)return singular
+  const english=count+(questions?' questions':' scenarios')
+  if(count===2)return t(questions?'سؤالان':'موقفان',english)
+  const plural=count%100>=3&&count%100<=10
+  const noun=questions?(plural?'أسئلة':'سؤالًا'):(plural?'مواقف':'موقفًا')
+  return t(count.toLocaleString('ar-EG')+' '+noun,english)
 }
