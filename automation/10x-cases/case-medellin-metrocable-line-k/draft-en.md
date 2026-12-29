@@ -10,10 +10,11 @@ The design complements an existing network. According to the operator, adapting 
 
 ## What the evidence actually shows
 The operator's line profile lists a nine-minute ride on the line itself, not a door-to-door journey. Its 3,000 passengers per hour per direction is stated capacity, not observed flow. At the twentieth anniversary, the operator reported more than 260 million cumulative passenger journeys, not 260 million different people. These figures support a case for substantial long-term use, not a standalone estimate of social impact. [1,2]
-Bocarejo and colleagues published a before-and-after study in the Journal of Transport Geography in 2014. Its accessible abstract reports doubled access to opportunities in major employment centers for the target population, although overall travel-time and cost changes were modest. Its comparative models did not establish a statistically significant relationship with housing-related costs. We could not examine the full article or absolute measurement denominators; we therefore retain the study's limited scope. Access to jobs is not the same as obtaining employment. [5]
+Bocarejo and colleagues published a before-and-after study in the Journal of Transport Geography in 2014. Its accessible abstract reports doubled access to opportunities in major employment centers for the target population, although overall travel-time and cost changes were modest. Its comparative models did not establish a statistically significant relationship with housing-related costs. The full article was not accessible for this review, and the abstract did not specify absolute measurement denominators. The finding must remain within the study's limited scope. Access to jobs is not the same as obtaining employment. [5]
 
 ## Safety is part of the value proposition
-A fatal incident on June 26, 2024 led to a suspension. The operator reported inspecting 500 grips across six cable lines, and Line K resumed service on July 19, 2024. Independent news reporting corroborates the reopening and describes mobility difficulties during the closure. We did not inspect an independent safety certificate or final investigation report; service restoration is not proof that risk has been eliminated. [6,7]
+A fatal incident on June 26, 2024 led to a suspension. The operator reported inspecting 500 grips across six cable lines, and Line K resumed service on July 19, 2024. Independent news reporting corroborates the reopening and describes mobility difficulties during the closure. An independent safety certificate and final investigation report were not available for inspection; service restoration is not proof that risk has been eliminated. [6,7]
+Independent coverage of another technical incident in October 2024 records the line returning to service on October 3 after an electrical fault, as explained by the operator, with no casualties in that incident. Neither event alone nor the two together establish a failure rate or the performance of the entire safety system. [9]
 A service that connects a neighborhood to the city can also become something residents depend upon. Success must therefore include operational safety, contingency transport and safe recovery time, without creating pressure to restart prematurely.
 
 ## Backcasting: start from the desired outcome
@@ -37,12 +38,15 @@ The reported post-incident grip inspection is partial evidence of network-level 
 ### 8. Maximizing Value and Sustainable Results
 Reported cumulative usage and the independent accessibility result support a defined public value case. Capacity, usage and access are different measures; none demonstrates a tenfold gain. Complementary neighborhood investment can influence outcomes, while interruptions undermine continuity. There is insufficient evidence here for poverty reduction, emissions savings or life-cycle cost outcomes. Track equitable access, reliability, safety, total cost and measured environmental performance through long-term comparative evaluation. [1,2,4–7]
 
+## From insight to executive action
+Start by identifying neighborhoods without effective access to the service. Compare alternatives against the full passenger journey, including walking, interchange, waiting and cost. Make expansion conditional on safety tests, clear operator and regulator responsibilities, and workable alternative transport during disruption. The transferable idea is not to install cable cars in every city; it is to connect networks to measurable public value while managing their risks.
+
 ## The question to start with
 Before selecting a new transport technology, what future do you want in which access to a service is possible for everyone? Which barrier must disappear, and how will you establish that removing it has not compromised safety or service continuity?
 
-Editorial disclaimer: The views and analysis represent the author's professional interpretation of the cited sources and do not necessarily represent the official positions of the organizations mentioned. Consult the original sources and official documents for complete and current information.
+Editorial disclaimer: The views and analyses expressed in this article represent the author's professional opinion and analysis based on the cited sources and do not necessarily represent the official positions of the organizations mentioned. For the original, complete and latest information and references, please refer directly to the original sources and official documents listed in the references.
 
-## References | المراجع
+## References
 1. Metro de Medellín, Line K profile. https://www.metrodemedellin.gov.co/en/users/integrated-system/line-k
 2. Metro de Medellín, twentieth anniversary, 6 Aug 2024. https://www.metrodemedellin.gov.co/al-dia/noticias/metrocable-linea-k-20-anos-aportando-calidad-de-vida
 3. Metro de Medellín, technical implementation retrospective. https://www.metrodemedellin.gov.co/al-dia/noticias/l%C3%ADnea-k-un-proyecto-que-super%C3%B3-desaf%C3%ADos-tecnol%C3%B3gicos
@@ -50,3 +54,6 @@ Editorial disclaimer: The views and analysis represent the author's professional
 5. Bocarejo et al., Journal of Transport Geography 39 (2014), 49–61, abstract. https://www.worldtransitresearch.info/research/5354/ (doi:10.1016/j.jtrangeo.2014.06.018)
 6. Metro de Medellín, 2024 relevant events. https://www.metrodemedellin.gov.co/hechos-relevantes-2024 ; reopening notice https://www.metrodemedellin.gov.co/al-dia/noticias/seguimos-viajando-juntos-con-nuestro-metrocable-linea-k
 7. Noticias RCN, reopening, 19 Jul 2024. https://www.noticiasrcn.com/colombia/medellin-se-reabrio-la-linea-k-del-metrocable-722681
+
+8. Metro de Medellín, twentieth anniversary video, 15 Aug 2024; proposed for inclusion, playback not verified. https://www.youtube.com/watch?v=vc-7qTdmhzg
+9. Noticias Caracol, reporting on restoration after electrical fault, 3 Oct 2024. https://www.noticiascaracol.com/colombia/este-fue-el-motivo-del-choque-de-cabinas-en-la-linea-k-del-metrocable-de-medellin-rg10

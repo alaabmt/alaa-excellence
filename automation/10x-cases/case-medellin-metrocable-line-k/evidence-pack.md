@@ -21,3 +21,6 @@ Aerial feeder stations join metro; integrated routes and transfer stations docum
 
 ## Editorial synthesis for drafting
 The evidence is sufficient for a bounded case on network integration and accessibility; not for a causal citywide social transformation claim. Video metadata is verified; playback/embedding remains NOT VERIFIED, so the approved manual QA path must be used if suitability is confirmed. Full IDB PDF and full academic article were not accessible; do not use results beyond retrieved abstract and direct verified sources.
+
+## Follow-up from simulated insider challenge
+9. [Noticias Caracol, 3 Oct 2024](https://www.noticiascaracol.com/colombia/este-fue-el-motivo-del-choque-de-cabinas-en-la-linea-k-del-metrocable-de-medellin-rg10), independent journalism reporting a further technical disruption, operator's electrical-fault explanation and restart on 3 October, with no casualties in that incident. Confidence high for reported chronology, medium for reported fault cause; no inference about incident rate. Added to both drafts. The published 2014 abstract was directly reread, confirming access findings and limits; DOI full-text access failed. Video official metadata verified again; watch, embed and oEmbed retrieval unavailable. No playback or embedding PASS.
