@@ -1,5 +1,5 @@
 import {checkedURL} from './transfer.mjs'
-import {mountVideo} from './watch.mjs?v=path2'
+import {mountVideo} from './watch.mjs?v=player4'
 
 export function mountMaterials(host,api){
   const {t,request}=api

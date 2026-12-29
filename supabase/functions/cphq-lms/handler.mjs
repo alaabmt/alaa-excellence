@@ -90,7 +90,12 @@ export function createHandler(io) {
       check(input && typeof input.action==='string')
       const {action,itemId,revisionId}=input
       if(action==='catalog'){
-        const modules=(await io.catalog()).map(m=>({...m,items:m.items.map(({tracks,...item})=>item)}))
+        // Omit the chapter index even for clients still using an older player.
+        const modules=(await io.catalog()).map(m=>({...m,items:m.items.map(({tracks,...item})=>{
+          if(!item.info)return item
+          const {chapters,...info}=item.info
+          return {...item,info}
+        })}))
         return reply(200,{modules,owner})
       }
       if(['practice','explain','extras','attachment'].includes(action)){
@@ -135,8 +140,7 @@ export function createHandler(io) {
         ])
         const still=item.info?.still ? await io.lesson(item.revisionId) : null
         return reply(200,{url,mime:item.mime,title:item.title,posterURL,captionsURL,
-          ...(still?.poster?{still:still.poster}:{}),
-          ...(item.info?.chapters?{chapters:item.info.chapters}:{})})
+          ...(still?.poster?{still:still.poster}:{})})
       }
       const row=await io.state()
       if(action==='editor')return reply(200,admin(row))

@@ -8,7 +8,7 @@ const owner = {
 }
 const video = {
   id: 'i' + '1'.repeat(32), revisionId: '22222222-2222-4222-8222-222222222222',
-  kind: 'video', mime: 'video/mp4', title: 'Example', tracks: { captions: 'course/sample.vtt' }
+  kind: 'video', mime: 'video/mp4', title: 'Example', info: { duration: 30, chapters: [{ time: 0, title: 'Sample' }] }, tracks: { captions: 'course/sample.vtt' }
 }
 
 const reading = {
@@ -59,12 +59,15 @@ test('Owner can open a released video, with signing restricted to the current re
   const { post, reads } = fixture(owner)
   const { data } = await post({ action: 'catalog' })
   assert.equal(data.owner, true)
+  assert.deepEqual(data.modules[0].items[0].info, { duration: 30 })
+  assert.deepEqual(data.modules[0].items[1].info, reading.info)
   assert.equal('tracks' in data.modules[0].items[0], false)
   const request = { action: 'media', draft: false, itemId: video.id }
   assert.equal((await post({ ...request, revisionId: 'old' })).status, 404)
   assert.deepEqual(reads, ['catalog', 'catalog'])
   const response = await post({ ...request, revisionId: video.revisionId })
   assert.equal(response.status, 200)
+  assert.equal('chapters' in response.data, false)
   assert.equal(response.data.captionsURL, 'fixture-url')
   assert.deepEqual(reads.slice(-2), [`course/${video.id}/${video.revisionId}.mp4`, video.tracks.captions])
 })
