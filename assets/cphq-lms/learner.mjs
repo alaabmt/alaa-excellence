@@ -1,7 +1,7 @@
-import {outline} from './outline.mjs?v=path2'
+import {outline,practiceCount} from './outline.mjs?v=quiz3'
 import {mountVideo,clock} from './watch.mjs?v=path2'
 import {checkedURL} from './transfer.mjs'
-import {mountPractice} from './practice.mjs?v=path2'
+import {mountPractice} from './practice.mjs?v=quiz3'
 import {mountMaterials} from './materials.mjs?v=path2'
 
 const pages={
@@ -34,7 +34,7 @@ export function mount(root,state,api){
   const label=item=>item.info?.label || item.title
   const title=item=>escape(arabicTitle(label(item)))
   const ref=item=>` data-go="${item.id}" href="${escape(urlFor(item))}"`
-  const meta=item=>item.set ? (item.spec.count+t(item.set==='hqp'?' سؤالًا':' مواقف',item.set==='hqp'?' questions':' scenarios')) : item.kind==='video' ? (item.info?.duration ? clock(item.info.duration) : t('فيديو','Video')) :
+  const meta=item=>item.set ? practiceCount(item.spec.count,item.set,t) : item.kind==='video' ? (item.info?.duration ? clock(item.info.duration) : t('فيديو','Video')) :
     item.info?.minutes ? item.info.minutes+t(' د',' min') : t('قراءة','Reading')
   const menuItem=item=>{
     const symbol=item.kind==='video'?'video':item.kind==='practice'?'quiz':item.kind==='extras'?'download':'book'
@@ -84,6 +84,11 @@ export function mount(root,state,api){
   const infer=()=>{
     const url=new URL(location.href)
     const id=url.searchParams.get('lesson')||({'#lesson-practice':'practice','#course-files':'resources'}[url.hash])
+    // An old bookmark should open the remaining practice when its activity is retired.
+    if(id==='dialogue' && byId(id)<0 && practice){
+      history.replaceState(null,'',urlFor(practice))
+      return byId(practice.id)
+    }
     return Math.max(0,byId(id))
   }
   function jumpLink(i,next,compact){
@@ -126,8 +131,8 @@ export function mount(root,state,api){
     root.querySelector('.lesson-bottom').innerHTML=utility?resume:jumpLink(index-1,false,false)+jumpLink(index+1,true,false)
     const links=root.querySelector('.lesson-links')
     links.innerHTML=plan?
-      link(map,t('خريطة الدرس','Lesson map'))+link(study,t('دراسة الحالة','Case study'))+link(extras,t('المرفقات','Resources'))
-      :link(practice,t('التدريب والحوار','Practice'))+link(extras,t('المرفقات','Resources'))
+      (curr===extras?'':link(map,t('خريطة الدرس','Lesson map')))+link(study,t('دراسة الحالة','Case study'))+link(extras,t('المرفقات','Resources'))
+      :link(practice,t('أسئلة تدريبية','Practice questions'))+link(extras,t('المرفقات','Resources'))
     const context=curr.step?t('الدرس ','Lesson ')+code:plan?'':group?'<bdi>'+topic(group)+'</bdi>':''
     head.innerHTML=`<div class="lesson-context"><span>${escape(where)}</span>${context}</div>
       <h1 tabindex="-1" id="lesson-title" dir="auto">${title(curr)}</h1>`
@@ -143,9 +148,10 @@ export function mount(root,state,api){
         cleanup=mountVideo(surface,part>0?{...curr,startPart:part}:curr,api,media)
         return
       }
-      if(curr.kind==='practice'){cleanup=mountPractice(surface,api,curr.set);return}
+      if(curr.kind==='practice'){cleanup=mountPractice(surface,api,curr.set,label(curr));return}
       if(curr===extras){
         if(archive.length)surface.innerHTML=`<details class="review-copies"><summary>${t('للمراجعة بالعربية والإنجليزية','Bilingual review material')}</summary>${archive.map(menuItem).join('')}</details>`
+        if(map)surface.insertAdjacentHTML('afterbegin','<div class="lesson-links">'+link(map,t('خريطة الدرس','Lesson map'))+'</div>')
         cleanup=mountMaterials(surface,api);return
       }
       surface.innerHTML=`<p class="book-loading" role="status">${t('جارٍ فتح الدرس…','Opening lesson…')}</p>`
