@@ -1,8 +1,8 @@
 {
   "slug": "case-medellin-metrocable-line-k",
-  "publication_date": null,
+  "publication_date": "2026-12-29",
   "standards_sha": "34d48f663176bda0a41c67ad35376152433fa110",
-  "status": "draft_manual_candidate_preparation",
+  "status": "manual_candidate_prepared_pending_native_qa",
   "arabic": {
     "title": "كيف ربطت ميديين أحياءها الجبلية بشبكة المترو عبر النقل المعلق؟",
     "description": "كيف ربطت ميديين أحياءها الجبلية بالمترو عبر الخط كي، وما الذي تكشفه نتائج الوصول والسلامة؟",
@@ -28,12 +28,12 @@
     "channel": "Metro de Medellín",
     "published": "2024-08-15",
     "metadata": "VERIFIED",
-    "playback": "NOT VERIFIED",
-    "embed": "NOT VERIFIED",
-    "disposition": "relevant candidate; do not omit to use native renderer; verify before final gate"
+    "playback": "NOT VERIFIED — direct and embedded player stalled at 0:00, no decoded frames",
+    "embed": "PASS — official YouTube Share > Embed code and its thumbnail/player rendered",
+    "disposition": "Use official embed and fallback watch link; actual playback pending separate runtime test, no claim of playback."
   },
   "speech": "speech-ar.json",
   "cover_claim": "No numerical claim on cover",
-  "gate": "NOT VERIFIED",
+  "gate": "editorial review ready for native manual candidate QA; visual/technical gates not yet run",
   "next_action": "Validate video and speech review; construct date-specific manual branch only after eligible date check, then actual QA."
 }

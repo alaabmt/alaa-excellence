@@ -1,8 +1,8 @@
 {
   "language": "ar",
-  "status": "prepared_manual_diacritization_pending_browser_review",
+  "status": "prepared_and_text_reviewed_audio_not_verified",
   "source": "draft-ar.md",
-  "notes": "References excluded; numerical years and K spelled aloud, brand transliteration once, manually diacritized, no actual audio or device QA. Recheck declension and place names before approval.",
+  "notes": "References excluded; numerical years and K spelled aloud, brand transliteration once, manually diacritized, no actual audio or device QA. Recheck declension and place names before approval. All 38 visible segments match draft lines; number/year/K expansions checked in major claim segments; audio runtime remains not verified.",
   "segments": [
     {
       "ordinal": 0,

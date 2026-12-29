@@ -7,7 +7,7 @@
   "branch": "main",
   "website": "https://tamayuz10x.com",
   "timezone": "Asia/Dubai",
-  "updated_at": "2026-12-29T03:52:14.729Z",
+  "updated_at": "2026-12-29T03:58:12.789Z",
   "workflow_status": "in_progress",
   "current_stage": "final_quality_gate",
   "run_lease": {
@@ -20,7 +20,7 @@
     "artifact_root": "automation/10x-cases/case-medellin-metrocable-line-k/",
     "mode": "daily_production",
     "requested_at": "2026-12-29T03:25:24Z",
-    "candidate_status": "bilingual_editorial_prepared_final_gate_pending",
+    "candidate_status": "editorial_ready_manual_qa_pending",
     "artifacts": [
       "automation/10x-cases/case-medellin-metrocable-line-k/candidate-notes.md",
       "automation/10x-cases/case-medellin-metrocable-line-k/evidence-pack.md",
@@ -31,7 +31,8 @@
       "automation/10x-cases/case-medellin-metrocable-line-k/speech-ar.json",
       "automation/10x-cases/case-medellin-metrocable-line-k/publication-spec.json",
       "automation/10x-cases/case-medellin-metrocable-line-k/flow-metrics.json",
-      "automation/10x-cases/case-medellin-metrocable-line-k/cycle-report-2026-12-29.md"
+      "automation/10x-cases/case-medellin-metrocable-line-k/cycle-report-2026-12-29.md",
+      "automation/10x-cases/case-medellin-metrocable-line-k/quality-review.md"
     ],
     "standards_sha": "34d48f663176bda0a41c67ad35376152433fa110"
   },
@@ -74,7 +75,7 @@
     "duplicate_rule": "Check the checkpoint, repository records, intended artifacts and live destination before publication or delivery.",
     "routine_approval": "Continue without routine editorial approval when authorized; stop for confirmations required by the platform."
   },
-  "next_action": "Verify video and speech layer, then stage and inspect manual QA candidate before release.",
+  "next_action": "Stage pinned manual QA branch; send native manual_qa request atomically; inspect candidate reports, JPEGs and actual mobile screenshots before any release.",
   "last_run": {
     "mode": "daily_primary",
     "date": "2026-12-29",
