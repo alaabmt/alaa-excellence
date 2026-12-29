@@ -1,3 +1,4 @@
+import assert from 'node:assert/strict';
 import { chromium } from 'playwright';
 
 const base = process.env.BASE_URL || 'http://127.0.0.1:8000';
@@ -58,6 +59,73 @@ async function checkViewport(name, viewport) {
 
 await checkViewport('desktop', { width: 1440, height: 1000 });
 await checkViewport('mobile', { width: 390, height: 844 });
+
+
+// Exercise the dynamic account links in an isolated browser. Never use a real session.
+async function checkAcademy(viewport, lang, owner) {
+  const page = await browser.newPage({ viewport });
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  const module = body => ({ contentType: 'application/javascript', body });
+  await page.route('**/*', route => {
+    const url = new URL(route.request().url());
+    if (url.origin !== new URL(base).origin) return route.abort();
+    if (url.pathname === '/assets/js/assessment-auth-client.js') return route.fulfill(module(`
+      const session = { user: { id: 'fixture', email: 'tester@example.org' } };
+      const client = {
+        auth: {
+          getSession: async () => ({ data: { session } }),
+          onAuthStateChange: callback => { window.sessionChanged = callback; }
+        },
+        functions: {
+          async invoke(name, options) {
+            window.catalogRequested = name === 'cphq-lms' && options.body.action === 'catalog';
+            return { data: { owner: ${owner} } };
+          }
+        },
+        from() {
+          return {
+            select() { return this; }, eq() { return this; }, order() { return this; },
+            maybeSingle: async () => ({ data: null }), limit: async () => ({ data: [] })
+          };
+        }
+      };
+      export async function currentSession() { return { client, session }; }
+    `));
+    if (url.pathname === '/assets/js/assessment-reports-client.js') {
+      return route.fulfill(module('export async function listAssessmentReports(){return {reports:[]}} export function openAssessmentReport(){}'));
+    }
+    if (url.pathname === '/assets/js/account-report-auto.js') return route.fulfill(module(''));
+    return route.continue();
+  });
+  try {
+    await page.goto(base + '/account/?lang=' + lang);
+    await page.locator('#history .empty-actions').waitFor({ timeout: 5000 });
+    assert.equal(await page.evaluate(() => window.catalogRequested), true);
+    const links = page.locator('a[href^="https://academy.tamayuz10x.com/"]');
+    if (owner) {
+      assert.deepEqual(await links.evaluateAll(nodes => nodes.map(a => a.href)),
+        ['https://academy.tamayuz10x.com/course.html', 'https://academy.tamayuz10x.com/']);
+      assert.equal(await links.first().textContent(), lang === 'ar' ? 'افتح الدورة' : 'Open course');
+      for (const link of await links.all()) {
+        const box = await link.boundingBox();
+        assert(box && box.x >= 0 && box.x + box.width <= viewport.width);
+      }
+      await page.evaluate(() => window.sessionChanged('SIGNED_OUT', null));
+    }
+    assert.equal(await links.count(), 0);
+    assert.deepEqual(errors, []);
+    console.log('Account academy check passed', viewport.width, lang, owner ? 'owner and sign-out' : 'other user');
+  } finally {
+    await page.close();
+  }
+}
+
+for (const width of [320, 390, 1440]) {
+  for (const lang of ['ar', 'en']) {
+    for (const owner of [true, false]) await checkAcademy({ width, height: 844 }, lang, owner);
+  }
+}
 
 await browser.close();
 console.log('Assessment auth browser smoke test: PASS');
