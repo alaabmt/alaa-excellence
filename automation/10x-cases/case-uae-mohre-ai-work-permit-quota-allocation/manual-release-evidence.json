@@ -1,30 +1,31 @@
 {
-  "checked_at": "2026-12-30T03:45:00Z",
-  "initial_commit": "85a2b0aa7234ee2b9f7fd8f6fdb8a8b44749a19c",
-  "generated_assets_commit": "16de09b71025c73cb66b43fd5ef35847d1091949",
-  "live": {
-    "ar": {
-      "url": "https://tamayuz10x.com/case-uae-mohre-ai-work-permit-quota-allocation.html",
-      "title": true,
-      "canonical": true,
-      "hreflang": true,
-      "og": true,
-      "image": "1200x630",
-      "pillars": 8
-    },
-    "en": {
-      "url": "https://tamayuz10x.com/en/case-uae-mohre-ai-work-permit-quota-allocation.html",
-      "title": true,
-      "canonical": true,
-      "hreflang": true,
-      "og": true,
-      "image": "1200x630",
-      "pillars": 8
-    },
-    "indexes": {
-      "ar": true,
-      "en": true
-    }
+  "checked_at": "2026-12-30T03:56:30Z",
+  "final_head": "8f6059108eba5345b227d750f4f81262d2f6837a",
+  "actions": {
+    "site_health": 52674425976,
+    "arabic_gate": 52674426017,
+    "disclaimer": 52674426001,
+    "date_integrity": 52674426056,
+    "sitemap": 52674425989,
+    "social_cards": 52674425932
   },
-  "tts": "pending_followup"
+  "pages": {
+    "run_id": 52674424153,
+    "conclusion": "success"
+  },
+  "live_verification": {
+    "ar": true,
+    "en": true,
+    "index_ar": true,
+    "index_en": true,
+    "images": "1200x630",
+    "pillars": 8,
+    "canonical_hreflang_og_twitter_schema": true
+  },
+  "followups": {
+    "tts": "pending",
+    "video_playback": "not_verified",
+    "mobile": "not_verified",
+    "social_crawler": "not_verified"
+  }
 }

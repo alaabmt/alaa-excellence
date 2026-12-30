@@ -7,20 +7,16 @@
   "branch": "main",
   "website": "https://tamayuz10x.com",
   "timezone": "Asia/Dubai",
-  "updated_at": "2026-12-30T03:45:00Z",
-  "workflow_status": "in_progress",
-  "current_stage": "actions_and_pages",
-  "run_lease": {
-    "owner": "chat-daily-20261230",
-    "acquired_at": "2026-12-30T03:30:32.000Z",
-    "expires_at": "2026-12-30T05:20:32.000Z"
-  },
+  "updated_at": "2026-12-30T03:56:30Z",
+  "workflow_status": "completed",
+  "current_stage": "completed",
+  "run_lease": null,
   "current_item": {
     "slug": "case-uae-mohre-ai-work-permit-quota-allocation",
     "artifact_root": "automation/10x-cases/case-uae-mohre-ai-work-permit-quota-allocation/",
     "mode": "daily_production",
     "requested_at": "2026-12-30T03:30:32.000Z",
-    "candidate_status": "published_live_pending_final_qa",
+    "candidate_status": "published_live_verified_runtime_followups_open",
     "artifacts": [
       "automation/10x-cases/case-uae-mohre-ai-work-permit-quota-allocation/candidate-notes.md",
       "automation/10x-cases/case-uae-mohre-ai-work-permit-quota-allocation/evidence-pack.md",
@@ -84,146 +80,124 @@
     "duplicate_rule": "Check the checkpoint, repository records, intended artifacts and live destination before publication or delivery.",
     "routine_approval": "Continue without routine editorial approval when authorized; stop for confirmations required by the platform."
   },
-  "next_action": "Verify final Actions and Pages after generated-card synchronization, then save live-verification and completion report.",
+  "next_action": "Next eligible local date only: check daily status and pending independent post-publication review/runtime followups, never duplicate this published case.",
   "last_run": {
     "mode": "daily_primary",
-    "date": "2026-12-29",
-    "status": "completed_published_live_verified_followups_open",
-    "started_at": "2026-12-29T03:25:24Z",
-    "checkpoint_prepared_at": "2026-12-29T03:42:56.148Z",
-    "starting_head": "34d48f663176bda0a41c67ad35376152433fa110",
+    "date": "2026-12-30",
+    "status": "completed_published_live_verified_runtime_followups_open",
+    "started_at": "2026-12-30T03:30:32Z",
+    "checkpoint_prepared_at": "2026-12-30T03:56:30Z",
+    "starting_head": "9c73428803e6856a92c6efb4dc2cb2174b752529",
     "last_checkpoint": "completed",
-    "current_item": "case-medellin-metrocable-line-k",
-    "report_path": "automation/10x-cases/case-medellin-metrocable-line-k/publication-report.md",
-    "flow_metrics_path": "automation/10x-cases/case-medellin-metrocable-line-k/flow-metrics.json",
-    "qa_run": 52445119316,
-    "pages_run": 52445740301,
-    "completed_at": "2026-12-29T04:07:27.665Z",
-    "initial_publication_commit": "8f5be0c9d27b6a419c5857f2a419a6a1ab9852ab",
-    "final_content_commit": "d66386e896c38c48c1717a28457f348d49c4f445"
+    "current_item": "case-uae-mohre-ai-work-permit-quota-allocation",
+    "report_path": "automation/10x-cases/case-uae-mohre-ai-work-permit-quota-allocation/publication-report.md",
+    "flow_metrics_path": "automation/10x-cases/case-uae-mohre-ai-work-permit-quota-allocation/flow-metrics.json",
+    "qa_run": 52674426017,
+    "pages_run": 52674424153,
+    "completed_at": "2026-12-30T03:56:30Z",
+    "initial_publication_commit": "85a2b0aa7234ee2b9f7fd8f6fdb8a8b44749a19c",
+    "final_content_commit": "8f6059108eba5345b227d750f4f81262d2f6837a"
   },
   "last_completed_item": {
-    "slug": "case-medellin-metrocable-line-k",
-    "artifact_root": "automation/10x-cases/case-medellin-metrocable-line-k/",
+    "slug": "case-uae-mohre-ai-work-permit-quota-allocation",
+    "artifact_root": "automation/10x-cases/case-uae-mohre-ai-work-permit-quota-allocation/",
     "mode": "daily_production",
-    "requested_at": "2026-12-29T03:25:24Z",
+    "requested_at": "2026-12-30T03:30:32Z",
     "candidate_status": "published_live_verified_runtime_followups_open",
+    "standards_sha": "220674803030c1f7bab7774dcf1c6adbecadb105",
     "artifacts": [
-      "automation/10x-cases/case-medellin-metrocable-line-k/candidate-notes.md",
-      "automation/10x-cases/case-medellin-metrocable-line-k/evidence-pack.md",
-      "automation/10x-cases/case-medellin-metrocable-line-k/backcasting-and-10x-analysis.md",
-      "automation/10x-cases/case-medellin-metrocable-line-k/draft-ar.md",
-      "automation/10x-cases/case-medellin-metrocable-line-k/draft-en.md",
-      "automation/10x-cases/case-medellin-metrocable-line-k/editorial-review.md",
-      "automation/10x-cases/case-medellin-metrocable-line-k/speech-ar.json",
-      "automation/10x-cases/case-medellin-metrocable-line-k/publication-spec.json",
-      "automation/10x-cases/case-medellin-metrocable-line-k/flow-metrics.json",
-      "automation/10x-cases/case-medellin-metrocable-line-k/cycle-report-2026-12-29.md",
-      "automation/10x-cases/case-medellin-metrocable-line-k/quality-review.md",
-      "automation/10x-cases/case-medellin-metrocable-line-k/manual-release-evidence.json",
-      "automation/10x-cases/case-medellin-metrocable-line-k/publication-report.md"
+      "automation/10x-cases/case-uae-mohre-ai-work-permit-quota-allocation/candidate-notes.md",
+      "automation/10x-cases/case-uae-mohre-ai-work-permit-quota-allocation/evidence-pack.md",
+      "automation/10x-cases/case-uae-mohre-ai-work-permit-quota-allocation/backcasting-and-10x-analysis.md",
+      "automation/10x-cases/case-uae-mohre-ai-work-permit-quota-allocation/draft-ar.md",
+      "automation/10x-cases/case-uae-mohre-ai-work-permit-quota-allocation/draft-en.md",
+      "automation/10x-cases/case-uae-mohre-ai-work-permit-quota-allocation/company-insider-critique.md",
+      "automation/10x-cases/case-uae-mohre-ai-work-permit-quota-allocation/bilingual-parity.md",
+      "automation/10x-cases/case-uae-mohre-ai-work-permit-quota-allocation/quality-review.md",
+      "automation/10x-cases/case-uae-mohre-ai-work-permit-quota-allocation/publication-spec.json",
+      "automation/10x-cases/case-uae-mohre-ai-work-permit-quota-allocation/flow-metrics.json",
+      "automation/10x-cases/case-uae-mohre-ai-work-permit-quota-allocation/publication-report.md",
+      "automation/10x-cases/case-uae-mohre-ai-work-permit-quota-allocation/manual-release-evidence.json",
+      "automation/10x-cases/case-uae-mohre-ai-work-permit-quota-allocation/cycle-report-2026-12-30.md",
+      "case-uae-mohre-ai-work-permit-quota-allocation.html",
+      "en/case-uae-mohre-ai-work-permit-quota-allocation.html",
+      "articles.html",
+      "en/articles.html",
+      "data/article-publication-dates.json",
+      "data/article-covers.json",
+      "sitemap.xml"
     ],
-    "standards_sha": "34d48f663176bda0a41c67ad35376152433fa110",
-    "manual_candidate": {
-      "branch": "tenx-manual/medellin-2026-12-29",
-      "commit": "7b5fd5c744ec6a002975ae6750a20f8ee3d52236",
-      "base": "57bb0327b01f9be008ed2a63b61b153951c56bfc",
-      "status": "staged",
-      "video": "https://www.youtube.com/watch?v=vc-7qTdmhzg"
-    },
-    "manual_qa": {
-      "status": "released_and_pages_verified",
-      "candidate_sha": "2a0d6998e9c3dee0ae1704329dafd17926c057de",
-      "qa_run_id": 52445119316,
-      "bundle_sha": "a84a3358b68983a0bea4567218b1266a31e9fb4f35931b8b737429343c90a88f",
-      "base_sha": "c8e4cd4f4c19d0b63bf5f94437361134a17d7328"
-    },
     "quality_review": {
-      "path": "automation/10x-cases/case-medellin-metrocable-line-k/quality-review.md",
+      "path": "automation/10x-cases/case-uae-mohre-ai-work-permit-quota-allocation/quality-review.md",
       "status": "editorial_technical_visual_pass_live_verified_runtime_followups_open"
     },
     "publishing": {
       "status": "published_live_bilingual_content_and_indexes_verified_followups_open",
-      "date": "2026-12-29",
-      "arabic_url": "https://tamayuz10x.com/case-medellin-metrocable-line-k.html",
-      "english_url": "https://tamayuz10x.com/en/case-medellin-metrocable-line-k.html",
-      "candidate_sha": "2a0d6998e9c3dee0ae1704329dafd17926c057de",
-      "qa_run_id": 52445119316,
-      "bundle_sha": "a84a3358b68983a0bea4567218b1266a31e9fb4f35931b8b737429343c90a88f",
-      "initial_publication_commit": "8f5be0c9d27b6a419c5857f2a419a6a1ab9852ab",
-      "final_content_commit": "d66386e896c38c48c1717a28457f348d49c4f445",
+      "date": "2026-12-30",
+      "arabic_url": "https://tamayuz10x.com/case-uae-mohre-ai-work-permit-quota-allocation.html",
+      "english_url": "https://tamayuz10x.com/en/case-uae-mohre-ai-work-permit-quota-allocation.html",
+      "candidate_sha": "85a2b0aa7234ee2b9f7fd8f6fdb8a8b44749a19c",
+      "initial_publication_commit": "85a2b0aa7234ee2b9f7fd8f6fdb8a8b44749a19c",
+      "final_content_commit": "8f6059108eba5345b227d750f4f81262d2f6837a",
       "pages": {
-        "head_sha": "d66386e896c38c48c1717a28457f348d49c4f445",
-        "run_id": 52445740301,
+        "head_sha": "8f6059108eba5345b227d750f4f81262d2f6837a",
+        "run_id": 52674424153,
         "conclusion": "success"
       },
       "actions": [
         {
-          "id": 52445673009,
+          "id": 52674425976,
           "name": "Site health QA",
           "status": "completed",
           "conclusion": "success"
         },
         {
-          "id": 52445673110,
-          "name": "Preventive Engineering terminology",
+          "id": 52674426017,
+          "name": "Arabic editorial gate",
           "status": "completed",
           "conclusion": "success"
         },
         {
-          "id": 52445672986,
-          "name": "Qur'anic Reflection Al-Hadid Candidate QA",
-          "status": "completed",
-          "conclusion": "success"
-        },
-        {
-          "id": 52445673061,
-          "name": "Generate social share cards",
-          "status": "completed",
-          "conclusion": "success"
-        },
-        {
-          "id": 52445672988,
-          "name": "Article date integrity",
-          "status": "completed",
-          "conclusion": "success"
-        },
-        {
-          "id": 52445672896,
-          "name": "Maintain sitemap and crawlability",
-          "status": "completed",
-          "conclusion": "success"
-        },
-        {
-          "id": 52445672930,
+          "id": 52674426001,
           "name": "Validate article editorial disclaimer",
           "status": "completed",
           "conclusion": "success"
         },
         {
-          "id": 52445673013,
-          "name": "Arabic editorial gate",
+          "id": 52674426056,
+          "name": "Article date integrity",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 52674425989,
+          "name": "Maintain sitemap and crawlability",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 52674425932,
+          "name": "Generate social share cards",
           "status": "completed",
           "conclusion": "success"
         }
       ],
       "live_verification": {
-        "checked_at": "2026-12-29T04:06:26.601Z",
-        "ar_en_page": "PASS opened public pages with correct body/title/date and 8 pillars each",
-        "ar_en_index": "PASS each one visible first card, AR 9 min EN 8 min",
-        "ar_en_loaded_jpeg": "PASS actual both 1200×630",
-        "sitemap": "PASS one canonical URL per language on exact deployed head",
-        "canonical_hreflang_og_twitter_schema": "PASS actual public DOM Article/BreadcrumbList and image metadata",
-        "candidate_mobile": "PASS native 340/390/454 both; 390 actual visual review",
-        "video_thumbnail": "PASS 480×360 both",
-        "video_embed_player": "PASS actual public both 980×551 official YouTube frame with Play control",
-        "video_playback": "NOT VERIFIED earlier direct and embed stalled 0:00; no confirmed site defect",
-        "audible_tts": "NOT VERIFIED managed browser speechSynthesis undefined; controls visible",
-        "speech_layer": "38 aligned Arabic elements",
-        "http_numeric": "NOT VERIFIED (browser did not expose numeric navigation status)",
-        "live_mobile": "NOT VERIFIED; native candidate mobile PASS",
+        "checked_at": "2026-12-30T03:46:00Z",
+        "ar_en_page": "PASS public pages opened with correct body/title/date; 8 pillars each",
+        "ar_en_index": "PASS first card in Arabic and English index",
+        "ar_en_loaded_jpeg": "PASS actual 1200x630 both",
+        "sitemap": "PASS generated by workflow and deployed",
+        "canonical_hreflang_og_twitter_schema": "PASS canonical, reciprocal hreflang, OG/Twitter and Article JSON-LD",
+        "candidate_mobile": "NOT VERIFIED in native mobile this cycle",
+        "video_thumbnail": "NOT APPLICABLE; contextual video cited, not embedded",
+        "video_playback": "NOT VERIFIED",
+        "audible_tts": "NOT VERIFIED; managed browser speechSynthesis unavailable",
+        "speech_layer": "PENDING SEPARATE FOLLOW-UP",
+        "http_numeric": "NOT VERIFIED",
+        "live_mobile": "NOT VERIFIED",
         "social_crawler": "NOT VERIFIED",
-        "report_path": "automation/10x-cases/case-medellin-metrocable-line-k/publication-report.md"
+        "report_path": "automation/10x-cases/case-uae-mohre-ai-work-permit-quota-allocation/publication-report.md"
       }
     }
   },
@@ -656,10 +630,12 @@
   ],
   "daily_content_cycle": {
     "date": "2026-12-30",
-    "status": "in_progress",
+    "status": "completed",
     "slug": "case-uae-mohre-ai-work-permit-quota-allocation",
-    "slugs": [],
-    "published": false,
+    "slugs": [
+      "case-uae-mohre-ai-work-permit-quota-allocation"
+    ],
+    "published": true,
     "report": "automation/10x-cases/case-uae-mohre-ai-work-permit-quota-allocation/cycle-report-2026-12-30.md",
     "flow_metrics": "automation/10x-cases/case-uae-mohre-ai-work-permit-quota-allocation/flow-metrics.json"
   },
