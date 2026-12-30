@@ -127,3 +127,6 @@ html[dir=rtl] .domain-card>.icon{transform:rotate(90deg)}
 @media(max-width:1100px){
  .in-directory .toc{max-height:none}
 }
+
+/* The return link on a resource page is text, unlike the two compact arrows. */
+.in-directory .quick-nav a.utility-link{width:auto;overflow-wrap:anywhere;text-align:center}

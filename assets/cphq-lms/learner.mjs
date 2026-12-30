@@ -173,7 +173,7 @@ export function mount(root,state,api){
     const link=(i,text,style='')=>i&&i!==curr?`<a ${ref(i)} class="${style}">${text}</a>`:''
     const returning=archive.includes(curr)?extras:curr===courseMap?opening[0]:curr===study?map:steps[0]
     const utility=plan&&index>=count
-    const resume=link(returning,returning===extras?t('المرفقات','Resources'):returning===map?t('خريطة الدرس','Lesson map'):returning===opening[0]?t('مقدمة الدورة','Introduction'):t('ابدأ الدرس','Start lesson'),'advance')
+    const resume=link(returning,returning===extras?t('المرفقات','Resources'):returning===map?t('خريطة الدرس','Lesson map'):returning===opening[0]?t('مقدمة الدورة','Introduction'):t('ابدأ الدرس','Start lesson'),'advance utility-link')
     root.querySelector('.quick-nav').innerHTML=utility?resume:jumpLink(index-1,false,true)+jumpLink(index+1,true,true)
     root.querySelector('.lesson-bottom').innerHTML=utility?resume:jumpLink(index-1,false,false)+jumpLink(index+1,true,false)
     const links=root.querySelector('.lesson-links')
