@@ -97,6 +97,20 @@
 .tx-study-result details {margin-block-start:10px}
 .tx-study-result summary {background:#fff;text-align:start}
 .tx-study-result details p {border-block-end:1px solid var(--tx-edge);padding-block:8px}
+.tx-study .tx-feedback {text-align:start;padding:0;background:transparent}
+.tx-feedback > div {
+  padding:12px 16px;
+  margin-block:10px;
+  border-radius:10px;
+  border-inline-start:4px solid var(--accent);
+  background:var(--surface);
+}
+.tx-feedback .tx-feedback-best {--accent:#09655d;--surface:#eef9f6}
+.tx-feedback .tx-feedback-pick {--accent:#8a4322;--surface:#fff5ef}
+.tx-feedback .tx-feedback-duel {--accent:#785818;--surface:#fffaec}
+.tx-study .tx-feedback h4 {color:var(--accent);font-size:1rem}
+.tx-study .tx-feedback > div p {margin:4px 0 0}
+.tx-feedback > small {margin-block-start:12px;color:#435a70;line-height:1.55}
 .tx-study-review button {min-width:56px}
 @media (max-width:520px) {
   .tx-study {border-radius:16px}

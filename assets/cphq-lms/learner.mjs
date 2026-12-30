@@ -4,7 +4,7 @@ import {hierarchy} from './hierarchy.mjs?v=module6'
 import {outline,practiceCount} from './outline.mjs?v=practice12'
 import {mountVideo,clock} from './watch.mjs?v=module6'
 import {checkedURL} from './transfer.mjs'
-import {mountPractice} from './practice.mjs?v=practice12'
+import {mountPractice} from './practice.mjs?v=feedback13'
 import {mountMaterials} from './materials.mjs?v=player4'
 
 const pages={
