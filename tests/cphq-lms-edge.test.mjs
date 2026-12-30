@@ -1,5 +1,6 @@
 // Run with node --test tests/cphq-lms-edge.test.mjs. No credentials, network or real course assets.
 import test from 'node:test'
+import {hierarchy} from '../assets/cphq-lms/hierarchy.mjs'
 import {outline,practiceCount} from '../assets/cphq-lms/outline.mjs'
 import './cphq-private-access.test.mjs'
 import assert from 'node:assert/strict'
@@ -287,4 +288,35 @@ test('A short practice set ends the lesson without adding a second exercise', ()
   assert.equal(practiceCount(result.practice.spec.count,'hqp',ar),'٥ أسئلة')
   assert.equal(practiceCount(result.practice.spec.count,'hqp',en),'5 questions')
   assert.equal(outline([{items:[{id:'clip'}]}],ar).practice.title,'أسئلة تدريبية')
+})
+
+test('Course orientation, domain overview and lesson activities have distinct bilingual levels',()=>{
+  const named=(code,en)=>({code,ar:'عنوان '+code,en})
+  const plan={
+    path:[named('2','Topic'),named('B','Subject'),named('2.B.3','Lesson name')],
+    open:['welcome','overview'],code:'2.B.3',
+    labels:{welcome:named('start','Welcome'),overview:named('intro','Overview')},
+    steps:[{...named('step','Activity name'),items:['one','two'],textEn:'Look for <examples>.'}]
+  }
+  const items=['welcome','overview','one','two','guide'].map(id=>({id,info:id==='guide'?{plan}:{}}))
+  const escape=value=>String(value).replaceAll('<','&lt;').replaceAll('>','&gt;')
+  for(const lang of ['ar','en']){
+    const t=(ar,en)=>lang==='ar'?ar:en
+    const tree=outline([{items}],t)
+    const view=hierarchy(tree.plan,{t,escape},escape)
+    const contents=view.contents(tree,view.title)
+    assert.match(contents,/Welcome[^]*<h3>[^]*Topic[^]*Overview[^]*<h4>[^]*2\.B<[^]*Subject[^]*<h5>[^]*2\.B\.3<[^]*Lesson name[^]*Activity name/)
+    assert.equal(contents.match(/Activity name/g).length,1)
+    assert.equal(view.label(tree.steps[0]),plan.steps[0][lang])
+    const lesson=view.heading(tree.steps[0],'1/1','')
+    assert.match(lesson,/<h1 [^]*Lesson name[^]*<\/h1>[^]*<h2>[^]*Activity name[^]*<\/h2>/)
+    assert.ok(lesson.includes('class="path-name" lang="'+lang+'"'))
+    assert.ok(!lesson.includes('<examples>'))
+    if(lang==='en')assert.ok(lesson.includes('&lt;examples&gt;'))
+    const partial=outline([{items:items.slice(1)}],t)
+    const remaining=view.contents(partial,view.title)
+    assert.doesNotMatch(remaining,/Welcome/)
+    assert.match(remaining,/Topic[^]*Overview/)
+    assert.doesNotMatch(view.heading(partial.opening[0],'',''),/Lesson name/)
+  }
 })

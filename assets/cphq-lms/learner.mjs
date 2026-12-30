@@ -1,3 +1,4 @@
+import {hierarchy} from './hierarchy.mjs?v=path5'
 import {outline,practiceCount} from './outline.mjs?v=quiz3'
 import {mountVideo,clock} from './watch.mjs?v=player4'
 import {checkedURL} from './transfer.mjs'
@@ -31,8 +32,10 @@ export function mount(root,state,api){
   const study=tools.find(i=>i.info?.format==='case')
   const byId=id=>sequence.findIndex(i=>i.id===id||i.parts?.some(p=>p.id===id))
   const urlFor=(item,l=lang)=>'/cphq-course.html?lang='+l+'&lesson='+encodeURIComponent(item.id)
-  const label=item=>item.info?.label || item.title
-  const title=item=>escape(arabicTitle(label(item)))
+  const format=value=>escape(arabicTitle(value))
+  const path=hierarchy(plan,api,format)
+  const {label,title}=path
+  const courseMap=tools.find(i=>i.info?.format==='map' && i!==map)
   const ref=item=>` data-go="${item.id}" href="${escape(urlFor(item))}"`
   const meta=item=>item.set ? practiceCount(item.spec.count,item.set,t) : item.kind==='video' ? (item.info?.duration ? clock(item.info.duration) : t('فيديو','Video')) :
     item.info?.minutes ? item.info.minutes+t(' د',' min') : t('قراءة','Reading')
@@ -43,12 +46,11 @@ export function mount(root,state,api){
     const option=item.spec?.optional?`<em class="optional">${t('اختياري','Optional')}</em>`:''
     const detail=item.step?`<span class="step-meta">${icon(symbol)}<small dir="auto">${duration}</small>${option}</span>`:''
     return `<a class="toc-row${item.step?' step-row':''}" ${item.revisionId?'data-resource="'+item.id+'"':''} ${ref(item)}>
-      ${marker}<span><bdi>${title(item)}</bdi>${detail}</span>${item.step?'':'<small dir="auto">'+duration+'</small>'}</a>`
+      ${marker}<span>${title(item)}${detail}</span>${item.step?'':'<small dir="auto">'+duration+'</small>'}</a>`
   }
   const section=(text,list)=>list.length?`<div class="toc-group"><h3>${text}</h3>${list.map(menuItem).join('')}</div>`:''
   const navContent=plan?
-    section(t('قبل الدرس','Getting started'),opening)+
-    section(t('الدرس ','Lesson ')+code+' · '+t('التخطيط الاستراتيجي','Strategic planning'),steps)+
+    path.contents({opening,steps},menuItem,section)+
     section(t('دروس أخرى','More lessons'),other)+
     section(t('الخرائط والتطبيق والمرفقات','Maps, case study and resources'),[...tools,extras])
     :null
@@ -58,7 +60,7 @@ export function mount(root,state,api){
       <button type="button" id="contents-toggle" aria-controls="course-index" aria-expanded="false">
         <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 5h2m4 0h12M3 12h2m4 0h12M3 19h2m4 0h12"/></svg>
         ${t('محتوى الدورة','Contents')}</button>
-      <div class="wide-kicker">CPHQ</div>
+      <div class="wide-kicker">${format(path.course||'CPHQ')}</div>
       <div class="quick-nav"></div>
     </nav>
     <div class="lesson-body">
@@ -76,10 +78,18 @@ export function mount(root,state,api){
     </div>
   </div>`
   const menu=root.querySelector('#course-index'), toggle=root.querySelector('#contents-toggle')
+  const lessonGroup=menu.querySelector('.path-lesson')
   const surface=root.querySelector('.lesson-surface')
   const head=root.querySelector('.lesson-head')
-  const sideOpen=b=>{menu.classList.toggle('is-open',b);toggle.setAttribute('aria-expanded',String(b))}
+  const sideOpen=b=>{
+    menu.classList.toggle('is-open',b)
+    toggle.setAttribute('aria-expanded',String(b))
+    if(b && sequence[index]?.step && lessonGroup)lessonGroup.open=true
+  }
   toggle.onclick=()=>{sideOpen(!menu.classList.contains('is-open'))}
+  menu.onkeydown=e=>{
+    if(e.key==='Escape' && menu.classList.contains('is-open')){sideOpen(false);toggle.focus()}
+  }
   root.querySelector('[data-refresh]').onclick=()=>api.reload()
   const infer=()=>{
     const url=new URL(location.href)
@@ -96,7 +106,7 @@ export function mount(root,state,api){
     const lesson=sequence[i],text=next?t('التالي','Next'):t('السابق','Previous')
     if(!lesson)return ''
     return `<a class="${next?'advance':'backtrack'}" ${ref(lesson)}>
-      ${next?'':caret}<span>${text}${compact?'':`<bdi>${title(lesson)}</bdi>`}</span>${next?caret:''}</a>`
+      ${next?'':caret}<span>${text}${compact?'':`<bdi>${format(label(lesson))}</bdi>`}</span>${next?caret:''}</a>`
   }
   async function render(focus){
     const v=++version
@@ -106,7 +116,7 @@ export function mount(root,state,api){
     const alive=()=>!retired && v===version
     const optional=curr.spec?.optional?t(' · اختياري',' · Optional'):''
     const where=curr.step?t('النشاط ','Activity ')+curr.step+t(' من ',' of ')+steps.length+optional
-      :plan?opening.includes(curr)?t('قبل الدرس','Getting started'):archive.includes(curr)?t('للمراجعة','Review'):t('مواد مساندة','Resources')
+      :plan?opening.includes(curr)?t('مقدمة','Introduction'):archive.includes(curr)?t('للمراجعة','Review'):t('مواد مساندة','Resources')
       :index<count?t('الدرس','Lesson')+' '+(index+1)+t(' من ',' of ')+count:label(curr)
     const group=modules[curr.group]
     for(const el of root.querySelectorAll('.toc-row[data-go]')){
@@ -116,6 +126,7 @@ export function mount(root,state,api){
     const selected=archive.includes(curr)?extras.id:curr.id
     if(selected!==curr.id)menu.querySelector('[data-go="resources"]')?.setAttribute('aria-current','page')
     const chosen=menu.querySelector('[aria-current="page"]')
+    if(curr.step && lessonGroup)lessonGroup.open=true
     if(chosen&&menu.clientHeight){
       const a=chosen.getBoundingClientRect(),b=menu.getBoundingClientRect()
       if(a.bottom>b.bottom-12||a.top<b.top+45)menu.scrollTop+=a.top-b.top-65
@@ -124,18 +135,20 @@ export function mount(root,state,api){
     const language=document.querySelector('#course-header .language')
     if(language)language.href=urlFor(curr,t('en','ar'))
     const link=(i,text,style='')=>i&&i!==curr?`<a ${ref(i)} class="${style}">${text}</a>`:''
-    const returning=archive.includes(curr)?extras:curr===tools[0]?opening[0]:curr===study?map:steps[0]
+    const returning=archive.includes(curr)?extras:curr===courseMap?opening[0]:curr===study?map:steps[0]
     const utility=plan&&index>=count
     const resume=link(returning,returning===extras?t('المرفقات','Resources'):returning===map?t('خريطة الدرس','Lesson map'):returning===opening[0]?t('مقدمة الدورة','Introduction'):t('ابدأ الدرس','Start lesson'),'advance')
     root.querySelector('.quick-nav').innerHTML=utility?resume:jumpLink(index-1,false,true)+jumpLink(index+1,true,true)
     root.querySelector('.lesson-bottom').innerHTML=utility?resume:jumpLink(index-1,false,false)+jumpLink(index+1,true,false)
     const links=root.querySelector('.lesson-links')
-    links.innerHTML=plan?
+    const introductory=opening.includes(curr)
+    links.innerHTML=plan && introductory?
+      link(courseMap,t('خريطة الدورة','Course map'))+link(extras,t('المرفقات','Resources'))
+      :plan?
       (curr===extras?'':link(map,t('خريطة الدرس','Lesson map')))+link(study,t('دراسة الحالة','Case study'))+link(extras,t('المرفقات','Resources'))
       :link(practice,t('أسئلة تدريبية','Practice questions'))+link(extras,t('المرفقات','Resources'))
     const context=curr.step?t('الدرس ','Lesson ')+code:plan?'':group?'<bdi>'+topic(group)+'</bdi>':''
-    head.innerHTML=`<div class="lesson-context"><span>${escape(where)}</span>${context}</div>
-      <h1 tabindex="-1" id="lesson-title" dir="auto">${title(curr)}</h1>`
+    head.innerHTML=path.heading(curr,where,context)
     if(focus){window.scrollTo({top:0,behavior:'instant'});head.querySelector('h1').focus({preventScroll:true})}
     surface.className='lesson-surface '+(isVideo?'lesson-film':'lesson-page')
     surface.replaceChildren()
