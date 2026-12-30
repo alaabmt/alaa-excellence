@@ -320,3 +320,39 @@ test('Course orientation, domain overview and lesson activities have distinct bi
     assert.doesNotMatch(view.heading(partial.opening[0],'',''),/Lesson name/)
   }
 })
+
+test('Lesson practice keeps legacy progress IDs and uses a separate question route', () => {
+  const en=(_,s)=>s
+  const set='practice-4-10'
+  const steps=[{items:[],set:'hqp',count:5},{items:['example'],lessonCode:'4.B.5'},
+    {items:[],set,count:5,lessonCode:'4.B.5'},{items:[],set},{items:[],set:'other'}]
+  const {sequence,practice}=outline([{items:[{id:'map',info:{plan:{steps}}},{id:'example',kind:'video'}]}],en)
+  assert.equal(practice.id,'practice')
+  assert.deepEqual(sequence.slice(0,3).map(i=>i.id),['practice','example',set])
+  assert.equal(sequence.filter(i=>i.kind==='practice').length,2)
+  assert.equal(sequence[2].spec.lessonCode,'4.B.5')
+  assert.equal(practiceCount(5,set,en),'5 questions')
+})
+
+test('Only the owner can fetch lesson questions and review an active item after a valid choice', async () => {
+  const {io,call}=fixture()
+  const set='practice-4-10'
+  const id='CPHQ-L4.10-P01'
+  const item={id,stem:'Example',task:['Which?'],choices:[['One'],['Two'],['Three'],['Four']]}
+  const answer={correct_index:2,rationales:[['A'],['B'],['C'],['D']]}
+  let reads=0
+  io.materials=async()=>{
+    reads++
+    return {questions:{[set]:[{...item,...answer}],hqp:[{id:'old'}]},answers:{[id]:answer}}
+  }
+  await call('practice',{set},403,'student')
+  await call('explain',{id,choice:0},403,'student')
+  assert.equal(reads,0)
+  assert.deepEqual(await call('practice',{set}),{questions:[item]})
+  assert.deepEqual(await call('practice',{set:'hqp'}),{questions:[{id:'old'}]})
+  await call('practice',{set:'practice-4-9'},404)
+  await call('explain',{id},400)
+  await call('explain',{id,choice:4},400)
+  await call('explain',{id:'CPHQ-L4.10-P02',choice:1},404)
+  assert.deepEqual(await call('explain',{id,choice:0}),answer)
+})

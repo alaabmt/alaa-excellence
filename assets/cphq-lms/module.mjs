@@ -26,6 +26,7 @@ export function learningModule(tree,api,path,{ref,meta,format,map}){
   const activities=[...overview,...steps]
   const separate=Boolean(plan.course?.modules?.length)
   const resources=separate?tools.filter(i=>i.info?.format!=='map'||i===map):tools
+  const quizzes=steps.filter(i=>i.kind==='practice'&&i.set!=='a1')
   const required=activities.filter(i=>!i.spec?.optional)
   const track=[...opening,...steps]
   const progress=createProgress(viewer,track,map?.revisionId)
@@ -126,6 +127,11 @@ export function learningModule(tree,api,path,{ref,meta,format,map}){
       if(m)return m+' '+t(ar,en)
       return activities.filter(i=>i.kind===kind).every(done)?t(arDone,enDone):t('الوقت غير محدد','Duration unavailable')
     }
+    const outstanding=quizzes.filter(i=>!done(i))
+    const remainingCount=outstanding.reduce((sum,i)=>sum+(Number(i.spec?.count)||0),0)
+    const practiceSummary=outstanding.length
+      ?meta({...outstanding[0],spec:{count:remainingCount}})
+      :t('اكتمل التدريب','Practice completed')
     const caption=localized(syllabus?.aim)
     const objectives=Array.isArray(syllabus?.outcomes)?syllabus.outcomes.map(localized).filter(Boolean):[]
     const action=next===last?t('تابع التعلّم','Resume learning'):finished?t('النشاط التالي','Continue'):t('ابدأ المجال','Start module')
@@ -138,7 +144,7 @@ export function learningModule(tree,api,path,{ref,meta,format,map}){
           <div class="module-stats">
             <span>${icon('video')}${time('video','دقيقة فيديو متبقية','min of videos left','اكتملت الفيديوهات','Videos complete')}</span>
             <span>${icon('book')}${time('reading','دقيقة قراءة متبقية','min of reading left','اكتملت القراءات','Readings complete')}</span>
-            ${practice?`<span>${icon('quiz')}${done(practice)?t('اكتمل التدريب','Practice completed'):meta(practice)}</span>`:''}
+            ${quizzes.length?`<span>${icon('quiz')}${practiceSummary}</span>`:''}
           </div>
           ${caption?`<p>${format(caption)}</p>`:''}
           ${objectives.length?`<details class="module-objectives">
@@ -162,10 +168,10 @@ export function learningModule(tree,api,path,{ref,meta,format,map}){
   }
   const searchLabel=separate?t('ابحث في المجال','Search in module'):t('ابحث في الدورة','Search in course')
   function navigation(){
-    const grade=practice?`<details class="practice-result">${heading(t('نتيجة التدريب','Practice score'),'span')}
-      <p class="module-grade" data-grade></p></details>`:''
+    const grade=i=>`<details class="practice-result">${heading(t('نتيجة التدريب','Practice score'),'span')}
+      <p class="module-grade" data-grade="${i.id}"></p></details>`
     const jump=i=>`<a class="module-entry" ${ref(i)}>
-      <span data-status="${i.id}">${circle(done(i),glyph(i))}</span><span>${title(i)}</span></a>${i===practice?grade:''}`
+      <span data-status="${i.id}">${circle(done(i),glyph(i))}</span><span>${title(i)}</span></a>${quizzes.includes(i)?grade(i):''}`
     const navCard=card=>card.items.length?`<details class="nav-lesson" data-code="${format(card.entry.code)}">
       <summary>${lessonHead(card,'h5')}${icon('down')}</summary>
       ${lessonSections(card).map(g=>`<details class="nav-section" ${g.materials?'':'open'}>
@@ -193,7 +199,7 @@ export function learningModule(tree,api,path,{ref,meta,format,map}){
             ${Array.from(lessons.values(),navCard).join('')}
           </details>`:''}
         </details>
-        ${!separate&&practice?grade+`<a class="module-shortcut" ${ref(practice)}>${icon('quiz')}${format(label(practice))}</a>`:''}
+        ${!separate&&practice?grade(practice)+`<a class="module-shortcut" ${ref(practice)}>${icon('quiz')}${format(label(practice))}</a>`:''}
         ${references}
       </div>
     </div>`
@@ -249,9 +255,12 @@ export function learningModule(tree,api,path,{ref,meta,format,map}){
       }
       if(start&&!separate)links.querySelector('[data-mark=start]').innerHTML=circle(done(start),'video')
       links.querySelector('[data-mark=domain]').innerHTML=circle(required.length&&required.every(done),'modules')
-      if(practice)links.querySelector('[data-grade]').innerHTML=score(practice)?
-        t('آخر نتيجة في هذا المتصفح','Last score in this browser')+' '+score(practice):
-        t('ستظهر النتيجة هنا بعد إكمال التدريب.','Complete the practice to see your score here.')
+      for(const i of quizzes){
+        const grade=links.querySelector('[data-grade="'+i.id+'"]')
+        if(grade)grade.innerHTML=score(i)?
+          t('آخر نتيجة في هذا المتصفح','Last score in this browser')+' '+score(i):
+          t('ستظهر النتيجة هنا بعد إكمال التدريب.','Complete the practice to see your score here.')
+      }
     }
   }
   return {home,render,navigation,setup,progress,lessonFor,tracked:i=>track.includes(i)}

@@ -101,11 +101,22 @@ export function createHandler(io) {
       if(['practice','explain','extras','attachment'].includes(action)){
         const materials=await io.materials()
         if(action==='practice'){
+          if(typeof input.set==='string' && /^practice-[1-7]-[1-9][0-9]?$/.test(input.set)){
+            const questions=materials.questions?.[input.set]
+            check(Array.isArray(questions)&&questions.length,'not_available',404)
+            // The learner payload contains only the prompt and choices, never grading data.
+            return reply(200,{questions:questions.map(({id,stem,task,choices})=>({id,stem,task,choices}))})
+          }
           check(input.set==='hqp'||input.set==='a1')
           return reply(200,{questions:materials.questions?.[input.set] || []})
         }
         if(action==='explain'){
-          check(typeof input.id==='string' && /^(HQP|A1)-[0-9]{2}$/.test(input.id))
+          check(typeof input.id==='string')
+          const lesson=/^CPHQ-L([1-7])\.([1-9][0-9]?)-P0[1-5]$/.exec(input.id)
+          if(lesson){
+            const set=materials.questions?.['practice-'+lesson[1]+'-'+lesson[2]]
+            check(Array.isArray(set)&&set.some(q=>q.id===input.id),'not_available',404)
+          }else check(/^(HQP|A1)-[0-9]{2}$/.test(input.id))
           check(Number.isInteger(input.choice) && input.choice>=0 && input.choice<4)
           const answer=materials.answers?.[input.id]
           check(answer,'not_available',404)

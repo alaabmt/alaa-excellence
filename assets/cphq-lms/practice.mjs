@@ -9,7 +9,8 @@ export function mountPractice(root, { t, escape, onComplete, request: send, call
   host.setAttribute('aria-label', label)
   root.append(host)
 
-  let language = t('ar', 'en')
+  const englishOnly = selected.startsWith('practice-')
+  let language = englishOnly ? 'en' : t('ar', 'en')
   let revision = 0
   let disposed = false
   let pending = false
@@ -21,6 +22,17 @@ export function mountPractice(root, { t, escape, onComplete, request: send, call
   function result(record) {
     const { choice, correct_index: answer, lesson, rationales, term } = record
     const correct = choice === answer
+    if (englishOnly) {
+      const notes = rationales.map((pair, i) =>
+        `<p><bdi>${letters[i]}</bdi> ${e(pair[0])}</p>`).join('')
+      return `<section class="tx-study-result" tabindex="-1" dir="ltr" lang="en">
+        <h4>${correct ? 'Correct' : 'Correct answer'} · ${letters[answer]}</h4>
+        <p>${e(rationales[answer][0])}</p>
+        ${lesson?.[0] ? `<strong>Why this choice wins</strong><p>${e(lesson[0])}</p>` : ''}
+        <details><summary>All four answer explanations</summary>${notes}</details>
+        ${record.reference ? `<small>${e(record.reference)}</small>` : ''}
+      </section>`
+    }
     const review = rationales.map((pair, i) =>
       `<p dir="rtl" lang="ar"><bdi dir="ltr">${letters[i]}</bdi> ${e(pair[0])}</p>`).join('')
     return `<section class="tx-study-result" tabindex="-1">
@@ -72,7 +84,7 @@ export function mountPractice(root, { t, escape, onComplete, request: send, call
     return `<div class="tx-study-top">
       <h3 tabindex="-1">${selected === 'a1' ? t('الموقف', 'Scenario') : t('السؤال', 'Question')}
         <bdi dir="ltr">${index + 1} / ${items.length}</bdi></h3>
-      ${action('language', arabic ? 'English' : 'العربية', `lang="${arabic ? 'en' : 'ar'}"${disabled}`)}
+      ${englishOnly ? '' : action('language', arabic ? 'English' : 'العربية', `lang="${arabic ? 'en' : 'ar'}"${disabled}`)}
     </div>
     <progress value="${records.length}" max="${items.length}" aria-label="${t('عدد الإجابات', 'Questions answered')}"></progress>
     <div dir="${arabic ? 'rtl' : 'ltr'}" lang="${language}">
