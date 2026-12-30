@@ -1,3 +1,4 @@
+import {courseRoute} from '../assets/cphq-lms/course.mjs'
 import {learningModule,sections} from '../assets/cphq-lms/module.mjs'
 import {hierarchy} from '../assets/cphq-lms/hierarchy.mjs'
 import test from 'node:test'
@@ -116,4 +117,22 @@ test('The module view groups only adjacent activities and counts the domain intr
   view.progress.mark(opening[1],true)
   assert.match(view.render(),/value="1" max="4"/)
   assert.match(view.render(),/3 min of videos left/)
+})
+
+test('Course, active module and future outlines have distinct destinations and preserve lesson links',()=>{
+  const modules=Array.from({length:7},(_,i)=>({code:String(i+1)}))
+  const resolve=s=>courseRoute(new URL('https://example.org/cphq-course.html'+s),modules,'1')
+  for(const lang of ['ar','en']){
+    const root='?lang='+lang
+    assert.deepEqual(resolve(root),{page:'course'})
+    assert.equal(resolve(root+'&module=1').page,'module')
+    for(const selected of modules.slice(1)){
+      assert.deepEqual(resolve(root+'&module='+selected.code),{page:'preview',selected})
+    }
+    for(const value of ['','-1','0','8','1.2','x','toString'])assert.equal(resolve(root+'&module='+value).page,'course')
+    for(const suffix of ['&lesson=practice','&lesson=resources','&lesson=sample','#lesson-practice','#course-files']){
+      assert.equal(resolve(root+suffix).page,'activity')
+      assert.equal(resolve(root+'&module=4'+suffix).page,'activity')
+    }
+  }
 })

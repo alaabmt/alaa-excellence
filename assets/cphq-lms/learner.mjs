@@ -1,4 +1,5 @@
-import {learningModule} from './module.mjs?v=module6'
+import {directory} from './course.mjs?v=course7'
+import {learningModule} from './module.mjs?v=course7'
 import {hierarchy} from './hierarchy.mjs?v=module6'
 import {outline,practiceCount} from './outline.mjs?v=quiz3'
 import {mountVideo,clock} from './watch.mjs?v=module6'
@@ -33,7 +34,8 @@ export function mount(root,state,api){
   const map=tools.find(i=>i.info?.format==='map' && i.info.plan)
   const study=tools.find(i=>i.info?.format==='case')
   const byId=id=>sequence.findIndex(i=>i.id===id||i.parts?.some(p=>p.id===id))
-  const urlFor=(item,l=lang)=>'/cphq-course.html?lang='+l+(item.id==='overview'?'':'&lesson='+encodeURIComponent(item.id))
+  const urlFor=(item,l=lang)=>'/cphq-course.html?lang='+l+(item.id==='overview'?
+    (catalog?'&module='+encodeURIComponent(catalog.current):''):'&lesson='+encodeURIComponent(item.id))
   const format=value=>escape(arabicTitle(value))
   const path=hierarchy(plan,api,format)
   const {label,title}=path
@@ -52,24 +54,27 @@ export function mount(root,state,api){
   }
   const section=(text,list)=>list.length?`<div class="toc-group"><h3>${text}</h3>${list.map(menuItem).join('')}</div>`:''
   const course=path.complete?learningModule(tree,api,path,{ref,meta,format,map}):null
+  const catalog=course&&directory(tree,api,path,{ref,meta,format,courseMap,progress:course.progress})
+  if(catalog && ['course','preview'].includes(catalog.route.page))return catalog.mount(root)
+  const contentsLabel=catalog?t('محتوى المجال','Module contents'):t('محتوى الدورة','Contents')
   const navContent=course?course.navigation():plan?
     path.contents({opening,steps},menuItem,section)+
     section(t('دروس أخرى','More lessons'),other)+
     section(t('الخرائط والتطبيق والمرفقات','Maps, case study and resources'),[...tools,extras])
     :null
   const topic=m=>escape(m.title||t('دروس الدورة','Course lessons'))
-  root.innerHTML=`<div class="lesson-shell${course?' with-module':''}">
+  root.innerHTML=`${catalog?'<div class="module-bar-slot"></div>':''}<div class="lesson-shell${catalog?' in-directory':''}${course?' with-module':''}">
     <nav class="lesson-top" aria-label="${t('التنقل بين الدروس','Lesson navigation')}">
       <button type="button" id="contents-toggle" aria-controls="course-index" aria-expanded="false">
         <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 5h2m4 0h12M3 12h2m4 0h12M3 19h2m4 0h12"/></svg>
-        ${t('محتوى الدورة','Contents')}</button>
-      ${course?`<a class="module-return" ${ref(course.home)}>${icon('modules')}${path.domainLabel}</a>`:''}
+        ${contentsLabel}</button>
+      ${course?`<a class="module-return" ${ref(course.home)}>${icon('modules')}${catalog?t('خطة المجال','Module overview'):path.domainLabel}</a>`:''}
       <div class="wide-kicker">${format(path.course||'CPHQ')}</div>
       <div class="quick-nav"></div>
     </nav>
     <div class="lesson-body">
-      <nav id="course-index" class="toc" aria-label="${t('محتوى الدورة','Contents')}">
-        <div class="toc-head"><h2>${t('محتوى الدورة','Contents')}</h2><button type="button" data-refresh aria-label="${t('تحديث الدروس','Refresh course')}" title="${t('تحديث الدروس','Refresh course')}">↻</button></div>
+      <nav id="course-index" class="toc" aria-label="${contentsLabel}">
+        <div class="toc-head"><h2>${contentsLabel}</h2><button type="button" data-refresh aria-label="${t('تحديث الدروس','Refresh course')}" title="${t('تحديث الدروس','Refresh course')}">↻</button></div>
         ${navContent??`${modules.map(m=>`<div class="toc-group"><h3><bdi>${topic(m)}</bdi></h3>${m.items.map(menuItem).join('')}</div>`).join('')}
         <div class="toc-more">${[practice,extras].map(i=>`<a class="toc-row" ${ref(i)}>${icon(i===practice?'quiz':'download')}<span>${title(i)}</span></a>`).join('')}</div>`}
       </nav>
@@ -113,6 +118,9 @@ export function mount(root,state,api){
   }
   function jumpLink(i,next,compact){
     if(plan&&(i>=count||index>=count))return ''
+    if(catalog && next && sequence[index]===catalog.start){
+      return `<a class="advance" ${ref(course.home)}><span>${t('التالي','Next')}${compact?'':'<bdi>'+path.domainLabel+'</bdi>'}</span>${caret}</a>`
+    }
     const lesson=sequence[i],text=next?t('التالي','Next'):t('السابق','Previous')
     if(!lesson)return ''
     return `<a class="${next?'advance':'backtrack'}" ${ref(lesson)}>
@@ -124,6 +132,11 @@ export function mount(root,state,api){
     const curr=sequence[index]||course.home,isVideo=curr.kind==='video'
     const home=index===-1
     shell.classList.toggle('module-home',home)
+    if(catalog){
+      const shared=curr===catalog.start || curr===courseMap
+      shell.classList.toggle('course-wide',shared)
+      root.querySelector('.module-bar-slot').innerHTML=catalog.bar(shared?null:catalog.current)
+    }
     completion.replaceChildren()
     completion.onclick=null
     refreshMenu?.(curr)
@@ -153,7 +166,7 @@ export function mount(root,state,api){
       for(const el of root.querySelectorAll('.quick-nav,.lesson-bottom,.lesson-links,.lesson-head'))el.replaceChildren()
       surface.className='lesson-surface'
       surface.innerHTML=course.render()
-      document.title=(path.course||'CPHQ')+' | Tamayuz 10X'
+      document.title=plan.path[0][lang]+' | '+(path.course||'CPHQ')
       if(focus){window.scrollTo({top:0,behavior:'instant'});surface.querySelector('h1').focus({preventScroll:true})}
       return
     }
@@ -165,7 +178,9 @@ export function mount(root,state,api){
     root.querySelector('.lesson-bottom').innerHTML=utility?resume:jumpLink(index-1,false,false)+jumpLink(index+1,true,false)
     const links=root.querySelector('.lesson-links')
     const introductory=opening.includes(curr)
-    links.innerHTML=plan && introductory?
+    links.innerHTML=catalog && (curr===courseMap||curr===catalog.start)?
+      link(courseMap,t('خريطة الدورة','Course map'))+link(course.home,t('افتح المجال الأول','Open module 1'))
+      :plan && introductory?
       link(courseMap,t('خريطة الدورة','Course map'))+link(extras,t('المرفقات','Resources'))
       :plan?
       (curr===extras?'':link(map,t('خريطة الدرس','Lesson map')))+link(study,t('دراسة الحالة','Case study'))+link(extras,t('المرفقات','Resources'))

@@ -23,6 +23,8 @@ export function learningModule(tree,api,path,{ref,meta,format,map}){
   const start=opening.find(i=>i.id===plan.open?.[0])
   const overview=opening.filter(i=>i!==start)
   const activities=[...overview,...steps]
+  const separate=Boolean(plan.course?.modules?.length)
+  const resources=separate?tools.filter(i=>i.info?.format!=='map'||i===map):tools
   const required=activities.filter(i=>!i.spec?.optional)
   const track=[...opening,...steps]
   const progress=createProgress(viewer,track,map?.revisionId)
@@ -75,7 +77,7 @@ export function learningModule(tree,api,path,{ref,meta,format,map}){
     const objectives=steps.filter(i=>!i.spec.optional).map(i=>goal(i.spec)).filter(Boolean)
     const action=next===last?t('تابع التعلّم','Resume learning'):finished?t('النشاط التالي','Continue'):t('ابدأ المجال','Start module')
     return `<div class="module-overview">
-      ${start?`<div class="module-welcome">${row(start)}</div>`:''}
+      ${start&&!separate?`<div class="module-welcome">${row(start)}</div>`:''}
       <section class="module-panel" aria-labelledby="lesson-title">
         <div class="module-heading">
           <div class="module-eyebrow">${domainLabel}</div>
@@ -108,30 +110,33 @@ export function learningModule(tree,api,path,{ref,meta,format,map}){
         </div>
         ${groups.map(g=>group(groupNames[g.kind],g.items)).join('')}`:''}
         ${group(t('دروس أخرى','Other lessons'),other)}
-        ${group(t('الخرائط ودراسة الحالة والمرفقات','Maps, case study and resources'),[...tools,extras],false)}
+        ${group(t('الخرائط ودراسة الحالة والمرفقات','Maps, case study and resources'),[...resources,extras],false)}
       </section>
     </div>`
   }
-  const searchLabel=t('ابحث في الدورة','Search in course')
+  const searchLabel=separate?t('ابحث في المجال','Search in module'):t('ابحث في الدورة','Search in course')
   function navigation(){
     return `<div class="module-menu">
-      <div class="module-course">${pair(plan.course,path.course||'CPHQ')}</div>
+      <div class="module-course">${separate?domainLabel:pair(plan.course,path.course||'CPHQ')}</div>
       <form class="module-search" role="search">
         <input type="search" dir="auto" autocomplete="off" aria-label="${searchLabel}" placeholder="${searchLabel}">
         <button type="submit" aria-label="${t('بحث','Search')}"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg></button>
       </form>
       <div class="module-results" aria-live="polite" hidden></div>
       <div class="module-menu-default">
-        <details open>${heading(t('مواد الدورة','Course material'))}
-          ${start?`<a class="module-entry" ${ref(start)}><span data-mark="start"></span><span>${title(start)}</span></a>`:''}
+        <details open>${heading(separate?t('مواد المجال','Module material'):t('مواد الدورة','Course material'))}
+          ${start&&!separate?`<a class="module-entry" ${ref(start)}><span data-mark="start"></span><span>${title(start)}</span></a>`:''}
           <a class="module-entry" ${ref(home)}><span data-mark="domain"></span>
-            <span><strong>${domainLabel}</strong>${pair(domain)}</span></a>
+            <span><strong>${separate?home.title:domainLabel}</strong>${pair(domain)}</span></a>
+          ${separate?`<details class="module-jumps">${heading(t('أنشطة المجال','Module activities'))}
+            ${activities.map(i=>`<a class="module-entry" ${ref(i)}><span data-status="${i.id}"></span><span>${title(i)}</span></a>`).join('')}
+          </details>`:''}
         </details>
         ${practice?`<details>${heading(t('نتيجة التدريب','Practice score'))}
           <p class="module-grade" data-grade></p>
           <a class="module-shortcut" ${ref(practice)}>${icon('quiz')}${format(label(practice))}</a>
         </details>`:''}
-        ${tools.map(i=>`<a class="module-shortcut" ${ref(i)}>${icon('book')}<span>${title(i)}</span></a>`).join('')}
+        ${resources.map(i=>`<a class="module-shortcut" ${ref(i)}>${icon('book')}<span>${title(i)}</span></a>`).join('')}
         <a class="module-shortcut" ${ref(extras)}>${icon('download')}${format(label(extras))}</a>
       </div>
     </div>`
@@ -141,7 +146,7 @@ export function learningModule(tree,api,path,{ref,meta,format,map}){
     const results=menu.querySelector('.module-results'),links=menu.querySelector('.module-menu-default')
     const names=pair=>[pair?.ar,pair?.en,pair?.code]
     const topic=plan.path.flatMap(names)
-    const entries=[...(start?[start]:[]),home,...activities,...other,...tools,extras,...archive].map(i=>{
+    const entries=[...(start&&!separate?[start]:[]),home,...activities,...other,...resources,extras,...archive].map(i=>{
       const words=[label(i),...names(i.spec||plan.labels?.[i.id]),kindName(i)]
       if(i===home||i.step)words.push(...topic)
       return [i,normalize(words.join(' '))]
@@ -164,7 +169,16 @@ export function learningModule(tree,api,path,{ref,meta,format,map}){
         if(a.dataset.go===current.id)a.setAttribute('aria-current',current===curr?'page':'location')
         else a.removeAttribute('aria-current')
       }
-      if(start)links.querySelector('[data-mark=start]').innerHTML=circle(done(start),'video')
+      if(separate){
+        const jumps=links.querySelector('.module-jumps')
+        jumps.open=activities.includes(curr)
+        for(const i of activities){
+          const mark=jumps.querySelector('[data-status="'+i.id+'"]')
+          mark.innerHTML=circle(done(i),glyph(i))
+          if(i===curr)mark.parentElement.setAttribute('aria-current','page')
+        }
+      }
+      if(start&&!separate)links.querySelector('[data-mark=start]').innerHTML=circle(done(start),'video')
       links.querySelector('[data-mark=domain]').innerHTML=circle(required.length&&required.every(done),'modules')
       if(practice)links.querySelector('[data-grade]').innerHTML=score(practice)?
         t('آخر نتيجة في هذا المتصفح','Last score in this browser')+' '+score(practice):
