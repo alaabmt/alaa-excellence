@@ -21,9 +21,11 @@ export function outline(modules,t){
   const steps=[]
   for(const spec of plan.steps){
     const parts=take(spec.items)
-    const fixedSet=['hqp','a1'].includes(spec.set)
-    if(!parts.length&&!fixedSet)continue
-    const item=parts[0] || {id:spec.set==='hqp'?'practice':'dialogue',kind:'practice',set:spec.set}
+    // Preserve existing bookmarks and local progress for the two legacy activities.
+    const practiceId=spec.set==='hqp'?'practice':spec.set==='a1'?'dialogue':
+      typeof spec.set==='string'&&/^practice-[1-7]-[1-9][0-9]?$/.test(spec.set)?spec.set:null
+    if(!parts.length&&(!practiceId||steps.some(i=>i.id===practiceId)))continue
+    const item=parts[0] || {id:practiceId,kind:'practice',set:spec.set}
     const duration=parts.reduce((n,part)=>n+(part.info?.duration||0),0)
     const label=item.kind==='practice'?t(spec.ar,spec.en):spec.ar
     steps.push({...item,info:{...item.info,label,duration},spec,step:steps.length+1,
@@ -37,7 +39,7 @@ export function outline(modules,t){
 export function practiceCount(value,set,t){
   const count=Number(value)
   if(!Number.isSafeInteger(count)||count<1)return ''
-  const questions=set==='hqp'
+  const questions=set!=='a1'
   const singular=t(questions?'سؤال واحد':'موقف واحد',questions?'1 question':'1 scenario')
   if(count===1)return singular
   const english=count+(questions?' questions':' scenarios')
