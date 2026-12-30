@@ -7,7 +7,8 @@ const normalize=s=>String(s).normalize('NFKD').replace(/[\p{M}\u0640]/gu,'').rep
 export function sections(steps){
   const groups=[]
   steps.forEach((item,i)=>{
-    const kind=item.kind==='practice'||(item.kind==='video'&&steps[i+1]?.kind==='practice')?'review':item.kind
+    const review=item.kind==='practice'||(item.kind==='video'&&(item.spec?.group==='review'||steps[i+1]?.kind==='practice'))
+    const kind=review?'review':item.kind
     if(groups.at(-1)?.kind!==kind)groups.push({kind,items:[]})
     groups.at(-1).items.push(item)
   })
@@ -65,38 +66,43 @@ export function learningModule(tree,api,path,{ref,meta,format,map}){
   const heading=(text,tag='h3')=>`<summary><${tag}>${text}</${tag}>${icon('down')}</summary>`
   const group=(name,items,opened=true,key='')=>items.length?`<details class="module-group" ${opened?'open':''} ${key?'data-fold="'+key+'"':''}>
     ${heading(name,key?'h4':'h3')}${items.map(row).join('')}</details>`:''
-  const groups=sections(steps)
-  // Syllabus entries describe upcoming lessons only. They never create a
-  // navigation target, a progress entry or an additional copy of the live steps.
-  const upcoming=[]
-  const seen=new Set([lesson.code])
+  // Syllabus entries name the cards. Only resolved activities make a card
+  // available. Existing steps without a lesson code belong to the original map.
+  const primary={entry:lesson,items:[]}
+  const lessons=new Map([[lesson.code,primary]])
   const prefix=domain.code+'.'+subdomain.code+'.'
   for(const entry of Array.isArray(plan.upcomingLessons)?plan.upcomingLessons:[]){
     if(typeof entry?.code!=='string'||!entry.code.startsWith(prefix)||
-      !/^[1-9]\d*$/.test(entry.code.slice(prefix.length))||seen.has(entry.code)||!entry.ar||!entry.en)continue
-    seen.add(entry.code)
-    upcoming.push(entry)
+      !/^[1-9]\d*$/.test(entry.code.slice(prefix.length))||lessons.has(entry.code)||!entry.ar||!entry.en)continue
+    lessons.set(entry.code,{entry,items:[]})
   }
+  const lessonFor=item=>lessons.get(item.spec?.lessonCode)||primary
+  for(const item of steps)lessonFor(item).items.push(item)
   function lessonCard(){
     const attachments=group(t('الخرائط ودراسة الحالة والمرفقات','Maps, case study and resources'),[...resources,extras],false,'materials')
     if(!steps.length)return attachments
     const lessonHead=(entry,status)=>`<h3>
       <span class="lesson-number">${entry===lesson?lessonLabel:t('الدرس ','Lesson ')+'<bdi dir="ltr">'+format(entry.code)+'</bdi>'}
         <span class="lesson-state">${status}</span></span>${pair(entry)}</h3>`
-    const n=steps.length
-    const activityCount=t(n===1?'نشاط واحد':n===2?'نشاطان':n+(n<=10?' أنشطة':' نشاطًا'),n+(n===1?' activity':' activities'))
+    const card=({entry,items})=>{
+      const n=items.length,code=format(entry.code)
+      if(!n)return `<div class="lesson-item pending-lesson" data-code="${code}">
+        ${lessonHead(entry,t('لم يُنشر بعد','Not yet published'))}
+      </div>`
+      const suffix=entry===lesson?'':'-'+code
+      const activityCount=t(n===1?'نشاط واحد':n===2?'نشاطان':n+(n<=10?' أنشطة':' نشاطًا'),n+(n===1?' activity':' activities'))
+      return `<details class="lesson-item" data-fold="lesson${suffix}" data-code="${code}">
+        <summary>${lessonHead(entry,activityCount)}${icon('down')}</summary>
+        <div class="lesson-groups">
+          ${sections(items).map((g,i)=>group(groupNames[g.kind],g.items,true,'group-'+i+suffix)).join('')}
+          ${entry===lesson?attachments:''}
+        </div>
+      </details>`
+    }
     return `<details class="strategy-card" data-fold="subdomain" open>
       <summary><h2><span class="subdomain-label">${subLabel}</span>${pair(subdomain)}</h2>${icon('down')}</summary>
-      <details class="lesson-item" data-fold="lesson" data-code="${format(lesson.code)}">
-        <summary>${lessonHead(lesson,activityCount)}${icon('down')}</summary>
-        <div class="lesson-groups">
-          ${groups.map((g,i)=>group(groupNames[g.kind],g.items,true,'group-'+i)).join('')}
-          ${attachments}
-        </div>
-      </details>
-      ${upcoming.map(item=>`<div class="lesson-item pending-lesson" data-code="${format(item.code)}">
-        ${lessonHead(item,t('لم يُنشر بعد','Not yet published'))}
-      </div>`).join('')}
+      ${Array.from(lessons.values(),card).join('')}
+      ${primary.items.length?'':attachments}
     </details>`
   }
   function render(){
@@ -145,6 +151,12 @@ export function learningModule(tree,api,path,{ref,meta,format,map}){
   }
   const searchLabel=separate?t('ابحث في المجال','Search in module'):t('ابحث في الدورة','Search in course')
   function navigation(){
+    const showCodes=Array.from(lessons.values()).filter(l=>l.items.length).length>1
+    const jump=i=>{
+      const {entry,items}=lessonFor(i)
+      const name=showCodes&&items[0]===i?`<h4 class="lesson-number">${t('الدرس','Lesson')} <bdi dir="ltr">${format(entry.code)}</bdi></h4>`:''
+      return `${name}<a class="module-entry" ${ref(i)}><span data-status="${i.id}"></span><span>${title(i)}</span></a>`
+    }
     return `<div class="module-menu">
       <div class="module-course">${separate?domainLabel:pair(plan.course,path.course||'CPHQ')}</div>
       <form class="module-search" role="search">
@@ -158,7 +170,7 @@ export function learningModule(tree,api,path,{ref,meta,format,map}){
           <a class="module-entry" ${ref(home)}><span data-mark="domain"></span>
             <span><strong>${separate?home.title:domainLabel}</strong>${pair(domain)}</span></a>
           ${separate?`<details class="module-jumps">${heading(t('أنشطة المجال','Module activities'))}
-            ${activities.map(i=>`<a class="module-entry" ${ref(i)}><span data-status="${i.id}"></span><span>${title(i)}</span></a>`).join('')}
+            ${activities.map(jump).join('')}
           </details>`:''}
         </details>
         ${practice?`<details>${heading(t('نتيجة التدريب','Practice score'))}
@@ -174,10 +186,11 @@ export function learningModule(tree,api,path,{ref,meta,format,map}){
     const form=menu.querySelector('.module-search'),input=form.querySelector('input')
     const results=menu.querySelector('.module-results'),links=menu.querySelector('.module-menu-default')
     const names=pair=>[pair?.ar,pair?.en,pair?.code]
-    const topic=plan.path.flatMap(names)
+    const topic=[domain,subdomain].flatMap(names)
     const entries=[...(start&&!separate?[start]:[]),home,...activities,...other,...resources,extras,...archive].map(i=>{
       const words=[label(i),...names(i.spec||plan.labels?.[i.id]),kindName(i)]
       if(i===home||i.step)words.push(...topic)
+      if(i.step)words.push(...names(lessonFor(i).entry))
       return [i,normalize(words.join(' '))]
     })
     function search(){
@@ -214,5 +227,5 @@ export function learningModule(tree,api,path,{ref,meta,format,map}){
         t('ستظهر النتيجة هنا بعد إكمال التدريب.','Complete the practice to see your score here.')
     }
   }
-  return {home,render,navigation,setup,progress,tracked:i=>track.includes(i)}
+  return {home,render,navigation,setup,progress,lessonFor,tracked:i=>track.includes(i)}
 }

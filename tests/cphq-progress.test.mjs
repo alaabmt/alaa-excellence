@@ -1,6 +1,7 @@
 import {courseRoute} from '../assets/cphq-lms/course.mjs'
 import {learningModule,sections} from '../assets/cphq-lms/module.mjs'
 import {hierarchy} from '../assets/cphq-lms/hierarchy.mjs'
+import {outline} from '../assets/cphq-lms/outline.mjs'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {createProgress} from '../assets/cphq-lms/progress.mjs'
@@ -129,6 +130,44 @@ test('The module view groups only adjacent activities and counts the domain intr
   view.progress.mark(opening[1],true)
   assert.match(view.render(),/value="1" max="4"/)
   assert.match(view.render(),/3 min of videos left/)
+})
+
+test('A second lesson opens only for released activities and tracks its two videos independently',()=>{
+  const topic=code=>({code,ar:'عنوان '+code,en:'Topic '+code})
+  const plan={code:'1.A.1',path:['1','A','1.A.1'].map(topic),course:{modules:[topic('1')]},
+    upcomingLessons:['1.A.2','1.A.3','1.A.4'].map(topic),tools:['map'],steps:[
+      {items:['advice'],ar:'المشورة',en:'Advice'},
+      {items:['plan'],lessonCode:'1.A.2',ar:'خطة العمل',en:'Action plan'},
+      {items:['clinic'],lessonCode:'1.A.2',group:'review',ar:'تحليل الأسئلة',en:'Exam clinic'}
+    ]}
+  const video=(id,duration)=>({id,revisionId:id+'1',kind:'video',info:{duration}})
+  const map={id:'map',kind:'reading',revisionId:'map1',info:{format:'map',plan}}
+  const rows=html=>Array.from(html.matchAll(/class="module-row[^"]*" data-go="([^"]+)"/g),m=>m[1])
+  for(const lang of ['ar','en']){
+    const api={t:(ar,en)=>lang==='ar'?ar:en,icon:()=>'',escape:String}
+    const path=hierarchy(plan,api,String)
+    const render=videos=>{
+      const tree=outline([{items:[map,video('advice',60),...videos]}],api.t)
+      const view=learningModule(tree,api,path,{format:String,ref:i=>'data-go="'+i.id+'"',meta:()=>'',map:tree.tools[0]})
+      return {view,steps:tree.steps,html:view.render()}
+    }
+    assert.equal(render([]).html.match(/pending-lesson/g)?.length,3)
+    const {view,steps,html}=render([video('clinic',644),video('plan',773)])
+    const cards=html.split(/(?=<(?:details|div) class="lesson-item)/).slice(1)
+    assert.deepEqual(cards.map(s=>s.match(/data-code="([^"]+)"/)[1]),['1.A.1','1.A.2','1.A.3','1.A.4'])
+    assert.deepEqual(cards.map(s=>s.startsWith('<details')), [true,true,false,false])
+    assert.deepEqual(rows(html),['advice','map','resources','plan','clinic'])
+    assert.deepEqual(rows(cards[1]),['plan','clinic'])
+    assert.match(cards[1],lang==='ar'?/نشاطان[^]*شرح الدرس[^]*خطة العمل[^]*المراجعة والتدريب[^]*تحليل الأسئلة/
+      :/2 activities[^]*Video lessons[^]*Action plan[^]*Review and practice[^]*Exam clinic/)
+    assert.match(html,/value="0" max="3"/)
+    const [first,main,clinic]=steps
+    view.progress.mark(main,true)
+    assert.equal(view.progress.done(first),false)
+    assert.equal(view.progress.remaining(main),0)
+    assert.equal(view.progress.remaining(clinic),644)
+    assert.match(view.render(),/value="1" max="3"/)
+  }
 })
 
 test('Course, active module and future outlines have distinct destinations and preserve lesson links',()=>{
