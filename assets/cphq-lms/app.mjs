@@ -1,6 +1,6 @@
 import {createAuthClient} from '/assets/js/assessment-auth-client.js'
 import {icon} from './icons.mjs'
-import {checkedURL, transfer} from './transfer.mjs'
+import {checkedURL, transfer} from './transfer.mjs?v=sessions15'
 
 const lang=document.documentElement.lang
 const t=(a,e)=>lang==='ar'?a:e
@@ -12,9 +12,11 @@ const cfg=window.TAMAYUZ_AUTH_CONFIG
 const endpoint=new URL('cphq-lms',cfg.publicConfigEndpoint).href
 const params=new URLSearchParams(location.search)
 const requestedLesson=params.get('lesson')
+const requestedSession=params.get('session')
 const requestedModule=params.get('module')
 const accountNext=encodeURIComponent(location.pathname+'?lang='+lang+
-  (!admin && /^(i[a-z0-9]{32}|resources|practice(?:-[1-7]-[1-9][0-9]?)?|dialogue)$/.test(requestedLesson||'')?'&lesson='+requestedLesson:
+  (admin && /^[1-7](?:\.[A-Z])?\.[1-9]\d?(?:\.[a-z])?$/.test(requestedSession||'')?'&session='+requestedSession:
+  !admin && /^(i[a-z0-9]{32}|resources|practice(?:-[1-7]-[1-9][0-9]?)?|dialogue)$/.test(requestedLesson||'')?'&lesson='+requestedLesson:
   !admin && /^[1-7]$/.test(requestedModule||'')?'&module='+requestedModule:''))
 let client, identity, epoch=0, unmount, timer, busy=false, playing=0
 const messages={
@@ -93,6 +95,42 @@ async function upload({itemId,title,file,version,signal,onProgress},generation){
  }catch{throw new Error(messages.upload)}
  onProgress(100)
  return call('complete',{...params,revisionId:ticket.revisionId},generation)
+}
+const resourceTypes={
+  pdf:'application/pdf',csv:'text/csv',
+  docx:'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+  xlsx:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+}
+async function uploadSupport({code,title,en,file,version,signal,onProgress},generation){
+ const ext=file.name.split('.').pop().toLowerCase()
+ if(!Object.hasOwn(resourceTypes,ext))throw new Error(messages.file_type)
+ const mime=resourceTypes[ext]
+ const params={code,title,en,size:file.size,version,mime}
+ const ticket=await call('prepareSupport',params,generation)
+ try{
+   await transfer(ticket,file.slice(0,file.size,mime),signal,onProgress,true)
+   signal.throwIfAborted()
+ }catch{throw new Error(messages.upload)}
+ onProgress(100)
+ return call('completeSupport',{...params,id:ticket.id},generation)
+}
+async function downloadSupport(file,preview,generation){
+ const {id,code,mime}=file
+ const ext=Object.keys(resourceTypes).find(k=>resourceTypes[k]===mime)
+ if(!ext)throw new Error(messages.file_type)
+ const {url}=await call('downloadSupport',{id,code,draft:Boolean(admin&&preview&&!file.published)},generation)
+ const response=await fetch(checkedURL(url,'get',true),{credentials:'omit',cache:'no-store',redirect:'error',referrerPolicy:'no-referrer'})
+ if(!response.ok)throw new Error(messages.not_available)
+ const blob=await response.blob()
+ if(generation!==epoch)throw new Error(messages.sign_in)
+ if(blob.size!==file.size)throw new Error(messages.unavailable)
+ const link=document.createElement('a')
+ link.href=URL.createObjectURL(blob)
+ link.download=(t(file.title,file.en||file.title).replace(/["*<>?\\/:|]/g,'-').replace(/\.(pdf|csv|docx|xlsx)$/i,'')||code)+'.'+ext
+ document.body.append(link)
+ link.click()
+ link.remove()
+ setTimeout(()=>URL.revokeObjectURL(link.href),60000)
 }
 function endMedia(){
  playing++
@@ -195,10 +233,13 @@ async function load(){
    if(generation!==epoch)return
    // The editor endpoint checks ownership before returning its private outline.
    if(admin?state.owner===false:state.owner!==true)return gate('owner_only')
-   const view=admin?await import('./admin.mjs?v=2'):await import('./learner.mjs?v=feedback13')
+   const view=admin?await import('./admin.mjs?v=sessions15'):await import('./learner.mjs?v=sessions15')
    if(generation!==epoch)return
    showHeader(true)
+   if(admin && requestedSession && state.sessions?.some(s=>s.code===requestedSession))
+     header.querySelector('.language').href+='&session='+encodeURIComponent(requestedSession)
    unmount=view.mount(root,state,{t,escape,icon,notify,viewer:identity,reload:load,busy:v=>{busy=v},
+     uploadSupport:p=>uploadSupport(p,generation),downloadSupport:(f,preview)=>downloadSupport(f,preview,generation),
      media:p=>media(p,generation),request:(a,p)=>call(a,p,generation),upload:p=>upload(p,generation)})
  }catch{if(generation===epoch)gate('unavailable')}
 }

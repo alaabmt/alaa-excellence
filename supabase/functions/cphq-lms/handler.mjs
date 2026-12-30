@@ -1,3 +1,5 @@
+import {formats,maxSupportBytes,supportKey,availableSessions,publishedFiles} from './support.mjs'
+
 const origins = new Set(['https://tamayuz10x.com','https://www.tamayuz10x.com'])
 const limit = 50 * 1024 * 1024
 const uuid = /^[a-f\d]{8}-(?:[a-f\d]{4}-){3}[a-f\d]{12}$/i
@@ -41,8 +43,9 @@ function verifyOutline(next,current){
   }
 }
 
-function admin(row){
-  return {version:row.version,outline:row.outline,assets:row.assets,limit}
+function admin(row,sessions){
+  const {sessionFiles=[],...assets}=row.assets
+  return {version:row.version,outline:row.outline,assets,limit,sessions,sessionFiles}
 }
 
 // A module title is snapshotted only on an explicit release within that module.
@@ -96,7 +99,16 @@ export function createHandler(io) {
           const {chapters,...info}=item.info
           return {...item,info}
         })}))
-        return reply(200,{modules,owner})
+        const sessions=availableSessions(modules)
+        if(!sessions.length)return reply(200,{modules,owner})
+        const files=io.supportList?await io.supportList():(await io.state()).assets.sessionFiles
+        const overview=modules.flatMap(m=>m.items).find(i=>i.info?.format==='map'&&!i.info?.plan)
+        const source=overview && await io.lesson?.(overview.revisionId)
+        const domains=source?.format==='map'?source.content?.domains:undefined
+        const domain=modules.flatMap(m=>m.items).find(i=>i.info?.plan)?.info.plan.path?.[0]
+        const parts=domains?.find(d=>d.en===domain?.en)?.parts
+        return reply(200,{modules,owner,sessionFiles:publishedFiles(files,sessions),
+          ...(Array.isArray(parts)?{domainParts:parts}:{})})
       }
       if(['practice','explain','extras','attachment'].includes(action)){
         const materials=await io.materials()
@@ -154,7 +166,53 @@ export function createHandler(io) {
           ...(still?.poster?{still:still.poster}:{})})
       }
       const row=await io.state()
-      if(action==='editor')return reply(200,admin(row))
+      if(action==='editor')return reply(200,admin(row,availableSessions(await io.catalog())))
+      if(['prepareSupport','completeSupport','publishSupport','unpublishSupport','discardSupport','downloadSupport'].includes(action)){
+        const sessions=availableSessions(await io.catalog())
+        const {code,id}=input
+        const files=row.assets.sessionFiles||[]
+        const session=sessions.some(s=>s.code===code)
+        const file=files.find(f=>f.code===code && f.id===id)
+        const upload=action==='prepareSupport'||action==='completeSupport'
+        if(action==='downloadSupport'){
+          check(file && typeof input.draft==='boolean' && (input.draft?!file.published:session&&file.published),'not_available',404)
+          return reply(200,{url:await io.supportURL(supportKey(file))})
+        }
+        check(input.version===row.version,'conflict',409)
+        if(upload){
+          const {title,en='',mime,size}=input
+          check(session,'not_available',404)
+          check(safeTitle(title,120) && title.trim() && safeTitle(en,120))
+          check(formats.has(mime),'file_type')
+          check(Number.isSafeInteger(size)&&size>0&&size<=maxSupportBytes,'file_size')
+          if(action==='prepareSupport'){
+            const id=crypto.randomUUID()
+            const path=supportKey({code,id,mime})
+            return reply(200,{id,path,...await io.supportTicket(path)})
+          }
+          check(typeof id==='string'&&uuid.test(id)&&!files.some(f=>f.id===id))
+          const record={id,code,title:title.trim(),en:en.trim(),mime,size,published:false}
+          check(await io.inspectSupport(supportKey(record),size,mime),'file_type',422)
+          files.push(record)
+        }else{
+          check(file,'not_available',404)
+          if(action==='publishSupport'){
+            check(session&&!file.published,'conflict',409)
+            file.published=true
+          }else if(action==='unpublishSupport'){
+            check(file.published,'conflict',409)
+            file.published=false
+          }else{
+            check(!file.published,'conflict',409)
+            files.splice(files.indexOf(file),1)
+          }
+        }
+        row.assets.sessionFiles=files
+        const updated=await io.save(row)
+        check(updated,'conflict',409)
+        if(action==='discardSupport')await io.removeSupport(supportKey(file)).catch(()=>console.warn('Resource cleanup pending'))
+        return reply(200,admin(updated,sessions))
+      }
       let removed
       if(action==='media'){
         const rev=typeof itemId==='string' && row.assets[itemId]?.draft
@@ -208,11 +266,12 @@ export function createHandler(io) {
           row.released=row.released.map(mod=>({...mod,items:mod.items.filter(i=>i.id!==itemId)})).filter(mod=>mod.items.length)
         }
       }
+      const sessions=availableSessions(await io.catalog())
       const updated=await io.save(row)
       check(updated,'conflict',409)
       // Only retire after the new state has committed. A failed save preserves both versions.
       if(removed)await io.remove(removed).catch(()=>console.warn('CPHQ cleanup pending'))
-      return reply(200,admin(updated))
+      return reply(200,admin(updated,sessions))
     }catch(e){
       if(e instanceof Problem)return reply(e.status,{error:e.message})
       return reply(503,{error:'unavailable'})
