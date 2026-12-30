@@ -152,12 +152,26 @@ test('A second lesson opens only for released activities and tracks its two vide
       return {view,steps:tree.steps,html:view.render()}
     }
     assert.equal(render([]).html.match(/pending-lesson/g)?.length,3)
+    assert.doesNotMatch(render([]).view.navigation(),/data-code="1\.A\.2"/)
     const {view,steps,html}=render([video('clinic',644),video('plan',773)])
     const cards=html.split(/(?=<(?:details|div) class="lesson-item)/).slice(1)
     assert.deepEqual(cards.map(s=>s.match(/data-code="([^"]+)"/)[1]),['1.A.1','1.A.2','1.A.3','1.A.4'])
     assert.deepEqual(cards.map(s=>s.startsWith('<details')), [true,true,false,false])
     assert.deepEqual(rows(html),['advice','map','resources','plan','clinic'])
     assert.deepEqual(rows(cards[1]),['plan','clinic'])
+    const nav=view.navigation().split('<details class="nav-lesson"').slice(1)
+    const links=html=>Array.from(html.matchAll(/data-go="([^"]+)"/g),m=>m[1])
+    assert.equal(nav.length,2)
+    assert.match(nav[0],/^ data-code="1\.A\.1">/)
+    assert.match(nav[1],/^ data-code="1\.A\.2">/)
+    assert.deepEqual(links(nav[0]),['advice','map','resources'])
+    assert.deepEqual(links(nav[1]),['plan','clinic'])
+    assert.equal(nav[1].match(/<details class="nav-section"/g)?.length,2)
+    for(const [i,body] of nav.entries()){
+      const summary=body.split('</summary>')[0]
+      assert.ok(summary.includes('عنوان 1.A.'+(i+1)))
+      assert.ok(summary.includes('Topic 1.A.'+(i+1)))
+    }
     assert.match(cards[1],lang==='ar'?/نشاطان[^]*شرح الدرس[^]*خطة العمل[^]*المراجعة والتدريب[^]*تحليل الأسئلة/
       :/2 activities[^]*Video lessons[^]*Action plan[^]*Review and practice[^]*Exam clinic/)
     assert.match(html,/value="0" max="3"/)
