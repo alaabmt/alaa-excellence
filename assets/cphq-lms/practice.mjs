@@ -23,13 +23,24 @@ export function mountPractice(root, { t, escape, onComplete, request: send, call
     const { choice, correct_index: answer, lesson, rationales, term } = record
     const correct = choice === answer
     if (englishOnly) {
-      const notes = rationales.map((pair, i) =>
+      const rival = record.competing_index
+      const compare = Number.isInteger(rival) && letters[rival] && rival !== answer
+        ? ` · ${letters[answer]} vs. ${letters[rival]}` : ''
+      const others = rationales.map((pair, i) => i === answer || i === choice ? '' :
         `<p><bdi>${letters[i]}</bdi> ${e(pair[0])}</p>`).join('')
-      return `<section class="tx-study-result" tabindex="-1" dir="ltr" lang="en">
-        <h4>${correct ? 'Correct' : 'Correct answer'} · ${letters[answer]}</h4>
-        <p>${e(rationales[answer][0])}</p>
-        ${lesson?.[0] ? `<strong>Why this choice wins</strong><p>${e(lesson[0])}</p>` : ''}
-        <details><summary>All four answer explanations</summary>${notes}</details>
+      return `<section class="tx-study-result tx-feedback" tabindex="-1" dir="ltr" lang="en">
+        <div class="tx-feedback-best">
+          <h4>${correct ? 'Correct' : 'Best answer'} · ${letters[answer]}</h4>
+          <p>${e(rationales[answer][0])}</p>
+        </div>
+        ${correct ? '' : `<div class="tx-feedback-pick">
+          <h4>Your choice · ${letters[choice]}</h4>
+          <p>${e(rationales[choice][0])}</p>
+        </div>`}
+        ${lesson?.[0] ? `<div class="tx-feedback-duel">
+          <h4>The deciding detail${compare}</h4><p>${e(lesson[0])}</p>
+        </div>` : ''}
+        <details><summary>Review the other ${correct ? 'three' : 'two'} choices</summary>${others}</details>
         ${record.reference ? `<small>${e(record.reference)}</small>` : ''}
       </section>`
     }
@@ -110,7 +121,7 @@ export function mountPractice(root, { t, escape, onComplete, request: send, call
     const target = focus && host.querySelector(focus)
     if (target) {
       target.focus({ preventScroll: true })
-      target.scrollIntoView({ block: 'nearest' })
+      target.scrollIntoView({ block: target.classList.contains('tx-feedback') ? 'start' : 'nearest' })
     }
   }
 
