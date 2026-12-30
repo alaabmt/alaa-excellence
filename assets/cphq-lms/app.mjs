@@ -10,9 +10,12 @@ const dialog=document.getElementById('media'), notice=document.getElementById('n
 const escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
 const cfg=window.TAMAYUZ_AUTH_CONFIG
 const endpoint=new URL('cphq-lms',cfg.publicConfigEndpoint).href
-const requestedLesson=new URLSearchParams(location.search).get('lesson')
+const params=new URLSearchParams(location.search)
+const requestedLesson=params.get('lesson')
+const requestedModule=params.get('module')
 const accountNext=encodeURIComponent(location.pathname+'?lang='+lang+
-  (!admin && /^(i[a-z0-9]{32}|resources|practice|dialogue)$/.test(requestedLesson||'')?'&lesson='+requestedLesson:''))
+  (!admin && /^(i[a-z0-9]{32}|resources|practice|dialogue)$/.test(requestedLesson||'')?'&lesson='+requestedLesson:
+  !admin && /^[1-7]$/.test(requestedModule||'')?'&module='+requestedModule:''))
 let client, identity, epoch=0, unmount, timer, busy=false, playing=0
 const messages={
  sign_in:t('هذه الدورة خاصة. سجّل الدخول بحساب تميّز المصرّح له لفتحها.','This course is private. Sign in with the authorized Tamayuz account to open it.'),
@@ -192,7 +195,7 @@ async function load(){
    if(generation!==epoch)return
    // The editor endpoint checks ownership before returning its private outline.
    if(admin?state.owner===false:state.owner!==true)return gate('owner_only')
-   const view=admin?await import('./admin.mjs?v=2'):await import('./learner.mjs?v=module6')
+   const view=admin?await import('./admin.mjs?v=2'):await import('./learner.mjs?v=course7')
    if(generation!==epoch)return
    showHeader(true)
    unmount=view.mount(root,state,{t,escape,icon,notify,viewer:identity,reload:load,busy:v=>{busy=v},
