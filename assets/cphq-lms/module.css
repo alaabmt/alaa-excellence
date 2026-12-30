@@ -73,38 +73,68 @@
 .module-progress .module-resume:hover,.module-search button:hover{background:#0c385b}
 .module-resume .icon,.module-row>.icon:last-child{transform:rotate(-90deg)}
 html[dir=rtl] :is(.module-resume .icon,.module-row>.icon:last-child){transform:rotate(90deg)}
-/* A subdomain owns its live lesson, its activity sections and syllabus titles. */
-.strategy-card{--gutter:20px;margin:14px 0 12px;border:1px solid #cbdce7;border-radius:14px;background:white;overflow-wrap:anywhere}
-.strategy-card :is(h2,h3,h4){margin:0;line-height:1.5;min-width:0}
-.strategy-card>summary{padding:16px var(--gutter);background:#eaf3f9;border-radius:13px;color:var(--navy)}
-.strategy-card[open]>summary{border-radius:13px 13px 0 0}
+/* Each lesson is one independently expandable card, including its resources. */
+.strategy-card{--gutter:20px;margin:16px 0 12px;overflow-wrap:anywhere}
+.strategy-card :is(h2,h3,h4),.module-jumps :is(h4,h5,h6){margin:0;line-height:1.5;min-width:0}
+.strategy-card>summary{padding:16px var(--gutter);background:#eaf3f9;border:1px solid #cbdce7;border-radius:14px;color:var(--navy)}
 .strategy-card>summary:hover{background:#dfedf6}
 .strategy-card h2{font-size:1.25rem}
 .strategy-card h2 .path-translation{font-size:1rem;color:#315979}
 .strategy-card .subdomain-label{display:block;margin-bottom:4px;color:var(--accent);font-size:.91rem}
-.strategy-card>summary>.icon,.lesson-item>summary>.icon{flex:none;box-sizing:content-box;width:19px;height:19px;padding:6px;color:var(--accent);background:#fff;border-radius:50%;border:1px solid #cbdce7}
-.strategy-card .lesson-item{border-top:1px solid var(--stroke)}
-.lesson-item>summary,.pending-lesson{padding:16px var(--gutter)}
-.lesson-item>summary{border-inline-start:4px solid #b78b43;padding-inline-start:calc(var(--gutter) - 4px)}
-.lesson-item>summary:hover{background:#f5f9fc}
-.lesson-item h3{flex:1;font-size:1.08rem}
-.lesson-item .path-translation{font-size:.95rem;color:#455f73}
-.lesson-number{display:flex;gap:5px;align-items:center;flex-wrap:wrap;color:var(--bronze);font-size:.9rem;margin-bottom:6px}
+.strategy-card>summary>.icon,.lesson-item>summary>.icon,.nav-lesson>summary>.icon{flex:none;box-sizing:content-box;width:19px;height:19px;padding:6px;color:var(--accent);background:#fff;border-radius:50%;border:1px solid #cbdce7}
+.strategy-card details.lesson-item,.module-menu details.nav-lesson{
+  --inset:var(--gutter);padding:0;margin:14px 0;border:1px solid #bfd2e1;
+  background:var(--paper);border-radius:14px;box-shadow:0 3px 9px #0b25450a;
+}
+:is(.lesson-item,.nav-lesson)>summary{position:relative;padding:var(--inset);border-radius:13px;touch-action:manipulation;-webkit-tap-highlight-color:#175a8515}
+:is(.lesson-item,.nav-lesson)>summary>.icon{position:absolute;inset-inline-end:var(--inset);top:calc(var(--inset) - 2px);background:#edf5fb;border-color:transparent}
+:is(.lesson-item,.nav-lesson)[open]>summary{background:#f1f7fc;border-end-start-radius:0;border-end-end-radius:0}
+:is(.lesson-item,.nav-lesson)[open]>summary>.icon{color:white;background:var(--accent)}
+.strategy-card .lesson-item[open],.module-menu details.nav-lesson:is([open],.is-current){border-color:#78a6c5}
+:is(.lesson-item,.nav-lesson)>summary:hover{background:#eaf3fa}
+.lesson-caption{flex:1;font-size:1.1rem;line-height:1.5;color:var(--navy)}
+.lesson-caption .path-translation{font-size:.95rem;color:#455f73}
+.lesson-number{display:flex;gap:6px 10px;align-items:center;flex-wrap:wrap;margin-bottom:9px;font-size:.88rem;font-weight:700}
+summary .lesson-number{padding-inline-end:36px;min-height:29px}
 .lesson-number bdi{font-family:system-ui}
-.lesson-state{margin-inline-start:6px;color:#174e72;font-size:.81rem;font-weight:600;background:#eaf4fb;padding:2px 9px;border-radius:6px}
-.pending-lesson:last-child{border-radius:0 0 13px 13px}
-.pending-lesson h3{color:#324a60;font-weight:600}
-.pending-lesson .lesson-number{color:var(--muted)}
-.pending-lesson .lesson-state{background:#f0f3f6;color:#576475;font-weight:500}
+.lesson-code{display:inline-flex;align-items:center;gap:5px;border-radius:7px;background:var(--navy);color:white;padding:3px 10px}
+.lesson-code bdi{color:#ffdc9d}
+.lesson-state{color:var(--accent);font-size:.84rem;font-weight:600}
+.pending-lesson{padding:14px var(--gutter);background:#f6f8fa;border:1px solid var(--stroke);border-radius:12px;margin:10px 0}
+.pending-lesson h3{font-size:1rem;color:#475f73;font-weight:600}
+.pending-lesson :is(.lesson-code,.lesson-code bdi,.lesson-state){color:var(--muted);background:none;padding:0}
+.pending-lesson .lesson-state{margin-inline-start:auto;font-size:.8rem;font-weight:500}
+.pending-lesson .lesson-number{margin-bottom:4px}
 .lesson-groups{padding-inline:var(--gutter)}
 .lesson-groups .module-group summary :is(h3,h4){font-size:.995rem;color:var(--accent)}
+/* The contents panel keeps both lesson headers visible until expanded. */
+.module-jumps>summary{padding:10px 0}
+.module-jumps>summary h4{font-size:.86rem}
+.module-jumps>summary .path-name{font-size:1rem;color:var(--navy)}
+.module-menu details.nav-lesson{--inset:12px;margin-block:10px;overflow-wrap:anywhere}
+.with-module .module-menu .nav-lesson>summary:hover{text-decoration:none}
+.module-menu .nav-lesson>summary>.icon{width:16px;height:16px;padding:4px;top:12px}
+.nav-lesson.is-current>summary{box-shadow:inset 0 3px 0 #bc9149}
+.nav-lesson .lesson-caption{font-size:.96rem}
+.nav-lesson .lesson-caption .path-translation{font-size:.84rem}
+.nav-lesson .lesson-number{font-size:.8rem;gap:4px 8px;padding-inline-end:31px;min-height:26px;margin-bottom:6px}
+.nav-lesson .lesson-code{padding:3px 7px}
+.nav-lesson .lesson-state{font-size:.78rem}
+.nav-lesson details.nav-section,.nav-section details.practice-result{border:0;border-top:1px solid var(--stroke);padding:0;margin:0 10px}
+.nav-section h6,.practice-result summary{font-size:.88rem;font-weight:650}
+.nav-section summary{padding:6px 2px}
+.module-menu .nav-section a.module-entry{margin:0 0 6px;padding:9px 6px;gap:7px;font-size:.905rem;min-height:44px}
+.nav-section .module-entry [data-status] .icon{width:17px;height:17px}
+.nav-section .module-entry .path-translation{font-size:.81rem}
+.nav-section .module-entry>span:last-child{min-width:0}
+.nav-section details.practice-result{margin:0}
 @media(max-width:680px){
  .strategy-card{--gutter:14px;margin-inline:-6px}
  .strategy-card h2{font-size:1.16rem}
- .lesson-item h3{font-size:1rem}
- .lesson-item .path-translation{font-size:.9rem}
+ .strategy-card .lesson-caption{font-size:1rem}
+ .strategy-card .lesson-caption .path-translation{font-size:.9rem}
  .strategy-card>summary>.icon,.lesson-item>summary>.icon{padding:4px;width:17px;height:17px}
- .with-module .strategy-card .lesson-item>summary{align-items:flex-start;gap:6px}
+ .lesson-item>summary>.icon{top:var(--inset)}
  .lesson-groups .module-row{margin-inline:-4px;padding-inline:4px}
  .lesson-groups .module-copy{font-size:.96rem}
 }
