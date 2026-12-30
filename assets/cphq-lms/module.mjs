@@ -63,9 +63,42 @@ export function learningModule(tree,api,path,{ref,meta,format,map}){
     </a>`
   }
   const heading=(text,tag='h3')=>`<summary><${tag}>${text}</${tag}>${icon('down')}</summary>`
-  const group=(name,items,opened=true)=>items.length?`<details class="module-group" ${opened?'open':''}>
-    ${heading(name)}${items.map(row).join('')}</details>`:''
+  const group=(name,items,opened=true,key='')=>items.length?`<details class="module-group" ${opened?'open':''} ${key?'data-fold="'+key+'"':''}>
+    ${heading(name,key?'h4':'h3')}${items.map(row).join('')}</details>`:''
   const groups=sections(steps)
+  // Syllabus entries describe upcoming lessons only. They never create a
+  // navigation target, a progress entry or an additional copy of the live steps.
+  const upcoming=[]
+  const seen=new Set([lesson.code])
+  const prefix=domain.code+'.'+subdomain.code+'.'
+  for(const entry of Array.isArray(plan.upcomingLessons)?plan.upcomingLessons:[]){
+    if(typeof entry?.code!=='string'||!entry.code.startsWith(prefix)||
+      !/^[1-9]\d*$/.test(entry.code.slice(prefix.length))||seen.has(entry.code)||!entry.ar||!entry.en)continue
+    seen.add(entry.code)
+    upcoming.push(entry)
+  }
+  function lessonCard(){
+    const attachments=group(t('الخرائط ودراسة الحالة والمرفقات','Maps, case study and resources'),[...resources,extras],false,'materials')
+    if(!steps.length)return attachments
+    const lessonHead=(entry,status)=>`<h3>
+      <span class="lesson-number">${entry===lesson?lessonLabel:t('الدرس ','Lesson ')+'<bdi dir="ltr">'+format(entry.code)+'</bdi>'}
+        <span class="lesson-state">${status}</span></span>${pair(entry)}</h3>`
+    const n=steps.length
+    const activityCount=t(n===1?'نشاط واحد':n===2?'نشاطان':n+(n<=10?' أنشطة':' نشاطًا'),n+(n===1?' activity':' activities'))
+    return `<details class="strategy-card" data-fold="subdomain" open>
+      <summary><h2><span class="subdomain-label">${subLabel}</span>${pair(subdomain)}</h2>${icon('down')}</summary>
+      <details class="lesson-item" data-fold="lesson" data-code="${format(lesson.code)}">
+        <summary>${lessonHead(lesson,activityCount)}${icon('down')}</summary>
+        <div class="lesson-groups">
+          ${groups.map((g,i)=>group(groupNames[g.kind],g.items,true,'group-'+i)).join('')}
+          ${attachments}
+        </div>
+      </details>
+      ${upcoming.map(item=>`<div class="lesson-item pending-lesson" data-code="${format(item.code)}">
+        ${lessonHead(item,t('لم يُنشر بعد','Not yet published'))}
+      </div>`).join('')}
+    </details>`
+  }
   function render(){
     const last=progress.last()
     const finished=required.filter(done).length
@@ -105,15 +138,8 @@ export function learningModule(tree,api,path,{ref,meta,format,map}){
           <small>${notice()} ${t('يشمل الوقت المتبقي الأنشطة الاختيارية.','Remaining time includes optional activities.')}</small>
         </div>
         ${overview.map(row).join('')}
-        ${steps.length?`<div class="module-topic">
-          <span>${subLabel}</span><h2>${pair(subdomain)}</h2>
-        </div>
-        <div class="module-lesson">
-          <span>${lessonLabel}</span><h2>${pair(lesson)}</h2>
-        </div>
-        ${groups.map(g=>group(groupNames[g.kind],g.items)).join('')}`:''}
+        ${lessonCard()}
         ${group(t('دروس أخرى','Other lessons'),other)}
-        ${group(t('الخرائط ودراسة الحالة والمرفقات','Maps, case study and resources'),[...resources,extras],false)}
       </section>
     </div>`
   }

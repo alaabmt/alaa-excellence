@@ -95,6 +95,8 @@ test('The module view groups only adjacent activities and counts the domain intr
   const pair=(code,en)=>({ar:'عنوان '+code,en,code})
   const plan={path:[pair('3','Domain name'),pair('B','Topic'),pair('3.B.1','Lesson title')],code:'3.B.1',
     course:pair('C','Course'),open:['hello','intro'],labels:{hello:pair('C','Orientation'),intro:pair('D','Overview')}}
+  const planned=code=>pair(code,'Pending '+code)
+  plan.upcomingLessons=['3.B.1','3.B.2','3.B.2','3.B.3','3.B.4','3.C.5','3.B.4"','3.B.0'].map(planned)
   const clip=(id,seconds)=>({id,kind:'video',revisionId:id,info:{duration:seconds}})
   const opening=[clip('hello',600),clip('intro',60)]
   const steps=[clip('main',120),{id:'article',kind:'reading',revisionId:'r',info:{minutes:4}},clip('review',60),
@@ -107,6 +109,14 @@ test('The module view groups only adjacent activities and counts the domain intr
   assert.deepEqual(sections(steps).map(g=>g.kind),['video','reading','review'])
   assert.deepEqual(sections(steps).flatMap(g=>g.items),steps)
   const html=view.render()
+  assert.match(html,/<details class="strategy-card" data-fold="subdomain" open>/)
+  assert.deepEqual(Array.from(html.matchAll(/class="lesson-item[^"]*"[^>]*data-code="([^"]+)"/g),m=>m[1]),
+    ['3.B.1','3.B.2','3.B.3','3.B.4'])
+  assert.equal(html.match(/<details class="lesson-item"/g)?.length,1)
+  assert.equal(html.match(/Not yet published/g)?.length,3)
+  assert.ok(html.indexOf('Overview')<html.indexOf('class="strategy-card"'))
+  assert.ok(html.indexOf('data-code="3.B.1"')<html.indexOf('step-row'))
+  assert.ok(html.lastIndexOf('step-row')<html.indexOf('data-code="3.B.2"'))
   assert.ok(html.indexOf('Orientation')<html.indexOf('Domain name'))
   assert.match(html,/4 min of videos left/)
   assert.match(html,/4 min of reading left/)

@@ -195,7 +195,7 @@ async function load(){
    if(generation!==epoch)return
    // The editor endpoint checks ownership before returning its private outline.
    if(admin?state.owner===false:state.owner!==true)return gate('owner_only')
-   const view=admin?await import('./admin.mjs?v=2'):await import('./learner.mjs?v=outcomes8')
+   const view=admin?await import('./admin.mjs?v=2'):await import('./learner.mjs?v=fold9')
    if(generation!==epoch)return
    showHeader(true)
    unmount=view.mount(root,state,{t,escape,icon,notify,viewer:identity,reload:load,busy:v=>{busy=v},
