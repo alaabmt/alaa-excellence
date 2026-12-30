@@ -111,7 +111,9 @@ test('The module view groups only adjacent activities and counts the domain intr
   assert.match(html,/4 min of videos left/)
   assert.match(html,/4 min of reading left/)
   assert.match(html,/value="0" max="4"/)
-  assert.match(html,/A &lt; B/)
+  assert.doesNotMatch(html,/A &lt; B|module-objectives/)
+  // The lesson still owns its activity instructions.
+  assert.match(hierarchy(plan,api,esc).heading(steps[0],'1',''),/A &lt; B/)
   view.progress.mark(steps[1],true)
   assert.match(view.render(),/value="0" max="4"/)
   view.progress.mark(opening[1],true)
@@ -134,5 +136,27 @@ test('Course, active module and future outlines have distinct destinations and p
       assert.equal(resolve(root+suffix).page,'activity')
       assert.equal(resolve(root+'&module=4'+suffix).page,'activity')
     }
+  }
+})
+
+test('Domain goals follow the selected domain and language, independently of task instructions',()=>{
+  const plan={code:'3.B.1',path:[{code:'3'},{code:'B'},{code:'3.B.1'}],
+    course:{modules:[
+      {code:'1',aim:{ar:'خطأ',en:'Wrong module'}},
+      {code:'3',aim:{ar:'هدف المجال',en:'Domain aim'},outcomes:[
+        {ar:'مهارة أولى',en:'Skill <one>'},{ar:'مهارة ثانية',en:'Skill two'}
+      ]}
+    ]},labels:{intro:{text:'شاهد الفيديو',textEn:'Watch the video'}}}
+  const opening=[{id:'intro',kind:'video',revisionId:'intro1',title:'Introduction'}]
+  const task={id:'work',kind:'reading',revisionId:'reading1',spec:{ar:'نشاط',en:'Task',text:'اقرأ المثال',textEn:'Read the example'}}
+  const tree={plan,opening,steps:[task],other:[],tools:[],extras:{id:'resources',title:'Materials'}}
+  const escape=value=>String(value).replaceAll('<','&lt;').replaceAll('>','&gt;')
+  for(const lang of ['ar','en']){
+    const api={t:(ar,en)=>lang==='ar'?ar:en,icon:()=>'',escape}
+    const view=learningModule(tree,api,hierarchy(plan,api,escape),{format:escape,ref:()=>'',meta:()=>''})
+    const html=view.render()
+    assert.doesNotMatch(html,/Wrong module|خطأ|شاهد الفيديو|Watch the video|Read the example|اقرأ المثال/)
+    assert.match(html,lang==='ar'?/هدف المجال[^]*مهارة أولى[^]*مهارة ثانية/:/Domain aim[^]*Skill &lt;one&gt;[^]*Skill two/)
+    assert.doesNotMatch(html,lang==='ar'?/Skill two/:/مهارة ثانية/)
   }
 })

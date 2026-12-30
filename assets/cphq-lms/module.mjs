@@ -29,7 +29,10 @@ export function learningModule(tree,api,path,{ref,meta,format,map}){
   const track=[...opening,...steps]
   const progress=createProgress(viewer,track,map?.revisionId)
   const {done}=progress
-  const goal=s=>s?.[t('text','textEn')]
+  // Domain outcomes are authored independently of the currently published
+  // activity set. A task instruction cannot stand in for a learning outcome.
+  const syllabus=plan.course?.modules?.find(m=>m.code===domain.code)
+  const localized=value=>value?.[t('ar','en')]
   const notice=()=>progress.persistent?t('يُحفظ تقدّمك في هذا المتصفح.','Progress is saved in this browser.'):
     t('يُحفظ تقدّمك مؤقتًا حتى تغادر الصفحة.','Progress is available only until you leave this page.')
   const groupNames={
@@ -73,8 +76,8 @@ export function learningModule(tree,api,path,{ref,meta,format,map}){
       if(m)return m+' '+t(ar,en)
       return activities.filter(i=>i.kind===kind).every(done)?t(arDone,enDone):t('الوقت غير محدد','Duration unavailable')
     }
-    const caption=goal(plan.labels?.[overview[0]?.id])
-    const objectives=steps.filter(i=>!i.spec.optional).map(i=>goal(i.spec)).filter(Boolean)
+    const caption=localized(syllabus?.aim)
+    const objectives=Array.isArray(syllabus?.outcomes)?syllabus.outcomes.map(localized).filter(Boolean):[]
     const action=next===last?t('تابع التعلّم','Resume learning'):finished?t('النشاط التالي','Continue'):t('ابدأ المجال','Start module')
     return `<div class="module-overview">
       ${start&&!separate?`<div class="module-welcome">${row(start)}</div>`:''}
@@ -89,7 +92,7 @@ export function learningModule(tree,api,path,{ref,meta,format,map}){
           </div>
           ${caption?`<p>${format(caption)}</p>`:''}
           ${objectives.length?`<details class="module-objectives">
-            ${heading(t('أهداف التعلّم','Learning objectives'),'span')}
+            ${heading(t('أهداف التعلّم في هذا المجال','Module learning objectives'),'span')}
             <ul>${objectives.map(o=>`<li>${format(o)}</li>`).join('')}</ul>
           </details>`:''}
           <div class="module-progress">
