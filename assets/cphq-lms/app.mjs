@@ -37,7 +37,7 @@ function showHeader(owner=false){
  const switcher=owner?'<nav class="switch" aria-label="'+t('عرض الكورس','Course views')+'">'+
    [['cphq-course-admin','admin',t('إدارة الكورس','Course admin')],['cphq-course','cap',t('واجهة المتعلّم','Learner view')]].map(([slug,i,txt],n)=>
     '<a href="/'+slug+'.html?lang='+lang+'" aria-current="'+(admin===(n===0)?'page':'false')+'">'+icon(i)+txt+'</a>').join('')+'</nav>':''
- header.innerHTML='<a href="/cphq-free.html" class="brand" dir="ltr"><img src="/assets/cphq-lms/studio.svg?v=owner3" alt="" width="43" height="43"><div>Tamayuz <strong>10X</strong><small>'+ (admin?'LMS STUDIO':'CPHQ')+'</small></div></a>'+
+ header.innerHTML='<a href="/cphq-course.html?lang='+lang+'" aria-label="Tamayuz 10X · CPHQ" class="brand" dir="ltr"><img src="/assets/cphq-lms/studio.svg?v=owner3" alt="" width="43" height="43"><div>Tamayuz <strong>10X</strong><small>'+ (admin?'LMS STUDIO':'CPHQ')+'</small></div></a>'+
    switcher+'<div class="utils"><a href="?lang='+t('en','ar')+'" class="language">'+icon('language')+t('English','العربية')+'</a>'+
    (identity?'<button id="logout" class="link">'+t('خروج','Sign out')+'</button>':'')+'</div>'
 }
@@ -192,7 +192,7 @@ async function load(){
    if(generation!==epoch)return
    // The editor endpoint checks ownership before returning its private outline.
    if(admin?state.owner===false:state.owner!==true)return gate('owner_only')
-   const view=admin?await import('./admin.mjs?v=2'):await import('./learner.mjs?v=path5')
+   const view=admin?await import('./admin.mjs?v=2'):await import('./learner.mjs?v=module6')
    if(generation!==epoch)return
    showHeader(true)
    unmount=view.mount(root,state,{t,escape,icon,notify,viewer:identity,reload:load,busy:v=>{busy=v},

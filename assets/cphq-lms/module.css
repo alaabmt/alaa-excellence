@@ -1,0 +1,148 @@
+/* Course materials and overview share a single navigation surface. */
+.with-module{--accent:#175a85;--green:#147443;--paper:#fff;--pad:clamp(20px,2.6vw,38px)}
+.with-module .lesson-body{grid-template-columns:clamp(292px,25vw,348px) minmax(0,1fr)}
+.with-module .lesson-top{justify-content:start}
+.with-module .quick-nav{margin-inline-start:auto}
+.with-module .module-return{gap:7px;min-height:44px;font-weight:700;text-decoration:none}
+.with-module .module-return:hover{text-decoration:underline}
+.with-module .wide-kicker,.module-home .module-return,.module-home .lesson-head,.module-home .lesson-bottom,.module-home .lesson-links{display:none}
+.module-home .wide-kicker{display:flex}
+.module-home .wide-kicker:before{display:none}
+.with-module summary{cursor:pointer}
+.with-module :is(.module-menu,.module-overview) summary{display:flex;align-items:center;justify-content:space-between;gap:10px;list-style:none;min-height:46px}
+.with-module :is(.module-menu,.module-overview) summary::-webkit-details-marker{display:none}
+.with-module details[open]>summary>.icon{transform:rotate(180deg)}
+.with-module summary:focus-visible{outline:3px solid #b27c20;outline-offset:2px}
+.with-module .toc{scrollbar-gutter:auto;border-radius:14px}
+.with-module .toc-head{padding-inline:20px 12px}
+.module-menu{padding:18px}
+.module-course{font-size:1.18rem;font-weight:730;line-height:1.55}
+.module-menu [hidden]{display:none}
+.module-menu h3,.module-group h3{font-size:1.02rem;font-weight:700}
+.module-search{display:flex;align-items:center;gap:4px;border:1px solid #8fa3b4;background:var(--paper);border-radius:9px;padding:4px;margin:18px 0}
+.module-search input{width:100%;min-width:0;border:0;background:transparent;padding:5px 8px;line-height:1.5;color:var(--navy);font-size:1rem}
+.module-search input::placeholder{color:var(--muted)}
+.module-search input:focus{outline:0}
+.module-search:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+.module-search button{width:40px;height:40px;background:var(--accent);color:white;border-radius:7px;flex:none}
+.module-menu details{border-bottom:1px solid var(--stroke);padding:3px 0 10px;margin-bottom:9px}
+.module-menu details+details{padding-bottom:3px}
+.module-menu a.module-shortcut,.module-menu a.module-entry{display:flex;align-items:flex-start;gap:12px;padding:12px 9px;color:var(--navy);border-radius:9px;text-decoration:none;font-size:.97rem;line-height:1.5}
+.module-menu a.module-entry{margin:4px 0}
+.module-menu a .icon{margin-top:2px;color:var(--blue)}
+.module-entry strong{display:block;color:var(--accent);font-size:.89rem}
+.module-menu .module-shortcut .path-translation{font-size:.83rem}
+.module-menu a:is(:hover,:focus-visible){background:var(--soft)}
+.module-menu a[aria-current]{background:#e9f3fb;color:var(--navy);font-weight:650}
+.module-menu .module-row{padding:13px 6px;gap:10px}
+.module-menu .module-row>.icon:last-child{display:none}
+.module-menu .module-row .module-copy{font-size:.94rem}
+.module-grade,.module-results p{margin:6px 8px;color:var(--muted);font-size:.92rem}
+.module-panel,.module-welcome{background:var(--paper);border:1px solid var(--stroke);border-radius:14px}
+.module-panel{padding:var(--pad);padding-bottom:12px}
+.module-welcome{margin-bottom:16px;padding-inline:var(--pad)}
+.module-overview .module-welcome a{padding-block:16px;display:grid;grid-template-columns:auto 1fr auto}
+.module-welcome .module-copy{display:grid;align-items:center;grid-template-columns:minmax(0,1fr) auto;column-gap:12px}
+.module-welcome .module-meta{grid-column:2;grid-row:1/3;margin:0}
+.module-heading{padding-bottom:17px;border-bottom:1px solid var(--stroke)}
+.module-eyebrow,.module-topic>span,.module-lesson>span{color:var(--accent);font-weight:700;font-size:.91rem}
+.module-eyebrow{display:flex;gap:5px;align-items:center}
+.module-eyebrow:before{content:'';display:block;background:#b48941;width:24px;height:3px;margin-inline-end:5px}
+.module-heading #lesson-title{margin-top:5px;font-size:clamp(1.52rem,2.45vw,2rem);font-family:inherit;line-height:1.45}
+.module-heading #lesson-title .path-translation{color:#39566e;font-size:1.08rem}
+.module-stats,.module-stats span,.module-meta,.module-done,.module-progress,.module-completion button{display:flex;align-items:center}
+.module-stats{margin:17px 0 14px;flex-wrap:wrap;gap:8px 26px;font-size:.93rem;color:#38536a}
+.module-stats span,.module-done{gap:8px}
+.module-stats .icon{color:var(--blue);width:18px;height:18px}
+.module-heading p{font-size:1.045rem;line-height:1.8;color:#263e53}
+.module-objectives{margin:4px 0 6px}
+.module-objectives summary{width:fit-content;font-weight:680;font-size:.96rem;color:var(--accent)}
+.module-objectives summary:hover,.module-menu summary:hover,.module-group summary:hover{color:#0c4973;text-decoration:underline;text-underline-offset:4px}
+.module-objectives ul{margin:0 0 19px;padding-inline-start:24px;line-height:1.75}
+.module-objectives li{padding-block:3px}
+.module-objectives li::marker{color:var(--accent)}
+.module-progress{gap:24px;margin:8px 0 10px;justify-content:space-between}
+.module-progress label{flex:1;display:flex;gap:6px;align-items:center;justify-content:space-between;flex-wrap:wrap;font-size:.92rem;font-weight:600}
+.module-progress label bdi{color:var(--blue);font-weight:700}
+.module-progress progress{appearance:none;background:#e3ebf1;border:0;height:7px;display:block;width:100%;border-radius:20px;overflow:hidden;accent-color:var(--green)}
+.module-progress progress::-webkit-progress-bar{background:#e3ebf1}
+.module-progress progress::-webkit-progress-value{background:var(--green);border-radius:20px}
+.module-progress progress::-moz-progress-bar{background:var(--green)}
+.module-heading small{font-size:.84rem;color:var(--muted);line-height:1.55;display:block}
+.module-progress .module-resume{background:var(--accent);color:white;min-height:46px;border-radius:8px;display:inline-flex;justify-content:center;align-items:center;gap:12px;font-weight:660;padding:9px 20px;text-decoration:none}
+.module-progress .module-resume:hover,.module-search button:hover{background:#0c385b}
+.module-resume .icon,.module-row>.icon:last-child{transform:rotate(-90deg)}
+html[dir=rtl] :is(.module-resume .icon,.module-row>.icon:last-child){transform:rotate(90deg)}
+.module-topic{border-top:1px solid var(--stroke);padding:19px 0 16px}
+.module-topic h2,.module-lesson h2{margin:3px 0 0;line-height:1.5;font-size:1.25rem}
+.module-topic .path-translation,.module-lesson .path-translation{font-size:.97rem}
+.module-lesson{border-inline-start:3px solid #b6914f;padding-inline-start:15px;margin-bottom:18px}
+.module-lesson>span{color:var(--bronze)}
+.module-lesson h2{font-size:1.14rem}
+.module-group{border-top:1px solid var(--stroke);padding:8px 0}
+.module-group summary h3{padding-block:7px}
+.module-group[open]{padding-bottom:17px}
+.with-module a.module-row{display:flex;gap:15px;align-items:center;border-radius:9px;color:var(--navy);text-decoration:none;line-height:1.5}
+.module-overview .module-row{padding:14px 10px;margin-inline:-10px}
+.module-row:hover,.module-row:focus-visible{background:#f1f7fc}
+.module-row>.icon{color:var(--blue);width:22px;height:22px}
+.module-row>.icon:last-child{margin-inline-start:auto;color:#59728a;width:17px;height:17px}
+.module-copy{flex:1;min-width:0;font-size:1.03rem;font-weight:600}
+.module-copy .path-translation{font-size:.92rem;font-weight:450;color:#405970}
+.module-meta{flex-wrap:wrap;gap:4px 6px;color:var(--muted);font-size:.865rem;font-weight:500;margin-top:5px}
+.module-meta em{font-style:normal;line-height:1.65;color:#6b552c;background:#f6f1e8;border-radius:5px;padding-inline:7px}
+.module-done{color:var(--green);font-weight:700}
+.module-tick{display:inline-grid;place-items:center;background:var(--green);border-radius:50%;height:21px;width:21px;flex:none}
+.with-module .module-tick .icon{color:white;stroke-width:3;height:16px;width:16px;margin:0}
+.module-completion:not(:empty){display:flex;align-items:center;margin-block-start:14px}
+.module-completion button{gap:8px;color:var(--accent);border:1px solid #b8cedd;background:var(--paper);border-radius:9px;font-weight:650;min-height:44px;padding:8px 15px}
+.module-completion button[aria-pressed=true]{border-color:#b4d8c7;background:#e7f6ef;color:var(--green)}
+@media(min-width:1101px){
+ .module-home .lesson-top{display:none}
+ .module-home{padding-top:24px}
+}
+@media(max-width:1100px){
+ .with-module .lesson-top{justify-content:space-between}
+ .with-module .toc.is-open+.lesson-stage{display:none}
+ .with-module #contents-toggle[aria-expanded=true]~*{display:none}
+ .module-home .quick-nav{display:none}
+ .module-home .wide-kicker{font-size:.96rem}
+ .with-module .toc{margin-bottom:0}
+ .with-module .toc-head{display:none}
+ .with-module .module-menu{padding:22px}
+}
+@media(max-width:680px){
+ .with-module{--pad:18px}
+ .module-overview,.module-completion{margin-inline:10px}
+ .module-welcome{margin-bottom:10px}
+ .module-welcome .module-copy{display:block}
+ .module-welcome .module-meta{margin-top:4px}
+ .module-panel{padding-bottom:8px}
+ .module-heading #lesson-title{font-size:1.42rem}
+ .module-heading #lesson-title .path-translation{font-size:1rem}
+ .module-stats{gap:8px 15px;font-size:.87rem}
+ .module-progress{flex-direction:column;align-items:stretch;gap:14px}
+ .module-topic h2{font-size:1.18rem}
+ .module-lesson h2{font-size:1.065rem}
+ .module-heading p{font-size:1rem}
+ .module-overview .module-row{padding:13px 5px;margin-inline:-5px}
+ .with-module a.module-row{gap:12px}
+ .module-copy{font-size:1rem}
+ .module-copy .path-translation{font-size:.9rem}
+ .with-module .module-return{font-size:.89rem;gap:4px}
+ .with-module .quick-nav{margin-inline-start:0}
+ .module-home .wide-kicker{font-size:.85rem;text-align:end;line-height:1.5}
+ .with-module #contents-toggle{flex:none}
+}
+@media(max-width:480px){
+ .with-module .quick-nav a{width:44px;justify-content:center}
+ .with-module .quick-nav span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .with-module .quick-nav .to-next{width:18px}
+ .with-module .module-return svg{display:none}
+}
+@media(max-width:360px){
+ .with-module{--pad:14px}
+ .with-module .quick-nav a{width:39px}
+ .with-module .module-return{font-size:.81rem}
+ .module-overview{margin-inline:5px}
+}

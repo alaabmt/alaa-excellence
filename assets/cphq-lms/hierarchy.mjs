@@ -54,5 +54,5 @@ export function hierarchy(plan,{t,escape},format){
     return `<div class="lesson-context${overview?' domain-heading':complete && atStart(item)?' course-heading':''}">${trail}</div>
       ${h1}${subtitle}${caption?`<p class="lesson-objective">${format(caption)}</p>`:''}`
   }
-  return {title,label,contents,heading,course}
+  return {title,label,contents,heading,course,pair,complete,domainLabel,subLabel,lessonLabel}
 }

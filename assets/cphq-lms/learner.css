@@ -158,16 +158,6 @@ body[data-view=learner] #course-header{width:min(1360px,95%);min-height:65px;pad
 @media(max-width:680px){.lesson-shell .film-parts{margin-inline:14px}.lesson-links a{padding-inline:9px;font-size:.86rem}}
 @media(max-width:365px){.film-parts button{padding-inline:9px}.film-parts .film-time{font-size:.73rem}.lesson-links a{font-size:.8rem;padding-inline:6px}}
 
-/* Keep the site menu available without a second row of unrelated links. */
-body[data-view=learner] .site-header{display:flex;align-items:center;gap:14px;padding-inline:max(2.5%,(100% - 1360px)/2)}
-body[data-view=learner] .site-header #course-header{min-width:0;flex:1;margin:0}
-body[data-view=learner] #tx-unified-nav{padding:0;border:none}
-body[data-view=learner] #tx-unified-nav .tx-nav-toggle{display:block;min-height:44px;min-width:44px;padding:6px;color:var(--blue);font-size:.93rem}
-body[data-view=learner] #tx-unified-nav .tx-nav-panel{display:none;position:absolute;inset-inline-end:0;top:100%;width:min(320px,94vw);padding:6px;max-height:70dvh;overflow:auto;background:white;border:1px solid var(--stroke);border-radius:12px;box-shadow:0 12px 30px #102c421c}
-body[data-view=learner] #tx-unified-nav.tx-open .tx-nav-panel{display:block!important}
-body[data-view=learner] #tx-unified-nav .tx-submenu{position:static;min-width:0;box-shadow:none}
-body[data-view=learner] #tx-unified-nav .tx-nav-panel :is(a,summary){font-size:.94rem;min-height:44px}
-
 /* Two independently directed lines, aligned to the interface's reading edge. */
 .path-name,.path-translation{display:block;overflow-wrap:anywhere}
 html[dir=rtl] :is(.path-name,.path-translation){text-align:right}
@@ -213,9 +203,6 @@ html[dir=ltr] :is(.path-name,.path-translation){text-align:left}
  .course-heading+#lesson-title{margin-top:0}
 }
 @media(max-width:930px){
- body[data-view=learner] .site-header{gap:6px}
- body[data-view=learner] #tx-unified-nav .tx-nav-toggle{font-size:0;padding:0}
- body[data-view=learner] #tx-unified-nav .tx-nav-toggle:before{content:"☰";font-size:1.3rem}
  body[data-view=learner] #course-header .switch a{padding-inline:6px}
 }
 @media(max-width:680px){

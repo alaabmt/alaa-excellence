@@ -1,0 +1,119 @@
+import {learningModule,sections} from '../assets/cphq-lms/module.mjs'
+import {hierarchy} from '../assets/cphq-lms/hierarchy.mjs'
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {createProgress} from '../assets/cphq-lms/progress.mjs'
+
+function device(){
+  const rows=new Map()
+  return {rows,getItem:key=>rows.get(key)??null,setItem:(key,value)=>rows.set(key,value)}
+}
+const clip={id:'v',revisionId:'r1',kind:'video',info:{duration:30}}
+const part={id:'second',revisionId:'r2',kind:'video',info:{duration:60}}
+const joined={...clip,info:{duration:90},parts:[clip,part]}
+const reading={id:'book',revisionId:'r3',kind:'reading',info:{minutes:4,label:'Private reading title'}}
+const quiz={id:'practice',kind:'practice',set:'sample',spec:{count:5}}
+const items=[joined,reading,quiz]
+
+test('Only the authenticated account and released versions see completion and resume hints',()=>{
+  const storage=device()
+  const session=(account='one',list=items)=>createProgress(account,list,'map',storage)
+  const a=session()
+  assert.equal(a.persistent,true)
+  assert.equal(a.remaining(reading),240)
+  a.mark(reading,true)
+  a.visit(reading)
+  assert.equal(session().last(),reading)
+  assert.equal(session().remaining(reading),0)
+  assert.equal(session('two').done(reading),false)
+  assert.equal(session('two').last(),undefined)
+  assert.equal(session('one',[quiz]).last(),undefined)
+  const updated={...reading,revisionId:'new'}
+  const b=session('one',[updated])
+  assert.equal(b.last(),undefined)
+  assert.equal(b.done(updated),false)
+  assert.equal(b.done(reading),false)
+  a.mark(reading,false)
+  assert.equal(session().remaining(reading),240)
+  assert.doesNotMatch(JSON.stringify([...storage.rows]),/Private reading title/)
+})
+
+test('The multipart video follows the player timeline and invalidates across replacements',()=>{
+  const storage=device()
+  const p=createProgress('one',items,'map',storage)
+  assert.equal(p.remaining(joined),90)
+  storage.setItem('cphq.position.one.second.r2','6')
+  assert.equal(p.remaining(joined),54)
+  storage.setItem('cphq.position.one.v.r1.second.r2','40.5')
+  assert.equal(p.remaining(joined),49.5)
+  storage.setItem('cphq.position.one.v.r1.second.r2','0')
+  assert.equal(p.remaining(joined),90)
+  p.mark(joined,true)
+  p.visit(joined)
+  assert.equal(p.remaining(joined),0)
+  const revised={...joined,parts:[clip,{...part,revisionId:'new'}]}
+  const q=createProgress('one',[revised],'map',storage)
+  assert.equal(q.done(revised),false)
+  assert.equal(q.last(),undefined)
+  assert.equal(q.remaining(revised),90)
+})
+
+test('Practice stores only the latest aggregate for that assessment version',()=>{
+  const storage=device()
+  const load=release=>createProgress('one',items,release,storage)
+  const a=load('map')
+  assert.equal(a.score(quiz),null)
+  a.mark(quiz,true,{correct:0,total:5,answers:'private'})
+  assert.deepEqual(load('map').score(quiz),{correct:0,total:5})
+  assert.doesNotMatch(JSON.stringify([...storage.rows]),/private/)
+  a.mark(quiz,true,{correct:4,total:5})
+  a.mark(reading,true)
+  assert.deepEqual(load('map').score(quiz),{correct:4,total:5})
+  assert.equal(load('new').score(quiz),null)
+  assert.equal(load('new').done(quiz),false)
+  assert.equal(load('new').done(reading),true)
+})
+
+test('Storage errors fall back to session state and malformed bookmarks do not reduce time',()=>{
+  const storage=device()
+  storage.setItem('cphq.position.one.v.r1','-15')
+  storage.setItem('cphq.progress.one.v.r1','invalid')
+  const p=createProgress('one',[clip],'map',storage)
+  assert.equal(p.remaining(clip),30)
+  storage.getItem=storage.setItem=()=>{throw Error('unavailable')}
+  p.mark(clip,true)
+  p.visit(clip)
+  assert.equal(p.persistent,false)
+  assert.equal(p.last(),clip)
+  assert.equal(p.done(clip),true)
+  p.mark(clip,false)
+  assert.equal(p.remaining(clip),30)
+})
+
+test('The module view groups only adjacent activities and counts the domain introduction once',()=>{
+  const pair=(code,en)=>({ar:'عنوان '+code,en,code})
+  const plan={path:[pair('3','Domain name'),pair('B','Topic'),pair('3.B.1','Lesson title')],code:'3.B.1',
+    course:pair('C','Course'),open:['hello','intro'],labels:{hello:pair('C','Orientation'),intro:pair('D','Overview')}}
+  const clip=(id,seconds)=>({id,kind:'video',revisionId:id,info:{duration:seconds}})
+  const opening=[clip('hello',600),clip('intro',60)]
+  const steps=[clip('main',120),{id:'article',kind:'reading',revisionId:'r',info:{minutes:4}},clip('review',60),
+    {id:'practice',kind:'practice',set:'hqp'}].map((item,i)=>({...item,step:i+1,
+    spec:{...pair(String(i+1),'Activity '+(i+1)),optional:i===1,textEn:'A < B'}}))
+  const tree={plan,steps,opening,practice:steps.at(-1),tools:[],other:[],archive:[],extras:{id:'resources',title:'Materials'}}
+  const esc=s=>String(s).replaceAll('<','&lt;')
+  const api={t:(_,en)=>en,icon:()=>'',escape:esc}
+  const view=learningModule(tree,api,hierarchy(plan,api,esc),{format:esc,ref:()=>'',meta:()=>''})
+  assert.deepEqual(sections(steps).map(g=>g.kind),['video','reading','review'])
+  assert.deepEqual(sections(steps).flatMap(g=>g.items),steps)
+  const html=view.render()
+  assert.ok(html.indexOf('Orientation')<html.indexOf('Domain name'))
+  assert.match(html,/4 min of videos left/)
+  assert.match(html,/4 min of reading left/)
+  assert.match(html,/value="0" max="4"/)
+  assert.match(html,/A &lt; B/)
+  view.progress.mark(steps[1],true)
+  assert.match(view.render(),/value="0" max="4"/)
+  view.progress.mark(opening[1],true)
+  assert.match(view.render(),/value="1" max="4"/)
+  assert.match(view.render(),/3 min of videos left/)
+})
