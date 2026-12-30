@@ -1,0 +1,30 @@
+{
+  "checked_at": "2026-12-30T03:45:00Z",
+  "initial_commit": "85a2b0aa7234ee2b9f7fd8f6fdb8a8b44749a19c",
+  "generated_assets_commit": "16de09b71025c73cb66b43fd5ef35847d1091949",
+  "live": {
+    "ar": {
+      "url": "https://tamayuz10x.com/case-uae-mohre-ai-work-permit-quota-allocation.html",
+      "title": true,
+      "canonical": true,
+      "hreflang": true,
+      "og": true,
+      "image": "1200x630",
+      "pillars": 8
+    },
+    "en": {
+      "url": "https://tamayuz10x.com/en/case-uae-mohre-ai-work-permit-quota-allocation.html",
+      "title": true,
+      "canonical": true,
+      "hreflang": true,
+      "og": true,
+      "image": "1200x630",
+      "pillars": 8
+    },
+    "indexes": {
+      "ar": true,
+      "en": true
+    }
+  },
+  "tts": "pending_followup"
+}
