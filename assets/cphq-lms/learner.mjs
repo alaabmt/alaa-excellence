@@ -1,5 +1,5 @@
 import {directory} from './course.mjs?v=course7'
-import {learningModule} from './module.mjs?v=outcomes8'
+import {learningModule} from './module.mjs?v=fold9'
 import {hierarchy} from './hierarchy.mjs?v=module6'
 import {outline,practiceCount} from './outline.mjs?v=quiz3'
 import {mountVideo,clock} from './watch.mjs?v=module6'
@@ -126,7 +126,12 @@ export function mount(root,state,api){
     return `<a class="${next?'advance':'backtrack'}" ${ref(lesson)}>
       ${next?'':caret}<span>${text}${compact?'':`<bdi>${format(label(lesson))}</bdi>`}</span>${next?caret:''}</a>`
   }
+  const folds=new Map()
   async function render(focus){
+    // Keep the learner's place in the outline on return from an activity.
+    for(const section of surface.querySelectorAll('details[data-fold]')){
+      folds.set(section.dataset.fold,section.open)
+    }
     const v=++version
     cleanup?.();cleanup=null
     const curr=sequence[index]||course.home,isVideo=curr.kind==='video'
@@ -166,6 +171,9 @@ export function mount(root,state,api){
       for(const el of root.querySelectorAll('.quick-nav,.lesson-bottom,.lesson-links,.lesson-head'))el.replaceChildren()
       surface.className='lesson-surface'
       surface.innerHTML=course.render()
+      for(const section of surface.querySelectorAll('details[data-fold]')){
+        if(folds.has(section.dataset.fold))section.open=folds.get(section.dataset.fold)
+      }
       document.title=plan.path[0][lang]+' | '+(path.course||'CPHQ')
       if(focus){window.scrollTo({top:0,behavior:'instant'});surface.querySelector('h1').focus({preventScroll:true})}
       return
