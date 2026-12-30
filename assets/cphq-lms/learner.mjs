@@ -1,5 +1,5 @@
 import {directory} from './course.mjs?v=course7'
-import {learningModule} from './module.mjs?v=course7'
+import {learningModule} from './module.mjs?v=outcomes8'
 import {hierarchy} from './hierarchy.mjs?v=module6'
 import {outline,practiceCount} from './outline.mjs?v=quiz3'
 import {mountVideo,clock} from './watch.mjs?v=module6'
