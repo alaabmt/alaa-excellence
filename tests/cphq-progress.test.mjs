@@ -110,7 +110,7 @@ test('The module view groups only adjacent activities and counts the domain intr
   assert.deepEqual(sections(steps).map(g=>g.kind),['video','reading','review'])
   assert.deepEqual(sections(steps).flatMap(g=>g.items),steps)
   const html=view.render()
-  assert.match(html,/<details class="strategy-card" data-fold="subdomain" open>/)
+  assert.match(html,/<details class="strategy-card" data-subdomain="B" data-fold="subdomain" open>/)
   assert.deepEqual(Array.from(html.matchAll(/class="lesson-item[^"]*"[^>]*data-code="([^"]+)"/g),m=>m[1]),
     ['3.B.1','3.B.2','3.B.3','3.B.4'])
   assert.equal(html.match(/<details class="lesson-item"/g)?.length,1)
@@ -146,9 +146,9 @@ test('A second lesson opens only for released activities and tracks its two vide
   for(const lang of ['ar','en']){
     const api={t:(ar,en)=>lang==='ar'?ar:en,icon:()=>'',escape:String}
     const path=hierarchy(plan,api,String)
-    const render=videos=>{
+    const render=(videos,options={})=>{
       const tree=outline([{items:[map,video('advice',60),...videos]}],api.t)
-      const view=learningModule(tree,api,path,{format:String,ref:i=>'data-go="'+i.id+'"',meta:()=>'',map:tree.tools[0]})
+      const view=learningModule(tree,api,path,{format:String,ref:i=>'data-go="'+i.id+'"',meta:()=>'',map:tree.tools[0],...options})
       return {view,steps:tree.steps,html:view.render()}
     }
     assert.equal(render([]).html.match(/pending-lesson/g)?.length,3)
@@ -175,6 +175,21 @@ test('A second lesson opens only for released activities and tracks its two vide
     assert.match(cards[1],lang==='ar'?/نشاطان[^]*شرح الدرس[^]*خطة العمل[^]*المراجعة والتدريب[^]*تحليل الأسئلة/
       :/2 activities[^]*Video lessons[^]*Action plan[^]*Review and practice[^]*Exam clinic/)
     assert.match(html,/value="0" max="3"/)
+    const file={id:'published',mime:'application/pdf',size:245,code:'1.A.2',title:'دليل',en:'Guide',published:true}
+    const withFiles=render([video('clinic',644),video('plan',773)],{
+      owner:true,sessionFiles:[file,{...file,id:'draft',published:false}],
+      domainParts:[{...topic('1.B'),topics:[topic('1.B.1')]}]
+    })
+    for(const output of [withFiles.html,withFiles.view.navigation()]){
+      assert.match(output,/data-subdomain="A"/)
+      assert.match(output,/is-planned" data-subdomain="B"/)
+      assert.deepEqual(Array.from(output.matchAll(/class="session-kit" data-session="([^"]+)"/g),m=>m[1]),['1.A.1','1.A.2'])
+      assert.equal(output.match(/data-download-resource=/g)?.length,1)
+      assert.ok(output.indexOf('data-download-resource="published"')>output.indexOf('data-session="1.A.2"'))
+      assert.doesNotMatch(output,/data-download-resource="draft"/)
+    }
+    assert.deepEqual(rows(withFiles.html),rows(html))
+    assert.match(withFiles.html,/value="0" max="3"/)
     const [first,main,clinic]=steps
     view.progress.mark(main,true)
     assert.equal(view.progress.done(first),false)

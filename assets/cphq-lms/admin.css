@@ -58,3 +58,34 @@
  .lms-admin-popup #plan-form{padding:11px}
  .lms-admin-popup .actions button{flex:auto}
 }
+
+/* Keep optional session files separate from the required activity slots. */
+#session-resources{margin-block-end:18px;scroll-margin-top:14px}
+#session-resources summary{display:flex;align-items:center;gap:11px;padding:15px 22px;color:#125e5a;background:#eaf6f3;font-size:1.05rem;font-weight:700;cursor:pointer;list-style:none}
+#session-resources summary::-webkit-details-marker{display:none}
+#session-resources summary:hover{background:#dff1ed}
+#session-resources summary:focus-visible,#resource-session:focus-visible{outline:3px solid #bc782b;outline-offset:-3px}
+#session-resources summary .icon:last-child{margin-inline-start:auto}
+#session-resources[open] summary .icon:last-child{transform:rotate(180deg)}
+.support-content{padding:16px 22px;overflow-wrap:anywhere}
+.support-controls{display:flex;gap:12px;align-items:center}
+#resource-session{flex:1;min-width:0;width:100%;max-width:100%;font:inherit;color:var(--ink);background:white;min-height:46px;border:1px solid #a8bec9;border-radius:10px;padding:9px;text-overflow:ellipsis}
+.support-name,.support-empty,.support-tools>bdi{color:var(--muted);font-size:.93rem}
+.support-name{margin-block-start:8px}
+.support-empty{border-top:1px solid var(--line);padding-block-start:13px;margin-block-start:14px}
+.support-list{list-style:none;margin:12px 0 0;padding:0}
+.support-list li{padding:14px 0 0;border-top:1px solid var(--line)}
+.support-list li+li{margin-block-start:12px}
+.support-heading,.support-tools{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
+.support-tools{margin-block-start:7px}
+.support-tools>bdi{margin-inline-end:auto}
+.support-tools button{min-height:44px;padding-block:8px}
+.support-context{border-radius:10px;background:#eaf6f3;color:#125e5a;padding:10px 12px;font-weight:600}
+@media(max-width:650px){
+ #session-resources summary,.support-content{padding:14px}
+ .support-controls{flex-direction:column;align-items:stretch;gap:10px}
+ .support-tools>bdi{width:100%}
+ .support-tools button{flex:auto}
+ .support-tools{gap:4px}
+ .support-tools .link{font-size:.88rem}
+}

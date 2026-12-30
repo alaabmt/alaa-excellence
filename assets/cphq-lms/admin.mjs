@@ -2,6 +2,12 @@ import {change, counts, valid, LIMIT, MAX_ITEMS} from './model.mjs?v=2'
 
 const kinds = ['video', 'reading', 'quiz']
 const formats = {mp4:'video/mp4', webm:'video/webm', pdf:'application/pdf'}
+const resourceTypes = {
+  'application/pdf':'PDF',
+  'application/vnd.openxmlformats-officedocument.wordprocessingml.document':'DOCX',
+  'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet':'XLSX',
+  'text/csv':'CSV'
+}
 const mib = 1024 * 1024
 const unsafe = /[\u0000-\u001f\u007f-\u009f\u2028-\u202e\u2066-\u2069]/
 const bytes = n => n < mib ? Math.ceil(n/1024)+' KB' : +(n/mib).toFixed(2)+' MB'
@@ -12,6 +18,12 @@ export function mount(root, initialState, api) {
   let state = initialState, selected = state.outline.modules[0]?.id
   let active = true, pending = false, uploadController = null, onConfirm = null
   let trigger, focusSlot, editingItem
+  const requestedSession = new URLSearchParams(location.search).get('session')
+  let sessionCode = requestedSession || state.sessions?.[0]?.code
+  const directResources = Boolean(requestedSession || location.hash==='#session-resources')
+  const session = () => state.sessions?.find(s=>s.code===sessionCode)
+  const sessionName = s => t(s.ar,s.en) || s.ar || s.en || ''
+  const sessionFiles = () => (state.sessionFiles || []).filter(f=>f.code===sessionCode)
   const undo = []
   const dialog = document.createElement('dialog')
   dialog.className = 'lms-admin-popup'
@@ -90,12 +102,61 @@ export function mount(root, initialState, api) {
       (m.items.length?'<ol class="items">'+m.items.map(row).join('')+'</ol>':'<div class="blank">'+icon('modules')+'<h3>'+t('الوحدة فارغة','Empty module')+'</h3></div>')+
       '</section>'
   }
+  function resourceRow(file) {
+    const title = t(file.title,file.en||file.title)
+    const act = (name,txt,style) => button(name,txt,style,esc(file.id),false,
+      'aria-label="'+esc(txt+' · '+title)+'"')
+    return `<li>
+      <div class="support-heading">
+        <strong><bdi dir="auto">${esc(title)}</bdi></strong>
+        <span class="admin-status ${file.published?'live':'draft'}">${file.published?t('منشور','Published'):t('مسوّدة خاصة','Private draft')}</span>
+      </div>
+      <div class="support-tools"><bdi dir="ltr">${esc(resourceTypes[file.mime]||'')} · ${bytes(file.size)}</bdi>
+        ${act('downloadSupport',t('تنزيل','Download'),'link')}
+        ${file.published ? act('unpublishSupport',t('إلغاء النشر','Unpublish'),'secondary')
+        :act('discardSupport',t('حذف المسوّدة','Discard draft'),'link danger')+
+          act('publishSupport',t('نشر في الدرس','Publish in session'),'primary')}
+      </div>
+    </li>`
+  }
+  function resources(open) {
+    if(!state.sessions?.length) return ''
+    const current=session()
+    const files=current?sessionFiles():[]
+    const options=state.sessions.map(s=>
+      `<option value="${esc(s.code)}"${s===current?' selected':''}>&#x2066;${esc(s.code)}&#x2069; · ${esc(sessionName(s))}</option>`).join('')
+    return `<details class="panel" id="session-resources" ${open?'open':''}>
+      <summary>${icon('reading')}<span>${t('ملفات وأدوات الدرس','Session resources')}</span>${icon('down')}</summary>
+      <div class="support-content">
+        <label for="resource-session">${t('اختر الدرس','Choose a session')}</label>
+        <div class="support-controls">
+          <select id="resource-session">${current?'':'<option value="" disabled selected>'+t('اختر درسًا من القائمة','Select an available session')+'</option>'}${options}</select>
+          ${button('addSupport',icon('plus')+t('إضافة ملف','Add file'),'primary','',!current)}
+        </div>
+        ${current ? `<p class="support-name" aria-live="polite"><bdi dir="ltr">${esc(current.code)}</bdi> · ${esc(sessionName(current))}</p>`:''}
+        ${files.length?`<ul class="support-list">${files.map(resourceRow).join('')}</ul>`:
+          current?`<p class="support-empty">${t('لم تُضف ملفات إلى هذا الدرس بعد.','No files have been added to this session yet.')}</p>`:''}
+      </div>
+    </details>`
+  }
+  function changeSession(e){
+    if(e.target.id!=='resource-session' || pending || !active)return
+    sessionCode=e.target.value
+    const url=new URL(location.href)
+    url.searchParams.set('session',sessionCode)
+    history.replaceState(history.state,'',url)
+    render()
+    root.querySelector('#resource-session')?.focus({preventScroll:true})
+  }
   function render() {
+    const open=root.querySelector('#session-resources')?.open ?? directResources
     root.innerHTML = '<div class="lms-admin">'+hero()+
       '<div class="status-line"><span role="status">'+icon('saved')+'<span id="admin-save">'+status()+'</span></span><div>'+
       button('undo',icon('undo')+t('تراجع عن تعديل الهيكل','Undo outline edit'),'link','',!undo.length)+
       button('export',icon('download')+t('تنزيل الهيكل','Export outline'),'link')+'</div></div>'+
-      '<div class="admin-error" role="alert" hidden></div><div class="grid">'+sidebar()+editor()+'</div></div>'
+      '<div class="admin-error" role="alert" hidden></div>'+resources(open)+'<div class="grid">'+sidebar()+editor()+'</div></div>'
+    const language=document.querySelector('#course-header a.language')
+    if(language && session() && open)language.href='?lang='+t('en','ar')+'&session='+encodeURIComponent(sessionCode)
     const current = root.querySelector('.module[aria-current="true"]')
     if (current) {
       const panel=current.parentElement
@@ -186,8 +247,28 @@ export function mount(root, initialState, api) {
       '<input id="asset-file" type="file" name="file" accept="'+accept+'" required aria-describedby="upload-limit">'+
       '<p id="upload-limit" class="hint"><bdi dir="ltr">'+types+'</bdi> · '+t('الحد الأقصى ','Maximum ')+'<bdi dir="ltr">'+bytes(state.limit)+'</bdi></p>'+
       '<div class="actions"><button type="submit" class="primary" data-action="upload">'+t('رفع كمسوّدة','Upload draft')+'</button>'+cancel()+'</div>'+
-      '<div class="admin-transfer" hidden><progress max="100" value="0" aria-label="'+t('تقدّم الرفع','Upload progress')+'"></progress>'+
+      progressControls()
+  }
+  function progressControls() {
+    return '<div class="admin-transfer" hidden><progress max="100" value="0" aria-label="'+t('تقدّم الرفع','Upload progress')+'"></progress>'+
       '<span role="status"></span>'+button('cancelUpload',t('إلغاء الرفع','Cancel upload'),'link danger')+'</div></form>'
+  }
+  function addSupport() {
+    const current=session()
+    if(!current)return
+    show(t('إضافة ملف للدرس','Add a session resource'),
+      `<form id="resource-form">
+        <p class="support-context"><bdi dir="ltr">${esc(current.code)}</bdi> · ${esc(sessionName(current))}</p>
+        <label for="resource-title-input">${t('عنوان الملف','File title')}</label>
+        <input id="resource-title-input" name="title" maxlength="120" dir="auto" required autocomplete="off">
+        <label for="resource-en">${t('العنوان بالإنجليزية (اختياري)','English title (optional)')}</label>
+        <input id="resource-en" name="en" maxlength="120" dir="ltr" autocomplete="off">
+        <label for="resource-file">${t('المستند أو الأداة','Document or tool')}</label>
+        <input id="resource-file" name="file" type="file" accept=".pdf,.docx,.xlsx,.csv" required aria-describedby="support-limit">
+        <p class="hint" id="support-limit"><bdi dir="ltr">PDF · DOCX · XLSX · CSV</bdi> · ${t('حتى 20 ميغابايت','Up to 20 MB')}</p>
+        <p class="hint">${t('لن يظهر الملف في الدرس حتى تنشره.','The file stays private until you publish it in this session.')}</p>
+        <div class="actions"><button type="submit" class="primary" data-action="uploadSupport">${t('رفع كمسوّدة','Upload draft')}</button>${cancel()}</div>`+
+      progressControls())
   }
   function slot(item) {
     editingItem=item
@@ -212,7 +293,7 @@ export function mount(root, initialState, api) {
     for(const zone of [root,dialog]) {
       zone.setAttribute('aria-busy',String(value))
       if(value) {
-        zone.querySelectorAll('button:enabled,input:enabled').forEach(control=>{
+        zone.querySelectorAll('button:enabled,input:enabled,select:enabled').forEach(control=>{
           if(control.dataset.action!=='cancelUpload') {
             control.setAttribute('data-saving','')
             control.disabled=true
@@ -250,11 +331,13 @@ export function mount(root, initialState, api) {
         if(progress) progress.hidden=true
       }
     }
+    const resourceAction=trigger?.closest('#session-resources')
     state=next
     close()
     success()
     render()
-    focusControl(!focusSlot)
+    if(resourceAction) root.querySelector('#session-resources [data-action="addSupport"]')?.focus()
+    else focusControl(!focusSlot)
     notify(message)
   }
   function update(action) {
@@ -301,6 +384,29 @@ export function mount(root, initialState, api) {
       fail(t('الملف فارغ أو أكبر من الحد المسموح.','The file is empty or exceeds the upload limit.'))
       return
     }
+    startTransfer(form,api.upload,{itemId:item.id,title,file},
+      t('حُفظت مسوّدة خاصة. يمكنك معاينتها الآن.','Private draft saved. You can preview it now.'))
+  }
+  function uploadSupport(form) {
+    if(!session())return
+    const title=form.elements.title.value.trim(), en=form.elements.en.value.trim()
+    const file=form.elements.file.files[0]
+    if(!title || [title,en].some(value=>value.length>120||unsafe.test(value))){
+      fail(t('اختر عنوانًا صالحًا لا يتجاوز 120 حرفًا.','Enter a valid title of up to 120 characters.'))
+      return
+    }
+    if(!file || !/\.(pdf|docx|xlsx|csv)$/i.test(file.name)){
+      fail(t('اختر ملفًا بصيغة PDF أو DOCX أو XLSX أو CSV.','Choose a PDF, DOCX, XLSX or CSV file.'))
+      return
+    }
+    if(!file.size || file.size>20*mib){
+      fail(t('اختر ملفًا غير فارغ لا يتجاوز 20 ميغابايت.','Choose a nonempty file up to 20 MB.'))
+      return
+    }
+    startTransfer(form,api.uploadSupport,{code:sessionCode,title,en,file},
+      t('حُفظ الملف كمسوّدة خاصة في الدرس.','File saved as a private draft for this session.'))
+  }
+  function startTransfer(form,send,params,message) {
     const panel=form.querySelector('.admin-transfer'), meter=panel.querySelector('progress'), info=panel.querySelector('span')
     const abort=panel.querySelector('button')
     panel.hidden=false
@@ -317,10 +423,36 @@ export function mount(root, initialState, api) {
     }
     onProgress(0)
     panel.scrollIntoView({block:'nearest'})
-    save(()=>api.upload({itemId:item.id,title,file,version:state.version,signal:controller.signal,onProgress}),()=>{
-      undo.length=0
-    },t('حُفظت مسوّدة خاصة. يمكنك معاينتها الآن.','Private draft saved. You can preview it now.'))
+    save(()=>send({...params,version:state.version,signal:controller.signal,onProgress}),()=>{
+      if(params.itemId) undo.length=0
+    },message)
     abort.focus()
+  }
+  async function manageSupport(action,id){
+    const file=sessionFiles().find(f=>f.id===id)
+    if(!file || !session())return
+    if(action==='downloadSupport'){
+      setBusy(true)
+      try {await api.downloadSupport(file,true)}
+      catch(error){if(active)fail(error.message||t('تعذّر تنزيل الملف.','Download failed.'),true)}
+      finally{if(active){setBusy(false);focusControl()}}
+      return
+    }
+    const [heading,detail,message]={
+      publishSupport:[t('نشر في الدرس','Publish in session'),
+        t('سيظهر الملف في هذا الدرس فقط. تبقى صلاحيات الوصول إلى الدورة كما هي.','This file will appear only in this session. Course access stays the same.'),
+        t('نُشر الملف في الدرس.','File published in the session.')],
+      unpublishSupport:[t('إلغاء النشر','Unpublish'),
+        t('سيعود الملف إلى المسوّدات. تظلّ روابط التنزيل السابقة صالحة حتى تنتهي مدتها.','This file will return to drafts. Existing download links may work until they expire.'),
+        t('عاد الملف إلى المسوّدات.','File returned to drafts.')],
+      discardSupport:[t('حذف المسوّدة','Discard draft'),
+        t('سيُحذف هذا الملف نهائيًا. لا يمكن التراجع عن الحذف.','This draft will be permanently deleted. You cannot undo this action.'),
+        t('حُذفت المسوّدة.','Draft discarded.')]
+    }[action]
+    confirmAction(heading,
+      `<strong><bdi dir="ltr">${esc(file.code)}</bdi> · <bdi dir="auto">${esc(t(file.title,file.en||file.title))}</bdi></strong><br>${detail}`,
+      ()=>save(()=>api.request(action,{id:file.id,code:file.code,version:state.version}),()=>{},message),
+      action==='discardSupport')
   }
   function release(action) {
     const item=editingItem
@@ -382,6 +514,9 @@ export function mount(root, initialState, api) {
       focusSlot=action==='slot'?id:null
     }
     switch(action) {
+      case 'addSupport': addSupport(); break
+      case 'downloadSupport': case 'publishSupport': case 'unpublishSupport': case 'discardSupport':
+        void manageSupport(action,id);break
       case 'module': selected=id; render(); focusControl(true); break
       case 'export': exportOutline(); break
       case 'newModule': editModule(true); break
@@ -428,13 +563,16 @@ export function mount(root, initialState, api) {
       if(title===(editingItem.title || '')) return close()
       update({type:'renameItem',iid:editingItem.id,title})
     } else if(form.id==='upload-form') upload(form)
+    else if(form.id==='resource-form') uploadSupport(form)
   }
   function dismiss(e) {
     e.preventDefault()
     if(!pending) close()
   }
   render()
+  if(directResources)root.querySelector('#session-resources')?.scrollIntoView({block:'start'})
   root.addEventListener('click',click)
+  root.addEventListener('change',changeSession)
   dialog.addEventListener('click',click)
   dialog.addEventListener('submit',submit)
   dialog.addEventListener('cancel',dismiss)
@@ -443,6 +581,7 @@ export function mount(root, initialState, api) {
     uploadController?.abort()
     if(pending) api.busy(false)
     root.removeEventListener('click',click)
+    root.removeEventListener('change',changeSession)
     root.removeAttribute('aria-busy')
     dialog.close()
     dialog.remove()

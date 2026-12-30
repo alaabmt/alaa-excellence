@@ -1,4 +1,5 @@
 import { createClient } from 'npm:@supabase/supabase-js@2.57.4'
+import { validSupport } from './support.mjs'
 import { createHandler } from './handler.mjs'
 
 const url = Deno.env.get('SUPABASE_URL')!
@@ -7,11 +8,13 @@ const anon = Deno.env.get('SUPABASE_ANON_KEY')!
 const bucket = 'cphq-lms-private'
 const db = createClient(url,key,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}})
 const files = db.storage.from(bucket)
+const supportBucket = 'cphq-lesson-resources'
+const support = db.storage.from(supportBucket)
 const table = () => db.from('cphq_lms_state')
 
-// Read only the signature and (for PDFs) the trailer. Reject unexpected metadata.
-async function range(path:string, start:number, end:number, size:number, mime:string) {
-  const r = await fetch(url+'/storage/v1/object/authenticated/'+bucket+'/'+path,{
+// Course media use signature ranges. Small support files are verified in full.
+async function range(path:string, start:number, end:number, size:number, mime:string, source=bucket) {
+  const r = await fetch(url+'/storage/v1/object/authenticated/'+source+'/'+path,{
     headers:{apikey:key, Authorization:'Bearer '+key, Range:'bytes='+start+'-'+end, 'Accept-Encoding':'identity'},
     redirect:'error'
   })
@@ -70,6 +73,29 @@ Deno.serve(createHandler({
       .eq('course','cphq').eq('version',row.version).select('version,outline,assets').maybeSingle()
     if(error)throw error
     return data
+  },
+  async supportList(){
+    const {data,error}=await table().select('files:assets->sessionFiles').eq('course','cphq').single()
+    if(error)throw error
+    return data.files||[]
+  },
+  async supportTicket(path:string){
+    const {data,error}=await support.createSignedUploadUrl(path,{upsert:false})
+    if(error)throw error
+    return {uploadURL:data.signedUrl,token:data.token}
+  },
+  async inspectSupport(path:string,size:number,mime:string){
+    const bytes=await range(path,0,size-1,size,mime,supportBucket)
+    return Boolean(bytes && validSupport(bytes,mime))
+  },
+  async supportURL(path:string){
+    const {data,error}=await support.createSignedUrl(path,120,{download:true})
+    if(error)throw error
+    return data.signedUrl
+  },
+  async removeSupport(path:string){
+    const {error}=await support.remove([path])
+    if(error)throw error
   },
   async ticket(path:string){
     const {data,error}=await files.createSignedUploadUrl(path,{upsert:false})

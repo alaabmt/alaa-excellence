@@ -15,7 +15,7 @@ export function sections(steps){
   return groups
 }
 
-export function learningModule(tree,api,path,{ref,meta,format,map}){
+export function learningModule(tree,api,path,{ref,meta,format,map,domainParts=[],sessionFiles=[],owner=false}){
   const {t,viewer,icon}=api
   const {plan,opening,steps,other,tools,extras,practice,archive}=tree
   const {pair,title,label,domainLabel,subLabel,lessonLabel}=path
@@ -96,6 +96,38 @@ export function learningModule(tree,api,path,{ref,meta,format,map}){
       <span class="lesson-number"><span class="lesson-code">${number}</span>
         <span class="lesson-state">${status}</span></span>${pair(entry)}</${tag}>`
   }
+  function support(entry){
+    const files=sessionFiles.filter(f=>f.code===entry.code&&f.published===true)
+    if(!files.length&&!owner)return ''
+    const types={'application/pdf':'PDF','text/csv':'CSV',
+      'application/vnd.openxmlformats-officedocument.wordprocessingml.document':'DOCX',
+      'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet':'XLSX'}
+    const actions=files.map(f=>{
+      const size=f.size<1048576?Math.ceil(f.size/1024)+' KB':+(f.size/1048576).toFixed(1)+' MB'
+      const name=t(f.title,f.en||f.title)
+      return `<button type="button" data-download-resource="${format(f.id)}">
+        ${icon('download')}<span><bdi dir="auto">${format(name)}</bdi>
+        <small>${t('تنزيل','Download')} · <bdi dir="ltr">${types[f.mime]||''} · ${size}</bdi></small></span></button>`
+    }).join('')
+    return `<details class="session-kit" data-session="${format(entry.code)}">
+      <summary>${icon('reading')}<span>${t('ملفات وأدوات الدرس','Session resources')}${files.length?' · '+files.length:''}</span>${icon('down')}</summary>
+      <div>${actions}${owner?`<a href="/cphq-course-admin.html?lang=${t('ar','en')}&amp;session=${encodeURIComponent(entry.code)}">${icon(files.length?'edit':'plus')}${files.length?t('إدارة ملفات الدرس','Manage files'):t('إضافة ملف للدرس','Add a session file')}</a>`:''}</div>
+    </details>`
+  }
+  function planned(compact){
+    const tag=compact?'h4':'h2'
+    return domainParts.map(part=>{
+      const code=part.topics?.[0]?.code?.split('.')[1]
+      if(!/^[A-Z]$/.test(code||'')||code===subdomain.code||!part.ar||!part.en||
+        !part.topics.every(x=>x.code?.startsWith(domain.code+'.'+code+'.')))return ''
+      return `<details class="${compact?'module-jumps':'strategy-card'} is-planned" data-subdomain="${code}" data-fold="outline-${code}">
+        <summary><${tag}><span class="subdomain-label">${t('المجال الفرعي','Subdomain')} <bdi dir="ltr">${format(domain.code)}.${code}</bdi></span>
+          ${pair(part)}<span class="subdomain-planned">${t('ضمن الخطة','Planned')}</span></${tag}>${icon('down')}</summary>
+        <p>${t('موضوعات هذا المجال الفرعي لم تُنشر دروسها بعد.','Lessons for these topics have yet to be published.')}</p>
+        <ol>${part.topics.map(x=>`<li><bdi dir="ltr">${format(x.code)}</bdi> · ${format(t(x.ar,x.en))}</li>`).join('')}</ol>
+      </details>`
+    }).join('')
+  }
   function lessonCard(){
     const attachments=()=>group(materialsTitle,[...resources,extras],false,'materials')
     if(!steps.length)return attachments()
@@ -108,10 +140,11 @@ export function learningModule(tree,api,path,{ref,meta,format,map}){
         <summary>${head}${icon('down')}</summary>
         <div class="lesson-groups">
           ${lessonSections(lessonData).map((g,i)=>group(g.name,g.items,!g.materials,g.materials?'materials':'group-'+i+suffix)).join('')}
+          ${support(entry)}
         </div>
       </details>`
     }
-    return `<details class="strategy-card" data-fold="subdomain" open>
+    return `<details class="strategy-card" data-subdomain="${format(subdomain.code)}" data-fold="subdomain" open>
       <summary><h2><span class="subdomain-label">${subLabel}</span>${pair(subdomain)}</h2>${icon('down')}</summary>
       ${Array.from(lessons.values(),card).join('')}
       ${primary.items.length?'':attachments()}
@@ -161,7 +194,7 @@ export function learningModule(tree,api,path,{ref,meta,format,map}){
           <small>${notice()} ${t('يشمل الوقت المتبقي الأنشطة الاختيارية.','Remaining time includes optional activities.')}</small>
         </div>
         ${overview.map(row).join('')}
-        ${lessonCard()}
+        ${lessonCard()}${planned(false)}
         ${group(t('دروس أخرى','Other lessons'),other)}
       </section>
     </div>`
@@ -177,11 +210,13 @@ export function learningModule(tree,api,path,{ref,meta,format,map}){
       ${lessonSections(card).map(g=>`<details class="nav-section" ${g.materials?'':'open'}>
         ${heading(g.name,'h6')}${g.items.map(jump).join('')}
       </details>`).join('')}
+      ${support(card.entry)}
     </details>`:''
     const references=separate&&primary.items.length?'':`
       ${resources.map(i=>`<a class="module-shortcut" ${ref(i)}>${icon('book')}<span>${title(i)}</span></a>`).join('')}
       <a class="module-shortcut" ${ref(extras)}>${icon('download')}${format(label(extras))}</a>`
     return `<div class="module-menu">
+      ${separate?`<div class="menu-course-title">${format(path.course||'CPHQ')}</div>`:''}
       <div class="module-course">${separate?domainLabel:pair(plan.course,path.course||'CPHQ')}</div>
       <form class="module-search" role="search">
         <input type="search" dir="auto" autocomplete="off" aria-label="${searchLabel}" placeholder="${searchLabel}">
@@ -194,10 +229,10 @@ export function learningModule(tree,api,path,{ref,meta,format,map}){
           <a class="module-entry" ${ref(home)}><span data-mark="domain"></span>
             <span><strong>${separate?home.title:domainLabel}</strong>${pair(domain)}</span></a>
           ${separate?overview.map(jump).join(''):''}
-          ${separate&&steps.length?`<details class="module-jumps" open>
+          ${separate&&steps.length?`<details class="module-jumps" data-subdomain="${format(subdomain.code)}" open>
             <summary><h4>${subLabel}${pair(subdomain)}</h4>${icon('down')}</summary>
             ${Array.from(lessons.values(),navCard).join('')}
-          </details>`:''}
+          </details>${planned(true)}`:''}
         </details>
         ${!separate&&practice?grade(practice)+`<a class="module-shortcut" ${ref(practice)}>${icon('quiz')}${format(label(practice))}</a>`:''}
         ${references}
@@ -263,5 +298,5 @@ export function learningModule(tree,api,path,{ref,meta,format,map}){
       }
     }
   }
-  return {home,render,navigation,setup,progress,lessonFor,tracked:i=>track.includes(i)}
+  return {home,render,navigation,setup,progress,lessonFor,support,tracked:i=>track.includes(i)}
 }

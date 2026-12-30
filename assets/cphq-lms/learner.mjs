@@ -1,5 +1,5 @@
 import {directory} from './course.mjs?v=course7'
-import {learningModule} from './module.mjs?v=practice12'
+import {learningModule} from './module.mjs?v=sessions15'
 import {hierarchy} from './hierarchy.mjs?v=module6'
 import {outline,practiceCount} from './outline.mjs?v=practice12'
 import {mountVideo,clock} from './watch.mjs?v=module6'
@@ -52,7 +52,7 @@ export function mount(root,state,api){
       ${marker}<span>${title(item)}${detail}</span>${item.step?'':'<small dir="auto">'+duration+'</small>'}</a>`
   }
   const section=(text,list)=>list.length?`<div class="toc-group"><h3>${text}</h3>${list.map(menuItem).join('')}</div>`:''
-  const course=path.complete?learningModule(tree,api,path,{ref,meta,format,map}):null
+  const course=path.complete?learningModule(tree,api,path,{ref,meta,format,map,domainParts:state.domainParts,sessionFiles:state.sessionFiles,owner:state.owner}):null
   const catalog=course&&directory(tree,api,path,{ref,meta,format,courseMap,progress:course.progress})
   if(catalog && ['course','preview'].includes(catalog.route.page))return catalog.mount(root)
   const contentsLabel=catalog?t('محتوى المجال','Module contents'):t('محتوى الدورة','Contents')
@@ -81,6 +81,7 @@ export function mount(root,state,api){
         <div class="lesson-head"></div>
         <div class="lesson-surface"></div>
         <div class="module-completion" aria-live="polite"></div>
+        <div class="session-support"></div>
         <nav class="lesson-bottom" aria-label="${t('متابعة الدورة','Continue course')}"></nav>
         <div class="lesson-links"></div>
       </div>
@@ -156,6 +157,7 @@ export function mount(root,state,api){
     const alive=()=>!retired && v===version
     const optional=curr.spec?.optional?t(' · اختياري',' · Optional'):''
     const lesson=curr.step&&course?.lessonFor(curr)
+    root.querySelector('.session-support').innerHTML=lesson?course.support(lesson.entry):''
     const localSteps=lesson?lesson.items:steps
     const where=curr.step?t('النشاط ','Activity ')+(localSteps.indexOf(curr)+1)+t(' من ',' of ')+localSteps.length+optional
       :plan?opening.includes(curr)?t('مقدمة','Introduction'):archive.includes(curr)?t('للمراجعة','Review'):t('مواد مساندة','Resources')
@@ -206,6 +208,7 @@ export function mount(root,state,api){
     const currentPath=separateLesson?hierarchy({...plan,code:lesson.entry.code,
       path:[plan.path[0],plan.path[1],lesson.entry]},api,format):path
     const context=curr.step?currentPath.lessonLabel:plan?'':group?'<bdi>'+topic(group)+'</bdi>':''
+    head.dataset.subdomain=plan?.path?.[1]?.code||''
     head.innerHTML=currentPath.heading(curr,where,context)
     if(focus){window.scrollTo({top:0,behavior:'instant'});head.querySelector('h1').focus({preventScroll:true})}
     surface.className='lesson-surface '+(isVideo?'lesson-film':'lesson-page')
@@ -279,7 +282,18 @@ export function mount(root,state,api){
       surface.querySelector('button').onclick=()=>render(false)
     }
   }
-  const navigate=e=>{
+  const navigate=async e=>{
+    const download=e.target.closest('button[data-download-resource]')
+    if(download){
+      const file=state.sessionFiles?.find(f=>f.id===download.dataset.downloadResource && f.code===download.closest('[data-session]')?.dataset.session)
+      if(!file||download.disabled)return
+      download.disabled=true
+      download.setAttribute('aria-busy','true')
+      try{await api.downloadSupport(file,false)}
+      catch{if(!retired)api.notify(t('تعذّر تنزيل الملف. حدّث الصفحة وحاول مجددًا.','Download failed. Refresh the page and try again.'))}
+      finally{download.disabled=false;download.removeAttribute('aria-busy')}
+      return
+    }
     const link=e.target.closest('a[data-go]')
     if(!link||e.defaultPrevented||e.metaKey||e.altKey||e.ctrlKey||e.shiftKey||e.button!==0)return
     const pos=byId(link.dataset.go)
