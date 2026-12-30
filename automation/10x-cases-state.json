@@ -7,9 +7,9 @@
   "branch": "main",
   "website": "https://tamayuz10x.com",
   "timezone": "Asia/Dubai",
-  "updated_at": "2026-12-30T03:30:32.000Z",
+  "updated_at": "2026-12-30T03:42:00Z",
   "workflow_status": "in_progress",
-  "current_stage": "capability_check",
+  "current_stage": "repository_publish",
   "run_lease": {
     "owner": "chat-daily-20261230",
     "acquired_at": "2026-12-30T03:30:32.000Z",
@@ -20,8 +20,26 @@
     "artifact_root": "automation/10x-cases/case-uae-mohre-ai-work-permit-quota-allocation/",
     "mode": "daily_production",
     "requested_at": "2026-12-30T03:30:32.000Z",
-    "candidate_status": "researching",
-    "artifacts": [],
+    "candidate_status": "published_candidate_waiting_ci",
+    "artifacts": [
+      "automation/10x-cases/case-uae-mohre-ai-work-permit-quota-allocation/candidate-notes.md",
+      "automation/10x-cases/case-uae-mohre-ai-work-permit-quota-allocation/evidence-pack.md",
+      "automation/10x-cases/case-uae-mohre-ai-work-permit-quota-allocation/backcasting-and-10x-analysis.md",
+      "automation/10x-cases/case-uae-mohre-ai-work-permit-quota-allocation/draft-ar.md",
+      "automation/10x-cases/case-uae-mohre-ai-work-permit-quota-allocation/draft-en.md",
+      "automation/10x-cases/case-uae-mohre-ai-work-permit-quota-allocation/company-insider-critique.md",
+      "automation/10x-cases/case-uae-mohre-ai-work-permit-quota-allocation/bilingual-parity.md",
+      "automation/10x-cases/case-uae-mohre-ai-work-permit-quota-allocation/quality-review.md",
+      "automation/10x-cases/case-uae-mohre-ai-work-permit-quota-allocation/publication-spec.json",
+      "automation/10x-cases/case-uae-mohre-ai-work-permit-quota-allocation/flow-metrics.json",
+      "case-uae-mohre-ai-work-permit-quota-allocation.html",
+      "en/case-uae-mohre-ai-work-permit-quota-allocation.html",
+      "articles.html",
+      "en/articles.html",
+      "data/article-publication-dates.json",
+      "data/article-covers.json",
+      "sitemap.xml"
+    ],
     "standards_sha": "220674803030c1f7bab7774dcf1c6adbecadb105"
   },
   "stage_order": [
@@ -63,7 +81,7 @@
     "duplicate_rule": "Check the checkpoint, repository records, intended artifacts and live destination before publication or delivery.",
     "routine_approval": "Continue without routine editorial approval when authorized; stop for confirmations required by the platform."
   },
-  "next_action": "Research UAE transformation and build evidence pack; preserve exact lease and duplicate guard.",
+  "next_action": "Wait for GitHub Actions and Pages; verify generated social cards and final deployed head before completion.",
   "last_run": {
     "mode": "daily_primary",
     "date": "2026-12-29",
