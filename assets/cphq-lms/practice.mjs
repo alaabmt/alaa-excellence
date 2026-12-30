@@ -1,5 +1,5 @@
 // Practice stays in this learner view. Question text and feedback are fetched only on demand.
-export function mountPractice(root, { t, escape, request: send, call = ({ action, ...params }) => send(action, params) }, selected='hqp', title) {
+export function mountPractice(root, { t, escape, onComplete, request: send, call = ({ action, ...params }) => send(action, params) }, selected='hqp', title) {
   const group = { title: title || t('أسئلة تدريبية', 'Practice questions') }
   const letters = 'ABCD'
   const label = t('تدريبات الدرس', 'Lesson practice')
@@ -134,6 +134,10 @@ export function mountPractice(root, { t, escape, request: send, call = ({ action
     }
     pending = false
     render(focus)
+    if (checking && !error && group.records.length === group.items.length) {
+      const correct = group.records.filter(r => r.choice === r.correct_index).length
+      onComplete?.({ correct, total: group.items.length })
+    }
   }
   function change(event) {
     if (!group?.items || pending || group.records[group.index] || event.target.name !== 'tx-study-answer') return

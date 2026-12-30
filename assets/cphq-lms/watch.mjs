@@ -136,9 +136,10 @@ export function mountVideo(host,item,api,source) {
   video.onplay=()=>{wasPlaying=true;error.hidden=true}
   video.onpause=()=>{if(!loading&&!video.error)wasPlaying=false;save()}
   video.onended=()=>{
-    if(loading)return
+    if(disposed||loading)return
     if(part+1<parts.length){seek(offsets[part+1],true);return}
     wasPlaying=false;last=0;save();updateTime(0)
+    api.onComplete?.()
   }
   video.onerror=()=>{
     if(disposed||loading)return

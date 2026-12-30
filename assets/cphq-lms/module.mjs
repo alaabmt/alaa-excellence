@@ -1,0 +1,175 @@
+import {createProgress} from './progress.mjs?v=module6'
+
+const normalize=s=>String(s).normalize('NFKD').replace(/[\p{M}\u0640]/gu,'').replace(/[٠-٩]/g,d=>d.charCodeAt(0)-1632).trim().toLowerCase()
+
+// Consecutive activities stay in authored order, including optional material.
+// A worked example immediately before practice belongs with the review.
+export function sections(steps){
+  const groups=[]
+  steps.forEach((item,i)=>{
+    const kind=item.kind==='practice'||(item.kind==='video'&&steps[i+1]?.kind==='practice')?'review':item.kind
+    if(groups.at(-1)?.kind!==kind)groups.push({kind,items:[]})
+    groups.at(-1).items.push(item)
+  })
+  return groups
+}
+
+export function learningModule(tree,api,path,{ref,meta,format,map}){
+  const {t,viewer,icon}=api
+  const {plan,opening,steps,other,tools,extras,practice,archive}=tree
+  const {pair,title,label,domainLabel,subLabel,lessonLabel}=path
+  const [domain,subdomain,lesson]=plan.path
+  const home={id:'overview',title:t('نظرة عامة على المجال','Module overview')}
+  const start=opening.find(i=>i.id===plan.open?.[0])
+  const overview=opening.filter(i=>i!==start)
+  const activities=[...overview,...steps]
+  const required=activities.filter(i=>!i.spec?.optional)
+  const track=[...opening,...steps]
+  const progress=createProgress(viewer,track,map?.revisionId)
+  const {done}=progress
+  const goal=s=>s?.[t('text','textEn')]
+  const notice=()=>progress.persistent?t('يُحفظ تقدّمك في هذا المتصفح.','Progress is saved in this browser.'):
+    t('يُحفظ تقدّمك مؤقتًا حتى تغادر الصفحة.','Progress is available only until you leave this page.')
+  const groupNames={
+    video:t('شرح الدرس','Video lessons'),
+    reading:t('القراءات والتطبيق','Reading and application'),
+    review:t('المراجعة والتدريب','Review and practice')
+  }
+  const kindName=i=>i.kind==='video'?t('فيديو','Video'):i.kind==='practice'?t('تدريب','Practice'):i.kind==='extras'?t('مرفقات','Resources'):t('قراءة','Reading')
+  const glyph=i=>i.kind==='video'?'video':i.kind==='practice'?'quiz':i.kind==='extras'?'download':'book'
+  const completed=t('مكتمل','Completed')
+  const circle=(ok,symbol)=>ok?`<span class="module-tick" role="img" aria-label="${completed}">${icon('check')}</span>`:icon(symbol)
+  const score=i=>{
+    const s=progress.score(i)
+    return s?`<bdi dir="ltr">${s.correct} / ${s.total}</bdi>`:''
+  }
+  function row(i){
+    const finished=done(i)
+    const duration=i.kind==='extras'?'':meta(i)
+    const option=i.spec?.optional?`<em>${t('اختياري','Optional')}</em>`:''
+    const grade=i.kind==='practice'?score(i):''
+    return `<a class="module-row${finished?' is-done':''}${i.step?' step-row':''}" ${ref(i)}>
+      ${circle(finished,glyph(i))}
+      <span class="module-copy">${title(i)}<span class="module-meta">
+        ${kindName(i)}${duration && duration!==kindName(i)?' · <bdi>'+duration+'</bdi>':''}
+        ${option}${grade?' · '+t('النتيجة','Score')+' '+grade:''}
+      </span></span>
+      ${icon('down')}
+    </a>`
+  }
+  const heading=(text,tag='h3')=>`<summary><${tag}>${text}</${tag}>${icon('down')}</summary>`
+  const group=(name,items,opened=true)=>items.length?`<details class="module-group" ${opened?'open':''}>
+    ${heading(name)}${items.map(row).join('')}</details>`:''
+  const groups=sections(steps)
+  function render(){
+    const last=progress.last()
+    const finished=required.filter(done).length
+    const next=last&&last!==start&&!done(last)?last:required.find(i=>!done(i))
+    const minutes=kind=>Math.ceil(activities.filter(i=>i.kind===kind).reduce((n,i)=>n+progress.remaining(i),0)/60)
+    const time=(kind,ar,en,arDone,enDone)=>{
+      const m=minutes(kind)
+      if(m)return m+' '+t(ar,en)
+      return activities.filter(i=>i.kind===kind).every(done)?t(arDone,enDone):t('الوقت غير محدد','Duration unavailable')
+    }
+    const caption=goal(plan.labels?.[overview[0]?.id])
+    const objectives=steps.filter(i=>!i.spec.optional).map(i=>goal(i.spec)).filter(Boolean)
+    const action=next===last?t('تابع التعلّم','Resume learning'):finished?t('النشاط التالي','Continue'):t('ابدأ المجال','Start module')
+    return `<div class="module-overview">
+      ${start?`<div class="module-welcome">${row(start)}</div>`:''}
+      <section class="module-panel" aria-labelledby="lesson-title">
+        <div class="module-heading">
+          <div class="module-eyebrow">${domainLabel}</div>
+          <h1 tabindex="-1" id="lesson-title">${pair(domain)}</h1>
+          <div class="module-stats">
+            <span>${icon('video')}${time('video','دقيقة فيديو متبقية','min of videos left','اكتملت الفيديوهات','Videos complete')}</span>
+            <span>${icon('book')}${time('reading','دقيقة قراءة متبقية','min of reading left','اكتملت القراءات','Readings complete')}</span>
+            ${practice?`<span>${icon('quiz')}${done(practice)?t('اكتمل التدريب','Practice completed'):meta(practice)}</span>`:''}
+          </div>
+          ${caption?`<p>${format(caption)}</p>`:''}
+          ${objectives.length?`<details class="module-objectives">
+            ${heading(t('أهداف التعلّم','Learning objectives'),'span')}
+            <ul>${objectives.map(o=>`<li>${format(o)}</li>`).join('')}</ul>
+          </details>`:''}
+          <div class="module-progress">
+            <label>${t('إنجاز الأنشطة الأساسية للمجال','Required module activities completed')}
+              <bdi dir="ltr">${finished} / ${required.length}</bdi>
+              <progress value="${finished}" max="${required.length||1}"></progress>
+            </label>
+            ${next?`<a class="module-resume" ${ref(next)}>${action}${icon('down')}</a>`:`<strong class="module-done">${icon('saved')}${t('أنهيت الأنشطة الأساسية','Required work complete')}</strong>`}
+          </div>
+          <small>${notice()} ${t('يشمل الوقت المتبقي الأنشطة الاختيارية.','Remaining time includes optional activities.')}</small>
+        </div>
+        ${overview.map(row).join('')}
+        ${steps.length?`<div class="module-topic">
+          <span>${subLabel}</span><h2>${pair(subdomain)}</h2>
+        </div>
+        <div class="module-lesson">
+          <span>${lessonLabel}</span><h2>${pair(lesson)}</h2>
+        </div>
+        ${groups.map(g=>group(groupNames[g.kind],g.items)).join('')}`:''}
+        ${group(t('دروس أخرى','Other lessons'),other)}
+        ${group(t('الخرائط ودراسة الحالة والمرفقات','Maps, case study and resources'),[...tools,extras],false)}
+      </section>
+    </div>`
+  }
+  const searchLabel=t('ابحث في الدورة','Search in course')
+  function navigation(){
+    return `<div class="module-menu">
+      <div class="module-course">${pair(plan.course,path.course||'CPHQ')}</div>
+      <form class="module-search" role="search">
+        <input type="search" dir="auto" autocomplete="off" aria-label="${searchLabel}" placeholder="${searchLabel}">
+        <button type="submit" aria-label="${t('بحث','Search')}"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg></button>
+      </form>
+      <div class="module-results" aria-live="polite" hidden></div>
+      <div class="module-menu-default">
+        <details open>${heading(t('مواد الدورة','Course material'))}
+          ${start?`<a class="module-entry" ${ref(start)}><span data-mark="start"></span><span>${title(start)}</span></a>`:''}
+          <a class="module-entry" ${ref(home)}><span data-mark="domain"></span>
+            <span><strong>${domainLabel}</strong>${pair(domain)}</span></a>
+        </details>
+        ${practice?`<details>${heading(t('نتيجة التدريب','Practice score'))}
+          <p class="module-grade" data-grade></p>
+          <a class="module-shortcut" ${ref(practice)}>${icon('quiz')}${format(label(practice))}</a>
+        </details>`:''}
+        ${tools.map(i=>`<a class="module-shortcut" ${ref(i)}>${icon('book')}<span>${title(i)}</span></a>`).join('')}
+        <a class="module-shortcut" ${ref(extras)}>${icon('download')}${format(label(extras))}</a>
+      </div>
+    </div>`
+  }
+  function setup(menu){
+    const form=menu.querySelector('.module-search'),input=form.querySelector('input')
+    const results=menu.querySelector('.module-results'),links=menu.querySelector('.module-menu-default')
+    const names=pair=>[pair?.ar,pair?.en,pair?.code]
+    const topic=plan.path.flatMap(names)
+    const entries=[...(start?[start]:[]),home,...activities,...other,...tools,extras,...archive].map(i=>{
+      const words=[label(i),...names(i.spec||plan.labels?.[i.id]),kindName(i)]
+      if(i===home||i.step)words.push(...topic)
+      return [i,normalize(words.join(' '))]
+    })
+    function search(){
+      const query=normalize(input.value)
+      links.hidden=Boolean(query)
+      results.hidden=!query
+      const matches=query?entries.filter(([,s])=>query.split(/\s+/).every(word=>s.includes(word))).map(([i])=>i):[]
+      results.innerHTML=matches.length?matches.map(i=>i===home?
+        `<a class="module-entry" ${ref(home)}>${icon('modules')}<span>${pair(domain)}</span></a>`:row(i)).join(''):
+        query?`<p>${t('لم نجد عنوانًا مطابقًا. جرّب كلمة أخرى.','No matching titles. Try another word.')}</p>`:''
+    }
+    form.onsubmit=e=>{e.preventDefault();search();(results.querySelector('a')||input).focus()}
+    input.oninput=search
+    return curr=>{
+      if(input.value){input.value='';search()}
+      const current=activities.includes(curr)?home:archive.includes(curr)?extras:curr
+      for(const a of links.querySelectorAll('[data-go]')){
+        if(a.dataset.go===current.id)a.setAttribute('aria-current',current===curr?'page':'location')
+        else a.removeAttribute('aria-current')
+      }
+      if(start)links.querySelector('[data-mark=start]').innerHTML=circle(done(start),'video')
+      links.querySelector('[data-mark=domain]').innerHTML=circle(required.length&&required.every(done),'modules')
+      if(practice)links.querySelector('[data-grade]').innerHTML=score(practice)?
+        t('آخر نتيجة في هذا المتصفح','Last score in this browser')+' '+score(practice):
+        t('ستظهر النتيجة هنا بعد إكمال التدريب.','Complete the practice to see your score here.')
+    }
+  }
+  return {home,render,navigation,setup,progress,tracked:i=>track.includes(i)}
+}
