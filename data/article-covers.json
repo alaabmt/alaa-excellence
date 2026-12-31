@@ -1745,6 +1745,27 @@
       }
     },
     {
+      "slug": "article-oe-evidence-medication-reconciliation",
+      "background": "assets/previews/story-backgrounds/article-oe-evidence-medication-reconciliation.jpg",
+      "category": "article",
+      "ar": {
+        "title": [
+          "مراجعة قائمة",
+          "أدوية المريض"
+        ],
+        "subtitle": "ماذا تقول خمس دراسات؟",
+        "alt": "غلاف توضيحي بالكحلي والذهبي لمقال عن مراجعة قائمة أدوية المريض، تظهر فيه ورقة قائمة وحبّة دواء."
+      },
+      "en": {
+        "title": [
+          "Checking the",
+          "Medicine List"
+        ],
+        "subtitle": "What five studies show",
+        "alt": "Navy and gold editorial cover for an article about checking a patient's medicine list, showing a clipboard list and a pill capsule."
+      }
+    },
+    {
       "slug": "article-oe-evidence-intentional-rounding",
       "background": "assets/previews/story-backgrounds/article-oe-evidence-intentional-rounding.jpg",
       "category": "article",

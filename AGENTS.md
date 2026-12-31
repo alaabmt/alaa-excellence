@@ -1,5 +1,7 @@
 # Tamayuz 10X Agent Instructions
 
+**قرار المالك النافذ — 31 ديسمبر 2026 (التحقق الصوتي):** لا يُشترط اختبار سماع TTS الفعلي قبل النشر أو بعده، ولا يُنتظر توفر محرك النطق أو أصوات المتصفح، ولا تُنشأ أو تُستأنف متابعات سمعية روتينية. تُسجَّل الاختبارات السمعية غير المنفذة `NOT REQUIRED — owner waiver 2026-12-31`، وليس PASS. تبقى طبقة النطق ومعيار اللغة وتصميم المشغّل وفحوص سلامة واجهته البرمجية غير السمعية قائمة؛ ولا تُزال أداة الاستماع. انشر مباشرة بعد اجتياز سائر بوابات المحتوى والتحرير والتوافق والهاتف والصور والنشر، مع حفظ القفل ومنع التكرار. ينطبق القرار على كل الحالات الحالية والمستقبلية ويتقدم على تعليمات التحقق السمعي السابقة فقط. لا يبرر تجاوز أي بوابة أخرى أو نشر حالة ثانية في التاريخ المحلي نفسه.
+
 Before researching, drafting, editing, or publishing Tamayuz 10X content:
 
 **Mandatory:** Read and enforce `ARABIC-EDITORIAL-CLARITY-STANDARD.md` for every Arabic editorial page. Its seven PASS/FAIL gates block publication; a missing real mobile verification is NOT VERIFIED, not PASS. All agents, including scheduled publishing agents, must record gate results.

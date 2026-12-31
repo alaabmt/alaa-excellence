@@ -1,5 +1,7 @@
 # Zero-cost hybrid handoff — contract and operating procedure
 
+**Owner decision — 31 December 2026:** Audible TTS playback verification is not required for publication or routine follow-up. Keep the pronunciation layer, listening controls and existing non-audible software/UI checks. `tts_policy` remains a required editorial attestation of compliance with this policy, not a claim of audible playback; include `NOT REQUIRED — owner waiver 2026-12-31` in its basis. Native reports that say audio `NOT VERIFIED` are truthful and non-blocking under the waiver; no audio retry or pending-audio queue is needed. Release directly after every other approved gate passes, with unchanged date/duplicate, lease, visual, QA and Pages rules.
+
 Owner cost constraint: USD 0 incremental spend. No paid API calls, no new secrets, no paid runner, no external inference service. Paid pilot is hard-disabled. ChatGPT is the editorial stage; GitHub is the deterministic execution stage. GitHub Models was retired; there is no supported use of a ChatGPT subscription as an API.
 
 ## Two native steps, one existing hourly Chat task
@@ -22,5 +24,13 @@ For a reviewed manual branch with suitable video, the existing native runner can
 The existing dedicated Chat task performs production and recovery hourly in Asia/Dubai, at most one distinct new case per local hour, with no daily cap. Preserve all candidate/release gates, lease and duplicate slug protections. No parallel schedule or additional cost. Reconcile pending delivery first.
 
 
-## Latest owner cadence — 28 December 2026
+## Owner cadence — 28 December 2026 (time superseded 31 December)
 The existing dedicated task is active daily at 07:30 Asia/Dubai, starting 29 December 2026; one new distinct case maximum per Dubai date. This supersedes the older hourly cadence; retain all duplicate, lease, evidence, visual and release checks. Resume unfinished delivery first. No parallel task, paid API or new publication path. Manual live production on 28 December does not prove an unattended scheduled run.
+
+
+## Latest owner schedule — 31 December 2026
+Same existing daily task, now scheduled for 11:00 Asia/Dubai; verified next run 1 January 2027 at 11:00. Only the time changes; retain one new case per Dubai date and every other existing publication policy, including the audible TTS verification waiver. No additional scheduler or cost.
+
+
+## Owner decision — single publication coordinator, 31 December 2026
+The original task ID is unchanged. One central task invokes separate routes at 09:00, 11:00, 13:00, 18:00 and 19:00 Asia/Dubai. The 10X case production and recovery route runs only at 11:00 (or expressly authorized manual work), so no 10X lease or writes at other slots. All 10X case gates, date and duplicate rules, zero-additional-cost model, and audible-TTS waiver remain unchanged. The 19:00 route is for preventive engineering only on Sunday and Wednesday; other 19:00 invocations are skipped. The prior standalone tasks are paused. Next coordinator invocation: 31 Dec 13:00; next case route: 1 Jan 11:00. Configuration verified; execution outcomes must still be evidenced.

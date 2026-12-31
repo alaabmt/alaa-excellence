@@ -142,7 +142,7 @@
     "duplicate_rule": "Check the checkpoint, repository records, intended artifacts and live destination before publication or delivery.",
     "routine_approval": "Continue without routine editorial approval when authorized; stop for confirmations required by the platform."
   },
-  "next_action": "At next daily cycle, check for same-date duplicate and pending_tts follow-up; do not republish this slug.",
+  "next_action": "Next scheduled daily cycle: reconcile any unpublished delivery, check Dubai-date and slug duplicate guards; publish directly after other gates pass. No routine audible TTS verification or retry under the owner waiver of 2026-12-31. Do not republish today's completed case.",
   "last_run": {
     "mode": "daily_primary",
     "date": "2026-12-31",
@@ -172,133 +172,7 @@
     "candidate_scan"
   ],
   "blocker": null,
-  "pending_tts": [
-    {
-      "slug": "case-brazil-family-health-strategy-community-primary-care",
-      "status": "published_pending_tts",
-      "publication": {
-        "status": "published_live_content_verified_tts_blocked",
-        "arabic_url": "https://tamayuz10x.com/case-brazil-family-health-strategy-community-primary-care.html",
-        "english_url": "https://tamayuz10x.com/en/case-brazil-family-health-strategy-community-primary-care.html",
-        "initial_publication_commit": "053104d35c05fd5a3a4f5c79f9a5788f684d420c",
-        "sitemap_commit": "1415361332507d0cec05e7c30f15b58e9437ed6e",
-        "social_manifest_fix_commit": "bbedcc231ec640067a05585063b3f508dc921407",
-        "social_card_workflow": {
-          "status": "success",
-          "run_id": 43150948784,
-          "run_number": 556,
-          "head_sha": "bbedcc231ec640067a05585063b3f508dc921407",
-          "generated_commit": "8fac4b71ee8e045a165331d59c521c98cb1ed848",
-          "arabic_asset": "assets/previews/story/case-brazil-family-health-strategy-community-primary-care-ar.jpg",
-          "english_asset": "assets/previews/story/case-brazil-family-health-strategy-community-primary-care-en.jpg",
-          "arabic_image": "1200x630_109677_bytes",
-          "english_image": "1200x630_113360_bytes",
-          "metadata_indexes": "passed_ar_en_pages_and_indexes_deduplicated"
-        },
-        "exact_head_actions_pages": {
-          "head_sha": "1c41e6a858cb1da3f6038b532a4fa8c9b6c341b5",
-          "site_health": {
-            "run_id": 43181491034,
-            "conclusion": "success"
-          },
-          "pages": {
-            "run_id": 43181490172,
-            "conclusion": "success"
-          },
-          "arabic_editorial_gate": {
-            "run_id": 43181490915,
-            "conclusion": "success"
-          }
-        },
-        "latest_exact_head_actions_pages": {
-          "head_sha": "20bd8f7e464c3c65191243d51254ca561729cf73",
-          "site_health": {
-            "run_id": 43182247092,
-            "conclusion": "success"
-          },
-          "pages": {
-            "run_id": 43182246081,
-            "conclusion": "success"
-          },
-          "arabic_editorial_gate": {
-            "run_id": 43182246953,
-            "conclusion": "success"
-          }
-        },
-        "live_verification": {
-          "arabic_url": "http_200_live_metadata_h1_and_1200x630_social_image_verified",
-          "english_url": "http_200_live_metadata_h1_and_1200x630_social_image_verified",
-          "mobile_viewport": "passed_real_391px_chromium_target_390px_rounding_no_horizontal_overflow_ar_en",
-          "responsive_bracketing": "passed_340px_and_454px_no_horizontal_overflow_ar_en",
-          "tts_controls": "visible_ar_en",
-          "tts_actual_playback": "blocked_browser_has_no_speechSynthesis_and_click_produced_no_audio_state",
-          "duplicate_verification": "passed_one_ar_index_card_one_en_index_card_one_ar_sitemap_url_one_en_sitemap_url",
-          "tts_retry_2026_11_13": "failed_environment_has_no_speechSynthesis_no_voices_no_playback_state_no_highlighting"
-        }
-      },
-      "blocker": {
-        "type": "platform_capability_missing",
-        "detail": "The available managed Chrome on 2026-11-13 again reports window.speechSynthesis unavailable and zero voices. Clicking Listen produced no speaking, pending, paused or highlighting state. The mandatory TTS standard requires actual browser/device playback; visible controls alone are insufficient.",
-        "required_decision": "Provide or authorize a TTS-capable browser/device for actual Arabic and English playback verification, or explicitly approve the documented technical exception permitted by ARABIC-LANGUAGE-AND-TTS-STANDARD.md section 10."
-      },
-      "exception_approved_date": "2026-11-25",
-      "next_check": "next scheduled cycle; actual bilingual playback on supported device"
-    },
-    {
-      "slug": "case-copenhagen-heat-flexibility",
-      "status": "published_pending_tts",
-      "arabic_url": "https://tamayuz10x.com/case-copenhagen-heat-flexibility.html",
-      "english_url": "https://tamayuz10x.com/en/case-copenhagen-heat-flexibility.html",
-      "published_date": "2026-11-26",
-      "publication_commit": "d0a6c82f6f5e91dc6a5f4d4a8760fa091368b8db",
-      "verification": "NOT_VERIFIED",
-      "reason": "Audible Web Speech AR/EN requires a capable browser/device; prior case-specific exception must not be expanded.",
-      "next_check": "Perform actual listen/voices and pause-resume-stop-speed/highlight on supported device; record evidence."
-    },
-    {
-      "slug": "case-uk-gov-notify-shared-notifications",
-      "status": "published_pending_tts",
-      "arabic_url": "https://tamayuz10x.com/case-uk-gov-notify-shared-notifications.html",
-      "english_url": "https://tamayuz10x.com/en/case-uk-gov-notify-shared-notifications.html",
-      "publication_commit": "edad37be6b9551c235822533f0b05dfc575ef90a",
-      "final_content_commit": "bd6878d79d00c1914f1b26e17b90b63030248643",
-      "verification": "NOT_VERIFIED: managed runtime no speechSynthesis; controls and Arabic speech layer present",
-      "next_check": "Next capable browser/device; actual playback, highlight, pause/resume/stop/speed in AR and EN",
-      "report_path": "automation/10x-cases/case-uk-gov-notify-shared-notifications/publication-report.md"
-    },
-    {
-      "slug": "case-abu-dhabi-binaa-construction-permits",
-      "status": "published_pending_tts",
-      "arabic_url": "https://tamayuz10x.com/case-abu-dhabi-binaa-construction-permits.html",
-      "english_url": "https://tamayuz10x.com/en/case-abu-dhabi-binaa-construction-permits.html",
-      "publication_commit": "b4d84775a4a4108ff6387ab4ac5c21fc2f8c5804",
-      "final_content_commit": "08d776f948dd3d0d0f5d82485b165276fbb5315b",
-      "verification": "NOT VERIFIED: managed browser no speechSynthesis; visible controls and 49 Arabic speech elements",
-      "next_check": "Actual bilingual audible playback, highlight, pause/resume/stop/speed on capable browser/device",
-      "report_path": "automation/10x-cases/case-abu-dhabi-binaa-construction-permits/publication-report.md"
-    },
-    {
-      "slug": "case-medellin-metrocable-line-k",
-      "status": "published_pending_tts",
-      "arabic_url": "https://tamayuz10x.com/case-medellin-metrocable-line-k.html",
-      "english_url": "https://tamayuz10x.com/en/case-medellin-metrocable-line-k.html",
-      "publication_commit": "8f5be0c9d27b6a419c5857f2a419a6a1ab9852ab",
-      "final_content_commit": "d66386e896c38c48c1717a28457f348d49c4f445",
-      "verification": "NOT VERIFIED: managed browser lacks speechSynthesis; controls and 38 Arabic speech elements present",
-      "next_check": "Actual bilingual audible playback, highlighting and pause/resume/stop/speed on capable browser/device",
-      "report_path": "automation/10x-cases/case-medellin-metrocable-line-k/publication-report.md"
-    },
-    {
-      "slug": "case-abu-dhabi-invisible-customs",
-      "date": "2026-12-31",
-      "arabic_url": "https://tamayuz10x.com/case-abu-dhabi-invisible-customs.html",
-      "english_url": "https://tamayuz10x.com/en/case-abu-dhabi-invisible-customs.html",
-      "commit": "48c12f4863a8bfe156c3b35e526d31ca42abd353",
-      "status": "pending_tts",
-      "reason": "Browser environment did not provide an evidenced audio test; content and Pages gates passed.",
-      "next_recheck": "next supported audio-capable run"
-    }
-  ],
+  "pending_tts": [],
   "content_cycle_resolution": "published_live_content_verified_followups_open",
   "previous_blocker": {
     "type": "post_release_runtime_capability",
@@ -802,16 +676,35 @@
     }
   ],
   "owner_cadence_policy": {
-    "decision_date": "2026-12-28",
+    "decision_date": "2026-12-31",
     "timezone": "Asia/Dubai",
     "cadence": "daily",
-    "local_time": "07:30",
+    "local_time": "11:00",
     "max_new_cases_per_local_day": 1,
     "prior_delivery_first": true,
     "parallel_schedule": false,
     "task_id": "6b079e0cb3e88191a576ae1e1bcfd9a0",
     "schedule_verified_active": true,
-    "next_scheduled_run": "2026-12-29T07:30:00+04:00"
+    "next_scheduled_run": "2027-01-01T11:00:00+04:00",
+    "coordinator_mode": "shared_single_task",
+    "route_local_time": "11:00",
+    "coordinator_next_run": "2026-12-31T13:00:00+04:00",
+    "coordinator_schedule": {
+      "timezone": "Asia/Dubai",
+      "daily_slots": [
+        "09:00",
+        "11:00",
+        "13:00",
+        "18:00",
+        "19:00"
+      ],
+      "production_route_10x": "11:00",
+      "preventive_engineering_weekdays": [
+        "SU",
+        "WE"
+      ],
+      "other_19_slot_behavior": "skip"
+    }
   },
   "hourly_cycle_evaluation": [
     {
@@ -859,5 +752,142 @@
       "quality": "FAIL content and technical on observed publication commit; live NOT VERIFIED",
       "pilot": "exclude incomplete cycle from latency sample"
     }
-  ]
+  ],
+  "owner_audio_verification_policy": {
+    "decision_date": "2026-12-31",
+    "applies_to": "all current and future publications",
+    "audible_playback_required": false,
+    "routine_audio_followup_required": false,
+    "unperformed_audible_result": "NOT REQUIRED — owner waiver 2026-12-31",
+    "non_audible_ui_and_pronunciation_standard_retained": true,
+    "other_quality_gates_retained": true,
+    "legacy_followups": "Historical evidence remains unchanged; do not retry audible TTS in any old mixed followup. Other non-audio followups remain open.",
+    "archived_pending_tts": [
+      {
+        "slug": "case-brazil-family-health-strategy-community-primary-care",
+        "status": "published_pending_tts",
+        "publication": {
+          "status": "published_live_content_verified_tts_blocked",
+          "arabic_url": "https://tamayuz10x.com/case-brazil-family-health-strategy-community-primary-care.html",
+          "english_url": "https://tamayuz10x.com/en/case-brazil-family-health-strategy-community-primary-care.html",
+          "initial_publication_commit": "053104d35c05fd5a3a4f5c79f9a5788f684d420c",
+          "sitemap_commit": "1415361332507d0cec05e7c30f15b58e9437ed6e",
+          "social_manifest_fix_commit": "bbedcc231ec640067a05585063b3f508dc921407",
+          "social_card_workflow": {
+            "status": "success",
+            "run_id": 43150948784,
+            "run_number": 556,
+            "head_sha": "bbedcc231ec640067a05585063b3f508dc921407",
+            "generated_commit": "8fac4b71ee8e045a165331d59c521c98cb1ed848",
+            "arabic_asset": "assets/previews/story/case-brazil-family-health-strategy-community-primary-care-ar.jpg",
+            "english_asset": "assets/previews/story/case-brazil-family-health-strategy-community-primary-care-en.jpg",
+            "arabic_image": "1200x630_109677_bytes",
+            "english_image": "1200x630_113360_bytes",
+            "metadata_indexes": "passed_ar_en_pages_and_indexes_deduplicated"
+          },
+          "exact_head_actions_pages": {
+            "head_sha": "1c41e6a858cb1da3f6038b532a4fa8c9b6c341b5",
+            "site_health": {
+              "run_id": 43181491034,
+              "conclusion": "success"
+            },
+            "pages": {
+              "run_id": 43181490172,
+              "conclusion": "success"
+            },
+            "arabic_editorial_gate": {
+              "run_id": 43181490915,
+              "conclusion": "success"
+            }
+          },
+          "latest_exact_head_actions_pages": {
+            "head_sha": "20bd8f7e464c3c65191243d51254ca561729cf73",
+            "site_health": {
+              "run_id": 43182247092,
+              "conclusion": "success"
+            },
+            "pages": {
+              "run_id": 43182246081,
+              "conclusion": "success"
+            },
+            "arabic_editorial_gate": {
+              "run_id": 43182246953,
+              "conclusion": "success"
+            }
+          },
+          "live_verification": {
+            "arabic_url": "http_200_live_metadata_h1_and_1200x630_social_image_verified",
+            "english_url": "http_200_live_metadata_h1_and_1200x630_social_image_verified",
+            "mobile_viewport": "passed_real_391px_chromium_target_390px_rounding_no_horizontal_overflow_ar_en",
+            "responsive_bracketing": "passed_340px_and_454px_no_horizontal_overflow_ar_en",
+            "tts_controls": "visible_ar_en",
+            "tts_actual_playback": "blocked_browser_has_no_speechSynthesis_and_click_produced_no_audio_state",
+            "duplicate_verification": "passed_one_ar_index_card_one_en_index_card_one_ar_sitemap_url_one_en_sitemap_url",
+            "tts_retry_2026_11_13": "failed_environment_has_no_speechSynthesis_no_voices_no_playback_state_no_highlighting"
+          }
+        },
+        "blocker": {
+          "type": "platform_capability_missing",
+          "detail": "The available managed Chrome on 2026-11-13 again reports window.speechSynthesis unavailable and zero voices. Clicking Listen produced no speaking, pending, paused or highlighting state. The mandatory TTS standard requires actual browser/device playback; visible controls alone are insufficient.",
+          "required_decision": "Provide or authorize a TTS-capable browser/device for actual Arabic and English playback verification, or explicitly approve the documented technical exception permitted by ARABIC-LANGUAGE-AND-TTS-STANDARD.md section 10."
+        },
+        "exception_approved_date": "2026-11-25",
+        "next_check": "next scheduled cycle; actual bilingual playback on supported device"
+      },
+      {
+        "slug": "case-copenhagen-heat-flexibility",
+        "status": "published_pending_tts",
+        "arabic_url": "https://tamayuz10x.com/case-copenhagen-heat-flexibility.html",
+        "english_url": "https://tamayuz10x.com/en/case-copenhagen-heat-flexibility.html",
+        "published_date": "2026-11-26",
+        "publication_commit": "d0a6c82f6f5e91dc6a5f4d4a8760fa091368b8db",
+        "verification": "NOT_VERIFIED",
+        "reason": "Audible Web Speech AR/EN requires a capable browser/device; prior case-specific exception must not be expanded.",
+        "next_check": "Perform actual listen/voices and pause-resume-stop-speed/highlight on supported device; record evidence."
+      },
+      {
+        "slug": "case-uk-gov-notify-shared-notifications",
+        "status": "published_pending_tts",
+        "arabic_url": "https://tamayuz10x.com/case-uk-gov-notify-shared-notifications.html",
+        "english_url": "https://tamayuz10x.com/en/case-uk-gov-notify-shared-notifications.html",
+        "publication_commit": "edad37be6b9551c235822533f0b05dfc575ef90a",
+        "final_content_commit": "bd6878d79d00c1914f1b26e17b90b63030248643",
+        "verification": "NOT_VERIFIED: managed runtime no speechSynthesis; controls and Arabic speech layer present",
+        "next_check": "Next capable browser/device; actual playback, highlight, pause/resume/stop/speed in AR and EN",
+        "report_path": "automation/10x-cases/case-uk-gov-notify-shared-notifications/publication-report.md"
+      },
+      {
+        "slug": "case-abu-dhabi-binaa-construction-permits",
+        "status": "published_pending_tts",
+        "arabic_url": "https://tamayuz10x.com/case-abu-dhabi-binaa-construction-permits.html",
+        "english_url": "https://tamayuz10x.com/en/case-abu-dhabi-binaa-construction-permits.html",
+        "publication_commit": "b4d84775a4a4108ff6387ab4ac5c21fc2f8c5804",
+        "final_content_commit": "08d776f948dd3d0d0f5d82485b165276fbb5315b",
+        "verification": "NOT VERIFIED: managed browser no speechSynthesis; visible controls and 49 Arabic speech elements",
+        "next_check": "Actual bilingual audible playback, highlight, pause/resume/stop/speed on capable browser/device",
+        "report_path": "automation/10x-cases/case-abu-dhabi-binaa-construction-permits/publication-report.md"
+      },
+      {
+        "slug": "case-medellin-metrocable-line-k",
+        "status": "published_pending_tts",
+        "arabic_url": "https://tamayuz10x.com/case-medellin-metrocable-line-k.html",
+        "english_url": "https://tamayuz10x.com/en/case-medellin-metrocable-line-k.html",
+        "publication_commit": "8f5be0c9d27b6a419c5857f2a419a6a1ab9852ab",
+        "final_content_commit": "d66386e896c38c48c1717a28457f348d49c4f445",
+        "verification": "NOT VERIFIED: managed browser lacks speechSynthesis; controls and 38 Arabic speech elements present",
+        "next_check": "Actual bilingual audible playback, highlighting and pause/resume/stop/speed on capable browser/device",
+        "report_path": "automation/10x-cases/case-medellin-metrocable-line-k/publication-report.md"
+      },
+      {
+        "slug": "case-abu-dhabi-invisible-customs",
+        "date": "2026-12-31",
+        "arabic_url": "https://tamayuz10x.com/case-abu-dhabi-invisible-customs.html",
+        "english_url": "https://tamayuz10x.com/en/case-abu-dhabi-invisible-customs.html",
+        "commit": "48c12f4863a8bfe156c3b35e526d31ca42abd353",
+        "status": "pending_tts",
+        "reason": "Browser environment did not provide an evidenced audio test; content and Pages gates passed.",
+        "next_recheck": "next supported audio-capable run"
+      }
+    ]
+  }
 }
