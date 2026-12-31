@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# PHOTO=me.jpg style2/build.sh <1|2|3> <voice.mp3> <out.mp4>   (renders in 4 parallel parts)
+# PHOTO=me.jpg style2/build.sh <1|2|3> <voice.mp3> <out.mp4>   (renders in 4 parallel workers; STORY=salem picks a story folder)
 set -euo pipefail
 here="$(cd "$(dirname "$0")" && pwd)"
 n="$1"; voice="$(realpath "$2")"; out="$(realpath -m "$3")"
 work="$(mktemp -d)"; trap 'rm -rf "$work"' EXIT
 (cd "$work" && python3 "$here/audio.py" "$n")
-pids=(); for i in 0 1 2 3; do node "$here/render.js" "$n" video "$work/p$i.mp4" $((i*360)) $((i*360+360)) & pids+=($!); echo "file p$i.mp4" >> "$work/list"; done
-for p in "${pids[@]}"; do wait "$p"; done
+N="$(node "$here/render.js" "$n" frames x)"
+for ((f=0,i=100;f<N;f+=120,i++)); do echo "file p$i.mp4" >> "$work/list"; echo "$i $f"; done | xargs -P4 -L1 bash -c 'node "$0/render.js" "$1" video "$2/p$3.mp4" "$4" $(($4+120))' "$here" "$n" "$work"
 ffmpeg -v error -y -f concat -i "$work/list" -c copy "$work/silent.mp4"
 dur="$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$work/silent.mp4")"
 clean="highpass=f=80,afftdn=nr=8:nf=-45:tn=1,lowpass=f=13000"

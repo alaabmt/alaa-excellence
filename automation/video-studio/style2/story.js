@@ -1,6 +1,6 @@
 // Scenes of «فهمنا يا دكتور», timed to the narration.
 const EPV={1:36.52,2:42.55,3:41.8},CARD=2.5,epDur=n=>+(EPV[n]+CARD+1).toFixed(2);
-const TITLE='فهمنا يا دكتور';
+let TITLE='فهمنا يا دكتور';
 const INK='#1a1420',X=g;
 const clamp=(v,a=0,b=1)=>v<a?a:v>b?b:v,lerp=(a,b,t)=>a+(b-a)*t,ph=(t,a,b)=>{const u=clamp((t-a)/(b-a));return u*u*(3-2*u)},back=t=>{t=clamp(t);const k=1.7;return 1+(k+1)*(t-1)**3+k*(t-1)**2};
 function line(d,w,col=INK){g.save();g.lineWidth=w;g.strokeStyle=col;g.lineCap='round';g.lineJoin='round';g.stroke(typeof d==='string'?P(d):d);g.restore()}
@@ -110,7 +110,7 @@ function cover(n){window.T=1.3;
 function frame(t){const n=window.EP,v=EPV[n];g.setTransform(1,0,0,1,0,0);window.T=t;
  if(t<.5){cover(n);return}if(t>=v+CARD){refCard();return}if(t>=v){endCard(t-v,n);return}
  let sc=SC[n][0];for(const q of SC[n])if(t>=q[0])sc=q;sc[1](t);g.setTransform(1,0,0,1,0,0);
- const since=t-sc[0];const q=g.createRadialGradient(540,1100,500,540,1000,1350);q.addColorStop(0,'rgba(0,0,0,0)');q.addColorStop(1,'rgba(0,0,0,.5)');g.fillStyle=q;g.fillRect(0,0,W,H);if(since<.14&&sc[0]>0){g.fillStyle=`rgba(0,0,0,${.75*(1-since/.14)})`;g.fillRect(0,0,W,H)}brandBar(n)}
+ const since=t-sc[0];const q=g.createRadialGradient(540,1100,500,540,1000,1350);q.addColorStop(0,'rgba(0,0,0,0)');q.addColorStop(1,DAY?'rgba(20,30,60,.16)':'rgba(0,0,0,.5)');g.fillStyle=q;g.fillRect(0,0,W,H);if(since<.14&&!DAY&&sc[0]>0){g.fillStyle=`rgba(0,0,0,${.75*(1-since/.14)})`;g.fillRect(0,0,W,H)}brandBar(n)}
 
 // approval sheet for the redrawn cast
 function sheet(){window.T=1;place('clinic');const N=[['doctor','الطبيب',150,1],['daughter','الابنة',410,1],['mother','الأم',670,-1],['father','الأب',930,-1]],z=1.02;
