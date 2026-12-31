@@ -37,7 +37,7 @@
 .tx-map .tm-topic+.tm-topic{border-top:1px solid var(--tm-rule)}
 .tx-map .tm-line{display:grid;grid-template-columns:4.3rem minmax(0,1fr);gap:.65rem;align-items:start;padding-block:.9rem}
 .tx-map .tm-line .tm-ar{font-weight:550}
-.tx-map .tm-code{padding:.26rem .36rem;background:#eef4fa;border-radius:.45rem;margin-top:.1rem}
+.tx-map .tm-code{padding:.26rem .36rem;background:#eef4fa;border-radius:.45rem;margin-top:.1rem;white-space:normal;text-align:center}
 .tx-map .tm-children{padding-inline:.6rem 0;margin:.1rem 0 .9rem;border-inline-start:3px solid #d9c9a7;color:var(--tm-muted);font-size:.99rem}
 .tx-map .tm-children .tm-line{padding-block:.6rem}
 .tx-map .tm-children .tm-code,.tx-map .tm-label{background:#f6f1e8;color:var(--tm-gold)}

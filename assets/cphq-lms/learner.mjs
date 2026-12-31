@@ -1,10 +1,10 @@
 import {directory} from './course.mjs?v=course7'
-import {learningModule} from './module.mjs?v=sessions15'
+import {learningModule} from './module.mjs?v=clinic16'
 import {hierarchy} from './hierarchy.mjs?v=module6'
 import {outline,practiceCount} from './outline.mjs?v=practice12'
 import {mountVideo,clock} from './watch.mjs?v=module6'
 import {checkedURL} from './transfer.mjs'
-import {mountPractice} from './practice.mjs?v=feedback13'
+import {mountPractice} from './practice.mjs?v=clinic16'
 import {mountMaterials} from './materials.mjs?v=player4'
 
 const pages={
@@ -205,8 +205,10 @@ export function mount(root,state,api){
       :plan?
       (curr===extras?'':link(map,t('خريطة الدرس','Lesson map')))+link(study,t('دراسة الحالة','Case study'))+link(extras,t('المرفقات','Resources'))
       :link(practice,t('أسئلة تدريبية','Practice questions'))+link(extras,t('المرفقات','Resources'))
-    const currentPath=separateLesson?hierarchy({...plan,code:lesson.entry.code,
-      path:[plan.path[0],plan.path[1],lesson.entry]},api,format):path
+    const displayEntry=separateLesson && lesson.entry.displayCode
+      ? {...lesson.entry,code:lesson.entry.displayCode} : lesson?.entry
+    const currentPath=separateLesson?hierarchy({...plan,code:displayEntry.code,
+      path:[plan.path[0],plan.path[1],displayEntry]},api,format):path
     const context=curr.step?currentPath.lessonLabel:plan?'':group?'<bdi>'+topic(group)+'</bdi>':''
     head.dataset.subdomain=plan?.path?.[1]?.code||''
     head.innerHTML=currentPath.heading(curr,where,context)
@@ -246,7 +248,11 @@ export function mount(root,state,api){
         showCompletion()
         return
       }
-      if(curr.kind==='practice'){cleanup=mountPractice(surface,activityApi,curr.set,label(curr));showCompletion();return}
+      if(curr.kind==='practice'){
+        cleanup=mountPractice(surface,activityApi,curr.set,label(curr),curr.spec)
+        showCompletion()
+        return
+      }
       if(curr===extras){
         if(archive.length)surface.innerHTML=`<details class="review-copies"><summary>${t('للمراجعة بالعربية والإنجليزية','Bilingual review material')}</summary>${archive.map(menuItem).join('')}</details>`
         if(map)surface.insertAdjacentHTML('afterbegin','<div class="lesson-links">'+link(map,t('خريطة الدرس','Lesson map'))+'</div>')

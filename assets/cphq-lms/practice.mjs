@@ -1,5 +1,5 @@
 // Practice stays in this learner view. Question text and feedback are fetched only on demand.
-export function mountPractice(root, { t, escape, onComplete, request: send, call = ({ action, ...params }) => send(action, params) }, selected='hqp', title) {
+export function mountPractice(root, { t, escape, onComplete, request: send, call = ({ action, ...params }) => send(action, params) }, selected='hqp', title, spec = {}) {
   const group = { title: title || t('أسئلة تدريبية', 'Practice questions') }
   const letters = 'ABCD'
   const label = t('تدريبات الدرس', 'Lesson practice')
@@ -19,7 +19,69 @@ export function mountPractice(root, { t, escape, onComplete, request: send, call
   function action(cmd, text, opts = '') {
     return `<button type="button" data-study="${cmd}" ${opts}>${text}</button>`
   }
+  // Joined lessons share one attempt and score. Each source set keeps its own
+  // existing question IDs, so the server still verifies membership per answer.
+  async function loadPractice() {
+    if (!spec.sets) return call({ action: 'practice', set: selected })
+    const sets = spec.sets
+    if (!Array.isArray(sets) || sets.length !== 2 || sets[0] !== selected ||
+        new Set(sets).size !== sets.length ||
+        !sets.every(id => typeof id === 'string' && /^practice-[1-7]-[1-9][0-9]?$/.test(id))) {
+      throw new Error('Invalid practice sets')
+    }
+    const groups = await Promise.all(sets.map(set => call({ action: 'practice', set })))
+    if (groups.some(g => !Array.isArray(g?.questions) || !g.questions.length)) {
+      throw new Error('Practice unavailable')
+    }
+    const questions = groups.flatMap(g => g.questions)
+    if (questions.length !== spec.count || new Set(questions.map(q => q.id)).size !== questions.length) {
+      throw new Error('Incomplete practice')
+    }
+    return { questions }
+  }
+
+  // Interpret only plain paragraphs, lists and tabular data. Escape every cell.
+  function blocks(value) {
+    return String(value).trim().split(/\n{2,}/).map(block => {
+      const lines = block.split('\n')
+      if (lines.every(line => line.startsWith('• '))) {
+        return '<ul>' + lines.map(line => '<li>' + e(line.slice(2)) + '</li>').join('') + '</ul>'
+      }
+      const rows = lines.map(line => line.split(' | '))
+      if (rows.length > 1 && rows[0].length > 1 && rows.every(r => r.length === rows[0].length)) {
+        const header = rows[0].map(cell => '<th scope="col">' + e(cell) + '</th>').join('')
+        const body = rows.slice(1).map(([name, ...cells]) => '<tr><th scope="row">' + e(name) +
+          '</th>' + cells.map(cell => '<td>' + e(cell) + '</td>').join('') + '</tr>').join('')
+        return '<table><thead><tr>' + header + '</tr></thead><tbody>' + body + '</tbody></table>'
+      }
+      return '<p>' + e(block) + '</p>'
+    }).join('')
+  }
+
+  function clinicResult(record) {
+    const { clinic, choice, correct_index: answer, rationales, lesson, reference } = record
+    const correct = choice === answer
+    const options = rationales.map(([reason], index) => {
+      const best = index === answer
+      const picked = index === choice
+      const mark = best ? ' · Best answer' : ''
+      const status = best ? 'tx-study-right' : picked ? 'tx-study-wrong' : ''
+      return `<p class="${status}"><strong>${letters[index]}${mark}${picked ? ' · Your choice' : ''}</strong> ${e(reason)}</p>`
+    }).join('')
+    return `<section class="tx-study-result tx-feedback tx-clinic" tabindex="-1" dir="ltr" lang="en" aria-label="Exam Clinic">
+      <div class="tx-feedback-best"><h4>${correct ? 'Correct' : 'Best answer'} · ${letters[answer]}</h4></div>
+      <div><h4>1. Identify the Problem</h4>${blocks(clinic.problem)}</div>
+      <div><h4>2. Understand the Question</h4>${blocks(clinic.understand)}</div>
+      <div><h4>3. Quality Professional Mindset</h4>${blocks(clinic.mindset)}</div>
+      <div class="tx-analysis"><h4>4. Option Analysis</h4>${options}</div>
+      <div class="tx-feedback-duel"><h4>5. Tie-Breaker</h4>${blocks(lesson[0])}</div>
+      <div class="tx-feedback-best"><h4>6. Tamayuz Mind Rule</h4>${blocks(clinic.rule)}</div>
+      ${reference ? `<small>${e(reference)}</small>` : ''}
+    </section>`
+  }
+
   function result(record) {
+    if (englishOnly && record.clinic) return clinicResult(record)
     const { choice, correct_index: answer, lesson, rationales, term } = record
     const correct = choice === answer
     if (englishOnly) {
@@ -99,7 +161,7 @@ export function mountPractice(root, { t, escape, onComplete, request: send, call
     </div>
     <progress value="${records.length}" max="${items.length}" aria-label="${t('عدد الإجابات', 'Questions answered')}"></progress>
     <div dir="${arabic ? 'rtl' : 'ltr'}" lang="${language}">
-      ${stem ? `<p>${e(stem)}</p>` : ''}
+      ${stem ? (spec.sets ? blocks(stem) : `<p>${e(stem)}</p>`) : ''}
       ${q.leader ? `<strong class="tx-study-leader">${pair(q.leader)}</strong>` : ''}
       <fieldset><legend>${pair(q.ask || q.task)}</legend>${choices.join('')}</fieldset>
     </div>
@@ -133,13 +195,18 @@ export function mountPractice(root, { t, escape, onComplete, request: send, call
     let focus
     try {
       const choice = group.pick
-      const response = await call(checking
-        ? { action: 'explain', id: group.items[group.index].id, choice }
-        : { action: 'practice', set: selected })
+      const response = checking
+        ? await call({ action: 'explain', id: group.items[group.index].id, choice })
+        : await loadPractice()
       if (disposed || generation !== revision) return
       if (checking) {
         if (![0,1,2,3].includes(response?.correct_index) || response.rationales?.length !== 4 ||
           !response.rationales.every(pair => typeof pair?.[0] === 'string')) throw new Error()
+        if (spec.sets || response.clinic) {
+          const c = response.clinic
+          if (![c?.problem, c?.understand, c?.mindset, c?.rule, response.lesson?.[0]]
+            .every(value => typeof value === 'string' && value.trim())) throw new Error()
+        }
         group.records[group.index] = { ...response, choice }
         group.pick = null
         focus = '.tx-study-result'
