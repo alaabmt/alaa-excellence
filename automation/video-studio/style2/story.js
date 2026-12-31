@@ -45,7 +45,7 @@ function cam(z,cx,cy,fn){g.save();g.translate(540,960);g.scale(z,z);g.translate(
 // ---------- people ----------
 const who=(id,x,floor,o={})=>{const t=window.T,talk=o.talk||0;s=5;figure(x,floor,{...CAST[id],...o,open:talk,blink:((t+x*.013)%3.4)<.12,bob:Math.sin(t*2.2+x)*3,tilt:(o.tilt||0)+(talk?Math.sin(t*9)*.035:Math.sin(t*1.4+x)*.015)})};
 const nod=(t,off=0)=>Math.max(0,Math.sin(t*7+off))*.2;
-function box(x,y,name,col,k=1){g.save();g.translate(x,y);g.scale(k,k);solid(P('M-52 -110h104v110h-104Z'),['#e8eef6','#aab4c4','#ffffff'],[-52,-110,104,110]);fill(P('M-52 -88h104v30h-104Z'),col);outlined(name,0,-30,name.length>8?20:26,'#fff',6);g.restore()}
+function box(x,y,name,col,k=1){g.save();g.translate(x,y);g.scale(k,k);solid(P('M-52 -110h104v110h-104Z'),['#e8eef6','#aab4c4','#ffffff'],[-52,-110,104,110]);fill(P('M-52 -88h104v30h-104Z'),col);outlined(name,0,-30,name.length>7?20:26,'#fff',6);g.restore()}
 function pill(x,y,k,col='#e2554a',halo){if(halo)glow(x,y,130*k,'rgba(255,60,50,.75)');g.save();g.translate(x,y);g.rotate(-.6);g.scale(k,k);fill(P('M-34 -17H0V17H-34A17 17 0 0 1 -34 -17Z'),col);fill(P('M0 -17H34A17 17 0 0 1 34 17H0Z'),'#f4efe6');line(P('M-34 -17H34A17 17 0 0 1 34 17H-34A17 17 0 0 1 -34 -17Z M0 -17V17'),4,'rgba(20,10,20,.6)');g.restore()}
 function table(x=520){g.save();g.filter='blur(14px)';fill(E(x,1520,200,26),'rgba(0,0,0,.6)');g.restore();fill(P(`M${x-12} 1220h24v290h-24Z`),'#18141c');fill(E(x,1512,90,16),'#18141c');solid(E(x,1215,170,34),['#e8ddcc','#a99a84','#fff6e6'],[x-170,1181,340,68])}
 // the consultation: doctor on the left, family on the right
