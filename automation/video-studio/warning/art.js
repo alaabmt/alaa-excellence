@@ -43,11 +43,11 @@ function lion(x,y,s,o={}){const t=o.t||0,br=n1(t*1.5,4)*6,m=o.mouth||0,mood=o.mo
   for(const sx of [-1,1]){const ex=sx*56;
    if(mood==='happy'||blink)path(`M${ex-26} -26 Q${ex} ${mood==='happy'?-52:-8} ${ex+26} -26`,null,INK,9);
    else{const R=mood==='shock'?27:21;ell(ex,-30,R+4,R+4,INK);ell(ex,-30,R,R,mood==='angry'?'#ffd34a':'#f6efdc');ell(ex,-28,R*(mood==='shock'?.34:.55),R*.6,INK);ell(ex-6,-36,5,5,'#fff')}
-   const inY=mood==='angry'?-46:mood==='shock'?-104:-70,outY=mood==='angry'?-96:mood==='shock'?-80:-72;
+   const inY=mood==='angry'?-46:mood==='shock'?-104:mood==='sad'?-100:-70,outY=mood==='angry'?-96:mood==='shock'?-80:mood==='sad'?-62:-72;
    path(`M${sx*104} ${outY} L${sx*26} ${inY}`,null,INK,15)}
   inkParts([{p:P2('M-36 8 Q0 -8 36 8 Q24 42 0 46 Q-24 42 -36 8 Z'),c:'#4a2218'}],7);
   if(m>.08){ell(0,98+m*14,44+m*34,10+m*48,INK);ell(0,104+m*40,26+m*12,m*20,'#a8404a');for(const sx of [-1,1])path(`M${sx*32} ${90} l${-sx*8} ${26+m*10} l${-sx*12} ${-24-m*8} Z`,'#fbf6e8',INK,4)}
-  else path(mood==='happy'?'M-60 78 Q0 138 60 78':mood==='angry'?'M-46 108 Q0 74 46 108':mood==='shock'?'M-24 100 a24 24 0 1 0 48 0 a24 24 0 1 0 -48 0':'M-40 88 Q-20 106 0 86 Q20 106 40 88',mood==='shock'?INK:null,INK,8);
+  else path(mood==='sad'?'M-40 112 Q0 78 40 112':mood==='happy'?'M-60 78 Q0 138 60 78':mood==='angry'?'M-46 108 Q0 74 46 108':mood==='shock'?'M-24 100 a24 24 0 1 0 48 0 a24 24 0 1 0 -48 0':'M-40 88 Q-20 106 0 86 Q20 106 40 88',mood==='shock'?INK:null,INK,8);
   for(const sx of [-1,1])for(let i=0;i<3;i++)path(`M${sx*74} ${42+i*14} q${sx*50} ${-10+i*8} ${sx*100} ${-6+i*16}`,null,'rgba(255,240,210,.7)',3);
   g.restore();
  })}
