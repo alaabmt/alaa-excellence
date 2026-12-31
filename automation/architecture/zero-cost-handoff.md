@@ -30,3 +30,7 @@ The existing dedicated task is active daily at 07:30 Asia/Dubai, starting 29 Dec
 
 ## Latest owner schedule — 31 December 2026
 Same existing daily task, now scheduled for 11:00 Asia/Dubai; verified next run 1 January 2027 at 11:00. Only the time changes; retain one new case per Dubai date and every other existing publication policy, including the audible TTS verification waiver. No additional scheduler or cost.
+
+
+## Owner decision — single publication coordinator, 31 December 2026
+The original task ID is unchanged. One central task invokes separate routes at 09:00, 11:00, 13:00, 18:00 and 19:00 Asia/Dubai. The 10X case production and recovery route runs only at 11:00 (or expressly authorized manual work), so no 10X lease or writes at other slots. All 10X case gates, date and duplicate rules, zero-additional-cost model, and audible-TTS waiver remain unchanged. The 19:00 route is for preventive engineering only on Sunday and Wednesday; other 19:00 invocations are skipped. The prior standalone tasks are paused. Next coordinator invocation: 31 Dec 13:00; next case route: 1 Jan 11:00. Configuration verified; execution outcomes must still be evidenced.

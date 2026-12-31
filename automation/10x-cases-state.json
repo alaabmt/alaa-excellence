@@ -685,7 +685,26 @@
     "parallel_schedule": false,
     "task_id": "6b079e0cb3e88191a576ae1e1bcfd9a0",
     "schedule_verified_active": true,
-    "next_scheduled_run": "2027-01-01T11:00:00+04:00"
+    "next_scheduled_run": "2027-01-01T11:00:00+04:00",
+    "coordinator_mode": "shared_single_task",
+    "route_local_time": "11:00",
+    "coordinator_next_run": "2026-12-31T13:00:00+04:00",
+    "coordinator_schedule": {
+      "timezone": "Asia/Dubai",
+      "daily_slots": [
+        "09:00",
+        "11:00",
+        "13:00",
+        "18:00",
+        "19:00"
+      ],
+      "production_route_10x": "11:00",
+      "preventive_engineering_weekdays": [
+        "SU",
+        "WE"
+      ],
+      "other_19_slot_behavior": "skip"
+    }
   },
   "hourly_cycle_evaluation": [
     {
