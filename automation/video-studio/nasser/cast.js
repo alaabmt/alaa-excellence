@@ -1,0 +1,12 @@
+// People of «الأول دائماً»: Nasser, Layla, Sami, Karim and the general manager.
+Object.assign(C3,{
+ nasser:{hip:318,torso:212,near:66,far:50,belly:2,hunch:.07,hs:.89,up:118,lo:112,wear:'suit',robe:['#5a5866','#3b3a47','#15141c'],trousers:['#4a4856','#302f3b','#100f16'],sleeve:[58,52],shoe:['#3a2c28','#231917','#0c0807'],hem:204,skin:['#efc39c','#d9a077','#95603f'],head:{hair:'side',col:['#2f2a2c','#171315','#070506'],beard:'none',brow:'#171012',jaw:3,aged:1}},
+ layla:{...C3.daughter,hip:312,round:1,robe:['#7a5ba6','#573d7e','#24163a'],inner:['#f7f1e6','#ddd2bf','#8c8270'],scarf:['#f3dfae','#d9bd80','#8a6d3c'],trim:'#e8c27a'},
+ sami:{hip:322,torso:204,near:62,far:47,belly:0,hunch:0,hs:.86,up:116,lo:110,wear:'shirt',robe:['#8fc3ea','#5c93c0','#234766'],trousers:['#b99a6c','#8c714a','#3f301c'],sleeve:[54,48],shoe:['#7a5238','#52351f','#1f130a'],hem:238,head:{hair:'crop',col:['#5a3d2a','#38241a','#140b07'],beard:'short',brow:'#2b1a11',jaw:0}},
+ karim:{...C3.rookie,steth:0,wear:'shirt',robe:['#f0b26a','#cc8638','#6b4014'],trousers:['#4d6a86','#334b63','#13202e'],shoe:['#7a5238','#52351f','#1f130a'],hem:224},
+ gm:{hip:292,torso:210,near:74,far:58,belly:30,hunch:.03,hs:.93,up:116,lo:108,wear:'suit',robe:['#2f5d78','#1f4259','#0a1a26'],trousers:['#28506a','#1a394e','#08151f'],sleeve:[64,57],shoe:['#5a3a28','#38231a','#150c08'],hem:196,head:{hair:'bald',col:['#eeeae4','#bdb7b0','#6b6663'],beard:'short',brow:'#a29c96',specs:1,jaw:8,aged:1}}});
+Object.assign(HEADY,{nasser:606,layla:588,sami:606,karim:572,gm:588});
+{const w0=wear3;wear3=function(c,a){if(c.wear!=='shirt')return w0(c,a);const {H,rot,T,hip,sit,kx}=a;if(sit){const y=hip[1]-34,q=P(`M${H(c.far-6,-30)} C40 ${y-8} ${kx} ${y-6} ${kx+90} ${y} V0 H-110 V${hip[1]+16} C-40 ${hip[1]+6} ${H(10,0)} ${H(c.far-6,-30)}Z`);form(q,c.trousers,[-90,y,kx+180,240],.7)}
+ fill(P(`M${H(2,T-22)} L${H(32,T-18)} L${H(22,T+26)} Z`),SK3[1]);for(const q of [[[-14,T-26],[8,T-12],[18,T+34],[-6,T+22]],[[42,T-20],[30,T-12],[24,T+34],[44,T+18]]]){const p=P('M'+q.map(v=>H(...v)).join('L')+'Z');fill(p,c.robe[0]);line(p,2.6,'rgba(20,30,50,.4)')}
+ line(`M${H(23,T+34)}L${H(28,20)}`,3,'rgba(20,30,50,.35)');for(let y=56;y<200;y+=36)fill(E(...rot(24+y*.02,T+y),4,4),'rgba(255,255,255,.85)');const k=P(`M${H(-50,-128)}L${H(-12,-124)}L${H(-13,-84)}Q${H(-32,-76)} ${H(-51,-86)}Z`);line(k,3,'rgba(20,30,50,.35)');line(`M${H(-40,-124)}L${H(-40,-142)}`,4.5,'#24466e')
+ ;const s=P(`M${H(18,T-10)}L${H(34,T-10)}`);line(s,2,'rgba(0,0,0,0)')}}
