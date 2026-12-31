@@ -89,7 +89,7 @@ export function learningModule(tree,api,path,{ref,meta,format,map,domainParts=[]
   }
   function lessonHead({entry,items},tag){
     const n=items.length
-    const number=entry===lesson?lessonLabel:t('الدرس ','Lesson ')+'<bdi dir="ltr">'+format(entry.code)+'</bdi>'
+    const number=entry===lesson?lessonLabel:t('الدرس ','Lesson ')+'<bdi dir="ltr">'+format(entry.displayCode||entry.code)+'</bdi>'
     const status=n?t(n===1?'نشاط واحد':n===2?'نشاطان':n+(n<=10?' أنشطة':' نشاطًا'),n+(n===1?' activity':' activities'))
       :t('لم يُنشر بعد','Not yet published')
     return `<${tag} class="lesson-caption">
@@ -242,7 +242,7 @@ export function learningModule(tree,api,path,{ref,meta,format,map,domainParts=[]
   function setup(menu){
     const form=menu.querySelector('.module-search'),input=form.querySelector('input')
     const results=menu.querySelector('.module-results'),links=menu.querySelector('.module-menu-default')
-    const names=pair=>[pair?.ar,pair?.en,pair?.code]
+    const names=pair=>[pair?.ar,pair?.en,pair?.code,pair?.displayCode]
     const topic=[domain,subdomain].flatMap(names)
     const entries=[...(start&&!separate?[start]:[]),home,...activities,...other,...resources,extras,...archive].map(i=>{
       const words=[label(i),...names(i.spec||plan.labels?.[i.id]),kindName(i)]

@@ -233,7 +233,7 @@ async function load(){
    if(generation!==epoch)return
    // The editor endpoint checks ownership before returning its private outline.
    if(admin?state.owner===false:state.owner!==true)return gate('owner_only')
-   const view=admin?await import('./admin.mjs?v=sessions15'):await import('./learner.mjs?v=sessions15')
+   const view=admin?await import('./admin.mjs?v=sessions15'):await import('./learner.mjs?v=clinic16')
    if(generation!==epoch)return
    showHeader(true)
    if(admin && requestedSession && state.sessions?.some(s=>s.code===requestedSession))

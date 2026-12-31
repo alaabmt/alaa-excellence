@@ -117,3 +117,28 @@
   .tx-study .tx-study-actions button {flex:1 1 auto}
   .tx-study label {padding:10px;gap:8px}
 }
+
+/* Shared quantitative cases and six-step feedback, in reading order. */
+.tx-study table {
+  width:100%;
+  border-collapse:collapse;
+  margin-block:1em;
+  font-size:clamp(.875rem,2.2vw,.96rem);
+  font-variant-numeric:tabular-nums;
+  line-height:1.4;
+}
+.tx-study :is(td,th) {
+  border:1px solid #c7d7e2;
+  text-align:start;
+  padding:clamp(4px,1.2vw,9px);
+}
+.tx-study thead {background:#e4eff5}
+.tx-study ul {padding-inline-start:1.3em;margin:.5em 0}
+.tx-clinic {--accent:var(--tx-blue);--surface:#f5f8fb}
+.tx-clinic .tx-analysis p {padding:8px 10px;border-radius:6px}
+.tx-clinic .tx-analysis strong {display:block;color:inherit}
+.tx-clinic .tx-feedback-best:last-of-type p {font-weight:600}
+@media(max-width:520px) {
+  .tx-clinic > div {padding:10px}
+  .tx-study :is(td,th) {hyphens:auto;overflow-wrap:anywhere}
+}
