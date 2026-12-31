@@ -16,3 +16,5 @@ Validation:
 - Official YouTube thumbnail, player identity and direct watch link already work; playback stalled both in embedded and direct managed player previously, so no proven website-specific defect and no speculative video replacement.
 
 Rollback: revert these reader/test/report changes; no article content or dates modified.
+
+CI follow-up: the Al-Hadid candidate browser QA uses a synthetic engine that originally queued utterances without dispatching a start event. Updated that mock to emit `onstart` for a simulated successful voice. The existing mobile, active-highlight, controls, sentence-continuity and reference-exclusion assertions are retained. Real audible speech remains unverified.

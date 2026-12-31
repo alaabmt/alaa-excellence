@@ -21,7 +21,13 @@ MOCK_SPEECH = r"""
     getVoices: () => [{name: 'QA Arabic Voice', lang: 'ar-AE'}, {name: 'QA English Voice', lang: 'en-US'}],
     addEventListener: () => {},
     cancel: () => {data.cancels++; data.active = null;},
-    speak: (u) => {data.active = u; data.spoken.push({text: u.text, lang: u.lang, rate: u.rate});},
+    speak: (u) => {
+      data.active = u;
+      data.spoken.push({text: u.text, lang: u.lang, rate: u.rate});
+      // The mock represents a functioning engine, not merely an enqueued request.
+      // Dispatch the speech-start event before the test checks active highlighting.
+      if (typeof u.onstart === 'function') u.onstart();
+    },
     pause: () => {}, resume: () => {},
   };
   Object.defineProperty(window, 'speechSynthesis', {value: api, configurable: true});
