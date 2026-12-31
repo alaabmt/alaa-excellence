@@ -7,39 +7,22 @@
   "branch": "main",
   "website": "https://tamayuz10x.com",
   "timezone": "Asia/Dubai",
-  "updated_at": "2026-12-30T03:56:30Z",
-  "workflow_status": "completed",
-  "current_stage": "completed",
-  "run_lease": null,
+  "updated_at": "2026-12-31T03:28:55.654Z",
+  "workflow_status": "in_progress",
+  "current_stage": "candidate_scan",
+  "run_lease": {
+    "owner": "chat-daily-20261231-customs-screening",
+    "acquired_at": "2026-12-31T03:28:55.654Z",
+    "expires_at": "2026-12-31T05:18:55.654Z"
+  },
   "current_item": {
-    "slug": "case-uae-mohre-ai-work-permit-quota-allocation",
-    "artifact_root": "automation/10x-cases/case-uae-mohre-ai-work-permit-quota-allocation/",
+    "slug": "case-abu-dhabi-invisible-customs",
+    "artifact_root": "automation/10x-cases/case-abu-dhabi-invisible-customs/",
     "mode": "daily_production",
-    "requested_at": "2026-12-30T03:30:32.000Z",
-    "candidate_status": "published_live_verified_runtime_followups_open",
-    "artifacts": [
-      "automation/10x-cases/case-uae-mohre-ai-work-permit-quota-allocation/candidate-notes.md",
-      "automation/10x-cases/case-uae-mohre-ai-work-permit-quota-allocation/evidence-pack.md",
-      "automation/10x-cases/case-uae-mohre-ai-work-permit-quota-allocation/backcasting-and-10x-analysis.md",
-      "automation/10x-cases/case-uae-mohre-ai-work-permit-quota-allocation/draft-ar.md",
-      "automation/10x-cases/case-uae-mohre-ai-work-permit-quota-allocation/draft-en.md",
-      "automation/10x-cases/case-uae-mohre-ai-work-permit-quota-allocation/company-insider-critique.md",
-      "automation/10x-cases/case-uae-mohre-ai-work-permit-quota-allocation/bilingual-parity.md",
-      "automation/10x-cases/case-uae-mohre-ai-work-permit-quota-allocation/quality-review.md",
-      "automation/10x-cases/case-uae-mohre-ai-work-permit-quota-allocation/publication-spec.json",
-      "automation/10x-cases/case-uae-mohre-ai-work-permit-quota-allocation/flow-metrics.json",
-      "automation/10x-cases/case-uae-mohre-ai-work-permit-quota-allocation/publication-report.md",
-      "automation/10x-cases/case-uae-mohre-ai-work-permit-quota-allocation/manual-release-evidence.json",
-      "automation/10x-cases/case-uae-mohre-ai-work-permit-quota-allocation/cycle-report-2026-12-30.md",
-      "case-uae-mohre-ai-work-permit-quota-allocation.html",
-      "en/case-uae-mohre-ai-work-permit-quota-allocation.html",
-      "articles.html",
-      "en/articles.html",
-      "data/article-publication-dates.json",
-      "data/article-covers.json",
-      "sitemap.xml"
-    ],
-    "standards_sha": "220674803030c1f7bab7774dcf1c6adbecadb105"
+    "requested_at": "2026-12-31T03:26:56Z",
+    "candidate_status": "screening_only",
+    "standards_sha": "c7e0df35a011959bad5ad846673d0462aa7a96c8",
+    "artifacts": []
   },
   "stage_order": [
     "capability_check",
@@ -80,23 +63,15 @@
     "duplicate_rule": "Check the checkpoint, repository records, intended artifacts and live destination before publication or delivery.",
     "routine_approval": "Continue without routine editorial approval when authorized; stop for confirmations required by the platform."
   },
-  "next_action": "Next eligible local date only: check daily status and pending independent post-publication review/runtime followups, never duplicate this published case.",
+  "next_action": "Screen remaining owner-priority cases; compare actual prior articles, independent evidence, scope of performance measures and video eligibility. No release without all standards and gates.",
   "last_run": {
     "mode": "daily_primary",
-    "date": "2026-12-30",
-    "status": "completed_published_live_verified_runtime_followups_open",
-    "started_at": "2026-12-30T03:30:32Z",
-    "checkpoint_prepared_at": "2026-12-30T03:56:30Z",
-    "starting_head": "9c73428803e6856a92c6efb4dc2cb2174b752529",
-    "last_checkpoint": "completed",
-    "current_item": "case-uae-mohre-ai-work-permit-quota-allocation",
-    "report_path": "automation/10x-cases/case-uae-mohre-ai-work-permit-quota-allocation/publication-report.md",
-    "flow_metrics_path": "automation/10x-cases/case-uae-mohre-ai-work-permit-quota-allocation/flow-metrics.json",
-    "qa_run": 52674426017,
-    "pages_run": 52674424153,
-    "completed_at": "2026-12-30T03:56:30Z",
-    "initial_publication_commit": "85a2b0aa7234ee2b9f7fd8f6fdb8a8b44749a19c",
-    "final_content_commit": "8f6059108eba5345b227d750f4f81262d2f6837a"
+    "date": "2026-12-31",
+    "status": "in_progress",
+    "started_at": "2026-12-31T03:26:56Z",
+    "starting_head": "c7e0df35a011959bad5ad846673d0462aa7a96c8",
+    "last_checkpoint": "load_checkpoint",
+    "current_item": "case-abu-dhabi-invisible-customs"
   },
   "last_completed_item": {
     "slug": "case-uae-mohre-ai-work-permit-quota-allocation",
@@ -201,26 +176,10 @@
       }
     }
   },
-  "run_date": "2026-12-29",
+  "run_date": "2026-12-31",
   "completed_stages": [
     "capability_check",
-    "load_checkpoint",
-    "duplicate_check",
-    "candidate_scan",
-    "evidence_pack",
-    "backcasting_and_10x_analysis",
-    "drafts",
-    "company_insider_critique",
-    "bilingual_parity",
-    "editorial_review",
-    "arabic_draft",
-    "english_draft",
-    "final_quality_gate",
-    "repository_publish",
-    "actions_and_pages",
-    "live_verification",
-    "completion_report",
-    "completed"
+    "load_checkpoint"
   ],
   "blocker": null,
   "pending_tts": [
@@ -629,15 +588,11 @@
     }
   ],
   "daily_content_cycle": {
-    "date": "2026-12-30",
-    "status": "completed",
-    "slug": "case-uae-mohre-ai-work-permit-quota-allocation",
-    "slugs": [
-      "case-uae-mohre-ai-work-permit-quota-allocation"
-    ],
-    "published": true,
-    "report": "automation/10x-cases/case-uae-mohre-ai-work-permit-quota-allocation/cycle-report-2026-12-30.md",
-    "flow_metrics": "automation/10x-cases/case-uae-mohre-ai-work-permit-quota-allocation/flow-metrics.json"
+    "date": "2026-12-31",
+    "status": "in_progress",
+    "slug": "case-abu-dhabi-invisible-customs",
+    "slugs": [],
+    "published": false
   },
   "last_published_item": {
     "slug": "case-medellin-metrocable-line-k",
