@@ -1,0 +1,9 @@
+{
+  "name": "tamayuz-video-studio",
+  "private": true,
+  "description": "Code-drawn vertical Arabic story videos",
+  "dependencies": {
+    "@fontsource/tajawal": "^5",
+    "playwright": "1.63.0"
+  }
+}
