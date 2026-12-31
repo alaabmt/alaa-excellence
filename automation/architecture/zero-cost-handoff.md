@@ -24,5 +24,9 @@ For a reviewed manual branch with suitable video, the existing native runner can
 The existing dedicated Chat task performs production and recovery hourly in Asia/Dubai, at most one distinct new case per local hour, with no daily cap. Preserve all candidate/release gates, lease and duplicate slug protections. No parallel schedule or additional cost. Reconcile pending delivery first.
 
 
-## Latest owner cadence — 28 December 2026
+## Owner cadence — 28 December 2026 (time superseded 31 December)
 The existing dedicated task is active daily at 07:30 Asia/Dubai, starting 29 December 2026; one new distinct case maximum per Dubai date. This supersedes the older hourly cadence; retain all duplicate, lease, evidence, visual and release checks. Resume unfinished delivery first. No parallel task, paid API or new publication path. Manual live production on 28 December does not prove an unattended scheduled run.
+
+
+## Latest owner schedule — 31 December 2026
+Same existing daily task, now scheduled for 11:00 Asia/Dubai; verified next run 1 January 2027 at 11:00. Only the time changes; retain one new case per Dubai date and every other existing publication policy, including the audible TTS verification waiver. No additional scheduler or cost.
