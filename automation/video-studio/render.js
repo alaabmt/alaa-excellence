@@ -1,12 +1,13 @@
-// node render.js <crow|rabbit> stills <t1> <t2> ...      -> out/still-00.jpg ...
-// node render.js <crow|rabbit> video <out.mp4>            -> silent video
+// node render.js <crow|rabbit|warning> stills <t1> <t2> ...      -> out/still-00.jpg ...
+// node render.js <crow|rabbit|warning> video <out.mp4>            -> silent video
 const {chromium}=require('playwright'),fs=require('fs'),{spawn}=require('child_process'),path=require('path');
 const STORIES={
  crow:{fps:24,dur:97,files:['common/engine.js','crow/rig.js','crow/style2d.js','crow/scenes-1.js','crow/scenes-2.js']},
- rabbit:{fps:30,dur:57.45,files:['common/engine.js','rabbit/art.js','rabbit/scenes.js']}};
+ rabbit:{fps:30,dur:57.45,files:['common/engine.js','rabbit/art.js','rabbit/scenes.js']},
+ warning:{fps:30,dur:102.6,files:['common/engine.js','rabbit/art.js','warning/art.js','warning/scenes.js']}};
 (async()=>{
  const [name,mode,...args]=process.argv.slice(2),S=STORIES[name];
- if(!S||!['stills','video'].includes(mode))throw new Error('usage: node render.js <crow|rabbit> <stills t...|video out.mp4>');
+ if(!S||!['stills','video'].includes(mode))throw new Error('usage: node render.js <crow|rabbit|warning> <stills t...|video out.mp4>');
  const font=fs.readFileSync(require.resolve('@fontsource/tajawal/files/tajawal-arabic-800-normal.woff2')).toString('base64');
  const browser=await chromium.launch(),page=await browser.newPage();
  page.on('pageerror',e=>{console.error('PAGE',e.message);process.exit(1)});
