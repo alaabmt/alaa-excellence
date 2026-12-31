@@ -7,7 +7,7 @@ function tube(pts,wf){const n=pts.length,A=[],B=[],dir=i=>{const a=pts[Math.max(
  pts.forEach((p,i)=>{const [dx,dy]=dir(i),w=wf(i/(n-1))/2;A.push([p[0]-dy*w,p[1]+dx*w]);B.unshift([p[0]+dy*w,p[1]-dx*w])});const all=[...A,...cap(pts[n-1],dir(n-1),wf(1)/2,1),...B,...cap(pts[0],dir(0),wf(0)/2,-1)],xs=all.map(p=>p[0]),ys=all.map(p=>p[1]),x=Math.min(...xs),y=Math.min(...ys),q=new Path2D();all.forEach((p,i)=>i?q.lineTo(...p):q.moveTo(...p));q.closePath();return [q,[x,y,Math.max(...xs)-x,Math.max(...ys)-y]]}
 // a fold: a soft shadow with a thin light beside it
 function fold(d,w=7,a=.3){g.save();g.filter='blur(2.5px)';line(d,w,`rgba(12,4,24,${a})`);g.translate(w*.6,-w*.25);line(d,w*.35,`rgba(255,226,180,${a*.6})`);g.restore()}
-const SK3=['#f6cba6','#e6ac82','#a8694a'];
+let SK3=['#f6cba6','#e6ac82','#a8694a'];
 const C3={
  father:{hip:262,torso:200,near:62,far:46,belly:26,hunch:.2,hs:.95,up:112,lo:108,robe:['#fbf4e4','#e6dbc4','#93866f'],vest:['#9c6640','#784b2e','#3a2216'],sleeve:[60,58],shoe:['#8b5a38','#5b3822','#2a1810']},
  daughter:{hip:318,torso:196,near:52,far:38,belly:0,hunch:0,hs:.83,up:112,lo:108,robe:['#36a0a2','#257880','#0f3a45'],inner:['#f6e8cc','#e0cba6','#8c7860'],scarf:['#f7c6b4','#e09c88','#8c5048'],sleeve:[44,50],shoe:['#caa06a','#8f6a3e','#3f2c1a'],open:1},
@@ -25,7 +25,8 @@ function eye3(x,y,rx,ry,o,w){const L=clamp(o.lid||0),wd=o.wide||0,[lx,ly]=o.look
  const p=P(`M${x-r} ${y+2} C${x-r*.75} ${y-h*1.15} ${x+r*.6} ${y-h*1.2} ${x+r} ${y-1} C${x+r*.6} ${y+h*.85} ${x-r*.6} ${y+h*.9} ${x-r} ${y+2} Z`);g.save();g.clip(p);fill(p,'#fdf6ea');const q=Math.min(rx*.74,h*.86)-wd*1.4,px=x+lx*r*.36,py=y-h*.1+ly*h*.34;fill(E(px,py,q,q*1.04),'#3a1d10');fill(E(px,py+q*.25,q*.8,q*.7),'#8a4f28');fill(E(px,py,q*.5,q*.54),'#120806');fill(E(px+q*.38,py-q*.42,q*.3,q*.3),'#fff');fill(E(px-q*.35,py+q*.42,q*.14,q*.14),'rgba(255,255,255,.8)');fill(E(x,y-h*.95,r*1.1,h*.42),'rgba(50,20,40,.32)');g.restore();
  line(`M${x-r} ${y+2} C${x-r*.75} ${y-h*1.18} ${x+r*.6} ${y-h*1.22} ${x+r} ${y-1}`,w?5.5:4,'#24110f');line(`M${x-r*.8} ${y-h*1.02} C${x-r*.4} ${y-h*1.45} ${x+r*.5} ${y-h*1.45} ${x+r*.9} ${y-h*.72}`,2.4,'rgba(120,62,44,.6)')}
 function brow3(x0,x1,y,o,w,c,near){const B=o.brow||[0,0],up=(o.wide||0)*11,a=y-up-(near?B[0]:B[1])*11,b=y-up-(near?B[1]:B[0])*11,[p]=tube(curve([x0,a],[(x0+x1)/2,Math.min(a,b)-9],[x1,b]),u=>w*(near?.45+u*.6:1.05-u*.6));fill(p,c)}
-function fig3(id,o){const c=o.look3?{...C3[id],...o.look3}:C3[id],k=o.k||1,d=o.dir||1,he=id==='father',doc=id==='doctor',sit=o.sit,HIP=sit?204:c.hip,hip=[0,-HIP+(o.drop||0)+(o.bob||0)],L=(o.lean||0)+c.hunch*.35,rot=(x,y,a=L)=>[hip[0]+x*Math.cos(a)-y*Math.sin(a),hip[1]+x*Math.sin(a)+y*Math.cos(a)],T=-c.torso;
+const SKN=SK3;
+function fig3(id,o){const c=o.look3?{...C3[id],...o.look3}:C3[id],k=o.k||1,d=o.dir||1,he=id==='father',doc=id==='doctor'||!!c.trousers,sit=o.sit,HIP=sit?204:c.hip,hip=[0,-HIP+(o.drop||0)+(o.bob||0)],L=(o.lean||0)+c.hunch*.35,rot=(x,y,a=L)=>[hip[0]+x*Math.cos(a)-y*Math.sin(a),hip[1]+x*Math.sin(a)+y*Math.cos(a)],T=-c.torso;SK3=c.skin||SKN;
  const N=rot(10+c.hunch*70,T-6),hd=[N[0]+14+c.hunch*70+(o.hdx||0),N[1]-(he?80:86)*c.hs-4-(o.stretch||0)*60],fF=o.fF||(sit?[136,0,0]:[20,0,0]),fB=o.fB||(sit?[112,0,0]:[-20,0,0]),sw=o.sway||0;
  g.save();g.translate(o.x,o.floor);g.scale(k*d,k);
  if(!o.bare){g.save();g.filter='blur(16px)';fill(E((sit?60:0)-24,4,sit?170:120,17),'rgba(0,0,0,.85)');g.restore()}
@@ -51,6 +52,7 @@ function fig3(id,o){const c=o.look3?{...C3[id],...o.look3}:C3[id],k=o.k||1,d=o.d
  if(he){// waistcoat over the robe
   const y1=sit?-16:14,v=P(`M${H(-c.near-22,T-10)} L${H(-6,T-24)} C${H(4,T+30)} ${H(18,T+76)} ${H(22,T+104)} C${H(20,-60)} ${H(20,-30)} ${H(22,y1)} L${H(-c.near-30,y1+10)} Z`),v2=P(`M${H(26,T-20)} L${H(c.far+24,T-4)} L${H(c.far+c.belly+34,-20)} L${H(44,y1-2)} C${H(42,-40)} ${H(40,-80)} ${H(36,T+100)} C${H(36,T+60)} ${H(34,T+20)} ${H(26,T-20)} Z`);
   form(v,c.vest,[-90,N[1],120,220],.8);form(v2,c.vest,[20,N[1],90,220],.6);line(`M${H(-4,T-22)} C${H(4,T+30)} ${H(18,T+76)} ${H(22,T+104)} C${H(20,-60)} ${H(20,-30)} ${H(22,y1)}`,4,'#c79a5a');line(`M${H(36,T+100)} C${H(40,-80)} ${H(42,-40)} ${H(44,y1-2)}`,4,'#a87c44');line(`M${H(28,T+4)}L${H(31,T+96)}`,2.5,'rgba(90,74,54,.6)');for(const y of [24,50,76])fill(E(...rot(29+y*.02,T+y),3.6,3.6),'#8f7a5c');line(`M${H(-44,-52)}L${H(-12,-48)}`,4,'rgba(20,8,8,.5)')}
+ else if(c.wear)wear3(c,{H,rot,T,hip,sit,kx,sw,fF,fB});
  else if(doc){// white coat over shirt and tie
   const mx=sit?kx:8+(fF[0]+fB[0])*.25+sw*.5,hy=sit?-120:-c.hem+16;fill(P(`M${H(-10,T-24)} L${H(38,T-16)} L${H(27,T+104)} Z`),'#8fc0d8');fill(P(`M${H(12,T-8)} L${H(24,T-8)} L${H(22,T+8)} L${H(30,T+82)} L${H(24,T+98)} L${H(15,T+82)} L${H(15,T+8)} Z`),'#173f52');fill(P(`M${H(-10,T-24)} L${H(14,T-8)} L${H(2,T+14)} Z M${H(38,T-16)} L${H(24,T-8)} L${H(33,T+12)} Z`),'#cfe7f2');
   for(const q of [[[-24,T-20],[-32,T+42],[-14,T+50],[-20,T+62],[25,T+108],[-6,T-16]],[[42,T-14],[56,T+36],[44,T+46],[48,T+58],[28,T+108],[36,T-10]]]){const p=P('M'+q.map(v=>H(...v)).join('L')+'Z');fill(p,'#fbfdff');line(p,2.4,'rgba(80,96,130,.5)')}
@@ -64,7 +66,8 @@ function fig3(id,o){const c=o.look3?{...C3[id],...o.look3}:C3[id],k=o.k||1,d=o.d
  g.restore();
  // neck
  {const [q,b]=tube([[N[0]-2,N[1]+16],[hd[0]-10,hd[1]+58]],()=>he?52:doc?50:40);form(q,SK3,b,.6)}
- if(doc){// stethoscope
+ if(c.wear&&!c.woman&&!c.steth){}
+ else if((doc&&!c.wear)||c.steth){// stethoscope
   line(`M${H(-20,T-14)} C${H(-32,T+50)} ${H(-10,T+88)} ${H(6,T+96)} M${H(42,T-10)} C${H(58,T+46)} ${H(44,T+90)} ${H(32,T+104)}`,6.5,'#26324a');fill(E(...rot(5,T+102),13,13),'#dbe3ee');fill(E(...rot(5,T+102),7.5,7.5),'#8d9bb2')}
  else if(he){form(P(`M${H(-14,T-24)} Q${H(14,T-2)} ${H(34,T-16)} L${H(32,T+4)} Q${H(12,T+12)} ${H(-16,T-6)} Z`),c.robe,[N[0]-20,N[1]-10,60,40],.5)}
  else{// scarf: wraps the throat, one end over the near shoulder and down the back
@@ -74,7 +77,8 @@ function fig3(id,o){const c=o.look3?{...C3[id],...o.look3}:C3[id],k=o.k||1,d=o.d
  arm(sN,o.hF||[-c.near+40,hip[1]-10],true);g.restore();
  const W2=q=>[o.x+q[0]*k*d,o.floor+q[1]*k];return {hF:W2(ends.F),hB:W2(ends.B),head:W2(hd)}}
 function head3(id,c,hd,L,o){const he=id==='father',ma=id==='mother',fx=((o.turn??1)-1)*30,sq=o.squash||0;g.save();g.translate(...hd);g.rotate(L*.35+(o.tilt||0));g.scale(c.hs*(1+sq),c.hs*(1-sq));
- if(he){// ---- an old man's head: broad, heavy brow and nose, full beard, white cap
+ if(c.head)headM(c,o,fx);
+ else if(he){// ---- an old man's head: broad, heavy brow and nose, full beard, white cap
   form(sp([[-66,-40],[-44,-84],[8,-98],[58,-86],[80,-48],[79,-14],[86,16],[80,48],[60,86],[28,100],[-10,94],[-46,64],[-66,18]]),SK3,[-68,-98,156,200],.7,.28);
   form(sp([[-70,-44],[-46,-56],[-40,-20],[-44,16],[-58,34],[-74,10],[-80,-20]]),['#cfcac2','#a09a92','#4a4648'],[-80,-56,42,90],.6);
   form(sp([[-58,-10],[-42,-16],[-32,0],[-36,20],[-48,28],[-58,14]]),SK3,[-58,-16,28,44],.8);line('M-50 -4Q-38 -4 -42 12',3,'rgba(110,56,36,.55)');
@@ -102,7 +106,7 @@ function head3(id,c,hd,L,o){const he=id==='father',ma=id==='mother',fx=((o.turn?
   form(sp([[-60,14],[-74,-8],[-82,-54],[-62,-104],[-12,-130],[48,-128],[86,-96],[84,-54],[76,-40],[66,-66],[34,-76],[-8,-70],[-36,-58],[-44,-30],[-48,-14]]),H,[-82,-130,170,144],1,.35);for(const q of ['M-66 -52C-50 -104 0 -122 62 -108','M-56 -44C-36 -88 16 -104 74 -84','M-70 -28C-68 -54 -62 -72 -50 -88'])line(q,4,'rgba(255,214,170,.16)')}
  else{// ---- a young woman's head: oval, small chin, large eyes, layered scarf
   form(ma?sp([[-104,24],[-108,-44],[-70,-106],[4,-126],[72,-106],[98,-50],[95,14],[88,66],[56,112],[2,120],[-70,100]]):sp([[-98,16],[-104,-46],[-66,-108],[4,-128],[68,-108],[92,-54],[88,4],[80,56],[50,102],[2,112],[-64,92]]),c.scarf,[-104,-128,196,240],1);
-  const hole=ma?sp([[-54,-6],[-44,-54],[6,-76],[58,-64],[80,-26],[84,18],[76,60],[48,92],[20,98],[-14,86],[-46,50]]):sp([[-48,-10],[-38,-56],[8,-78],[54,-66],[74,-28],[76,12],[66,50],[44,82],[22,90],[-8,78],[-38,44]]);
+  const hole=ma||c.round?sp([[-54,-6],[-44,-54],[6,-76],[58,-64],[80,-26],[84,18],[76,60],[48,92],[20,98],[-14,86],[-46,50]]):sp([[-48,-10],[-38,-56],[8,-78],[54,-66],[74,-28],[76,12],[66,50],[44,82],[22,90],[-8,78],[-38,44]]);
   g.save();g.clip(hole);form(hole,SK3,[-70,-78,148,170],.6,.24);g.translate(fx,0);
   g.filter='blur(8px)';fill(E(-12,34,18,11),'rgba(226,92,86,.34)');fill(E(68,32,10,10),'rgba(226,92,86,.28)');g.filter='none';
   if(ma){eye3(5,0,16,15.5,o,true);eye3(56,-1,12.5,14.5,o,true);line('M-8 17Q4 25 20 18 M46 17Q56 23 67 16',2.6,'rgba(140,74,52,.5)');line('M-17 -4l-10 -6 M-17 3l-11 1 M-14 10l-8 7',2.2,'rgba(140,74,52,.45)');line('M10 38Q3 52 8 68 M60 40Q68 50 65 64',3,'rgba(150,80,58,.42)')}else{eye3(4,0,18,20,o,true);eye3(54,-1,13.5,19,o,true);line('M-15 -3l-8 -7 M-13 -9l-6 -8',3.4,'#24110f');line('M70 -7l5 -6',3,'#24110f')}
@@ -111,7 +115,7 @@ function head3(id,c,hd,L,o){const he=id==='father',ma=id==='mother',fx=((o.turn?
   // inner cap edge, then the folds that wrap the head
   line(hole,7,c.scarf[2]);g.save();g.translate(3,-1);line(hole,2,'rgba(255,214,190,.35)');g.restore();
   fold('M-52 -20C-44 -78 20 -104 74 -60',7,.32);fold('M-82 -10C-78 -80 -20 -116 40 -112',7,.28);fold('M-86 26C-70 66 -24 96 26 100',8,.34);fold('M-58 30C-46 68 -8 94 30 96',6,.3);fold('M-98 -20C-94 -60 -74 -90 -48 -106',6,.22);
-  if(!ma){fill(E(-58,26,6,6),'#f4dfae');fill(E(-56,24,2,2),'#fff')}}
+  if(c.specs)for(const [x,r] of [[4,29],[57,23]]){line(E(x,0,r,26),3.4,'#c9a25a');line('M33 -3Q36 -7 38 -3',3.4,'#c9a25a')}if(!ma&&!c.wear){fill(E(-58,26,6,6),'#f4dfae');fill(E(-56,24,2,2),'#fff')}}
  if(o.sweat){const u=(window.T*1.2)%1;g.globalAlpha=Math.sin(Math.PI*u);fill(P(`M-20 ${-50+u*40} q9 14 0 19 q-9 -5 0 -19Z`),'#a9dcff');g.globalAlpha=1}
  g.restore()}
 // ---------- an Arab sitting room at night: black first, light only where it is needed ----------
