@@ -6,6 +6,8 @@ n="$1"; voice="$(realpath "$2")"; out="$(realpath -m "$3")"
 work="$(mktemp -d)"; trap 'rm -rf "$work"' EXIT
 (cd "$work" && python3 "$here/audio.py" "$n")
 node "$here/render.js" "$n" video "$work/silent.mp4"
+# bounded length: an endless apad can fill the disk
+dur="$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$work/silent.mp4")"
 ffmpeg -v error -y -i "$work/silent.mp4" -i "$voice" -i "$work/fx.wav" -i "$root/assets/tamayuz-mark.png" \
-  -filter_complex "[1:a]aresample=44100,apad[v];[2:a]volume=0.22[s];[v][s]amix=inputs=2:duration=longest:normalize=0,loudnorm=I=-15:TP=-1.5,aresample=44100[a];[0:v][3:v]overlay=W-w-36:30:format=auto,format=yuv420p[p]" \
-  -map '[p]' -map '[a]' -c:v libx264 -preset medium -crf 21 -c:a aac -b:a 192k -shortest -movflags +faststart "$out"
+  -filter_complex "[1:a]aresample=44100,apad=whole_dur=$dur[v];[2:a]volume=0.22[s];[v][s]amix=inputs=2:duration=longest:normalize=0,loudnorm=I=-15:TP=-1.5,aresample=44100[a];[0:v][3:v]overlay=W-w-36:30:format=auto,format=yuv420p[p]" \
+  -map '[p]' -map '[a]' -c:v libx264 -preset medium -crf 21 -c:a aac -b:a 192k -t "$dur" -movflags +faststart "$out"

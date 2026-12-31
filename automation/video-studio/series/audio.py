@@ -2,7 +2,7 @@
 import sys, wave
 import numpy as np
 n=int(sys.argv[1]); SR=44100
-V={1:57.02,2:43.27,3:47.09}[n]; C={1:1.95,2:2.5,3:2.5}[n]; D=V+C+1
+V={1:57.02,2:43.27,3:47.09}[n]; C={1:1.9,2:2.5,3:2.5}[n]; D=V+C+1
 N=int(SR*D); r=np.random.default_rng(12); fx=np.zeros(N)
 def x(d): return np.arange(int(d*SR))/SR
 def smooth(s,k): return np.convolve(s,np.ones(k)/k,'same')

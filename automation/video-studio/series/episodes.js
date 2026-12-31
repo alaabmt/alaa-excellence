@@ -1,5 +1,5 @@
 // Scenes and timing of the three episodes. window.EP picks the episode.
-const EPVOICE={1:57.02,2:43.27,3:47.09},EPCARD={1:2,2:2.5,3:2.5};
+const EPVOICE={1:57.02,2:43.27,3:47.09},EPCARD={1:1.9,2:2.5,3:2.5};
 const epDur=n=>+(EPVOICE[n]+EPCARD[n]+1).toFixed(2);   // narration, end card, one second of references
 const S2={2:[],3:[]};const add=(n,a,b,fn)=>S2[n].push([a,b,fn]);
 const zoom=(t,a,b,z0,z1,cx,cy,fn,sh)=>cam(lerp(z0,z1,ph(t,a,b)),cx,cy,sh||0,fn);
