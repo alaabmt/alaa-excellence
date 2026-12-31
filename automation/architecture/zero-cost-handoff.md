@@ -1,5 +1,7 @@
 # Zero-cost hybrid handoff — contract and operating procedure
 
+**Owner decision — 31 December 2026:** Audible TTS playback verification is not required for publication or routine follow-up. Keep the pronunciation layer, listening controls and existing non-audible software/UI checks. `tts_policy` remains a required editorial attestation of compliance with this policy, not a claim of audible playback; include `NOT REQUIRED — owner waiver 2026-12-31` in its basis. Native reports that say audio `NOT VERIFIED` are truthful and non-blocking under the waiver; no audio retry or pending-audio queue is needed. Release directly after every other approved gate passes, with unchanged date/duplicate, lease, visual, QA and Pages rules.
+
 Owner cost constraint: USD 0 incremental spend. No paid API calls, no new secrets, no paid runner, no external inference service. Paid pilot is hard-disabled. ChatGPT is the editorial stage; GitHub is the deterministic execution stage. GitHub Models was retired; there is no supported use of a ChatGPT subscription as an API.
 
 ## Two native steps, one existing hourly Chat task
