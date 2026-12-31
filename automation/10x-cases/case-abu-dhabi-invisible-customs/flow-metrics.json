@@ -1,0 +1,18 @@
+{
+  "slug": "case-abu-dhabi-invisible-customs",
+  "date": "2026-12-31",
+  "stages": [
+    "candidate_scan",
+    "evidence_pack",
+    "backcasting_and_10x_analysis",
+    "drafts",
+    "company_insider_critique",
+    "bilingual_parity",
+    "final_quality_gate"
+  ],
+  "status": "quality_gate_passed",
+  "notes": [
+    "Official metrics have explicit scopes and limits.",
+    "TTS remains a separate follow-up."
+  ]
+}

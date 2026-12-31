@@ -3502,6 +3502,29 @@
         "subtitle": "From committee review to governed automation",
         "alt": "10X case cover about the UAE shift from committee review to predictive work-permit quotas"
       }
+    },
+    {
+      "slug": "case-abu-dhabi-invisible-customs",
+      "category": "case",
+      "procedural_scene": "abstract-transformation",
+      "ar": {
+        "source": "assets/previews/story/case-abu-dhabi-invisible-customs-ar.jpg",
+        "title": [
+          "أبوظبي",
+          "جمارك غير مرئية"
+        ],
+        "subtitle": "قرار التخليص قبل الوصول، مع رقابة لا تختفي.",
+        "alt": "غلاف أصلي لحالة أبوظبي عن الجمارك غير المرئية والتخليص قبل الوصول."
+      },
+      "en": {
+        "source": "assets/previews/story/case-abu-dhabi-invisible-customs-en.jpg",
+        "title": [
+          "Abu Dhabi",
+          "Invisible customs"
+        ],
+        "subtitle": "Moving clearance upstream while keeping control visible.",
+        "alt": "Original Abu Dhabi case cover about invisible customs and pre-arrival clearance."
+      }
     }
   ]
 }
