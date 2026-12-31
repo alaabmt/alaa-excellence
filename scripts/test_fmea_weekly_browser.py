@@ -17,7 +17,7 @@ try:
                 for slug in SLUGS:
                     page=browser.new_page(viewport={"width":width,"height":850})
                     payloads=[]; state={"fail":True}
-                    page.add_init_script("""window.__utterances=[]; Object.defineProperty(window,"speechSynthesis",{configurable:true,value:{getVoices:()=>[],speak:u=>{window.__utterances.push(u);},cancel:()=>{}}});window.SpeechSynthesisUtterance=class{constructor(text){this.text=text;}};""")
+                    page.add_init_script("""window.__utterances=[]; Object.defineProperty(window,"speechSynthesis",{configurable:true,value:{getVoices:()=>[],speak:u=>{window.__utterances.push(u);u.onstart?.();},cancel:()=>{}}});window.SpeechSynthesisUtterance=class{constructor(text){this.text=text;}};""")
                     def route(r):
                         u=r.request.url
                         if u.startswith(base):r.continue_()
