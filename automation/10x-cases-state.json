@@ -7,7 +7,7 @@
   "branch": "main",
   "website": "https://tamayuz10x.com",
   "timezone": "Asia/Dubai",
-  "updated_at": "2026-12-31T03:35:00Z",
+  "updated_at": "2026-12-31T03:30:51.958Z",
   "workflow_status": "in_progress",
   "current_stage": "evidence_pack",
   "run_lease": {
@@ -20,7 +20,7 @@
     "artifact_root": "automation/10x-cases/case-abu-dhabi-invisible-customs/",
     "mode": "daily_production",
     "requested_at": "2026-12-31T03:26:56Z",
-    "candidate_status": "evidence_pack_complete",
+    "candidate_status": "selected_evidence_working",
     "standards_sha": "c7e0df35a011959bad5ad846673d0462aa7a96c8",
     "artifacts": [
       "automation/10x-cases/case-abu-dhabi-invisible-customs/candidate-notes.md",
@@ -66,14 +66,14 @@
     "duplicate_rule": "Check the checkpoint, repository records, intended artifacts and live destination before publication or delivery.",
     "routine_approval": "Continue without routine editorial approval when authorized; stop for confirmations required by the platform."
   },
-  "next_action": "Build backcasting and eight-pillar analysis from the evidence pack; preserve the 110-minute lease.",
+  "next_action": "Complete evidence pack validation (PDF page/screenshot, scope definitions and independent corroboration), resolve official video playback/embed; read full remaining standards on pinned head, then bilingual Backcasting and all eight pillars before drafts. Do not release incomplete package.",
   "last_run": {
     "mode": "daily_primary",
     "date": "2026-12-31",
     "status": "in_progress",
     "started_at": "2026-12-31T03:26:56Z",
     "starting_head": "c7e0df35a011959bad5ad846673d0462aa7a96c8",
-    "last_checkpoint": "load_checkpoint",
+    "last_checkpoint": "candidate_scan",
     "current_item": "case-abu-dhabi-invisible-customs"
   },
   "last_completed_item": {
@@ -184,8 +184,7 @@
     "capability_check",
     "load_checkpoint",
     "duplicate_check",
-    "candidate_scan",
-    "evidence_pack"
+    "candidate_scan"
   ],
   "blocker": null,
   "pending_tts": [
