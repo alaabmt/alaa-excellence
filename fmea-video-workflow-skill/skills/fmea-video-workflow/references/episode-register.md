@@ -49,5 +49,5 @@
 موصل Drive يرفض ما يزيد على نحو 7 ميجابايت، فتُرفع نسخة E0N-V1-drive.mp4 من `episodes/drive_encode.sh` (أقل من 7 ميجابايت بالأبعاد نفسها) في كل تشغيل، دون انتظار المالك. استعمل disableConversionToGoogleType=true لكل الملفات (الصور تتحول إلى مستند بدونه).
 
 ### الحلقة 4 — مصنع تعليب الجاك فروت (31 ديسمبر 2026)
-المقال: article-preventive-engineering-jackfruit-canning-fmea (مسودة، PR 387). الصوت من المالك، سُجّل خارج ElevenLabs. الملفات: episodes/04-jackfruit. مجلد Drive: 1I98rIFNyejJbAUTU8_E6Jb1VHj35kiCW. وافق المالك على نشر المقال وحده في 31 ديسمبر 2026، وينشر الفيديو بنفسه لاحقًا.
+المقال: article-preventive-engineering-jackfruit-canning-fmea (مسودة، PR 387). الصوت من المالك، سُجّل خارج ElevenLabs. الملفات: episodes/04-jackfruit. مجلد Drive: 1I98rIFNyejJbAUTU8_E6Jb1VHj35kiCW. وافق المالك على نشر المقال وحده في 31 ديسمبر 2026، وينشر الفيديو بنفسه لاحقًا. النسخة الأحدث V2 (أُزيل ضجيج الخلفية).
 درس: توقيت الكلمات يُستخرج هنا دون رصيد بواسطة transcribe_local.py، وعند نفاد الرصيد يسلّم المالك نصًا وأمرًا صوتيًا واحدًا ليسجّل في مكان آخر.

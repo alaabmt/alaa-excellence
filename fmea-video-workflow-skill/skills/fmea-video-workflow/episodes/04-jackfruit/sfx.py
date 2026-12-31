@@ -120,18 +120,18 @@ def stampfx(ok):
     y=rev(norm(boom(58 if ok else 40,1.1)+.8*np.pad(thud(),(0,int(1.1*SR)-len(thud())))),HALL,.35); return norm(y)
 def flip(): t=t_(.09); return norm(bp(noise(.09),1500,6000)*np.exp(-t*60)+.6*np.sin(2*np.pi*620*t)*np.exp(-t*50))
 # ================= ambience (voice time)
-amb(hall(12.9),-1.2,11.7,.24,.5,.4)
-amb(wind(2.4),11.5,13.7,.20,.3,.3); amb(birds(2.4,4),11.5,13.7,.28,.3,.3); amb(engine(2.4,26,18),11.5,13.7,.12,.3,.6)
-amb(factory(6.6),13.45,19.95,.16,.3,.3); amb(boil(4.4),19.75,24.1,.34,.3,.4)
-amb(hall(11.9),23.9,35.8,.15,.4,.5)
-amb(wind(9.3),35.6,44.8,.14,.5,.4); amb(birds(9.3,9),35.6,44.8,.20,.6,.4); amb(factory(9.3),35.6,44.8,.11,.5,.4)
-amb(boil(1.9),45.2,47.1,.36,.5,.4); amb(boil(12.2),46.9,59.0,.075,.3,.5)
-amb(hall(15.6),58.9,74.5,.09,.4,.4); amb(hall(7),74.4,81.4,.20,.3,.3); amb(boil(3.1),81.25,84.3,.32,.3,.3)
-amb(factory(3.4),84.1,87.5,.13,.3,.3); amb(hall(7.4),87.3,94.7,.08,.4,.4); amb(hall(14.6),94.5,109.1,.15,.4,.4); amb(birds(8,8),109,117,.20,.8,3); amb(wind(8),109,117,.10,.8,3)
+
+amb(birds(2.4,4),11.5,13.7,0.154,.3,.3); 
+amb(boil(4.4),19.75,24.1,0.102,.3,.4)
+
+amb(birds(9.3,9),35.6,44.8,0.110,.6,.4); 
+amb(boil(1.9),45.2,47.1,0.108,.5,.4); amb(boil(12.2),46.9,59.0,0.022,.3,.5)
+amb(boil(3.1),81.25,84.3,0.096,.3,.3)
+amb(birds(8,8),109,117,0.110,.8,3); 
 # ================= gestures
-W=lambda t,d=.5,g=.22,lo=250,hi=3800:put('fx',whoosh(d,lo,hi),t,g)
+W=lambda t,d=.5,g=.22,lo=250,hi=3800:put('fx',whoosh(d,lo,hi),t,g*.45)
 put('fx',rev(boom(),HALL,.3),-1.15,.42); W(-.35,.9,.28); put('fx',rev(bell(880,1.0)),1.25,.09); put('fx',rev(boom(52,.8)),2.16,.26)
-put('fx',riser(.75),2.3,.10)
+put('fx',riser(.75),2.3,0.050)
 put('fx',stampfx(1),3.02,.62,.25); put('fx',rev(bell(988,1.2)),3.06,.15,.25); put('fx',rev(bell(1319,1.2)),3.13,.11,.25)
 put('fx',rewindfx(),3.5,.30)
 put('fx',stampfx(0),3.9,.85,-.25); put('fx',rev(clank(140,.9),HALL,.7),3.92,.20,-.25); put('fx',beep(185,.24),3.95,.09)
@@ -147,7 +147,7 @@ for r,a in enumerate((15.9,16.6)):
 put('fx',rev(boom(42)),17.5,.42); put('fx',beep(220,.18),17.55,.09); put('fx',beep(175,.22),17.76,.09)
 W(19.65,.45,.2)
 for k in range(9): put('fx',rev(flip(),ROOM,.2),20.1+k*.2,.10,.1)
-put('fx',splash(),20.95,.22); put('fx',rev(boom(46,.9)),22.05,.30); put('fx',hiss(1.1),22.3,.10)
+put('fx',splash(),20.95,.22); put('fx',rev(boom(46,.9)),22.05,.30); put('fx',hiss(1.1),22.3,0.050)
 W(23.8,.5,.2); put('fx',pop(560),25.2,.22); put('fx',pencil(.8),25.35,.10,.1); put('fx',rev(bell(587,1.5)),26.2,.13); put('fx',rev(bell(880,1.5)),26.32,.08)
 W(27.9,.5,.2)
 for t,f in((30.13,440),(31.65,554),(33.37,659)): put('fx',pop(f),t,.26); put('fx',rev(bell(f*1.25,1.3)),t+.03,.09)
@@ -155,8 +155,8 @@ put('fx',beep(220,.14),30.92,.08); put('fx',rev(boom(46)),33.6,.28)
 W(35.5,1.9,.36,150,3000)
 ST=[37.75,38.71,39.71,40.4,41.09,41.99,42.73]
 for i,t in enumerate(ST): W(t-.5,.5,.12,260,2600); put('fx',rev(thud(),HALL,.3),t,.16); put('fx',rev(bell([392,440,494,523,587,659,784][i],1.1)),t+.03,.10,(-.3,.3)[i%2])
-put('fx',rev(thud(),HALL,.4),37.8,.20); [put('fx',rev(chop(),ROOM,.3),38.78+k*.16,.24,.2) for k in range(4)]; put('fx',boil(.6),39.75,.18); put('fx',splash(),40.42,.24,.2); [put('fx',rev(clink(2000+k*240),HALL,.4),41.12+k*.13,.11,-.2) for k in range(4)]; put('fx',hiss(.9),42.02,.20,.2); put('fx',rev(thud(),ROOM,.4),42.76,.26,-.2)
-W(44.2,1.9,.50,140,4200); put('fx',riser(1.2),44.6,.18); put('fx',splash(),45.85,.42); put('fx',rev(boom(40,1.4),HALL,.4),45.88,.42)
+put('fx',rev(thud(),HALL,.4),37.8,.20); [put('fx',rev(chop(),ROOM,.3),38.78+k*.16,.24,.2) for k in range(4)]; put('fx',boil(.6),39.75,.07); put('fx',splash(),40.42,.24,.2); [put('fx',rev(clink(2000+k*240),HALL,.4),41.12+k*.13,.11,-.2) for k in range(4)]; put('fx',hiss(.9),42.02,0.100,.2); put('fx',rev(thud(),ROOM,.4),42.76,.26,-.2)
+W(44.2,1.9,.50,140,4200); put('fx',riser(1.2),44.6,0.090); put('fx',splash(),45.85,.42); put('fx',rev(boom(40,1.4),HALL,.4),45.88,.42)
 W(46.85,.5,.18); put('fx',pencil(.8),47.3,.12); put('fx',rev(thud(),HALL,.4),47.75,.22)
 for i,t in enumerate((48.3,49.4,50.3,51.75)): put('fx',pencil(.3),t-.18,.08); put('fx',pop(440+i*70),t,.24,(.3,-.3)[i%2]); put('fx',rev(bell([392,440,494,587][i],1.1)),t+.03,.08,(.3,-.3)[i%2])
 W(52.5,.5,.2); put('fx',rev(boom(44)),52.85,.36)
@@ -170,7 +170,7 @@ for i,(t,v) in enumerate(((63.17,8),(64.89,8),(66.83,7))):
 W(67.7,.5,.22)
 for i in range(56):
     q=(i/55)**(1/1.6); put('fx',rev(pop(300+i*13),ROOM,.15),68.12+2.7*q,.075,((-1)**i)*.35)
-put('fx',riser(2.7),68.25,.20); put('fx',rev(boom(36,2.4),HALL,.5),71.0,.72); put('fx',rev(clank(160),HALL,.6),71.0,.16); put('fx',shimmer(1.2),71.05,.10)
+put('fx',riser(2.7),68.25,0.100); put('fx',rev(boom(36,2.4),HALL,.5),71.0,.72); put('fx',rev(clank(160),HALL,.6),71.0,.16); put('fx',shimmer(1.2),71.05,.10)
 put('fx',rev(boom(50,.9)),71.9,.24); put('fx',pop(420),72.8,.24); put('fx',rev(thud(),HALL,.4),72.8,.30)
 W(74.3,.5,.22); put('fx',pencil(1.3),75.4,.13,.1); put('fx',rev(bell(784,1.3)),75.3,.10,.25); put('fx',beep(250,.12),75.88,.07,-.25)
 W(77.2,.45,.2); put('fx',pop(520),77.9,.18); W(78.9,.45,.2)
@@ -181,7 +181,7 @@ put('fx',rewindfx(.6),82.72,.22,.2); put('fx',rev(bell(880,1.6)),83.3,.14); put(
 W(84.05,.5,.24); put('fx',beep(1320,.06),84.85,.05); put('fx',beep(1320,.06),85.05,.05); put('fx',rev(bell(1047,1.4)),85.9,.13)
 W(87.25,.45,.2)
 for i in range(30): put('fx',flip(),87.62+i*.034,.07,.5-i*.033)
-put('fx',rev(boom(50,.9)),89.95,.26); put('fx',riser(1.4),92.2,.15)
+put('fx',rev(boom(50,.9)),89.95,.26); put('fx',riser(1.4),92.2,0.075)
 for i in range(16): put('fx',rev(flip(),ROOM,.2),92.4+(i)*.055,.17,.4-(i%10)*.08); put('fx',bell(523*2**([0,2,4,7,9,12,14,16,19,21,24,24,26,26,28,28][i]/12)/1.0,.35),92.45+i*.055,.035,.3)
 for i,f in enumerate((587,740,880,1175)): put('fx',rev(bell(f,2.2)),93.6+i*.07,.13,-.3+i*.2)
 put('fx',rev(boom(46,1.6)),93.6,.44); put('fx',shimmer(1.8),93.65,.17)
@@ -220,7 +220,7 @@ e=np.sqrt(sosfilt(butter(1,6,fs=SR,output='sos'),V**2).clip(0)); duck=1/(1+3.0*n
 am=bus['amb']*(duck**.80)[:,None]; fx=bus['fx']*(duck**.42)[:,None]; mu=bus['mus']*(duck**.70)[:,None]
 def dip(x):  # clear 1.5-4 kHz for speech
     b=np.stack([bp(x[:,c],1400,4200) for c in(0,1)],1); return x-.5*b*np.clip(e/.08,0,1)[:,None]
-bed=dip(am*1.2+mu*.85)+fx*.85
+bed=dip(am*1.2+mu*.62)+fx*.78
 mix=(np.stack([V,V],1)*.92+bed)[:N]
 mix[-int(.9*SR):]*=np.linspace(1,0,int(.9*SR))[:,None]; bed=bed[:N]
 mix=np.tanh(mix*.98)/np.tanh(.98)*.93
