@@ -1,0 +1,16 @@
+// PHOTO=me.jpg node style2/render-motion.js <1|2|3> stills <dir> t... | cover <out.jpg> | video <out.mp4>
+const {chromium}=require('playwright'),fs=require('fs'),{spawn}=require('child_process'),path=require('path');
+(async()=>{const [n,mode,out,...args]=process.argv.slice(2);
+ if(!['1','2','3'].includes(n)||!['stills','cover','video'].includes(mode)||!out||!process.env.PHOTO)throw new Error('usage: PHOTO=p.jpg render.js <1|2|3> stills <dir> t...|cover out.jpg|video out.mp4');
+ const font=fs.readFileSync(require.resolve('@fontsource/tajawal/files/tajawal-arabic-800-normal.woff2')).toString('base64');
+ const b=await chromium.launch(),p=await b.newPage();p.on('pageerror',e=>{console.error('PAGE',e.message);process.exit(1)});
+ await p.setContent(`<style>@font-face{font-family:Tajawal;font-weight:800;src:url(data:font/woff2;base64,${font})}</style><canvas id=c width=1080 height=1920></canvas>`);
+ await p.addScriptTag({content:['figures.js','cast.js','words.js','story.js','rig.js','motion.js'].map(f=>fs.readFileSync(path.join(__dirname,f),'utf8')).join('\n')});
+ await p.evaluate(async([src,n])=>{window.EP=n;window.photo=new Image();photo.src=src;await photo.decode();await document.fonts.load('800 80px Tajawal','اترك')},['data:image/jpeg;base64,'+fs.readFileSync(process.env.PHOTO).toString('base64'),+n]);
+ const shot=async(fn,t)=>Buffer.from((await p.evaluate(([fn,t])=>{window[fn](t);return cv.toDataURL('image/jpeg',.93)},[fn,t])).split(',')[1],'base64');
+ if(mode==='cover')fs.writeFileSync(out,await shot('cover',+n));
+ else if(mode==='stills'){fs.mkdirSync(out,{recursive:true});for(let i=0;i<args.length;i++)fs.writeFileSync(`${out}/${String(i).padStart(2,'0')}.jpg`,await shot('motion',+args[i]))}
+ else{const dur=await p.evaluate(()=>DUR);const ff=spawn('ffmpeg',['-v','error','-y','-f','image2pipe','-framerate','30','-i','-','-c:v','libx264','-preset','medium','-crf','22','-pix_fmt','yuv420p',out],{stdio:['pipe','inherit','inherit']});
+  for(let k=0;k<Math.round(dur*30);k++){if(!ff.stdin.write(await shot('motion',k/30)))await new Promise(r=>ff.stdin.once('drain',r))}
+  ff.stdin.end();if(await new Promise(r=>ff.on('close',r)))process.exit(1)}
+ await b.close()})().catch(e=>{console.error(e.message);process.exit(1)});
