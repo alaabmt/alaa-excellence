@@ -7,9 +7,9 @@
   "branch": "main",
   "website": "https://tamayuz10x.com",
   "timezone": "Asia/Dubai",
-  "updated_at": "2026-12-31T03:28:55.654Z",
+  "updated_at": "2026-12-31T03:35:00Z",
   "workflow_status": "in_progress",
-  "current_stage": "candidate_scan",
+  "current_stage": "evidence_pack",
   "run_lease": {
     "owner": "chat-daily-20261231-customs-screening",
     "acquired_at": "2026-12-31T03:28:55.654Z",
@@ -20,9 +20,12 @@
     "artifact_root": "automation/10x-cases/case-abu-dhabi-invisible-customs/",
     "mode": "daily_production",
     "requested_at": "2026-12-31T03:26:56Z",
-    "candidate_status": "screening_only",
+    "candidate_status": "evidence_pack_complete",
     "standards_sha": "c7e0df35a011959bad5ad846673d0462aa7a96c8",
-    "artifacts": []
+    "artifacts": [
+      "automation/10x-cases/case-abu-dhabi-invisible-customs/candidate-notes.md",
+      "automation/10x-cases/case-abu-dhabi-invisible-customs/evidence-pack.md"
+    ]
   },
   "stage_order": [
     "capability_check",
@@ -63,7 +66,7 @@
     "duplicate_rule": "Check the checkpoint, repository records, intended artifacts and live destination before publication or delivery.",
     "routine_approval": "Continue without routine editorial approval when authorized; stop for confirmations required by the platform."
   },
-  "next_action": "Screen remaining owner-priority cases; compare actual prior articles, independent evidence, scope of performance measures and video eligibility. No release without all standards and gates.",
+  "next_action": "Build backcasting and eight-pillar analysis from the evidence pack; preserve the 110-minute lease.",
   "last_run": {
     "mode": "daily_primary",
     "date": "2026-12-31",
@@ -179,7 +182,10 @@
   "run_date": "2026-12-31",
   "completed_stages": [
     "capability_check",
-    "load_checkpoint"
+    "load_checkpoint",
+    "duplicate_check",
+    "candidate_scan",
+    "evidence_pack"
   ],
   "blocker": null,
   "pending_tts": [
