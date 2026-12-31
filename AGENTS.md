@@ -46,3 +46,7 @@ Read and apply `10X_ENGLISH_EDITORIAL_TRANSLATION_AND_HUMAN_STYLE_STANDARD.md` a
 ## Mandatory eight-pillar analytical depth for 10X cases
 
 Apply master manual §25.5.1 to every new or substantively revised 10X case. Treat the 10X lens as the central intellectual contribution: examine all eight official pillars in order, with a separate heading and analysis for each in both languages. For each, distinguish documented practices from analytical mechanisms, identify evidence limits and alternative explanations, and offer a transferable implication or measurable test. Explicitly mark partial or absent evidence; never force applicability, invent outcomes, or claim tenfold improvement without proof. Record the eight-pillar review in the evidence and quality artifacts; omission, weak evidence linkage, or substantive bilingual mismatch blocks publication. This is a standing content gate, in addition to existing editorial and actual mobile/publication verification requirements.
+
+## Story video series («حكايا تميّز»)
+
+For any story-video script, narration prompt or production, read and apply `automation/video-studio/STORY-SERIES-STANDARD.md` and `automation/video-studio/SIGNATURE.md` first. Add newly approved owner rules to the standard.
