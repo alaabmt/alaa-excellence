@@ -7,58 +7,100 @@
   "branch": "main",
   "website": "https://tamayuz10x.com",
   "timezone": "Asia/Dubai",
-  "updated_at": "2026-12-10",
-  "workflow_status": "reconciling",
-  "current_stage": "actions_and_pages",
+  "updated_at": "2026-12-31T03:50:00Z",
+  "workflow_status": "completed",
+  "current_stage": "completed",
   "run_lease": null,
   "current_item": {
-    "slug": "case-spain-organ-donation-coordination",
-    "artifact_root": "automation/10x-cases/case-spain-organ-donation-coordination/",
-    "candidate_status": "editorial_drafts_reviewed",
+    "slug": "case-abu-dhabi-invisible-customs",
+    "artifact_root": "automation/10x-cases/case-abu-dhabi-invisible-customs/",
+    "mode": "daily_production",
+    "requested_at": "2026-12-31T03:26:56Z",
+    "candidate_status": "published",
+    "standards_sha": "c7e0df35a011959bad5ad846673d0462aa7a96c8",
     "artifacts": [
-      "automation/10x-cases/case-spain-organ-donation-coordination/candidate-notes.md",
-      "automation/10x-cases/case-spain-organ-donation-coordination/evidence-pack.md",
-      "automation/10x-cases/case-spain-organ-donation-coordination/backcasting-and-10x-analysis.md",
-      "automation/10x-cases/case-spain-organ-donation-coordination/draft-ar.md",
-      "automation/10x-cases/case-spain-organ-donation-coordination/draft-en.md",
-      "automation/10x-cases/case-spain-organ-donation-coordination/editorial-review.md"
+      "automation/10x-cases/case-abu-dhabi-invisible-customs/candidate-notes.md",
+      "automation/10x-cases/case-abu-dhabi-invisible-customs/evidence-pack.md",
+      "automation/10x-cases/case-abu-dhabi-invisible-customs/backcasting-and-10x-analysis.md",
+      "automation/10x-cases/case-abu-dhabi-invisible-customs/draft-ar.md",
+      "automation/10x-cases/case-abu-dhabi-invisible-customs/draft-en.md",
+      "automation/10x-cases/case-abu-dhabi-invisible-customs/company-insider-critique.md",
+      "automation/10x-cases/case-abu-dhabi-invisible-customs/bilingual-parity.md",
+      "automation/10x-cases/case-abu-dhabi-invisible-customs/quality-review.md",
+      "automation/10x-cases/case-abu-dhabi-invisible-customs/publication-spec.json",
+      "automation/10x-cases/case-abu-dhabi-invisible-customs/flow-metrics.json",
+      "automation/10x-cases/case-abu-dhabi-invisible-customs/corrective-backcasting-and-10x-analysis.md",
+      "automation/10x-cases/case-abu-dhabi-invisible-customs/reconciliation-report-2026-12-31.md",
+      "automation/10x-cases/case-abu-dhabi-invisible-customs/publication-report.md",
+      "automation/10x-cases/case-abu-dhabi-invisible-customs/cycle-report-2026-12-31.md",
+      "automation/10x-cases/case-abu-dhabi-invisible-customs/manual-release-evidence.md"
     ],
-    "plugin_version": "1.1.0",
-    "manual_candidate": {
-      "branch": "tenx-manual/spain-2026-12-10-exception",
-      "commit": "2f5761f95ffb2d1466b6f72ded89ceb90e4169e0",
-      "base": "a4b3667b96054da8cbfe84e30eff43b82688b246",
-      "status": "staged",
-      "video": "https://www.youtube.com/watch?v=28oA4UChuyM"
-    },
-    "manual_qa": {
-      "status": "approved_released_to_main_pending_deploy",
-      "candidate_sha": "6d9f35ef0b6fb7c46191288a767978eabbaa93db",
-      "qa_run_id": 48516120544,
-      "bundle_sha": "87d74d20012b02a46cc44e501588f20df7bc914fed1c29d47be659b433a1cb1a",
-      "receipt": "automation/10x-cases/case-spain-organ-donation-coordination/manual-release-evidence.json"
+    "publishing": {
+      "status": "published",
+      "date": "2026-12-31",
+      "initial_publication_commit": "4d24eb84536782320e142a08f95e123ec7ebff14",
+      "final_deployed_commit": "48c12f4863a8bfe156c3b35e526d31ca42abd353",
+      "arabic_url": "https://tamayuz10x.com/case-abu-dhabi-invisible-customs.html",
+      "english_url": "https://tamayuz10x.com/en/case-abu-dhabi-invisible-customs.html",
+      "actions": [
+        {
+          "id": 52896038977,
+          "name": "Site health QA",
+          "head": "48c12f4863a8bfe156c3b35e526d31ca42abd353",
+          "conclusion": "success"
+        },
+        {
+          "id": 52896038998,
+          "name": "Article date integrity",
+          "head": "48c12f4863a8bfe156c3b35e526d31ca42abd353",
+          "conclusion": "success"
+        },
+        {
+          "id": 52896039021,
+          "name": "Validate article editorial disclaimer",
+          "head": "48c12f4863a8bfe156c3b35e526d31ca42abd353",
+          "conclusion": "success"
+        },
+        {
+          "id": 52896039003,
+          "name": "Maintain sitemap and crawlability",
+          "head": "48c12f4863a8bfe156c3b35e526d31ca42abd353",
+          "conclusion": "success"
+        },
+        {
+          "id": 52896039035,
+          "name": "Generate social share cards",
+          "head": "48c12f4863a8bfe156c3b35e526d31ca42abd353",
+          "conclusion": "success"
+        },
+        {
+          "id": 52896039054,
+          "name": "Arabic editorial gate",
+          "head": "48c12f4863a8bfe156c3b35e526d31ca42abd353",
+          "conclusion": "success"
+        },
+        {
+          "id": 52896038306,
+          "name": "pages build and deployment",
+          "head": "48c12f4863a8bfe156c3b35e526d31ca42abd353",
+          "conclusion": "success"
+        }
+      ],
+      "live_verification": {
+        "date": "2026-12-31",
+        "arabic": true,
+        "english": true,
+        "index_ar": true,
+        "canonical_hreflang": true,
+        "official_pillars_ar": 8,
+        "official_pillars_en": 8,
+        "cover_dimensions": "1200x630",
+        "tts": "pending"
+      }
     },
     "quality_review": {
-      "path": "automation/10x-cases/case-spain-organ-donation-coordination/manual-release-evidence.json",
-      "status": "editorial_candidate_technical_visual_pass_postrelease_pending"
-    },
-    "publishing": {
-      "status": "pages_success_public_http_unverified",
-      "date": "2026-12-10",
-      "arabic_url": "https://tamayuz10x.com/case-spain-organ-donation-coordination.html",
-      "english_url": "https://tamayuz10x.com/en/case-spain-organ-donation-coordination.html",
-      "candidate_sha": "6d9f35ef0b6fb7c46191288a767978eabbaa93db",
-      "qa_run_id": 48516120544,
-      "pages": {
-        "head_sha": "e6d2a9640c62687578813bd710a7a754146e93d6",
-        "run_id": 48525006653,
-        "conclusion": "success"
-      },
-      "editorial": {
-        "run_id": 48525008775,
-        "conclusion": "success"
-      },
-      "public_http": "NOT_VERIFIED: public URL access unavailable via web tool for both languages"
+      "status": "PASS",
+      "path": "automation/10x-cases/case-abu-dhabi-invisible-customs/quality-review.md"
     }
   },
   "stage_order": [
@@ -100,262 +142,42 @@
     "duplicate_rule": "Check the checkpoint, repository records, intended artifacts and live destination before publication or delivery.",
     "routine_approval": "Continue without routine editorial approval when authorized; stop for confirmations required by the platform."
   },
-  "next_action": "Verify public Spain HTTP, indexes and images using capable runner; reconcile before selecting next distinct case. Locate native handoff code and check daily guard.",
+  "next_action": "Next scheduled daily cycle: reconcile any unpublished delivery, check Dubai-date and slug duplicate guards; publish directly after other gates pass. No routine audible TTS verification or retry under the owner waiver of 2026-12-31. Do not republish today's completed case.",
   "last_run": {
-    "mode": "owner_directed_chat_github_publication",
-    "status": "deployed_pages_success_public_http_and_runtime_not_verified",
-    "date": "2026-12-02",
-    "publication_commit": "679b05abb78be103d991043add594eb8780d4ae4",
-    "content_head": "c637a2266152b6a4ef4f42288d5f77d03772ea9a",
-    "pages_run_id": 46813072183,
-    "site_health_run_id": 46813072928,
-    "report_path": "automation/10x-cases/case-new-zealand-bowel-screening-early-detection/publication-report.md",
-    "notes": "Static editorial and two languages delivered; actual website HTTP, mobile, TTS and social crawler not tested. No LinkedIn submitted."
+    "mode": "daily_primary",
+    "date": "2026-12-31",
+    "status": "completed",
+    "started_at": "2026-12-31T03:26:56Z",
+    "starting_head": "95ddda360d31c915093013f4f359414fb1944176",
+    "last_checkpoint": "completed",
+    "current_item": "case-abu-dhabi-invisible-customs",
+    "initial_publication_commit": "4d24eb84536782320e142a08f95e123ec7ebff14",
+    "final_deployed_commit": "48c12f4863a8bfe156c3b35e526d31ca42abd353",
+    "actions_status": "success",
+    "pages_status": "success",
+    "live_verification": "verified",
+    "pending_tts": true
   },
   "last_completed_item": {
-    "slug": "case-brazil-family-health-strategy-community-primary-care",
-    "publication_date": "2026-11-12",
-    "title_working_ar": "كيف نقلت البرازيل الرعاية الأولية من انتظار المريض إلى فرق مسؤولة عن الأحياء؟",
-    "title_working_en": "How Brazil Moved Primary Care from Waiting Rooms into Communities",
-    "candidate_status": "evidence_passed",
-    "artifact_root": "automation/10x-cases/case-brazil-family-health-strategy-community-primary-care/",
-    "candidate_notes": {
-      "path": "automation/10x-cases/case-brazil-family-health-strategy-community-primary-care/candidate-notes.md",
-      "commit": "73c7d42e24ab88f6fbeaabd5bb5788ae1aad87d4"
-    },
-    "evidence_pack": {
-      "status": "passed_with_explicit_causal_measurement_and_equity_limits",
-      "path": "automation/10x-cases/case-brazil-family-health-strategy-community-primary-care/evidence-pack.md",
-      "commit": "6fca6db1aba14189400afabeca4be03fe851bca3",
-      "confidence": {
-        "operating_model": "high",
-        "implementation_scale": "high_reported_definitions_vary",
-        "infant_mortality_contribution": "medium_high",
-        "cardiovascular_amenable_mortality": "medium_high",
-        "avoidable_hospitalization_reduction": "rejected",
-        "uniform_quality_equity": "rejected"
-      }
-    },
-    "analysis": {
-      "status": "passed",
-      "path": "automation/10x-cases/case-brazil-family-health-strategy-community-primary-care/backcasting-and-10x-analysis.md",
-      "commit": "58a96bbcd72cac04a2257977c652d3eb9a8f5cd3",
-      "pillars_supported": [
-        1,
-        2,
-        3,
-        4,
-        5,
-        7,
-        8
-      ],
-      "pillar_gap": [
-        6
-      ]
-    },
-    "arabic_draft": {
-      "status": "revised_after_critique",
-      "path": "automation/10x-cases/case-brazil-family-health-strategy-community-primary-care/draft-ar.md",
-      "commit": "497d341266916ebb9256c0cd779b6e49fbdeb11a"
-    },
-    "company_insider_critique": {
-      "status": "passed_with_required_revisions_applied",
-      "path": "automation/10x-cases/case-brazil-family-health-strategy-community-primary-care/company-insider-critique.md",
-      "commit": "ac7f0d3f654bfe4cd223b0694e8d8dde5ebf3a8d",
-      "required_revisions": 8,
-      "remaining_gaps": 6
-    },
-    "english_draft": {
-      "status": "drafted_with_critique_applied",
-      "path": "automation/10x-cases/case-brazil-family-health-strategy-community-primary-care/draft-en.md",
-      "commit": "657ce3d2e9577e699e69b1d27e2634380d11fd7d"
-    },
-    "bilingual_parity": {
-      "status": "passed",
-      "path": "automation/10x-cases/case-brazil-family-health-strategy-community-primary-care/bilingual-parity-review.md",
-      "commit": "c41417e7bc59431c98729919b1be41d3f4c56884"
-    },
-    "final_quality_gate": {
-      "status": "passed_for_repository_publication_postdeploy_gates_pending",
-      "score": 96,
-      "path": "automation/10x-cases/case-brazil-family-health-strategy-community-primary-care/quality-review.md",
-      "commit": "a200f99f1d56f439e800ed8000871e35e38b0c5e",
-      "blocking_errors": [],
-      "postdeploy_blockers": [
-        "functional_tts_playback"
-      ]
-    },
-    "publishing": {
-      "status": "published_live_content_verified_tts_blocked",
-      "arabic_url": "https://tamayuz10x.com/case-brazil-family-health-strategy-community-primary-care.html",
-      "english_url": "https://tamayuz10x.com/en/case-brazil-family-health-strategy-community-primary-care.html",
-      "initial_publication_commit": "053104d35c05fd5a3a4f5c79f9a5788f684d420c",
-      "sitemap_commit": "1415361332507d0cec05e7c30f15b58e9437ed6e",
-      "social_manifest_fix_commit": "bbedcc231ec640067a05585063b3f508dc921407",
-      "social_card_workflow": {
-        "status": "success",
-        "run_id": 43150948784,
-        "run_number": 556,
-        "head_sha": "bbedcc231ec640067a05585063b3f508dc921407",
-        "generated_commit": "8fac4b71ee8e045a165331d59c521c98cb1ed848",
-        "arabic_asset": "assets/previews/story/case-brazil-family-health-strategy-community-primary-care-ar.jpg",
-        "english_asset": "assets/previews/story/case-brazil-family-health-strategy-community-primary-care-en.jpg",
-        "arabic_image": "1200x630_109677_bytes",
-        "english_image": "1200x630_113360_bytes",
-        "metadata_indexes": "passed_ar_en_pages_and_indexes_deduplicated"
-      },
-      "exact_head_actions_pages": {
-        "head_sha": "1c41e6a858cb1da3f6038b532a4fa8c9b6c341b5",
-        "site_health": {
-          "run_id": 43181491034,
-          "conclusion": "success"
-        },
-        "pages": {
-          "run_id": 43181490172,
-          "conclusion": "success"
-        },
-        "arabic_editorial_gate": {
-          "run_id": 43181490915,
-          "conclusion": "success"
-        }
-      },
-      "latest_exact_head_actions_pages": {
-        "head_sha": "20bd8f7e464c3c65191243d51254ca561729cf73",
-        "site_health": {
-          "run_id": 43182247092,
-          "conclusion": "success"
-        },
-        "pages": {
-          "run_id": 43182246081,
-          "conclusion": "success"
-        },
-        "arabic_editorial_gate": {
-          "run_id": 43182246953,
-          "conclusion": "success"
-        }
-      },
-      "live_verification": {
-        "arabic_url": "http_200_live_metadata_h1_and_1200x630_social_image_verified",
-        "english_url": "http_200_live_metadata_h1_and_1200x630_social_image_verified",
-        "mobile_viewport": "passed_real_391px_chromium_target_390px_rounding_no_horizontal_overflow_ar_en",
-        "responsive_bracketing": "passed_340px_and_454px_no_horizontal_overflow_ar_en",
-        "tts_controls": "visible_ar_en",
-        "tts_actual_playback": "blocked_browser_has_no_speechSynthesis_and_click_produced_no_audio_state",
-        "duplicate_verification": "passed_one_ar_index_card_one_en_index_card_one_ar_sitemap_url_one_en_sitemap_url",
-        "tts_retry_2026_11_13": "failed_environment_has_no_speechSynthesis_no_voices_no_playback_state_no_highlighting"
-      }
-    },
-    "publication_report": {
-      "path": "automation/10x-cases/case-brazil-family-health-strategy-community-primary-care/publication-report.md",
-      "commit": "7f1bc9ece75c86eee61953207fe6fad614efd138",
-      "status": "partial_blocked_tts"
-    }
+    "slug": "case-abu-dhabi-invisible-customs",
+    "date": "2026-12-31",
+    "status": "published",
+    "commit": "48c12f4863a8bfe156c3b35e526d31ca42abd353"
   },
-  "run_date": "2026-12-10",
+  "run_date": "2026-12-31",
   "completed_stages": [
     "capability_check",
     "load_checkpoint",
     "duplicate_check",
-    "candidate_scan",
-    "evidence_pack",
-    "backcasting_and_10x_analysis",
-    "arabic_draft",
-    "company_insider_critique",
-    "english_draft",
-    "bilingual_parity",
-    "final_quality_gate",
-    "repository_publish"
+    "candidate_scan"
   ],
   "blocker": null,
-  "pending_tts": [
-    {
-      "slug": "case-brazil-family-health-strategy-community-primary-care",
-      "status": "published_pending_tts",
-      "publication": {
-        "status": "published_live_content_verified_tts_blocked",
-        "arabic_url": "https://tamayuz10x.com/case-brazil-family-health-strategy-community-primary-care.html",
-        "english_url": "https://tamayuz10x.com/en/case-brazil-family-health-strategy-community-primary-care.html",
-        "initial_publication_commit": "053104d35c05fd5a3a4f5c79f9a5788f684d420c",
-        "sitemap_commit": "1415361332507d0cec05e7c30f15b58e9437ed6e",
-        "social_manifest_fix_commit": "bbedcc231ec640067a05585063b3f508dc921407",
-        "social_card_workflow": {
-          "status": "success",
-          "run_id": 43150948784,
-          "run_number": 556,
-          "head_sha": "bbedcc231ec640067a05585063b3f508dc921407",
-          "generated_commit": "8fac4b71ee8e045a165331d59c521c98cb1ed848",
-          "arabic_asset": "assets/previews/story/case-brazil-family-health-strategy-community-primary-care-ar.jpg",
-          "english_asset": "assets/previews/story/case-brazil-family-health-strategy-community-primary-care-en.jpg",
-          "arabic_image": "1200x630_109677_bytes",
-          "english_image": "1200x630_113360_bytes",
-          "metadata_indexes": "passed_ar_en_pages_and_indexes_deduplicated"
-        },
-        "exact_head_actions_pages": {
-          "head_sha": "1c41e6a858cb1da3f6038b532a4fa8c9b6c341b5",
-          "site_health": {
-            "run_id": 43181491034,
-            "conclusion": "success"
-          },
-          "pages": {
-            "run_id": 43181490172,
-            "conclusion": "success"
-          },
-          "arabic_editorial_gate": {
-            "run_id": 43181490915,
-            "conclusion": "success"
-          }
-        },
-        "latest_exact_head_actions_pages": {
-          "head_sha": "20bd8f7e464c3c65191243d51254ca561729cf73",
-          "site_health": {
-            "run_id": 43182247092,
-            "conclusion": "success"
-          },
-          "pages": {
-            "run_id": 43182246081,
-            "conclusion": "success"
-          },
-          "arabic_editorial_gate": {
-            "run_id": 43182246953,
-            "conclusion": "success"
-          }
-        },
-        "live_verification": {
-          "arabic_url": "http_200_live_metadata_h1_and_1200x630_social_image_verified",
-          "english_url": "http_200_live_metadata_h1_and_1200x630_social_image_verified",
-          "mobile_viewport": "passed_real_391px_chromium_target_390px_rounding_no_horizontal_overflow_ar_en",
-          "responsive_bracketing": "passed_340px_and_454px_no_horizontal_overflow_ar_en",
-          "tts_controls": "visible_ar_en",
-          "tts_actual_playback": "blocked_browser_has_no_speechSynthesis_and_click_produced_no_audio_state",
-          "duplicate_verification": "passed_one_ar_index_card_one_en_index_card_one_ar_sitemap_url_one_en_sitemap_url",
-          "tts_retry_2026_11_13": "failed_environment_has_no_speechSynthesis_no_voices_no_playback_state_no_highlighting"
-        }
-      },
-      "blocker": {
-        "type": "platform_capability_missing",
-        "detail": "The available managed Chrome on 2026-11-13 again reports window.speechSynthesis unavailable and zero voices. Clicking Listen produced no speaking, pending, paused or highlighting state. The mandatory TTS standard requires actual browser/device playback; visible controls alone are insufficient.",
-        "required_decision": "Provide or authorize a TTS-capable browser/device for actual Arabic and English playback verification, or explicitly approve the documented technical exception permitted by ARABIC-LANGUAGE-AND-TTS-STANDARD.md section 10."
-      },
-      "exception_approved_date": "2026-11-25",
-      "next_check": "next scheduled cycle; actual bilingual playback on supported device"
-    },
-    {
-      "slug": "case-copenhagen-heat-flexibility",
-      "status": "published_pending_tts",
-      "arabic_url": "https://tamayuz10x.com/case-copenhagen-heat-flexibility.html",
-      "english_url": "https://tamayuz10x.com/en/case-copenhagen-heat-flexibility.html",
-      "published_date": "2026-11-26",
-      "publication_commit": "d0a6c82f6f5e91dc6a5f4d4a8760fa091368b8db",
-      "verification": "NOT_VERIFIED",
-      "reason": "Audible Web Speech AR/EN requires a capable browser/device; prior case-specific exception must not be expanded.",
-      "next_check": "Perform actual listen/voices and pause-resume-stop-speed/highlight on supported device; record evidence."
-    }
-  ],
-  "content_cycle_resolution": "published_on_main_but_post_release_verification_not_completed_carryover_preserved",
+  "pending_tts": [],
+  "content_cycle_resolution": "published_live_content_verified_followups_open",
   "previous_blocker": {
-    "type": "post_release_environment_verification_unavailable",
+    "type": "post_release_runtime_capability",
     "decision_required": false,
-    "detail": "No usable public HTTP/browser-capable website runner; do not claim HTTP/mobile/TTS/crawler PASS. Revisit on capable runner without republishing."
+    "detail": "Both public pages and indexes verified; audio unavailable in managed browser, video playback not verified, other explicitly listed followups open."
   },
   "legacy_checkpoint_before_copenhagen_reconciliation": {
     "run_date": "2026-11-13",
@@ -469,7 +291,14 @@
         "social_crawler_raster",
         "optional_video"
       ],
-      "next_action": "On an HTTP/browser-capable runner, verify both Barcelona public URLs HTTP 200, body/H1, mobile 340/390/454 RTL/LTR, actual bilingual TTS/Arabic vocalized layer and hover/scroll controls, image meta and social crawler. If a real failure is found, fix without republishing another article or changing datePublished. Prior exact asset head a54b2d8 successfully deployed via Pages run 46656430662. Inspect the final state/report-commit Pages run too."
+      "next_action": "On an HTTP/browser-capable runner, verify both Barcelona public URLs HTTP 200, body/H1, mobile 340/390/454 RTL/LTR, actual bilingual TTS/Arabic vocalized layer and hover/scroll controls, image meta and social crawler. If a real failure is found, fix without republishing another article or changing datePublished. Prior exact asset head a54b2d8 successfully deployed via Pages run 46656430662. Inspect the final state/report-commit Pages run too.",
+      "last_observed_followup": {
+        "at": "2026-12-29T03:42:56.148Z",
+        "english": "indexed content retrieved, crawl two weeks old; not fresh exact HTTP/head",
+        "arabic": "not accessible via web tool",
+        "mobile_audio_social": "NOT VERIFIED",
+        "replayed": false
+      }
     },
     {
       "slug": "case-new-zealand-bowel-screening-early-detection",
@@ -552,65 +381,220 @@
         "social",
         "post_publication_review"
       ]
+    },
+    {
+      "slug": "case-spain-organ-donation-coordination",
+      "publication_date": "2026-12-10",
+      "status": "published_live_content_verified_followups_open",
+      "arabic_url": "https://tamayuz10x.com/case-spain-organ-donation-coordination.html",
+      "english_url": "https://tamayuz10x.com/en/case-spain-organ-donation-coordination.html",
+      "pages_run_id": 48525006653,
+      "latest_pages_head": "e6d2a9640c62687578813bd710a7a754146e93d6",
+      "unverified": [
+        "numeric HTTP code",
+        "live viewport bracketing",
+        "audible TTS",
+        "video playback",
+        "social crawler",
+        "postpublication critique and promotion"
+      ],
+      "report_path": "automation/10x-cases/case-spain-organ-donation-coordination/live-reconciliation-2026-12-28.md"
+    },
+    {
+      "slug": "case-uk-gov-notify-shared-notifications",
+      "publication_date": "2026-12-28",
+      "status": "published_live_bilingual_content_and_indexes_verified_followups_open",
+      "arabic_url": "https://tamayuz10x.com/case-uk-gov-notify-shared-notifications.html",
+      "english_url": "https://tamayuz10x.com/en/case-uk-gov-notify-shared-notifications.html",
+      "publication_commit": "edad37be6b9551c235822533f0b05dfc575ef90a",
+      "latest_pages_head": "bd6878d79d00c1914f1b26e17b90b63030248643",
+      "pages_run_id": 52222486135,
+      "unverified": [
+        "numeric HTTP code",
+        "live mobile viewport bracketing",
+        "audible bilingual TTS",
+        "actual video playback",
+        "social crawler",
+        "postpublication independent critique"
+      ],
+      "report_path": "automation/10x-cases/case-uk-gov-notify-shared-notifications/publication-report.md",
+      "next_action": "Re-test on capable browser/device; no replay or date change."
+    },
+    {
+      "slug": "case-abu-dhabi-binaa-construction-permits",
+      "publication_date": "2026-12-28",
+      "status": "published_live_bilingual_content_and_indexes_verified_followups_open",
+      "arabic_url": "https://tamayuz10x.com/case-abu-dhabi-binaa-construction-permits.html",
+      "english_url": "https://tamayuz10x.com/en/case-abu-dhabi-binaa-construction-permits.html",
+      "publication_commit": "b4d84775a4a4108ff6387ab4ac5c21fc2f8c5804",
+      "latest_pages_head": "08d776f948dd3d0d0f5d82485b165276fbb5315b",
+      "pages_run_id": 52255655289,
+      "unverified": [
+        "numeric HTTP status",
+        "live mobile viewport bracketing",
+        "audible bilateral TTS",
+        "actual video playback",
+        "social crawler",
+        "postpublication independent critique"
+      ],
+      "report_path": "automation/10x-cases/case-abu-dhabi-binaa-construction-permits/publication-report.md",
+      "next_action": "Re-test on capable runner without replay or date change."
+    },
+    {
+      "slug": "case-medellin-metrocable-line-k",
+      "publication_date": "2026-12-29",
+      "status": "published_live_bilingual_content_and_indexes_verified_followups_open",
+      "arabic_url": "https://tamayuz10x.com/case-medellin-metrocable-line-k.html",
+      "english_url": "https://tamayuz10x.com/en/case-medellin-metrocable-line-k.html",
+      "publication_commit": "8f5be0c9d27b6a419c5857f2a419a6a1ab9852ab",
+      "latest_pages_head": "d66386e896c38c48c1717a28457f348d49c4f445",
+      "pages_run_id": 52445740301,
+      "unverified": [
+        "numeric HTTP code",
+        "live mobile viewport bracketing",
+        "audible bilingual TTS",
+        "actual video playback",
+        "social crawler",
+        "independent post-publication critique"
+      ],
+      "report_path": "automation/10x-cases/case-medellin-metrocable-line-k/publication-report.md",
+      "next_action": "Re-test on capable runner and perform independent postpublication critique when due. No replay or date change."
+    },
+    {
+      "slug": "case-uae-mohre-ai-work-permit-quota-allocation",
+      "publication_date": "2026-12-30",
+      "status": "published_pages_success_prior_live_report_runtime_followups_open",
+      "arabic_url": "https://tamayuz10x.com/case-uae-mohre-ai-work-permit-quota-allocation.html",
+      "english_url": "https://tamayuz10x.com/en/case-uae-mohre-ai-work-permit-quota-allocation.html",
+      "publication_commit": "85a2b0aa7234ee2b9f7fd8f6fdb8a8b44749a19c",
+      "latest_pages_head": "8f6059108eba5345b227d750f4f81262d2f6837a",
+      "pages_run_id": 52674424153,
+      "unverified": [
+        "current HTTP and public content",
+        "native live mobile",
+        "audio",
+        "actual video",
+        "social crawler",
+        "postpublication independent critique",
+        "chronological exact-head live verification"
+      ],
+      "report_path": "automation/10x-cases/case-uae-mohre-ai-work-permit-quota-allocation/publication-report.md",
+      "next_action": "Recheck exact deployed head; preserve existing date and do not replay."
     }
   ],
   "daily_content_cycle": {
-    "date": "2026-12-10",
-    "status": "exception_main_release_pending_deployment",
-    "next_action": "Verify public Spain HTTP, indexes and images using capable runner; reconcile before selecting next distinct case. Locate native handoff code and check daily guard."
+    "date": "2026-12-31",
+    "status": "completed",
+    "slug": "case-abu-dhabi-invisible-customs",
+    "slugs": [
+      "case-abu-dhabi-invisible-customs"
+    ],
+    "published": true,
+    "publication_write_detected": true,
+    "final_deployed_commit": "48c12f4863a8bfe156c3b35e526d31ca42abd353"
   },
   "last_published_item": {
-    "slug": "case-bangladesh-cyclone-community-preparedness",
-    "artifact_root": "automation/10x-cases/case-bangladesh-cyclone-community-preparedness/",
-    "candidate_status": "prepared_bilingual_drafts_reviewed",
-    "prepared_artifacts": [
-      "automation/10x-cases/case-bangladesh-cyclone-community-preparedness/candidate-notes.md",
-      "automation/10x-cases/case-bangladesh-cyclone-community-preparedness/evidence-pack.md",
-      "automation/10x-cases/case-bangladesh-cyclone-community-preparedness/backcasting-and-10x-analysis.md",
-      "automation/10x-cases/case-bangladesh-cyclone-community-preparedness/draft-ar.md",
-      "automation/10x-cases/case-bangladesh-cyclone-community-preparedness/draft-en.md",
-      "automation/10x-cases/case-bangladesh-cyclone-community-preparedness/editorial-review.md"
+    "slug": "case-uae-mohre-ai-work-permit-quota-allocation",
+    "artifact_root": "automation/10x-cases/case-uae-mohre-ai-work-permit-quota-allocation/",
+    "mode": "daily_production",
+    "requested_at": "2026-12-30T03:30:32Z",
+    "candidate_status": "published_live_verified_runtime_followups_open",
+    "standards_sha": "220674803030c1f7bab7774dcf1c6adbecadb105",
+    "artifacts": [
+      "automation/10x-cases/case-uae-mohre-ai-work-permit-quota-allocation/candidate-notes.md",
+      "automation/10x-cases/case-uae-mohre-ai-work-permit-quota-allocation/evidence-pack.md",
+      "automation/10x-cases/case-uae-mohre-ai-work-permit-quota-allocation/backcasting-and-10x-analysis.md",
+      "automation/10x-cases/case-uae-mohre-ai-work-permit-quota-allocation/draft-ar.md",
+      "automation/10x-cases/case-uae-mohre-ai-work-permit-quota-allocation/draft-en.md",
+      "automation/10x-cases/case-uae-mohre-ai-work-permit-quota-allocation/company-insider-critique.md",
+      "automation/10x-cases/case-uae-mohre-ai-work-permit-quota-allocation/bilingual-parity.md",
+      "automation/10x-cases/case-uae-mohre-ai-work-permit-quota-allocation/quality-review.md",
+      "automation/10x-cases/case-uae-mohre-ai-work-permit-quota-allocation/publication-spec.json",
+      "automation/10x-cases/case-uae-mohre-ai-work-permit-quota-allocation/flow-metrics.json",
+      "automation/10x-cases/case-uae-mohre-ai-work-permit-quota-allocation/publication-report.md",
+      "automation/10x-cases/case-uae-mohre-ai-work-permit-quota-allocation/manual-release-evidence.json",
+      "automation/10x-cases/case-uae-mohre-ai-work-permit-quota-allocation/cycle-report-2026-12-30.md",
+      "case-uae-mohre-ai-work-permit-quota-allocation.html",
+      "en/case-uae-mohre-ai-work-permit-quota-allocation.html",
+      "articles.html",
+      "en/articles.html",
+      "data/article-publication-dates.json",
+      "data/article-covers.json",
+      "sitemap.xml"
     ],
-    "manual_candidate": {
-      "branch": "tenx-manual/bangladesh-2026-12-10-exception",
-      "commit": "c2b149d27dacd206d5c26fcab2e6d9dfd1ea696d",
-      "base": "f54f25a16c21cbfb5b4c7c6766274b8123bb4dfa",
-      "status": "staged",
-      "video": "https://www.youtube.com/watch?v=8Q3ed0vqeY0"
-    },
-    "manual_qa": {
-      "status": "approved_released_to_main_pending_deploy",
-      "candidate_sha": "466a29604c03162b50bf1fc5877aa44afe113867",
-      "qa_run_id": 48512888026,
-      "bundle_sha": "4a2ad53315f5ae14976ce3d0124ebc7a7652b686aa7cda8023d3a95538efbe72",
-      "receipt": "automation/10x-cases/case-bangladesh-cyclone-community-preparedness/manual-release-evidence.json"
-    },
     "quality_review": {
-      "path": "automation/10x-cases/case-bangladesh-cyclone-community-preparedness/manual-release-evidence.json",
-      "status": "editorial_candidate_technical_visual_pass_postrelease_pending"
+      "path": "automation/10x-cases/case-uae-mohre-ai-work-permit-quota-allocation/quality-review.md",
+      "status": "editorial_technical_visual_pass_live_verified_runtime_followups_open"
     },
     "publishing": {
-      "status": "deployed_on_github_pages_live_http_not_verified",
-      "date": "2026-12-10",
-      "arabic_url": "https://tamayuz10x.com/case-bangladesh-cyclone-community-preparedness.html",
-      "english_url": "https://tamayuz10x.com/en/case-bangladesh-cyclone-community-preparedness.html",
-      "candidate_sha": "466a29604c03162b50bf1fc5877aa44afe113867",
-      "qa_run_id": 48512888026,
-      "publication_commit": "7696b28f4806e5fababd7d533c3072c89391f015",
-      "content_head": "6d827b44b6ea1e84caafa38a2b02d0fba2c9740b",
+      "status": "published_live_bilingual_content_and_indexes_verified_followups_open",
+      "date": "2026-12-30",
+      "arabic_url": "https://tamayuz10x.com/case-uae-mohre-ai-work-permit-quota-allocation.html",
+      "english_url": "https://tamayuz10x.com/en/case-uae-mohre-ai-work-permit-quota-allocation.html",
+      "candidate_sha": "85a2b0aa7234ee2b9f7fd8f6fdb8a8b44749a19c",
+      "initial_publication_commit": "85a2b0aa7234ee2b9f7fd8f6fdb8a8b44749a19c",
+      "final_content_commit": "8f6059108eba5345b227d750f4f81262d2f6837a",
       "pages": {
-        "run_id": 48513403577,
-        "status": "success"
+        "head_sha": "8f6059108eba5345b227d750f4f81262d2f6837a",
+        "run_id": 52674424153,
+        "conclusion": "success"
       },
-      "arabic_editorial_gate": {
-        "run_id": 48513343314,
-        "status": "success"
-      },
-      "live_http": "NOT_VERIFIED",
-      "tts": "NOT_VERIFIED",
-      "video_playback": "NOT_VERIFIED"
-    },
-    "publication_date": "2026-12-10"
+      "actions": [
+        {
+          "id": 52674425976,
+          "name": "Site health QA",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 52674426017,
+          "name": "Arabic editorial gate",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 52674426001,
+          "name": "Validate article editorial disclaimer",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 52674426056,
+          "name": "Article date integrity",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 52674425989,
+          "name": "Maintain sitemap and crawlability",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 52674425932,
+          "name": "Generate social share cards",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "live_verification": {
+        "checked_at": "2026-12-30T03:46:00Z",
+        "ar_en_page": "PASS public pages opened with correct body/title/date; 8 pillars each",
+        "ar_en_index": "PASS first card in Arabic and English index",
+        "ar_en_loaded_jpeg": "PASS actual 1200x630 both",
+        "sitemap": "PASS generated by workflow and deployed",
+        "canonical_hreflang_og_twitter_schema": "PASS canonical, reciprocal hreflang, OG/Twitter and Article JSON-LD",
+        "candidate_mobile": "NOT VERIFIED in native mobile this cycle",
+        "video_thumbnail": "NOT APPLICABLE; contextual video cited, not embedded",
+        "video_playback": "NOT VERIFIED",
+        "audible_tts": "NOT VERIFIED; managed browser speechSynthesis unavailable",
+        "speech_layer": "PENDING SEPARATE FOLLOW-UP",
+        "http_numeric": "NOT VERIFIED",
+        "live_mobile": "NOT VERIFIED",
+        "social_crawler": "NOT VERIFIED",
+        "report_path": "automation/10x-cases/case-uae-mohre-ai-work-permit-quota-allocation/publication-report.md"
+      }
+    }
   },
   "zero_cost_migration": {
     "status": "native_rehearsal_passed_live_case_pending",
@@ -646,18 +630,27 @@
       "unattended_scheduler_test": false
     }
   ],
-  "prepared_next_case": null,
+  "prepared_next_case": {
+    "slug": "case-abu-dhabi-binaa-construction-permits",
+    "artifact_root": "automation/10x-cases/case-abu-dhabi-binaa-construction-permits/",
+    "status": "published_live_verified",
+    "earliest_eligible_date": "2026-12-28",
+    "requested_by_owner": true,
+    "quality_review": "automation/10x-cases/case-abu-dhabi-binaa-construction-permits/quality-review.md",
+    "publication_spec": "automation/10x-cases/case-abu-dhabi-binaa-construction-permits/publication-spec.json",
+    "actual_publication_date": "2026-12-28"
+  },
   "one_time_date_exception": {
-    "date": "2026-12-10",
-    "status": "consumed_main_release",
-    "scope": "Owner explicitly requests another article as exception using Publishing Studio v1.1.0; one additional distinct bilingual case only, normal guard to be restored. No bypass of QA.",
-    "slug": "case-spain-organ-donation-coordination",
+    "date": "2026-12-28",
+    "slug": "case-abu-dhabi-binaa-construction-permits",
+    "status": "consumed_deployed",
     "existing_cases": [
-      "case-south-korea-unipass-digital-customs",
-      "case-bangladesh-cyclone-community-preparedness"
+      "case-uk-gov-notify-shared-notifications"
     ],
-    "qa_run": 48516120544,
-    "original_qa_code_restored": true
+    "scope": "Current owner explicitly requests all cases prepared today be published today; only BINAA is currently prepared and unpublished. One additional distinct case on 2026-12-28; all other quality and duplicate-slug gates remain; existing daily schedule unchanged.",
+    "original_qa_code_restored": true,
+    "qa_run": 52254983178,
+    "pages_run": 52255655289
   },
   "previous_date_exceptions": [
     {
@@ -668,16 +661,31 @@
       "scope": "One extra bilingual Bangladesh case only. Owner explicit: Make it as exception. Publiish. No relaxation of duplicate slug, date integrity, editorial, candidate, mobile, visual, or deployment checks. Normal daily limit unchanged.",
       "qa_run": 48512888026,
       "original_qa_code_restored": true
+    },
+    {
+      "date": "2026-12-10",
+      "status": "consumed_main_release",
+      "scope": "Owner explicitly requests another article as exception using Publishing Studio v1.1.0; one additional distinct bilingual case only, normal guard to be restored. No bypass of QA.",
+      "slug": "case-spain-organ-donation-coordination",
+      "existing_cases": [
+        "case-south-korea-unipass-digital-customs",
+        "case-bangladesh-cyclone-community-preparedness"
+      ],
+      "qa_run": 48516120544,
+      "original_qa_code_restored": true
     }
   ],
   "owner_cadence_policy": {
-    "decision_date": "2026-12-10",
+    "decision_date": "2026-12-28",
     "timezone": "Asia/Dubai",
-    "cadence": "hourly",
-    "max_new_cases_per_local_hour": 1,
-    "daily_cap": null,
+    "cadence": "daily",
+    "local_time": "07:30",
+    "max_new_cases_per_local_day": 1,
     "prior_delivery_first": true,
-    "parallel_schedule": false
+    "parallel_schedule": false,
+    "task_id": "6b079e0cb3e88191a576ae1e1bcfd9a0",
+    "schedule_verified_active": true,
+    "next_scheduled_run": "2026-12-29T07:30:00+04:00"
   },
   "hourly_cycle_evaluation": [
     {
@@ -690,5 +698,177 @@
       "new_case": false,
       "blocker": "Public URLs inaccessible via available web tool; prior release not fully reconciled."
     }
-  ]
+  ],
+  "daily_cycle_evaluation": [
+    {
+      "date": "2026-12-29",
+      "slug": "case-medellin-metrocable-line-k",
+      "result": "published_live_verified_runtime_followups_open",
+      "published_count": 1,
+      "lease_to_live_seconds": 2282,
+      "start_to_live_seconds": 2463,
+      "flow_metrics": "automation/10x-cases/case-medellin-metrocable-line-k/flow-metrics.json",
+      "quality": "core editorial technical visual and live PASS; audio and playback NOT VERIFIED",
+      "pilot": "one measured elapsed observation; no net work/wait measure"
+    },
+    {
+      "date": "2026-12-30",
+      "slug": "case-uae-mohre-ai-work-permit-quota-allocation",
+      "result": "published_pages_success_prior_live_report_runtime_followups_open",
+      "published_count": 1,
+      "lease_to_live_seconds": null,
+      "start_to_live_seconds": null,
+      "flow_metrics": "automation/10x-cases/case-uae-mohre-ai-work-permit-quota-allocation/flow-metrics.json",
+      "quality": "Pages and Arabic editorial gate verified; native mobile and numeric HTTP unverified; recorded live timestamp precedes final Pages",
+      "pilot": "exclude from comparable latency sample; no observed net work/wait"
+    },
+    {
+      "date": "2026-12-31",
+      "slug": "case-abu-dhabi-invisible-customs",
+      "result": "reconciling_existing_write_quality_failed",
+      "published_count": 0,
+      "lease_to_live_seconds": null,
+      "start_to_live_seconds": null,
+      "flow_metrics": "automation/10x-cases/case-abu-dhabi-invisible-customs/flow-metrics.json",
+      "quality": "FAIL content and technical on observed publication commit; live NOT VERIFIED",
+      "pilot": "exclude incomplete cycle from latency sample"
+    }
+  ],
+  "owner_audio_verification_policy": {
+    "decision_date": "2026-12-31",
+    "applies_to": "all current and future publications",
+    "audible_playback_required": false,
+    "routine_audio_followup_required": false,
+    "unperformed_audible_result": "NOT REQUIRED — owner waiver 2026-12-31",
+    "non_audible_ui_and_pronunciation_standard_retained": true,
+    "other_quality_gates_retained": true,
+    "legacy_followups": "Historical evidence remains unchanged; do not retry audible TTS in any old mixed followup. Other non-audio followups remain open.",
+    "archived_pending_tts": [
+      {
+        "slug": "case-brazil-family-health-strategy-community-primary-care",
+        "status": "published_pending_tts",
+        "publication": {
+          "status": "published_live_content_verified_tts_blocked",
+          "arabic_url": "https://tamayuz10x.com/case-brazil-family-health-strategy-community-primary-care.html",
+          "english_url": "https://tamayuz10x.com/en/case-brazil-family-health-strategy-community-primary-care.html",
+          "initial_publication_commit": "053104d35c05fd5a3a4f5c79f9a5788f684d420c",
+          "sitemap_commit": "1415361332507d0cec05e7c30f15b58e9437ed6e",
+          "social_manifest_fix_commit": "bbedcc231ec640067a05585063b3f508dc921407",
+          "social_card_workflow": {
+            "status": "success",
+            "run_id": 43150948784,
+            "run_number": 556,
+            "head_sha": "bbedcc231ec640067a05585063b3f508dc921407",
+            "generated_commit": "8fac4b71ee8e045a165331d59c521c98cb1ed848",
+            "arabic_asset": "assets/previews/story/case-brazil-family-health-strategy-community-primary-care-ar.jpg",
+            "english_asset": "assets/previews/story/case-brazil-family-health-strategy-community-primary-care-en.jpg",
+            "arabic_image": "1200x630_109677_bytes",
+            "english_image": "1200x630_113360_bytes",
+            "metadata_indexes": "passed_ar_en_pages_and_indexes_deduplicated"
+          },
+          "exact_head_actions_pages": {
+            "head_sha": "1c41e6a858cb1da3f6038b532a4fa8c9b6c341b5",
+            "site_health": {
+              "run_id": 43181491034,
+              "conclusion": "success"
+            },
+            "pages": {
+              "run_id": 43181490172,
+              "conclusion": "success"
+            },
+            "arabic_editorial_gate": {
+              "run_id": 43181490915,
+              "conclusion": "success"
+            }
+          },
+          "latest_exact_head_actions_pages": {
+            "head_sha": "20bd8f7e464c3c65191243d51254ca561729cf73",
+            "site_health": {
+              "run_id": 43182247092,
+              "conclusion": "success"
+            },
+            "pages": {
+              "run_id": 43182246081,
+              "conclusion": "success"
+            },
+            "arabic_editorial_gate": {
+              "run_id": 43182246953,
+              "conclusion": "success"
+            }
+          },
+          "live_verification": {
+            "arabic_url": "http_200_live_metadata_h1_and_1200x630_social_image_verified",
+            "english_url": "http_200_live_metadata_h1_and_1200x630_social_image_verified",
+            "mobile_viewport": "passed_real_391px_chromium_target_390px_rounding_no_horizontal_overflow_ar_en",
+            "responsive_bracketing": "passed_340px_and_454px_no_horizontal_overflow_ar_en",
+            "tts_controls": "visible_ar_en",
+            "tts_actual_playback": "blocked_browser_has_no_speechSynthesis_and_click_produced_no_audio_state",
+            "duplicate_verification": "passed_one_ar_index_card_one_en_index_card_one_ar_sitemap_url_one_en_sitemap_url",
+            "tts_retry_2026_11_13": "failed_environment_has_no_speechSynthesis_no_voices_no_playback_state_no_highlighting"
+          }
+        },
+        "blocker": {
+          "type": "platform_capability_missing",
+          "detail": "The available managed Chrome on 2026-11-13 again reports window.speechSynthesis unavailable and zero voices. Clicking Listen produced no speaking, pending, paused or highlighting state. The mandatory TTS standard requires actual browser/device playback; visible controls alone are insufficient.",
+          "required_decision": "Provide or authorize a TTS-capable browser/device for actual Arabic and English playback verification, or explicitly approve the documented technical exception permitted by ARABIC-LANGUAGE-AND-TTS-STANDARD.md section 10."
+        },
+        "exception_approved_date": "2026-11-25",
+        "next_check": "next scheduled cycle; actual bilingual playback on supported device"
+      },
+      {
+        "slug": "case-copenhagen-heat-flexibility",
+        "status": "published_pending_tts",
+        "arabic_url": "https://tamayuz10x.com/case-copenhagen-heat-flexibility.html",
+        "english_url": "https://tamayuz10x.com/en/case-copenhagen-heat-flexibility.html",
+        "published_date": "2026-11-26",
+        "publication_commit": "d0a6c82f6f5e91dc6a5f4d4a8760fa091368b8db",
+        "verification": "NOT_VERIFIED",
+        "reason": "Audible Web Speech AR/EN requires a capable browser/device; prior case-specific exception must not be expanded.",
+        "next_check": "Perform actual listen/voices and pause-resume-stop-speed/highlight on supported device; record evidence."
+      },
+      {
+        "slug": "case-uk-gov-notify-shared-notifications",
+        "status": "published_pending_tts",
+        "arabic_url": "https://tamayuz10x.com/case-uk-gov-notify-shared-notifications.html",
+        "english_url": "https://tamayuz10x.com/en/case-uk-gov-notify-shared-notifications.html",
+        "publication_commit": "edad37be6b9551c235822533f0b05dfc575ef90a",
+        "final_content_commit": "bd6878d79d00c1914f1b26e17b90b63030248643",
+        "verification": "NOT_VERIFIED: managed runtime no speechSynthesis; controls and Arabic speech layer present",
+        "next_check": "Next capable browser/device; actual playback, highlight, pause/resume/stop/speed in AR and EN",
+        "report_path": "automation/10x-cases/case-uk-gov-notify-shared-notifications/publication-report.md"
+      },
+      {
+        "slug": "case-abu-dhabi-binaa-construction-permits",
+        "status": "published_pending_tts",
+        "arabic_url": "https://tamayuz10x.com/case-abu-dhabi-binaa-construction-permits.html",
+        "english_url": "https://tamayuz10x.com/en/case-abu-dhabi-binaa-construction-permits.html",
+        "publication_commit": "b4d84775a4a4108ff6387ab4ac5c21fc2f8c5804",
+        "final_content_commit": "08d776f948dd3d0d0f5d82485b165276fbb5315b",
+        "verification": "NOT VERIFIED: managed browser no speechSynthesis; visible controls and 49 Arabic speech elements",
+        "next_check": "Actual bilingual audible playback, highlight, pause/resume/stop/speed on capable browser/device",
+        "report_path": "automation/10x-cases/case-abu-dhabi-binaa-construction-permits/publication-report.md"
+      },
+      {
+        "slug": "case-medellin-metrocable-line-k",
+        "status": "published_pending_tts",
+        "arabic_url": "https://tamayuz10x.com/case-medellin-metrocable-line-k.html",
+        "english_url": "https://tamayuz10x.com/en/case-medellin-metrocable-line-k.html",
+        "publication_commit": "8f5be0c9d27b6a419c5857f2a419a6a1ab9852ab",
+        "final_content_commit": "d66386e896c38c48c1717a28457f348d49c4f445",
+        "verification": "NOT VERIFIED: managed browser lacks speechSynthesis; controls and 38 Arabic speech elements present",
+        "next_check": "Actual bilingual audible playback, highlighting and pause/resume/stop/speed on capable browser/device",
+        "report_path": "automation/10x-cases/case-medellin-metrocable-line-k/publication-report.md"
+      },
+      {
+        "slug": "case-abu-dhabi-invisible-customs",
+        "date": "2026-12-31",
+        "arabic_url": "https://tamayuz10x.com/case-abu-dhabi-invisible-customs.html",
+        "english_url": "https://tamayuz10x.com/en/case-abu-dhabi-invisible-customs.html",
+        "commit": "48c12f4863a8bfe156c3b35e526d31ca42abd353",
+        "status": "pending_tts",
+        "reason": "Browser environment did not provide an evidenced audio test; content and Pages gates passed.",
+        "next_recheck": "next supported audio-capable run"
+      }
+    ]
+  }
 }

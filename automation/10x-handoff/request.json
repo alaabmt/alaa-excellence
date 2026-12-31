@@ -1,7 +1,7 @@
 {
   "action": "manual_qa",
-  "slug": "case-spain-organ-donation-coordination",
-  "date": "2026-12-10",
-  "manual_ref": "tenx-manual/spain-2026-12-10-exception",
-  "manual_sha": "2f5761f95ffb2d1466b6f72ded89ceb90e4169e0"
+  "slug": "case-medellin-metrocable-line-k",
+  "date": "2026-12-29",
+  "manual_ref": "tenx-manual/medellin-2026-12-29",
+  "manual_sha": "7b5fd5c744ec6a002975ae6750a20f8ee3d52236"
 }

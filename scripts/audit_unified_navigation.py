@@ -8,6 +8,8 @@ excluded = ("account/", "admin/", "tools/", ".github/")
 # Verify it retains its own accessible Home control instead of injecting
 # the editorial navigation script into a projected presentation.
 standalone_apps = {"live/index.html": 'id="home-link"'}
+# These private pages use a dedicated course header and no editorial menu.
+course_apps = {"cphq-course.html", "cphq-course-admin.html"}
 rows = []
 for p in sorted(ROOT.rglob("*.html")):
     rel = p.relative_to(ROOT).as_posix()
@@ -19,7 +21,11 @@ for p in sorted(ROOT.rglob("*.html")):
     direct = "unified-navigation.js" in content
     main = "assets/js/main.js" in content
     engagement = "site-engagement.js" in content
-    coverage = direct or main or engagement or (rel in standalone_apps and standalone_apps[rel] in content)
+    if rel in course_apps:
+        coverage = ('id="course-header"' in content and "assets/cphq-lms/app.mjs" in content
+                    and not (direct or main or engagement))
+    else:
+        coverage = direct or main or engagement or (rel in standalone_apps and standalone_apps[rel] in content)
     rows.append({"page":rel,"direct":direct,"main":main,"engagement":engagement,"covered":coverage})
 missing = [r["page"] for r in rows if not r["covered"]]
 print(json.dumps({"pages_checked":len(rows),"covered":len(rows)-len(missing),"missing_count":len(missing),"missing":missing},ensure_ascii=False,indent=2))

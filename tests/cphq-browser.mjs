@@ -2,15 +2,31 @@
 import { chromium } from 'playwright';
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
-import { readFile, mkdir } from 'node:fs/promises';
+import { readFile, readdir, mkdir } from 'node:fs/promises';
 import { resolve, extname } from 'node:path';
+import { checkCourse } from './cphq-course.mjs';
 const root=resolve('.'), port=8173, base=`http://127.0.0.1:${port}`;
+// Keep the retired list out of all site templates and shared players, in both languages.
+async function checkVideoUI(dir) {
+  const excluded = new Set(['node_modules','tests','scripts','test-results','supabase'])
+  for (const entry of await readdir(dir,{withFileTypes:true})) {
+    if (entry.name.startsWith('.') || excluded.has(entry.name)) continue
+    const path = resolve(dir,entry.name)
+    if (entry.isDirectory()) await checkVideoUI(path)
+    else if (entry.isFile() && /\.(html?|css|m?js|tsx?)$/i.test(entry.name)) {
+      const source = await readFile(path,'utf8')
+      assert(!/film-chapters|فصول\s+الفيديو|<track\b[^>]*\bkind\s*=\s*['"]?chapters\b|<h[1-6]\b[^>]*>\s*(?:video\s+)?chapters\s*<\/h/i.test(source),
+        'Remove the video chapter panel from '+path)
+    }
+  }
+}
+await checkVideoUI(root)
 const server=createServer(async(req,res)=>{
  try{
   const pathname=decodeURIComponent(new URL(req.url,base).pathname);
   const path=resolve(root,'.'+(pathname.endsWith('/')?pathname+'index.html':pathname));
   if(!path.startsWith(root+'/'))throw Error();
-  const mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.png':'image/png','.webp':'image/webp'};
+  const mime={'.mjs':'text/javascript','.svg':'image/svg+xml','.html':'text/html','.js':'text/javascript','.css':'text/css','.png':'image/png','.webp':'image/webp','.mp4':'video/mp4','.webm':'video/webm','.vtt':'text/vtt'};
   res.setHeader('Content-Type',mime[extname(path)]||'application/octet-stream');res.end(await readFile(path));
  }catch{res.statusCode=404;res.end('Not found')}
 });
@@ -23,6 +39,8 @@ try{
   const context=await browser.newContext({viewport:{width,height}});
   let records=[],pending=null,serial=0,submitCalls=0;
   const errors=[];
+  // Only the local site and the synthetic handlers registered below may respond.
+  await context.route('**/*',route=>new URL(route.request().url()).origin===base?route.continue():route.abort());
   await context.route('**/assets/js/assessment-auth-client.js',route=>route.fulfill({contentType:'text/javascript',body:`
     const listeners=[];
     const read=()=>JSON.parse(localStorage.getItem('qa-session')||'null');
@@ -89,6 +107,10 @@ try{
   await page.locator('input[name="answer"]').nth(1).check();await page.getByRole('button',{name:'Submit answer',exact:true}).click();
   await page.getByRole('heading',{name:'Review the correct answer'}).waitFor();assert.equal(await page.locator('.explain').count(),4);
   await page.locator('#signout').click();await page.getByText('Sign in with your existing account',{exact:false}).waitFor();assert(await page.locator('#learning').isHidden());assert.equal(await page.locator('#question').textContent(),'');
+  await checkCourse({page,base,name,overflow,
+    resetPractice(){records=[];pending=null;serial=0;submitCalls=0;},
+    practiceState:()=>({delivered:records.length,submitted:submitCalls,pending})
+  });
   assert.deepEqual(errors,[],name+' runtime errors');reports.push({viewport:name,passed:true});console.log(name+': PASS (landing, five guest questions, quota, reload, sign-in return, registered answer, sign-out, no overflow)');await context.close();
  }
 }finally{await browser.close();await new Promise(r=>server.close(r));}

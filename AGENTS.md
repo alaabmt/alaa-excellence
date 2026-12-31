@@ -1,5 +1,7 @@
 # Tamayuz 10X Agent Instructions
 
+**قرار المالك النافذ — 31 ديسمبر 2026 (التحقق الصوتي):** لا يُشترط اختبار سماع TTS الفعلي قبل النشر أو بعده، ولا يُنتظر توفر محرك النطق أو أصوات المتصفح، ولا تُنشأ أو تُستأنف متابعات سمعية روتينية. تُسجَّل الاختبارات السمعية غير المنفذة `NOT REQUIRED — owner waiver 2026-12-31`، وليس PASS. تبقى طبقة النطق ومعيار اللغة وتصميم المشغّل وفحوص سلامة واجهته البرمجية غير السمعية قائمة؛ ولا تُزال أداة الاستماع. انشر مباشرة بعد اجتياز سائر بوابات المحتوى والتحرير والتوافق والهاتف والصور والنشر، مع حفظ القفل ومنع التكرار. ينطبق القرار على كل الحالات الحالية والمستقبلية ويتقدم على تعليمات التحقق السمعي السابقة فقط. لا يبرر تجاوز أي بوابة أخرى أو نشر حالة ثانية في التاريخ المحلي نفسه.
+
 Before researching, drafting, editing, or publishing Tamayuz 10X content:
 
 **Mandatory:** Read and enforce `ARABIC-EDITORIAL-CLARITY-STANDARD.md` for every Arabic editorial page. Its seven PASS/FAIL gates block publication; a missing real mobile verification is NOT VERIFIED, not PASS. All agents, including scheduled publishing agents, must record gate results.
@@ -39,3 +41,8 @@ The owner's English name is always **Dr. Alaa Mohammad Ahmed** (with "Mohammad",
 ## Mandatory English editorial and terminology gate — all English pages
 
 Read and apply `10X_ENGLISH_EDITORIAL_TRANSLATION_AND_HUMAN_STYLE_STANDARD.md` and `10X_ENGLISH_TERMINOLOGY_REGISTER.md` before drafting, revising, reviewing or publishing any English page or interface text, not only executive summaries. The canonical English framework name is **The Eight Pillars of Tamayuz 10X**; retain the eight official Arabic pillars and their order from the master manual. Verify scientific and management terminology against authoritative sources; distinguish branded house terms from external scientific terms, preserve verified names and quotations, and use original American English. Record meaning, naturalness, terminology, bilingual parity and actual technical verification separately. A static check does not prove live publication. The owner's current Google Drive standard is the reference; reconcile the repository copy when updated.
+
+
+## Mandatory eight-pillar analytical depth for 10X cases
+
+Apply master manual §25.5.1 to every new or substantively revised 10X case. Treat the 10X lens as the central intellectual contribution: examine all eight official pillars in order, with a separate heading and analysis for each in both languages. For each, distinguish documented practices from analytical mechanisms, identify evidence limits and alternative explanations, and offer a transferable implication or measurable test. Explicitly mark partial or absent evidence; never force applicability, invent outcomes, or claim tenfold improvement without proof. Record the eight-pillar review in the evidence and quality artifacts; omission, weak evidence linkage, or substantive bilingual mismatch blocks publication. This is a standing content gate, in addition to existing editorial and actual mobile/publication verification requirements.

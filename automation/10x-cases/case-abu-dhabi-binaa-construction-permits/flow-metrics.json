@@ -1,0 +1,56 @@
+{
+  "slug": "case-abu-dhabi-binaa-construction-permits",
+  "date": "2026-12-28",
+  "mode": "owner_directed_preparation_not_new_publication",
+  "lease_start": "2026-12-28T05:53:50.122Z",
+  "checkpoints": [
+    {
+      "stage": "candidate_scan",
+      "checkpoint_at": "2026-12-28T05:54:52.943Z",
+      "sha": "7831e17d9964040bc6e92d10252fc0a2358c1e41"
+    },
+    {
+      "stage": "evidence_pack",
+      "checkpoint_at": "2026-12-28T05:55:49.970Z",
+      "sha": "adb46aada6ffcf23a587ec7ceb9113833da3c1fa"
+    },
+    {
+      "stage": "backcasting_and_10x_analysis",
+      "checkpoint_at": "2026-12-28T05:56:40.655Z",
+      "sha": "7f96c1baddb813aed9f76214457bffac8cc5ccb2"
+    },
+    {
+      "stage": "arabic_draft",
+      "checkpoint_at": "2026-12-28T05:59:08.448Z",
+      "sha": "4b4854b7e6313655a15a8d584a11382a3cf6c03d"
+    },
+    {
+      "stage": "company_insider_critique",
+      "checkpoint_at": "2026-12-28T05:59:51.572Z",
+      "sha": "f39aebbba392be63f9a08ce9268fc628619b76a0"
+    },
+    {
+      "stage": "english_draft",
+      "checkpoint_at": "2026-12-28T06:01:07.804Z",
+      "sha": "b80a40d38d25036abfbab2694951e3e03f7733cb"
+    },
+    {
+      "stage": "bilingual_parity",
+      "checkpoint_at": "2026-12-28T06:02:05.068Z",
+      "sha": "b3de6354b499424928e0f51b2c7c096fa8272b11"
+    }
+  ],
+  "editorial_preparation_reviewed_at": "2026-12-28T06:03:53.847Z",
+  "work_time_seconds": null,
+  "waiting_time_seconds": null,
+  "publication_sha": null,
+  "qa_run": null,
+  "pages_run": null,
+  "live_verification_at": null,
+  "observed_hold": "same local date already has distinct published case",
+  "rework": [
+    "Editorial critique clarified future, causal limits, and independent status",
+    "Added verified training platform as supporting implementation evidence to both drafts"
+  ],
+  "result": "prepared_retry_waiting_for_first_eligible_date_technical_gates_not_verified"
+}

@@ -66,7 +66,50 @@ function startColourRecovery(attempt,state){
   };
   window.addEventListener('message',handler);
 }
-try{const {client,session}=await currentSession();if(!session){location.replace(`/account/login.html?lang=${lang}&next=${encodeURIComponent('/account/?lang='+lang)}`);}else{currentUserId=session.user.id;try{const ownerCheck=await fetch('https://dqrsjhcfmpjhcxvtxosy.supabase.co/functions/v1/tamayuz-live',{method:'POST',headers:{'content-type':'application/json','authorization':'Bearer '+session.access_token},body:JSON.stringify({action:'owner_status'})});if(ownerCheck.ok&&(await ownerCheck.json()).owner)document.getElementById('tx-live-owner-shortcut').classList.remove('hidden')}catch(_){/* Keep owner shortcut hidden when verification fails. */}const {data:profile}=await client.from('profiles').select('full_name').eq('id',session.user.id).maybeSingle();identityEl.textContent=[profile?.full_name,session.user.email].filter(Boolean).join(' · ');const [{data:attempts,error},rp]=await Promise.all([client.from('assessment_attempts').select('id,assessment_key,status,started_at,completed_at,result_json').order('started_at',{ascending:false}).limit(50),listAssessmentReports().catch(()=>({reports:[]}))]);if(error)throw error;const reportsByAttempt=new Map();for(const r of (rp?.reports||[])){if(r?.status!=='ready')continue;const prev=reportsByAttempt.get(r.attempt_id);if(preferReport(r,prev))reportsByAttempt.set(r.attempt_id,r);}if(!attempts?.length){historyEl.className='';historyEl.innerHTML=`<p class="muted">${labels.none}</p><div class="empty-actions"><a class="btn" href="${assessmentUrl('learning-preference-profile')}">${labels.startLpp}</a><a class="btn secondary" href="${assessmentUrl('work-approach-assessment')}">${labels.startWork}</a></div>`;}else{historyEl.className='';historyEl.innerHTML=attempts.map((a,i)=>{const report=reportsByAttempt.get(a.id);const inProgress=a.status==='in_progress'?`<div class="attempt-actions"><a class="btn" href="${assessmentUrl(a.assessment_key)}">${labels.resume}</a><a class="btn secondary" href="${homeUrl}">${labels.home}</a></div>`:'';const completed=a.status==='completed'?`<div class="attempt-actions"><button class="btn secondary" data-view="r${i}">${labels.view}</button>${report?`<button class="btn" data-report-id="${report.id}" data-report-name="${report.file_name||'assessment-report.pdf'}">${labels.openPdf}</button>`:''}</div><div class="result-box hidden" id="r${i}">${resultHtml(a)}<p class="muted">${report?(lang==='ar'?'التقرير محفوظ بأمان وجاهز للفتح.':'The report is securely stored and ready to open.'):labels.reportUnavailable}</p></div>`:'';return `<div class="attempt" data-attempt-id="${a.id}"><strong>${assessmentName(a.assessment_key)}</strong><br><span class="muted">${statusName(a.status)} · ${new Date(a.started_at).toLocaleString(lang==='ar'?'ar':'en')}</span>${inProgress}${completed}</div>`;}).join('');document.querySelectorAll('[data-view]').forEach(btn=>btn.onclick=()=>{const box=document.getElementById(btn.dataset.view),show=box.classList.contains('hidden');box.classList.toggle('hidden');btn.textContent=show?labels.hide:labels.view;});document.querySelectorAll('[data-report-id]').forEach(btn=>btn.onclick=async()=>{const t=btn.textContent;btn.disabled=true;btn.textContent=labels.openingPdf;try{await openAssessmentReport(btn.dataset.reportId,btn.dataset.reportName||'assessment-report.pdf');}catch(e){console.error(e);alert(lang==='ar'?'تعذر فتح التقرير الآن.':'Could not open the report.');}finally{btn.disabled=false;btn.textContent=t;}});const candidate=attempts.find(a=>reportPriority(reportsByAttempt.get(a.id))<5&&recoverableLppState(a));if(candidate){const state=recoverableLppState(candidate);if(state)startColourRecovery(candidate,state);}}logoutEl.onclick=async()=>{await client.auth.signOut();location.replace(lang==='ar'?'/personality.html':'/en/personality.html');};}}catch(e){console.error('Account history load failed:',e);historyEl.textContent=labels.failed;}
+// The CPHQ service verifies ownership again for every course and media request.
+function connectAcademy(client, accountId) {
+  let revision=0;
+  let card;
+  function clear() {
+    revision++;
+    card?.remove();
+    card=undefined;
+  }
+  async function check() {
+    clear();
+    const current=revision;
+    try {
+      const {data,error}=await client.functions.invoke('cphq-lms',{body:{action:'catalog'}});
+      if(error || data?.owner!==true || revision!==current) return;
+      const latest=await client.auth.getSession();
+      if(latest.error || latest.data?.session?.user?.id!==accountId || revision!==current) return;
+      const section=document.createElement('section');
+      section.className='card';
+      section.id='tx-private-academy';
+      section.setAttribute('aria-labelledby','tx-academy-title');
+      section.innerHTML=`
+        <div class="row">
+          <div>
+            <h2 id="tx-academy-title" style="margin:0 0 6px;color:#0b2545">${lang==='ar'?'دورة التحضير لشهادة <bdi dir="ltr">CPHQ</bdi>':'CPHQ preparation course'}</h2>
+            <p style="margin:0;color:#745d34">${lang==='ar'?'دورة خاصة · متاحة لحسابك فقط':'Private course · Only your account has access'}</p>
+          </div>
+          <div class="attempt-actions">
+            <a class="btn" referrerpolicy="no-referrer" href="/cphq-course.html?lang=${lang}">${lang==='ar'?'افتح الدورة':'Open course'}</a>
+            <a class="btn secondary" referrerpolicy="no-referrer" href="/cphq-course-admin.html?lang=${lang}">${lang==='ar'?'لوحة الإدارة':'Manage course'}</a>
+          </div>
+        </div>`;
+      identityEl.closest('.card').after(section);
+      card=section;
+    } catch { /* Leave the shortcut absent if the service cannot confirm ownership. */ }
+  }
+  client.auth.onAuthStateChange((event,session)=>{
+    if(event==='SIGNED_OUT' || session?.user?.id!==accountId) clear();
+  });
+  window.addEventListener('pagehide',clear);
+  window.addEventListener('pageshow',event=>{if(event.persisted) void check()});
+  void check();
+}
+try{const {client,session}=await currentSession();if(!session){location.replace(`/account/login.html?lang=${lang}&next=${encodeURIComponent('/account/?lang='+lang)}`);}else{currentUserId=session.user.id;connectAcademy(client,currentUserId);try{const ownerCheck=await fetch('https://dqrsjhcfmpjhcxvtxosy.supabase.co/functions/v1/tamayuz-live',{method:'POST',headers:{'content-type':'application/json','authorization':'Bearer '+session.access_token},body:JSON.stringify({action:'owner_status'})});if(ownerCheck.ok&&(await ownerCheck.json()).owner)document.getElementById('tx-live-owner-shortcut').classList.remove('hidden')}catch(_){/* Keep owner shortcut hidden when verification fails. */}const {data:profile}=await client.from('profiles').select('full_name').eq('id',session.user.id).maybeSingle();identityEl.textContent=[profile?.full_name,session.user.email].filter(Boolean).join(' · ');const [{data:attempts,error},rp]=await Promise.all([client.from('assessment_attempts').select('id,assessment_key,status,started_at,completed_at,result_json').order('started_at',{ascending:false}).limit(50),listAssessmentReports().catch(()=>({reports:[]}))]);if(error)throw error;const reportsByAttempt=new Map();for(const r of (rp?.reports||[])){if(r?.status!=='ready')continue;const prev=reportsByAttempt.get(r.attempt_id);if(preferReport(r,prev))reportsByAttempt.set(r.attempt_id,r);}if(!attempts?.length){historyEl.className='';historyEl.innerHTML=`<p class="muted">${labels.none}</p><div class="empty-actions"><a class="btn" href="${assessmentUrl('learning-preference-profile')}">${labels.startLpp}</a><a class="btn secondary" href="${assessmentUrl('work-approach-assessment')}">${labels.startWork}</a></div>`;}else{historyEl.className='';historyEl.innerHTML=attempts.map((a,i)=>{const report=reportsByAttempt.get(a.id);const inProgress=a.status==='in_progress'?`<div class="attempt-actions"><a class="btn" href="${assessmentUrl(a.assessment_key)}">${labels.resume}</a><a class="btn secondary" href="${homeUrl}">${labels.home}</a></div>`:'';const completed=a.status==='completed'?`<div class="attempt-actions"><button class="btn secondary" data-view="r${i}">${labels.view}</button>${report?`<button class="btn" data-report-id="${report.id}" data-report-name="${report.file_name||'assessment-report.pdf'}">${labels.openPdf}</button>`:''}</div><div class="result-box hidden" id="r${i}">${resultHtml(a)}<p class="muted">${report?(lang==='ar'?'التقرير محفوظ بأمان وجاهز للفتح.':'The report is securely stored and ready to open.'):labels.reportUnavailable}</p></div>`:'';return `<div class="attempt" data-attempt-id="${a.id}"><strong>${assessmentName(a.assessment_key)}</strong><br><span class="muted">${statusName(a.status)} · ${new Date(a.started_at).toLocaleString(lang==='ar'?'ar':'en')}</span>${inProgress}${completed}</div>`;}).join('');document.querySelectorAll('[data-view]').forEach(btn=>btn.onclick=()=>{const box=document.getElementById(btn.dataset.view),show=box.classList.contains('hidden');box.classList.toggle('hidden');btn.textContent=show?labels.hide:labels.view;});document.querySelectorAll('[data-report-id]').forEach(btn=>btn.onclick=async()=>{const t=btn.textContent;btn.disabled=true;btn.textContent=labels.openingPdf;try{await openAssessmentReport(btn.dataset.reportId,btn.dataset.reportName||'assessment-report.pdf');}catch(e){console.error(e);alert(lang==='ar'?'تعذر فتح التقرير الآن.':'Could not open the report.');}finally{btn.disabled=false;btn.textContent=t;}});const candidate=attempts.find(a=>reportPriority(reportsByAttempt.get(a.id))<5&&recoverableLppState(a));if(candidate){const state=recoverableLppState(candidate);if(state)startColourRecovery(candidate,state);}}logoutEl.onclick=async()=>{await client.auth.signOut();location.replace(lang==='ar'?'/personality.html':'/en/personality.html');};}}catch(e){console.error('Account history load failed:',e);historyEl.textContent=labels.failed;}
 </script>
 <script type="module" src="/assets/js/account-report-auto.js?v=20260912-saved-result1"></script>
 </body></html>

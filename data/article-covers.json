@@ -2977,6 +2977,48 @@
       }
     },
     {
+      "slug": "article-preventive-engineering-spare-parts-warehouse-fmea",
+      "background": "assets/previews/story-backgrounds/article-preventive-engineering-spare-parts-warehouse-fmea.jpg",
+      "category": "prevention",
+      "ar": {
+        "title": [
+          "حين لا يطابق",
+          "المخزون السجل"
+        ],
+        "subtitle": "مستودع قطع غيار",
+        "alt": "غلاف سلسلة منهجية هندسة الوقاية (FMEA) بالكحلي والذهبي بعنوان «حين لا يطابق المخزون السجل»، عن مستودع قطع غيار."
+      },
+      "en": {
+        "title": [
+          "When Stock and",
+          "Records Differ"
+        ],
+        "subtitle": "A spare parts warehouse.",
+        "alt": "Navy and gold FMEA · Failure Mode & Effects Analysis cover titled “When Stock and Records Differ” about a spare parts warehouse."
+      }
+    },
+    {
+      "slug": "article-preventive-engineering-jackfruit-canning-fmea",
+      "background": "assets/previews/story-backgrounds/article-preventive-engineering-jackfruit-canning-fmea.jpg",
+      "category": "prevention",
+      "ar": {
+        "title": [
+          "حين يختلف",
+          "حكم الفاحص"
+        ],
+        "subtitle": "مصنع لتعليب الجاك فروت",
+        "alt": "غلاف سلسلة منهجية هندسة الوقاية (FMEA) بالكحلي والذهبي بعنوان «حين يختلف حكم الفاحص»، عن مصنع لتعليب الجاك فروت."
+      },
+      "en": {
+        "title": [
+          "When the",
+          "Verdict Changes"
+        ],
+        "subtitle": "A jackfruit cannery.",
+        "alt": "Navy and gold FMEA · Failure Mode & Effects Analysis cover titled “When the Verdict Changes” about a jackfruit cannery."
+      }
+    },
+    {
       "slug": "article-preventive-engineering-railway-sensor-cyber-fmea",
       "background": "assets/previews/story-backgrounds/article-preventive-engineering-railway-sensor-cyber-fmea.jpg",
       "category": "prevention",
@@ -3415,6 +3457,115 @@
         ],
         "subtitle": "A survey of 2,551 leaders and two announcements on isolating agents.",
         "alt": "Navy and gold illustrative cover for a weekly radar article, showing a radar screen with five blips, one of them circled for review."
+      }
+    },
+    {
+      "slug": "case-uk-gov-notify-shared-notifications",
+      "category": "case",
+      "procedural_scene": "abstract-transformation",
+      "ar": {
+        "title": [
+          "بريطانيا",
+          "إشعارات حكومية مشتركة"
+        ],
+        "subtitle": "من وظائف متفرقة إلى قدرة مؤسسية مشتركة.",
+        "alt": "رسم رمزي لشبكة مترابطة تمثل منصة إشعارات حكومية مشتركة، وليس صورة توثيقية."
+      },
+      "en": {
+        "title": [
+          "United Kingdom",
+          "Shared Government Notifications"
+        ],
+        "subtitle": "From separate functions to a shared capability.",
+        "alt": "Symbolic illustration of a connected network representing a shared government notification platform, not a documentary photograph."
+      }
+    },
+    {
+      "slug": "case-abu-dhabi-binaa-construction-permits",
+      "category": "case",
+      "procedural_scene": "abstract-transformation",
+      "ar": {
+        "title": [
+          "أبوظبي",
+          "منصة بناء"
+        ],
+        "subtitle": "بيانات مشتركة وفحص هندسي مبكر",
+        "alt": "رسم رمزي لشبكة مترابطة تمثل مشاركة معلومات التصميم بين جهات المراجعة الهندسية، وليس صورة توثيقية."
+      },
+      "en": {
+        "title": [
+          "Abu Dhabi",
+          "BINAA Building Permits"
+        ],
+        "subtitle": "Shared data and earlier technical checks",
+        "alt": "Symbolic illustration of a connected network representing shared design information among technical reviewers, not a documentary photograph."
+      }
+    },
+    {
+      "slug": "case-medellin-metrocable-line-k",
+      "category": "case",
+      "procedural_scene": "abstract-transformation",
+      "ar": {
+        "title": [
+          "ميديين",
+          "الأحياء تتصل بالمترو"
+        ],
+        "subtitle": "النقل المعلق: الوصول والسلامة",
+        "alt": "رسم رمزي لشبكة نقل تربط المرتفعات بالمدينة؛ ليس صورة توثيقية."
+      },
+      "en": {
+        "title": [
+          "Medellín",
+          "Hillsides meet the metro"
+        ],
+        "subtitle": "Cable cars: access and safety",
+        "alt": "Symbolic illustration of a transport network connecting hillsides to the city; not a documentary photograph."
+      }
+    },
+    {
+      "slug": "case-uae-mohre-ai-work-permit-quota-allocation",
+      "category": "case",
+      "procedural_scene": "abstract-transformation",
+      "ar": {
+        "source": "assets/previews/story/case-uae-mohre-ai-work-permit-quota-allocation-ar.jpg",
+        "title": [
+          "الإمارات",
+          "حصص تنبؤية للعمل"
+        ],
+        "subtitle": "من مراجعة اللجنة إلى قرار آلي مع تصعيد الاستثناءات",
+        "alt": "غلاف حالة 10X عن انتقال حصص تصاريح العمل في الإمارات من مراجعة اللجنة إلى قرار تنبؤي"
+      },
+      "en": {
+        "source": "assets/previews/story/case-uae-mohre-ai-work-permit-quota-allocation-en.jpg",
+        "title": [
+          "UAE",
+          "Predictive work quotas"
+        ],
+        "subtitle": "From committee review to governed automation",
+        "alt": "10X case cover about the UAE shift from committee review to predictive work-permit quotas"
+      }
+    },
+    {
+      "slug": "case-abu-dhabi-invisible-customs",
+      "category": "case",
+      "procedural_scene": "abstract-transformation",
+      "ar": {
+        "source": "assets/previews/story/case-abu-dhabi-invisible-customs-ar.jpg",
+        "title": [
+          "أبوظبي",
+          "جمارك غير مرئية"
+        ],
+        "subtitle": "قرار التخليص قبل الوصول، مع رقابة لا تختفي.",
+        "alt": "غلاف أصلي لحالة أبوظبي عن الجمارك غير المرئية والتخليص قبل الوصول."
+      },
+      "en": {
+        "source": "assets/previews/story/case-abu-dhabi-invisible-customs-en.jpg",
+        "title": [
+          "Abu Dhabi",
+          "Invisible customs"
+        ],
+        "subtitle": "Moving clearance upstream while keeping control visible.",
+        "alt": "Original Abu Dhabi case cover about invisible customs and pre-arrival clearance."
       }
     }
   ]

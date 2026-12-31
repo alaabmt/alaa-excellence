@@ -1,0 +1,168 @@
+{
+  "slug": "jackfruit-canning-fmea",
+  "source": {
+    "doi": "10.3390/agriengineering8040123",
+    "title": "Optimizing Operational Productivity and Process Reliability in Agro-Industrial Canned Young Green Jackfruit Processing: An Integrated DMAIC and FMEA Framework",
+    "full_text_read": true,
+    "full_text_origin": "MDPI PDF (19 journal pages)",
+    "supplementary_opened": [],
+    "supplementary_missing": [
+      "No supplementary files used"
+    ],
+    "inventory_updated": "2026-12-31"
+  },
+  "items": [
+    {
+      "id": "Table 5",
+      "type": "table",
+      "title_original": "FMEA rating scales and RPN calculation",
+      "page_or_location": "AgriEngineering 2026;8(4):123",
+      "importance": "supporting",
+      "license": "CC BY 4.0 (open access; reuse with attribution)",
+      "placement": null,
+      "treatment": "summarized",
+      "verification": "opened",
+      "notes": "1-10 scale; anchors at 1 and 10 only.",
+      "exclusion_reason": "Scale stated in one sentence."
+    },
+    {
+      "id": "Table 6",
+      "type": "table",
+      "title_original": "Mapping of FMEA Results to Improvement Actions",
+      "page_or_location": "AgriEngineering 2026;8(4):123",
+      "importance": "supporting",
+      "license": "CC BY 4.0 (open access; reuse with attribution)",
+      "placement": null,
+      "treatment": "summarized",
+      "verification": "opened",
+      "notes": "Adds a fourth mode, product damage during filling, that is not scored in Table 10.",
+      "exclusion_reason": "Actions given in the walkthrough."
+    },
+    {
+      "id": "Table 7",
+      "type": "table",
+      "title_original": "Comparison of RPN Values Before and After Improvement",
+      "page_or_location": "AgriEngineering 2026;8(4):123",
+      "importance": "core",
+      "license": "CC BY 4.0 (open access; reuse with attribution)",
+      "placement": "source-table-10",
+      "treatment": "translated",
+      "verification": "verified-values",
+      "notes": "448->192, 392->168, 384->144; S, O, D after are not published."
+    },
+    {
+      "id": "Table 8",
+      "type": "table",
+      "title_original": "Baseline production yield and waste",
+      "page_or_location": "AgriEngineering 2026;8(4):123",
+      "importance": "core",
+      "license": "CC BY 4.0 (open access; reuse with attribution)",
+      "placement": null,
+      "treatment": "summarized",
+      "verification": "verified-values",
+      "notes": "(12407.5-6897.25)/(12407.5-6413.72)=0.919.",
+      "exclusion_reason": "Used in the opening and observation 1."
+    },
+    {
+      "id": "Table 9",
+      "type": "table",
+      "title_original": "Effect of blanching time on peroxidase activity and pH",
+      "page_or_location": "AgriEngineering 2026;8(4):123",
+      "importance": "supporting",
+      "license": "CC BY 4.0 (open access; reuse with attribution)",
+      "placement": null,
+      "treatment": "summarized",
+      "verification": "opened",
+      "notes": "29.00 U/g at 1 min, 3.00 at 3 min.",
+      "exclusion_reason": "Used in observation 5."
+    },
+    {
+      "id": "Table 10",
+      "type": "table",
+      "title_original": "FMEA risk assessment of potential failure modes",
+      "page_or_location": "AgriEngineering 2026;8(4):123",
+      "importance": "core",
+      "license": "CC BY 4.0 (open access; reuse with attribution)",
+      "placement": "source-table-10",
+      "treatment": "translated",
+      "verification": "verified-values",
+      "notes": "All six products recomputed."
+    },
+    {
+      "id": "Figure 2",
+      "type": "figure",
+      "title_original": "Macro process map",
+      "page_or_location": "AgriEngineering 2026;8(4):123",
+      "importance": "core",
+      "license": "CC BY 4.0 (open access; reuse with attribution)",
+      "placement": null,
+      "treatment": "summarized",
+      "verification": "opened",
+      "notes": "Seven stages; stars on blanching and filling.",
+      "exclusion_reason": "Described in the walkthrough."
+    },
+    {
+      "id": "Figure 3",
+      "type": "figure",
+      "title_original": "Comparative results of Attribute Gage R&R",
+      "page_or_location": "AgriEngineering 2026;8(4):123",
+      "importance": "core",
+      "license": "CC BY 4.0 (open access; reuse with attribution)",
+      "placement": "source-figure-3-7",
+      "treatment": "translated",
+      "verification": "verified-values",
+      "notes": "74.0->90.3; 61.0->82.7; threshold 80."
+    },
+    {
+      "id": "Figure 4",
+      "type": "figure",
+      "title_original": "Effect of blanching time on percent loss and yield",
+      "page_or_location": "AgriEngineering 2026;8(4):123",
+      "importance": "supporting",
+      "license": "CC BY 4.0 (open access; reuse with attribution)",
+      "placement": null,
+      "treatment": "summarized",
+      "verification": "from-text",
+      "notes": "Values read from the text: 4.34, 14.10, 31.73.",
+      "exclusion_reason": "Used in observation 2."
+    },
+    {
+      "id": "Figure 5",
+      "type": "figure",
+      "title_original": "Texture hardness at different blanching times",
+      "page_or_location": "AgriEngineering 2026;8(4):123",
+      "importance": "supporting",
+      "license": "CC BY 4.0 (open access; reuse with attribution)",
+      "placement": null,
+      "treatment": "excluded",
+      "verification": "from-text",
+      "notes": "Not needed for the FMEA walkthrough.",
+      "exclusion_reason": "Food texture detail outside the article's question."
+    },
+    {
+      "id": "Figure 6",
+      "type": "figure",
+      "title_original": "Fishbone diagram",
+      "page_or_location": "AgriEngineering 2026;8(4):123",
+      "importance": "core",
+      "license": "CC BY 4.0 (open access; reuse with attribution)",
+      "placement": null,
+      "treatment": "summarized",
+      "verification": "opened",
+      "notes": "Four branches, six causes, title covers blanching only.",
+      "exclusion_reason": "Described in the map-to-modes passage."
+    },
+    {
+      "id": "Figure 7",
+      "type": "figure",
+      "title_original": "Before-after comparison of key process indicators",
+      "page_or_location": "AgriEngineering 2026;8(4):123",
+      "importance": "core",
+      "license": "CC BY 4.0 (open access; reuse with attribution)",
+      "placement": "source-figure-3-7",
+      "treatment": "translated",
+      "verification": "verified-values",
+      "notes": "96.10->98.41; 3.90->2.00; 3->1 min."
+    }
+  ]
+}

@@ -1,0 +1,130 @@
+{
+  "mode": "manual_candidate_not_published",
+  "technical_result": "PASS",
+  "base_sha": "469a96cfb6f3b1b50d26eeaed337780403090066",
+  "manual_sha": "5f4309656b63866fbeb3db760cede25ceff47873",
+  "run_id": 52254983178,
+  "date": "2026-12-28",
+  "slug": "case-abu-dhabi-binaa-construction-permits",
+  "files": {
+    "articles.html": "302645ab25c9a9b3a2966a4cd7ed54b090100d26ddea96b7dfacfc7b7592342c",
+    "assets/previews/story/case-abu-dhabi-binaa-construction-permits-ar.jpg": "601a0946cbff0f0c6b162b8985393d9fbaa4739965be5ce940b63a5e2a8a327c",
+    "assets/previews/story/case-abu-dhabi-binaa-construction-permits-en.jpg": "ea6a2c8d6f46df925f3ed8d1afe109d32f9e0fd35fc608448e7042cf3a493be4",
+    "case-abu-dhabi-binaa-construction-permits.html": "9d3c2980d7cf8db0106cc1ed64e9d3288a4a2bf59983faf3e14b122865e5182a",
+    "data/article-covers.json": "d37be0a0ba8605dc91c57583fa828ed89073f72786f48f664d970fce01818fc8",
+    "data/article-publication-dates.json": "786540f0a68d069cee6d14c4af7af28353cc78e3fcf833a351bdf00be74ae36d",
+    "en/articles.html": "a410e40a68ba86fe29fb86bf1358c2d0c3f6b5d2a5a34564b966eae17c5e778c",
+    "en/case-abu-dhabi-binaa-construction-permits.html": "d8abce5de4c787f829eb08df7dd2f00e9aab531382bc9265b0a6e5106daa6f31",
+    "sitemap.xml": "34d72a7fb9c230bc1a4be1df2f778ae54096e39bede8d6055fc1735a20e13826"
+  },
+  "bundle_sha": "c5731b0f3284e7b5dfb42934823524762165f8e9d990424d332d669ef9cace11",
+  "mobile": [
+    {
+      "viewport": 340,
+      "pageWidth": 340,
+      "direction": "rtl",
+      "h1": true,
+      "cover": true,
+      "coverCount": 1,
+      "listen": true,
+      "stop": true,
+      "speed": true,
+      "lang": "ar",
+      "width": 340,
+      "failed_assets": []
+    },
+    {
+      "viewport": 390,
+      "pageWidth": 390,
+      "direction": "rtl",
+      "h1": true,
+      "cover": true,
+      "coverCount": 1,
+      "listen": true,
+      "stop": true,
+      "speed": true,
+      "lang": "ar",
+      "width": 390,
+      "failed_assets": []
+    },
+    {
+      "viewport": 454,
+      "pageWidth": 454,
+      "direction": "rtl",
+      "h1": true,
+      "cover": true,
+      "coverCount": 1,
+      "listen": true,
+      "stop": true,
+      "speed": true,
+      "lang": "ar",
+      "width": 454,
+      "failed_assets": []
+    },
+    {
+      "viewport": 340,
+      "pageWidth": 340,
+      "direction": "ltr",
+      "h1": true,
+      "cover": true,
+      "coverCount": 1,
+      "listen": true,
+      "stop": true,
+      "speed": true,
+      "lang": "en",
+      "width": 340,
+      "failed_assets": []
+    },
+    {
+      "viewport": 390,
+      "pageWidth": 390,
+      "direction": "ltr",
+      "h1": true,
+      "cover": true,
+      "coverCount": 1,
+      "listen": true,
+      "stop": true,
+      "speed": true,
+      "lang": "en",
+      "width": 390,
+      "failed_assets": []
+    },
+    {
+      "viewport": 454,
+      "pageWidth": 454,
+      "direction": "ltr",
+      "h1": true,
+      "cover": true,
+      "coverCount": 1,
+      "listen": true,
+      "stop": true,
+      "speed": true,
+      "lang": "en",
+      "width": 454,
+      "failed_assets": []
+    }
+  ],
+  "video_playback": "NOT VERIFIED",
+  "audio": "NOT VERIFIED",
+  "publication": "NOT APPLICABLE",
+  "candidate_sha": "a0ae116146e02a531ddeff2b264e8e21349dfe67",
+  "candidate_ref": "tenx-manual-qa/case-abu-dhabi-binaa-construction-permits-52254983178",
+  "reviewed_at": "2026-12-28T08:19:12.319Z",
+  "visual_review": {
+    "ar": "PASS",
+    "en": "PASS",
+    "basis": "Inspected exact full raster covers and full-page 390px browser screenshots of both candidate pages. Appropriate direction, legibility, spacing, visible author/reading controls and linked references; external video thumbnail intentionally blocked by isolated runner. Actual audible playback and external video playback NOT VERIFIED."
+  },
+  "date_exception": {
+    "date": "2026-12-28",
+    "slug": "case-abu-dhabi-binaa-construction-permits",
+    "status": "consumed_main_release",
+    "existing_cases": [
+      "case-uk-gov-notify-shared-notifications"
+    ],
+    "scope": "Current owner explicitly requests all cases prepared today be published today; only BINAA is currently prepared and unpublished. One additional distinct case on 2026-12-28; all other quality and duplicate-slug gates remain; existing daily schedule unchanged.",
+    "original_qa_code_restored": true,
+    "qa_run": 52254983178
+  },
+  "original_date_guard_restored": true
+}

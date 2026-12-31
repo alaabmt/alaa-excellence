@@ -1,0 +1,21 @@
+# Bilingual parity review
+English and Arabic share 8 corresponding sections, identical reference indices per paragraph; all reported values and dates identical. Official pillar names aligned to master vocabulary. Intro, mechanism, limitations, transfer proposal and final question match in meaning. Arabic is original and English is written naturally. No claims added in translation.
+- S1.P1: refs 1,5,6; AR numerals 1,786 12 13,278 14.3 2016 2016. 2026 2026 28 5 / EN 1,786 12 13,278 14.3 2016, 2016. 2026, 2026, 28 5.
+- S1.P2: refs 2,6,7; AR numerals  / EN .
+- S2.P1: refs 1,2; AR numerals 2025 / EN 2025.
+- S2.P2: refs 3; AR numerals 2017 / EN 2017.
+- S3.P1: refs 2,3,10; AR numerals  / EN .
+- S3.P2: refs 2,3,9; AR numerals  / EN .
+- S3.P3: refs 8; AR numerals 2024 / EN 2024,.
+- S4.P1: refs 1,2; AR numerals 2016 22 / EN 2016, 22.
+- S4.P2: refs 4; AR numerals 100,000 16 200,000 2017 / EN 100,000 16 200,000 2017,.
+- S4.P3: refs 5; AR numerals 2026 / EN 2026,.
+- S5.P1: refs 6; AR numerals 1,786 13,278 14.3 2016 2026 28 / EN 1,786 13,278 14.3 2016, 2026 28.
+- S5.P2: refs 7; AR numerals 2017 / EN 2017.
+- S6.P1: refs analytical proposal; AR numerals  / EN .
+- S6.P2: refs 1,2,3,5,6,8; AR numerals 10 / EN 10.
+- S7.P1: refs analytical proposal; AR numerals  / EN .
+- S7.P2: refs analytical proposal; AR numerals  / EN .
+- S8.P1: refs analytical proposal; AR numerals  / EN .
+- Dates and numbers: 2016 alpha; May 2016 start; 5 Feb 2026 12 billion; 28 Dec 2026 14.3 billion, 13,278 services, 1,786 organizations; 16 Nov 2017 100,000 beta and 200,000 by article date; 2017 independent audit and 2024 policy. Numeric meaning audited; Arabic spelled-out quantities (seven pillars, ten years) equivalent. No unsupported causality.
+- Video label, disclaimer, source list, metadata and cover description will be localized and consistent.

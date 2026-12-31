@@ -1,0 +1,31 @@
+{
+  "checked_at": "2026-12-30T03:56:30Z",
+  "final_head": "8f6059108eba5345b227d750f4f81262d2f6837a",
+  "actions": {
+    "site_health": 52674425976,
+    "arabic_gate": 52674426017,
+    "disclaimer": 52674426001,
+    "date_integrity": 52674426056,
+    "sitemap": 52674425989,
+    "social_cards": 52674425932
+  },
+  "pages": {
+    "run_id": 52674424153,
+    "conclusion": "success"
+  },
+  "live_verification": {
+    "ar": true,
+    "en": true,
+    "index_ar": true,
+    "index_en": true,
+    "images": "1200x630",
+    "pillars": 8,
+    "canonical_hreflang_og_twitter_schema": true
+  },
+  "followups": {
+    "tts": "pending",
+    "video_playback": "not_verified",
+    "mobile": "not_verified",
+    "social_crawler": "not_verified"
+  }
+}

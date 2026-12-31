@@ -1,0 +1,26 @@
+{
+  "slug": "case-uae-mohre-ai-work-permit-quota-allocation",
+  "date": "2026-12-30",
+  "stages": [
+    {
+      "name": "candidate_scan",
+      "status": "complete"
+    },
+    {
+      "name": "evidence_pack",
+      "status": "complete"
+    },
+    {
+      "name": "drafts",
+      "status": "complete"
+    },
+    {
+      "name": "quality_gate",
+      "status": "pass"
+    }
+  ],
+  "notes": [
+    "Evidence is sufficient for publication with explicit limits.",
+    "TTS remains a separate pending follow-up under 25 Nov continuity rule."
+  ]
+}

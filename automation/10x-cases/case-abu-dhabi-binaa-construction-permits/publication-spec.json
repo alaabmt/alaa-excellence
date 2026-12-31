@@ -1,0 +1,43 @@
+{
+  "slug": "case-abu-dhabi-binaa-construction-permits",
+  "status": "editorial_preparation_only",
+  "date": null,
+  "date_rule": "Assign actual first publication date only after first eligible local date and duplicate check. No future date or gate bypass.",
+  "arabic": {
+    "title": "كيف أعادت أبوظبي تصميم رحلة ترخيص البناء عبر منصة «بناء»؟",
+    "lead": "من تداول المخططات بين جهات متعددة إلى مراجعة هندسية مدعومة ببيانات مشتركة وفحص آلي: كيف يمكن اختصار زمن الترخيص من دون اختصار مسؤولية الرقابة؟",
+    "description": "كيف أعادت أبوظبي تنظيم مراجعات تصاريح البناء عبر منصة بناء، وما الذي تعنيه النتائج المعلنة لزمن الترخيص وإعادة تقديم الطلبات؟",
+    "teaser": "ماذا يتغير عندما تصبح بيانات التصميم مورداً مشتركاً للجهات بدلاً من ملف ينتقل بينها؟",
+    "cover_title": "بناء: إعادة تصميم رحلة الترخيص",
+    "cover_subtitle": "بيانات مشتركة وفحص هندسي مبكر",
+    "cover_evidence": "57% انخفاض متوسط زمن إصدار تصريح الفيلا — بحسب الدائرة",
+    "cover_alt": "رسم مفاهيمي أصلي يربط نموذج مبنى رقمياً بجهات المراجعة الهندسية، مع مؤشر زمن إصدار تصريح الفيلا كما أفادت الدائرة."
+  },
+  "english": {
+    "title": "How Abu Dhabi is redesigning building permits through BINAA",
+    "lead": "Instead of moving plans from one authority to the next, the emirate is building a shared digital environment for engineering reviews. Can it shorten the journey without weakening oversight?",
+    "description": "How Abu Dhabi is redesigning building permit reviews through BINAA, and what its reported improvements in permit times and resubmissions mean.",
+    "teaser": "What changes when design data become a shared resource for the authorities reviewing an application?",
+    "cover_title": "BINAA: Redesigning building permits",
+    "cover_subtitle": "Shared data and earlier technical checks",
+    "cover_evidence": "57% shorter average villa permit issuance time — DMT report",
+    "cover_alt": "Original conceptual illustration linking a digital building model to technical reviewing authorities, with DMT's reported villa permit issuance time indicator."
+  },
+  "cover": {
+    "concept": "Original editorial diagram: digital building model on left, shared project data at centre, three abstract review nodes and accountable approval on right; no logos or official photos; navy and gold system, complete brand and author name in each language; 1200x630 in existing generator; check byte ceiling and narrow display per standard.",
+    "numeric_claim": "E3; if attribution cannot fit clearly, omit metric rather than simplify misleadingly"
+  },
+  "video": {
+    "preferred": "https://www.youtube.com/watch?v=oT9C8BK0AMc",
+    "fallback": "https://www.youtube.com/watch?v=Yziuiq5Fot0",
+    "status": "official channel and metadata verified; playback and embed NOT VERIFIED; validate actual video or omit following guide",
+    "placement": "after question, before disclaimers/references"
+  },
+  "technical_pending": [
+    "Generate speech layer and verify it per standard",
+    "Prepare AR/EN HTML, index cards, date ledger, sitemap, social card manifest/generator and metadata using existing site template",
+    "Calculate post-script reading times per language and match cards",
+    "Run existing manual_qa build, inspect screenshots and assets, check release eligibility; use current release workflow only after PASS",
+    "Follow final content head, Actions and Pages, verify public pages and indexes, cover images and metadata. No alternate publishing path."
+  ]
+}
