@@ -1,9 +1,17 @@
-import numpy as np, wave
-SR=44100; D=102.6; N=int(SR*D); r=np.random.default_rng(12)
+import json, os, wave
+import numpy as np
+SR=44100; D=60.0; N=int(SR*D); r=np.random.default_rng(12)
 mus=np.zeros(N); fx=np.zeros(N); T=np.arange(N)/SR
 def x(d): return np.arange(int(d*SR))/SR
 def smooth(s,k): return np.convolve(s,np.ones(k)/k,'same')
+SEG=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'timing.json')))
+def scene_to_voice(u):   # effects are listed in scene time; cut parts have no sound
+    for a,b,c,d in SEG:
+        if c<=u<d: return a+(u-c)*(b-a)/(d-c)
 def put(buf,at,sig):
+    if buf is fx:
+        at=scene_to_voice(at)
+        if at is None: return
     a=int(at*SR); n=min(len(sig),N-a)
     if n>0: buf[a:a+n]+=sig[:n]
 f=lambda m:440*2**((m-69)/12)
@@ -16,9 +24,9 @@ BAR=4.0
 # the narration already carries its own bed: keep the music very quiet and the effects few
 for i in range(int(D/BAR)+1):
     s=i*BAR
-    ch=([50,53,57],[46,50,53],[43,46,50],[45,49,52])[i%4] if s<86 else ([53,57,60],[50,53,57])[i%2]
+    ch=([50,53,57],[46,50,53],[43,46,50],[45,49,52])[i%4] if s<52 else ([53,57,60],[50,53,57])[i%2]
     for m in ch: pad(s,BAR,m,.05)
-    if s>=86:
+    if s>=52:
         for beat,deg in [(0,2),(1.5,1),(2.5,0)]: piano(s+beat,ch[deg]+24,.11)
 def thud(fr,amp,d=.35): t=x(d); return amp*(np.sin(2*np.pi*fr*t*(1-t))*np.exp(-t*14)+smooth(r.standard_normal(len(t)),30)*np.exp(-t*28))
 def noise(d,amp,k): t=x(d); return amp*smooth(r.standard_normal(len(t)),k)*np.sin(np.pi*t/d)**2*3

@@ -9,7 +9,7 @@ work=$(mktemp -d); trap 'rm -rf "$work"' EXIT
 case $story in
   crow)   dur=97;    py=(music.py sfx.py); music=music.wav;  sfx=sfx_full.wav; mv=0.24; sv=0.42 ;;
   rabbit) dur=57.45; py=(audio.py);        music=rmusic.wav; sfx=rsfx.wav;     mv=0.20; sv=0.40 ;;
-  warning) dur=102.6; py=(audio.py);      music=wmusic.wav; sfx=wsfx.wav;     mv=0.07; sv=0.22 ;;
+  warning) dur=60; py=(audio.py);      music=wmusic.wav; sfx=wsfx.wav;     mv=0.07; sv=0.22 ;;
   *) echo "unknown story: $story" >&2; exit 1 ;;
 esac
 for f in "${py[@]}"; do (cd "$work" && python3 "$here/$story/$f"); done

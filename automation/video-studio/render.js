@@ -4,7 +4,7 @@ const {chromium}=require('playwright'),fs=require('fs'),{spawn}=require('child_p
 const STORIES={
  crow:{fps:24,dur:97,files:['common/engine.js','crow/rig.js','crow/style2d.js','crow/scenes-1.js','crow/scenes-2.js']},
  rabbit:{fps:30,dur:57.45,files:['common/engine.js','rabbit/art.js','rabbit/scenes.js']},
- warning:{fps:30,dur:102.6,files:['common/engine.js','rabbit/art.js','warning/art.js','warning/scenes.js']}};
+ warning:{fps:30,dur:60,files:['common/engine.js','rabbit/art.js','warning/art.js','warning/scenes.js']}};
 (async()=>{
  const [name,mode,...args]=process.argv.slice(2),S=STORIES[name];
  if(!S||!['stills','video'].includes(mode))throw new Error('usage: node render.js <crow|rabbit|warning> <stills t...|video out.mp4>');
