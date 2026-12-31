@@ -47,3 +47,7 @@
 ### أرشيف Google Drive (طلب المالك، 29 ديسمبر 2026)
 المجلد «هندسة الوقاية»: https://drive.google.com/drive/folders/1n3cuiDRpKz0pSDFjiPsqTfvllPNfMPD7 — لكل حلقة مجلد `NN — العنوان المشكول — V1` بالملفات: E0N-V1.mp4، cover.png، narration-original.mp3، script.txt، source.zip، video-QA.md، سجل-الحلقة.md، نصوص-النشر.md، SHA256SUMS.txt.
 موصل Drive يرفض ما يزيد على نحو 7 ميجابايت، فتُرفع نسخة E0N-V1-drive.mp4 من `episodes/drive_encode.sh` (أقل من 7 ميجابايت بالأبعاد نفسها) في كل تشغيل، دون انتظار المالك. استعمل disableConversionToGoogleType=true لكل الملفات (الصور تتحول إلى مستند بدونه).
+
+### الحلقة 4 — مصنع تعليب الجاك فروت (31 ديسمبر 2026): النص جاهز، والصوت والفيديو لم يُنتجا
+المقال: article-preventive-engineering-jackfruit-canning-fmea (مسودة). النص: episodes/04-jackfruit/jackfruit_script_ar_v1_tts.txt، روجع مرتين وطُبقت الملاحظات.
+السبب: رصيد ElevenLabs 139 وحدة في 31 ديسمبر، واللقطة تحتاج نحو 980. التجديد 21 يناير 2027 أو إذا أضاف المالك رصيدًا.
