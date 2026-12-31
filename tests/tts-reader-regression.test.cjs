@@ -12,25 +12,26 @@ function extract(start, end) {
   return source.slice(i, j);
 }
 
-function element(tag, text) {
+function element(tag, text, spoken = null) {
   const classes = new Set();
   return {
     textContent: text, innerText: text,
     matches: (selector) => selector.split(',').includes(tag),
-    closest: () => null, querySelectorAll: () => [], getAttribute: () => null,
+    closest: () => null, querySelectorAll: () => [], getAttribute: (name) => name === 'data-tenx-speech' ? spoken : null,
+    hasAttribute: (name) => name === 'data-tenx-speech' && spoken !== null,
     querySelector: () => null,
     classList: { add: (name) => classes.add(name), remove: (name) => classes.delete(name), contains: (name) => classes.has(name) }
   };
 }
 
-function speechSegments(children, pagePath = '/article-test.html') {
+function speechSegments(children, pagePath = '/article-test.html', english = true) {
   const h1 = element('h1', 'Main title'), lead = element('p', 'First introduction');
   const document = { querySelector: (selector) => selector.startsWith('.case-hero h1') ? h1 : lead };
   const cleanText = (x) => String(x || '').replace(/\s+/g, ' ').trim();
   const getVisibleSpeechText = (el) => cleanText(el.innerText);
-  const fn = new Function('document', 'cleanText', 'getVisibleSpeechText', 'path',
+  const fn = new Function('document', 'cleanText', 'getVisibleSpeechText', 'path', 'IS_ENGLISH_PAGE',
     'return (' + extract('  function buildSpeechSegments(article) {', '  function getReadingText(article) {').trim() + ');'
-  )(document, cleanText, getVisibleSpeechText, pagePath);
+  )(document, cleanText, getVisibleSpeechText, pagePath, english);
   return fn({ querySelectorAll: () => children });
 }
 
@@ -73,7 +74,7 @@ function makePlayer(segments, options = {}) {
   const floatingLabel = { textContent: '' }, status = { textContent: '' };
   const synth = {
     speaking: false, paused: false, current: null, spoken: [], cancelCount: 0,
-    getVoices() { return [{ lang: 'en-US' }]; },
+    getVoices() { return options.voices ?? [{ lang: 'en-US', name: 'English primary' }]; },
     addEventListener() {},
     cancel() {
       this.cancelCount++;
@@ -83,7 +84,7 @@ function makePlayer(segments, options = {}) {
       this.lastCanceled = this.current;
       this.current = null;
     },
-    speak(utterance) { this.spoken.push(utterance); this.speaking = true; this.current = utterance; },
+    speak(utterance) { this.spoken.push(utterance); this.speaking = true; this.current = utterance; if (!options.deferStart) utterance.onstart?.(); },
     pause() { throw Error('Must not use unreliable native pause'); },
     resume() { throw Error('Must not use unreliable native resume'); }
   };
@@ -97,7 +98,7 @@ function makePlayer(segments, options = {}) {
   )(
     synth, play, stop, speed, status, floating, floatingLabel,
     floatingPause, floatingStop, floatingSpeed, Utterance,
-    { querySelectorAll: () => [] }, window, true, (en) => en, {},
+    { querySelectorAll: () => [] }, window, options.english !== false, (en, ar) => options.english === false ? ar : en, {},
     () => segments
   );
   return {
@@ -187,12 +188,73 @@ test('long Arabic and English text uses bounded playback chunks when voices omit
     'هذه تجربة طويلة للتحقق من قدرة الاستماع على استئناف النص من موضع قريب بدلاً من البدء من أول المقال '.repeat(3),
     'This long sentence verifies that the reader resumes close to the place where it was interrupted '.repeat(3)
   ]) {
-    const sections = speechSegments([element('p', sentence)]).map((x) => x.text);
+    const sections = speechSegments([element('p', sentence)], '/article-test.html', /^[A-Za-z]/.test(sentence)).map((x) => x.text);
     const content = sections.slice(2); // Exclude the page title and lead.
     assert.ok(content.length >= 4);
     assert.ok(content.every((chunk) => chunk.trim().split(/\s+/u).length <= 8));
     assert.equal(content.join(' '), sentence.trim());
   }
+});
+
+test('vocalized Arabic keeps a complete sentence instead of creating artificial word stops', () => {
+  const sentence = 'هذه تجربة طويلة للتحقق من أن القراءة تقف عند نهاية الجملة وليس وسط العبارة المتصلة.';
+  const segments = speechSegments([element('p', sentence, sentence)], '/case-test.html', false);
+  assert.ok(segments.some(s => s.text === sentence));
+});
+
+test('a failed preferred voice retries a same-language voice at the current segment', () => {
+  const p = makePlayer([paragraph('First sentence.'), paragraph('Second sentence.')], {voices: [
+    { lang: 'en-US', voiceURI: 'primary' }, { lang: 'fr-FR', voiceURI: 'wrong-language' }, { lang: 'en-GB', voiceURI: 'secondary' }
+  ]});
+  p.play.click();
+  p.synth.current.onend();
+  const bad = p.synth.current;
+  bad.onerror({error: 'voice-unavailable'});
+  assert.equal(p.synth.current.voice.voiceURI, 'secondary');
+  assert.equal(p.synth.current.text, 'Second sentence.');
+  bad.onend();
+  assert.equal(p.player.state().index, 1);
+});
+
+test('Arabic bare-language voice is selected; unrelated voices are never explicitly assigned', () => {
+  const p = makePlayer([paragraph('اختبار القراءة')], {english: false, voices: [
+    { lang: 'en-US', voiceURI: 'english' }, { lang: 'ar', voiceURI: 'arabic' }
+  ]});
+  p.play.click();
+  assert.equal(p.synth.current.voice.voiceURI, 'arabic');
+  assert.equal(p.synth.current.lang, 'ar');
+});
+
+test('unavailable voices fall back to browser default with correct language, then give an actionable error', () => {
+  const p = makePlayer([paragraph('اختبار القراءة')], {english: false, voices: [{lang: 'en-US'}]});
+  p.play.click();
+  assert.equal(p.synth.current.voice, undefined);
+  assert.equal(p.synth.current.lang, 'ar-AE');
+  p.synth.current.onerror({error: 'language-unavailable'});
+  assert.equal(p.player.state().speaking, false);
+  assert.match(p.status.textContent, /فعّل صوتاً عربياً/);
+});
+
+test('no start event never claims playing: watchdog tries a substitute voice and eventually resets', () => {
+  const p = makePlayer([paragraph('First sentence.')], {deferStart: true, voices: [{lang: 'en-US', voiceURI:'primary'}]});
+  p.play.click();
+  assert.equal(p.status.textContent, 'Starting narration…');
+  p.runTimers();
+  assert.equal(p.synth.spoken.length, 2);
+  assert.equal(p.synth.current.voice, undefined);
+  p.runTimers();
+  assert.equal(p.player.state().speaking, false);
+  assert.match(p.status.textContent, /could not start/);
+});
+
+test('a late completion from the preceding utterance cannot skip a segment', () => {
+  const p = makePlayer([paragraph('First.'), paragraph('Second.'), paragraph('Third.')]);
+  p.play.click();
+  const first = p.synth.current;
+  first.onend();
+  first.onend();
+  assert.equal(p.player.state().index, 1);
+  assert.equal(p.synth.current.text, 'Second.');
 });
 
 test('pause after several completed chunks resumes the active checkpoint, not the article heading', () => {

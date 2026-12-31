@@ -196,10 +196,10 @@
     const speed = bar.querySelector('.tenx-speed');
     const status = bar.querySelector('.tenx-audio-status');
     const synth = window.speechSynthesis;
-    if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') {
+    if (!synth || typeof synth.speak !== 'function' || typeof SpeechSynthesisUtterance === 'undefined') {
       play.disabled = true;
       speed.disabled = true;
-      status.textContent = ui('Audio playback is not supported in this browser.', 'ميزة الاستماع غير مدعومة في هذا المتصفح.');
+      status.textContent = ui('This browser does not support article narration. Try a browser or device with text-to-speech support.', 'لا يدعم هذا المتصفح قراءة المقال صوتياً. جرّب متصفحاً أو جهازاً يدعم تحويل النص إلى صوت.');
       return;
     }
 
@@ -229,6 +229,18 @@
     let runToken = 0;
     let spokenOffset = 0;
     let pendingSpeechStart = null;
+    let startWatchdog = null;
+    const failedVoices = new Set();
+    const preferredLanguages = IS_ENGLISH_PAGE ? ['en-us', 'en-gb'] : ['ar-ae', 'ar-sa'];
+    const languagePrefix = IS_ENGLISH_PAGE ? 'en' : 'ar';
+    const defaultLanguage = IS_ENGLISH_PAGE ? 'en-US' : 'ar-AE';
+    const voiceKey = (voice) => voice ? (voice.voiceURI || `${voice.name || ''}:${voice.lang}`) : '__browser_default__';
+    const normalizedLanguage = (voice) => String(voice?.lang || '').toLowerCase().replace(/_/g, '-');
+
+    const clearWatchdog = () => {
+      if (startWatchdog !== null) window.clearTimeout(startWatchdog);
+      startWatchdog = null;
+    };
 
     const clearPendingStart = () => {
       if (pendingSpeechStart !== null) window.clearTimeout(pendingSpeechStart);
@@ -238,17 +250,34 @@
       // Invalidate callbacks before cancel(): some engines emit a late onend.
       runToken += 1;
       clearPendingStart();
-      synth.cancel();
+      clearWatchdog();
+      try { synth.cancel(); } catch (_) { /* An unavailable speech service may also reject cancel. */ }
     };
 
+    const voiceCandidates = () => {
+      let voices = [];
+      try { voices = Array.from(synth.getVoices() || []); } catch (_) { /* Voice enumeration is not universal. */ }
+      const sameLanguage = voices.filter((v) => normalizedLanguage(v).split('-')[0] === languagePrefix);
+      const rank = (v) => {
+        const preferred = preferredLanguages.indexOf(normalizedLanguage(v));
+        return (preferred < 0 ? 2 : preferred) * 4 + (v.localService === false ? 2 : 0) + (v.default ? 0 : 1);
+      };
+      const seen = new Set();
+      // Never explicitly pick a different-language voice; the retry handler bounds attempts.
+      return [...sameLanguage.sort((a, b) => rank(a) - rank(b)), null].filter((v) => {
+        const key = voiceKey(v);
+        if (seen.has(key)) return false;
+        seen.add(key);
+        return true;
+      });
+    };
     const pickVoice = () => {
-      const voices = synth.getVoices();
-      chosenVoice = IS_ENGLISH_PAGE
-        ? (voices.find((v) => /^en[-_]US$/i.test(v.lang)) || voices.find((v) => /^en[-_]GB$/i.test(v.lang)) || voices.find((v) => /^en[-_]/i.test(v.lang)) || null)
-        : (voices.find((v) => /^ar[-_]AE$/i.test(v.lang)) || voices.find((v) => /^ar[-_]SA$/i.test(v.lang)) || voices.find((v) => /^ar[-_]/i.test(v.lang)) || null);
+      chosenVoice = voiceCandidates().find((v) => !failedVoices.has(voiceKey(v))) ?? null;
     };
     pickVoice();
-    if ('onvoiceschanged' in synth) synth.addEventListener('voiceschanged', pickVoice);
+    if (typeof synth.addEventListener === 'function') synth.addEventListener('voiceschanged', () => {
+      if (!speaking) pickVoice();
+    });
 
     const clearHighlight = () => document.querySelectorAll('.tenx-reading-now').forEach((el) => el.classList.remove('tenx-reading-now'));
     const syncSpeed = (value) => {
@@ -265,6 +294,7 @@
     };
     const reset = () => {
       clearPendingStart();
+      clearWatchdog();
       speaking = false;
       paused = false;
       index = 0;
@@ -279,6 +309,29 @@
       status.textContent = '';
     };
 
+    const failSpeech = (reason) => {
+      cancelCurrentSpeech();
+      reset();
+      const missingVoice = reason === 'voice-unavailable' || reason === 'language-unavailable' || !voiceCandidates().some(Boolean);
+      status.textContent = missingVoice
+        ? ui('No working English voice is available. Enable an English text-to-speech voice in your device settings, or try another browser.', 'لا يتوفر صوت عربي يعمل على هذا الجهاز. فعّل صوتاً عربياً لتحويل النص إلى كلام في إعدادات الجهاز، أو جرّب متصفحاً آخر.')
+        : ui('The speech service could not start. Check your device’s text-to-speech settings and try again.', 'تعذر بدء خدمة النطق. تحقّق من إعدادات تحويل النص إلى كلام في جهازك ثم حاول مرة أخرى.');
+    };
+
+    const retrySpeech = (reason, token) => {
+      if (!speaking || paused || token !== runToken) return;
+      failedVoices.add(voiceKey(chosenVoice));
+      const alternatives = voiceCandidates().filter((v) => !failedVoices.has(voiceKey(v)));
+      if (!alternatives.length || failedVoices.size >= 3 || reason === 'not-allowed' || reason === 'audio-busy' || reason === 'audio-hardware') {
+        failSpeech(reason);
+        return;
+      }
+      cancelCurrentSpeech();
+      chosenVoice = alternatives[0];
+      status.textContent = ui('Trying another available voice…', 'تجري محاولة استخدام صوت آخر متاح…');
+      speakCurrent();
+    };
+
     const speakCurrent = () => {
       if (!speaking || paused) return;
       if (index >= segments.length) { reset(); return; }
@@ -289,15 +342,29 @@
         speakCurrent();
         return;
       }
-      setCurrentHighlight();
-      const token = runToken;
+      // Each utterance gets its own token. A late event from a finished or
+      // cancelled utterance must not alter the next segment.
+      const token = ++runToken;
       const startOffset = spokenOffset;
+      clearHighlight();
       const utterance = new SpeechSynthesisUtterance(fullText.slice(startOffset));
-      utterance.lang = chosenVoice?.lang || (IS_ENGLISH_PAGE ? 'en-US' : 'ar-AE');
+      utterance.lang = chosenVoice?.lang || defaultLanguage;
       if (chosenVoice) utterance.voice = chosenVoice;
       utterance.rate = Number(speed.value || 1);
+      let started = false;
+      const markStarted = () => {
+        if (!speaking || paused || token !== runToken || started) return;
+        started = true;
+        clearWatchdog();
+        setCurrentHighlight();
+        status.textContent = IS_ENGLISH_PAGE
+          ? `Playing · ${speed.options[speed.selectedIndex].text}`
+          : `الاستماع جارٍ · ${speed.options[speed.selectedIndex].text}`;
+      };
+      utterance.onstart = markStarted;
       utterance.onboundary = (event) => {
         if (!speaking || paused || token !== runToken || index >= segments.length) return;
+        markStarted();
         if (typeof event.charIndex !== 'number' || event.charIndex < 0) return;
         let wordStart = Math.min(fullText.length - 1, startOffset + event.charIndex);
         // Replay the current word on resume rather than starting in its middle.
@@ -306,25 +373,27 @@
       };
       utterance.onend = () => {
         if (!speaking || paused || token !== runToken) return;
+        clearWatchdog();
         index += 1;
         spokenOffset = 0;
         speakCurrent();
       };
       utterance.onerror = (event) => {
-        if (token !== runToken || event?.error === 'canceled' || event?.error === 'interrupted') return;
-        cancelCurrentSpeech();
-        reset();
-        status.textContent = ui('Audio could not be played on this device.', 'تعذر تشغيل الصوت على هذا الجهاز.');
+        if (!speaking || paused || token !== runToken) return;
+        clearWatchdog();
+        retrySpeech(event?.error || 'synthesis-failed', token);
       };
+      clearWatchdog();
+      status.textContent = ui('Starting narration…', 'جارٍ بدء القراءة الصوتية…');
+      startWatchdog = window.setTimeout(() => {
+        startWatchdog = null;
+        if (!started) retrySpeech('start-timeout', token);
+      }, 8000);
       try {
         synth.speak(utterance);
-        status.textContent = IS_ENGLISH_PAGE
-          ? `Playing · ${speed.options[speed.selectedIndex].text}`
-          : `الاستماع جارٍ · ${speed.options[speed.selectedIndex].text}`;
       } catch (_) {
-        cancelCurrentSpeech();
-        reset();
-        status.textContent = ui('Audio could not be played on this device.', 'تعذر تشغيل الصوت على هذا الجهاز.');
+        clearWatchdog();
+        retrySpeech('synthesis-failed', token);
       }
     };
 
@@ -360,6 +429,8 @@
 
     const start = () => {
       cancelCurrentSpeech();
+      failedVoices.clear();
+      pickVoice(); // Some browsers populate their voice list only after interaction.
       segments = buildSpeechSegments(article);
       if (!segments.length) {
         status.textContent = ui('No readable text was found.', 'لا يوجد نص قابل للقراءة.');
