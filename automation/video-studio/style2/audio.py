@@ -1,7 +1,7 @@
 # Effects matched to the acting. Usage: python3 motion_audio.py <1|2|3>  -> fx.wav
 import sys, os, numpy as np, wave
 n=int(sys.argv[1]);STORY=os.environ.get('STORY');HERE=os.path.dirname(os.path.abspath(__file__))
-V={'salem':{1:47.1,2:44.9,3:54.7},'warfarin':{3:109.2},'nasser':{3:102.8}}.get(STORY,{1:36.52,2:42.55,3:41.8})[n]
+V={'salem':{1:47.1,2:44.9,3:54.7},'warfarin':{3:109.2},'nasser':{3:102.8},'maha':{3:141.9}}.get(STORY,{1:36.52,2:42.55,3:41.8})[n]
 sr=44100;N=int((V+3.6)*sr);b=np.zeros(N);r=np.random.default_rng(4)
 def add(t,x,v):
     i=int(t*sr);x=x[:max(0,N-i)];b[i:i+len(x)]+=x*v
