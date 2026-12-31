@@ -43,5 +43,5 @@ function thumb(n){g=X;X.setTransform(1,0,0,1,0,0);
  if(n===3){land('day',960);dam(0,1,640,1420);glow(540,900,700,'#ffd36a',.5);lion(400,1640,1.0,{t:1,mood:'sad',tilt:.16,hy:40});rock(840,1680,1.4);sparrow(840,1420,1.0,{t:1,dir:-1,mood:'calm'});sparkle(1,560,1100,330,14)}
  X.fillStyle=lg(0,0,0,700,[[0,'rgba(5,8,20,.92)'],[.7,'rgba(5,8,20,.5)'],[1,'rgba(5,8,20,0)']]);X.fillRect(0,0,W,700);
  X.fillStyle=lg(0,1500,0,1920,[[0,'rgba(5,8,20,0)'],[1,'rgba(5,8,20,.9)']]);X.fillRect(0,1500,W,420);
- outlined('حكايا تميّز',540,310,58,'#ffd36a');fit(['آخر تحذير','كلّنا رأينا الشرخ','شكراً لأنك أخبرتني'][n-1],540,470,150,980,'#fff');
+ outlined('حكايا تميّز',540,310,58,'#ffd36a');fit('آخر تحذير',540,470,170,980,'#fff');
  inkParts([{p:E(540,1790-90,118,118),c:'#ffd36a'}],16);g.fillStyle=INK;g.font='800 160px sans-serif';g.textAlign='center';g.textBaseline='middle';g.direction='ltr';g.fillText(String(n),540,1708)}
