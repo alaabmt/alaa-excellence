@@ -7,7 +7,7 @@ function label(t,x,y,size,col='#fff',w=0){g.direction='rtl';g.textAlign='center'
 function shell(o={}){const w=o.wall||['#f3f6f5','#e2eae9'],top=400,fl=1290,n=o.night;
  // ceiling
  fill(P(`M0 0H1080V${top}H0Z`),lg(0,0,0,top,n?['#c9d3d8','#dfe6e8']:['#e6ecee','#fafcfc']));for(const x of [-900,-380,140,940,1460,1980])line(`M${x} 0L${mix(x,VP[0],.42)} ${top}`,3,'rgba(120,140,150,.22)');
- for(const [x0,x1,y0,y1] of [[230,850,60,150],[318,762,236,292]]){const s=y=>(y/ top)*.42,L=(x,y)=>mix(x,VP[0],s(y)*.4);const q=poly([L(x0,y0),y0],[L(x1,y0),y0],[L(x1,y1)-14,y1],[L(x0,y1)+14,y1]);g.save();g.shadowColor='rgba(255,255,255,1)';g.shadowBlur=60;fill(q,'#ffffff');g.restore();line(q,5,'#c3ced3')}
+ if(o.panels!==false)for(const [x0,x1,y0,y1] of [[230,850,60,150],[318,762,236,292]]){const s=y=>(y/ top)*.42,L=(x,y)=>mix(x,VP[0],s(y)*.4);const q=poly([L(x0,y0),y0],[L(x1,y0),y0],[L(x1,y1)-14,y1],[L(x0,y1)+14,y1]);g.save();g.shadowColor='rgba(255,255,255,1)';g.shadowBlur=60;fill(q,'#ffffff');g.restore();line(q,5,'#c3ced3')}
  // wall, frieze, wainscot, rail
  fill(P(`M0 ${top}H1080V${fl}H0Z`),lg(0,top,0,fl,n?['#dfe7ea','#cdd8dc']:w));fill(P(`M0 ${top}H1080V${top+12}H0Z`),'rgba(90,110,120,.28)');
  if(o.frieze!==false){const y=top+44;fill(P(`M0 ${y-24}H1080V${y+24}H0Z`),o.band||'#1f7f86');for(let x=24;x<1100;x+=48){fill(poly([x,y-17],[x+17,y],[x,y+17],[x-17,y]),'#e9c987');fill(poly([x,y-8],[x+8,y],[x,y+8],[x-8,y]),o.band||'#1f7f86')}line(`M0 ${y-26}H1080M0 ${y+26}H1080`,3,'#c9a55e')}
@@ -54,7 +54,7 @@ function drip6(x){line(`M${x} 1500V700Q${x} 660 ${x+34} 660Q${x+58} 660 ${x+58} 
 function bed6(o={}){const t=window.T;g.save();g.filter='blur(16px)';fill(E(500,1580,440,24),'rgba(30,40,60,.4)');g.restore();for(const x of [150,850]){line(`M${x} 1440V1540`,16,'#9aa8b0');fill(E(x,1558,24,24),'#39444b');fill(E(x,1558,10,10),'#c6d0d6')}
  form(P('M66 1130Q66 1106 92 1106H128V1470H66Z'),['#e8c79b','#c2976a','#86643f'],[66,1106,62,364],.6);form(P('M906 1250H958Q972 1250 972 1270V1470H906Z'),['#e8c79b','#c2976a','#86643f'],[906,1250,66,220],.6);form(P('M110 1392H930V1452H110Z'),['#f2f6f8','#c8d3d9','#87959d'],[110,1392,820,60],.5);form(P('M118 1336Q118 1318 140 1318H930V1400H118Z'),['#ffffff','#e6eef2','#b0c0c9'],[118,1318,812,82],.5);
  form(P('M118 1190Q112 1148 160 1150L282 1206Q322 1284 290 1330H128Z'),['#ffffff','#e9f0f4','#b4c4cd'],[112,1150,200,180],.7);
- g.save();g.beginPath();g.rect(0,900,640,480);g.clip();g.translate(452,1300);g.rotate(-1.12);fig3('patient',{x:0,floor:236,k:1,bare:1,hF:o.hand||[66,-250],hB:o.hand2||[70,-230],brow:o.brow||[-.5,.6],smile:o.smile??-.4,look:[.5,.2],lid:clamp((o.lid??.2)+blinkAt(t,.3)*.7),tilt:o.tilt||0,mouth:o.mouth||0,gF:.4,gB:.4});g.restore();
+ g.save();g.beginPath();g.rect(0,880,640,500);g.clip();g.translate(452,1300);g.rotate(-1.12);fig3(o.who||'patient',{x:0,floor:236,k:1,bare:1,beads:false,hF:o.hand||[66,-250],hB:o.hand2||[70,-230],brow:o.brow||[-.5,.6],smile:o.smile??-.4,look:[.5,.2],lid:clamp((o.lid??.2)+blinkAt(t,.3)*.7),tilt:o.tilt||0,mouth:o.mouth||0,gF:.4,gB:.4});g.restore();
  form(P('M386 1270Q640 1196 936 1268V1420H386Z'),['#7cc4d6','#4d9bb2','#24596b'],[386,1210,550,210],1);form(P('M380 1262Q400 1236 440 1240Q640 1190 936 1262V1304Q640 1238 384 1312Z'),['#ffffff','#e6eef2','#b0c0c9'],[380,1200,556,112],.5);fold('M500 1310Q530 1366 512 1414',8,.24);fold('M720 1290Q752 1350 738 1414',8,.24);
  for(const x of [520,600,680,760])line(`M${x} 1350V1420`,9,'#dfe7eb');form(P('M496 1338H784V1356H496Z'),['#ffffff','#d5dfe4','#93a2aa'],[496,1338,288,18],.3)}
 // ---- offices
