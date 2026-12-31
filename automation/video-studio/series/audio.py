@@ -29,7 +29,11 @@ else:
     for i in range(8): put(31.4+i*.2,thud(110,.35))
     chime(38.5,84)
 for i in range(3): put(V+.15+i*.12,thud(520,.3,.12))
-chime(V+.5,79,.22)
+# the series signature: the same three notes open and close every video
+def sting(at,amp):
+    for i,m in enumerate((74,81,86)):
+        t=x(.7 if i<2 else 1.1); put(at+i*.13,amp*np.minimum(t/.006,1)*np.exp(-t*5)*(np.sin(2*np.pi*440*2**((m-69)/12)*t)+.3*np.sin(4*np.pi*440*2**((m-69)/12)*t)))
+sting(0,.28); sting(V+.15,.55)
 b=fx*np.clip((D-x(D)[:N])/.3,0,1); b=b/np.abs(b).max()*.8
 with wave.open('fx.wav','wb') as w:
     w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((b*32767).astype('<i2').tobytes())

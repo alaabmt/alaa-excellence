@@ -65,4 +65,4 @@ function frame(t){const n=window.EP,v=EPVOICE[n];g=X;X.setTransform(1,0,0,1,0,0)
  if(n===1)ep1(t);else S2[n].find(s=>t<s[1])[2](t);X.setTransform(1,0,0,1,0,0);g=X;
  X.save();X.globalCompositeOperation='overlay';X.globalAlpha=.2;X.fillStyle=X.createPattern(grain,'repeat');X.fillRect(0,0,W,H);X.restore();
  X.fillStyle=rg(540,960,1200,[[0,'rgba(0,0,0,0)'],[.55,'rgba(0,0,0,0)'],[1,'rgba(4,3,10,.6)']]);X.fillRect(0,0,W,H);
- epCaption(t,n);if(t<2.4){g.save();g.globalAlpha=1-ph(t,2,2.4);outlined(`الحلقة ${n} من 3`,540,1700,66,'#ffd36a');g.restore()}}
+ epCaption(t,n);brandBar(1820);if(t<2.4){g.save();g.globalAlpha=1-ph(t,2,2.4);outlined(`الحلقة ${n} من 3`,540,1700,66,'#ffd36a');g.restore()}}
