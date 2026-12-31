@@ -29,13 +29,15 @@ function city(y=0){house(-40,560+y,260,640,'#23222f',.3);house(190,700+y,250,500
 function ground(){fill(P('M0 1200H1080V1920H0Z'),lg(0,1200,0,1920,['#34313c','#141319']));for(let y=1215,r=0;y<1920;y+=34+r*3,r++)for(let x=-(r%2)*40;x<1080;x+=86+r*5){g.fillStyle=`rgba(255,255,255,${U(.02,.07)})`;g.beginPath();g.roundRect(x+4,y,76+r*5,26+r*3,9);g.fill()}fill(P('M0 1196h1080v14H0Z'),'#57525e')}
 function room(wall){fill(P('M0 0H1080V1920H0Z'),lg(0,0,0,1400,wall));
  g.save();fill(P('M150 420h780v560h-780Z'),'#0b0b14');g.beginPath();g.rect(150,420,780,560);g.clip();for(let i=0;i<60;i++){g.globalAlpha=U(.3,.9);fill(E(U(150,930),U(430,640),2,2),'#fff')}g.globalAlpha=1;house(150,700,210,300,'#23222f',.45);house(380,620,240,380,'#2c2a38',.4);house(640,760,190,240,'#24232f',.5);house(850,660,200,340,'#2e2b3a',.4);g.restore();
- line('M150 420h780v560h-780Z M540 420V980 M150 690H930',18,'#4a3a44');fill(P('M120 980h840v34h-840Z'),'#5a4750');
+ line('M150 420h780v560h-780Z M410 420V980 M670 420V980',16,'#4a3a44');fill(P('M120 980h840v34h-840Z'),'#5a4750');
  fill(P('M0 1330H1080V1920H0Z'),lg(0,1330,0,1920,['#3a2c30','#171115']));line('M0 1330H1080',10,'#57424a');for(const y of [1420,1540,1700])line(`M0 ${y}H1080`,3,'rgba(0,0,0,.45)')}
+// the house rule: a crescent, never a cross
+function crescent(x,y,r,c){g.save();g.translate(x,y);g.rotate(-.35);const p=new Path2D();p.arc(0,0,r,.62,TAU-.62);p.arc(r*.34,0,r*.74,TAU-.9,.9,true);p.closePath();fill(p,c);g.restore()}
 const places={
  street:()=>{sky();city();ground();fill(P('M958 700h16v560h-16Z'),'#0e0d14');glow(966,690,300,'rgba(255,180,80,.45)');fill(E(966,690,28,34),'#ffd58a')},
- clinic:()=>{room(['#1d2233','#2b3148']);fill(P('M70 180h120v36h-120Z M112 138h36v120h-36Z'),'#3fa46a');glow(540,200,520,'rgba(255,200,120,.28)')},
+ clinic:()=>{room(['#1d2233','#2b3148']);crescent(130,196,62,'#3fb877');glow(540,200,520,'rgba(255,200,120,.28)')},
  home:()=>{room(['#2a1f2e','#40303c']);glow(960,1050,520,'rgba(255,170,80,.35)');fill(P('M930 1060h90l24 80h-138Z'),'#ffcf7a');line('M975 1140V1330',14,'#4a3a44')},
- er:()=>{room(['#14262a','#21393d']);fill(P('M70 180h130v46h-130Z M112 138h46v130h-46Z'),'#d2424c');g.direction='rtl';g.textAlign='center';g.fillStyle='#fff';g.font='800 56px Tajawal';g.fillText('الطوارئ',540,300)}};
+ er:()=>{room(['#14262a','#21393d']);fill(E(135,200,78,78),'#b8323c');crescent(135,200,50,'#ffffff');g.direction='rtl';g.textAlign='center';g.fillStyle='#fff';g.font='800 56px Tajawal';g.fillText('الطوارئ',540,300)}};
 const place=k=>cached('place-'+k,places[k]);
 const dim=a=>{g.fillStyle=`rgba(8,6,16,${a})`;g.fillRect(-540,-960,2160,3840)};
 const red=a=>{g.fillStyle=`rgba(190,30,30,${a})`;g.fillRect(-540,-960,2160,3840)};
@@ -79,7 +81,7 @@ add(2,0,t=>{portrait('mother','home',{mood:'wide',talk:talking(t,0,2.4)},lerp(1.
 const er=(t,o={})=>{place('er');who('doctor',600,1560,{k:1.02,dir:-1,mood:'calm',...o.dr});bed({mood:'sad',...o.fa});who('daughter',920,1690,{k:1,dir:-1,mood:'wide',...o.da})};
 add(2,2.42,t=>{cam(lerp(1,1.08,ph(t,2.4,7)),500,1200,()=>er(t,{dr:{talk:talking(t,4,7),hand:[170,-430]}}));tag('ماذا أخذ غير دوائه؟',450,ph(t,4.3,4.7),gold,76)});
 add(2,6.98,t=>{portrait('daughter','er',{mood:'sad',dir:-1,talk:talking(t,7.2,10),hand:[140,-400]},1);pill(285,1440,1.6);tag('مجرّد مسكّن…',320,ph(t,8.5,8.9),cream,86)});
-add(2,9.98,t=>{portrait('doctor','er',{mood:'sad',talk:talking(t,10.5,15.5)},1);box(220,720,'وارفارين','#c8443c',2);box(860,720,'إيبوبروفين','#3f6fc0',2);if(t>11.5)outlined('+',540,620,150*back(ph(t,11.5,11.9)),gold);tag('يرفع خطر النزيف',330,ph(t,13.2,13.6),coral,86)});
+add(2,9.98,t=>{portrait('doctor','er',{mood:'sad',talk:talking(t,10.5,15.5)},1);box(220,720,'وارفارين','#c8443c',2);box(860,720,'إيبوبروفين','#3f6fc0',2);tag('يرفع خطر النزيف',330,ph(t,13.2,13.6),coral,86)});
 add(2,15.56,t=>{portrait('daughter','er',{mood:'angry',dir:-1,talk:talking(t,15.6,17.8),hand:[150,-440]},lerp(1,1.1,ph(t,15.6,17.8)));tag('لماذا لم تخبرنا؟',320,ph(t,16.1,16.5),coral,92)});
 add(2,17.8,t=>{portrait('doctor','er',{mood:'sad',talk:talking(t,17.8,20.5)},1);bubble2(770,560,240,200,-180,270,ph(t,18.8,19.2),()=>{mini('daughter',0,260,.62,{mood:'happy',dir:-1})});tag('وقلتم: فهمنا',300,ph(t,19.4,19.8),gold,92)});
 add(2,20.46,t=>{cam(1,540,960,()=>consult({dr:{mood:'happy'},mo:{mood:'calm',tilt:t>23.6?nod(t,1):0},da:{mood:'happy',tilt:t>23.6?nod(t):0},fa:{mood:'calm',tilt:t>23.6?nod(t,2):0}}));bubble2(250,640,190,130,-60,200,ph(t,21.1,21.5),()=>{outlined('وصل كلامي',0,-30,46,gold);tick(0,55,.9)});tag('هو ظنّ أنه أوصل',300,ph(t,22,22.4),cream,74);tag('وهم هزّوا رؤوسهم',450,ph(t,23.7,24.1),gold,74)});
@@ -109,3 +111,7 @@ function frame(t){const n=window.EP,v=EPV[n];g.setTransform(1,0,0,1,0,0);window.
  if(t<.5){cover(n);return}if(t>=v+CARD){refCard();return}if(t>=v){endCard(t-v,n);return}
  let sc=SC[n][0];for(const q of SC[n])if(t>=q[0])sc=q;sc[1](t);g.setTransform(1,0,0,1,0,0);
  const since=t-sc[0];const q=g.createRadialGradient(540,1100,500,540,1000,1350);q.addColorStop(0,'rgba(0,0,0,0)');q.addColorStop(1,'rgba(0,0,0,.5)');g.fillStyle=q;g.fillRect(0,0,W,H);if(since<.14&&sc[0]>0){g.fillStyle=`rgba(255,244,220,${.4*(1-since/.14)})`;g.fillRect(0,0,W,H)}brandBar(n)}
+
+// approval sheet for the redrawn cast
+function sheet(){window.T=1;place('clinic');const N=[['doctor','الطبيب',150,1],['daughter','الابنة',410,1],['mother','الأم',670,-1],['father','الأب',930,-1]],z=1.02;
+ N.forEach(([id,n,x,d],i)=>{act(id,{x,floor:1500,k:z,dir:d},[[0,['explain','heart','agree','wave'][i],i===0?{hF:[110,-150],hB:[60,-20]}:i===3?{hF:[120,-190]}:{}]],{seed:i});g.font='800 44px Tajawal';fill(P(`M${x-95} 1590h190v78h-190Z`),'rgba(13,23,48,.92)');line(`M${x-95} 1590h190v78h-190Z`,3,'#c9952b');outlined(n,x,1632,44,'#fff',4)});outlined('الشخصيات بعد التحسين',540,300,72,gold)}

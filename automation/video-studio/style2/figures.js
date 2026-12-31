@@ -5,14 +5,15 @@ const E=(x,y,rx,ry,a=0)=>{const p=new Path2D();p.ellipse(x,y,rx,ry,a,0,TAU);retu
 const lg=(x0,y0,x1,y1,c)=>{const q=g.createLinearGradient(x0,y0,x1,y1);c.forEach((v,i)=>Array.isArray(v)?q.addColorStop(v[0],v[1]):q.addColorStop(i/(c.length-1),v));return q};
 const fill=(p,c)=>{g.fillStyle=c;g.fill(p)};
 // shape with volume: body colour, inner shade on the far side, warm rim on the lit side
+let RIM=[5,.62];
 function solid(p,[mid,dark,light],box,rim=1){const [x,y,w,h]=box;fill(p,lg(x,y,x+w,y+h*.6,[dark,mid,light]));g.save();g.clip(p);
- g.filter='blur(14px)';g.lineWidth=34;g.strokeStyle='rgba(0,0,0,.34)';g.translate(14,-10);g.stroke(p);g.translate(-14,10);g.filter='none';
- if(rim){g.lineWidth=12;g.strokeStyle='rgba(255,196,120,.6)';g.translate(-5,3);g.stroke(p)}g.restore()}
+ const sw=Math.min(30,Math.max(6,Math.min(w,h)*.2));g.filter=`blur(${sw*.42}px)`;g.lineWidth=sw;g.strokeStyle='rgba(28,10,40,.30)';g.translate(sw*.4,-sw*.28);g.stroke(p);g.translate(-sw*.4,sw*.28);g.filter='none';
+ if(rim){g.lineWidth=RIM[0];g.strokeStyle=`rgba(255,206,142,${RIM[1]})`;g.translate(-RIM[0]*.55,RIM[0]*.3);g.stroke(p)}g.restore()}
 // a limb: a tapered capsule through the given points
-function limb(pts,w0,w1,col){const L=[],Rr=[];for(let i=0;i<pts.length;i++){const a=pts[Math.max(0,i-1)],b=pts[Math.min(pts.length-1,i+1)],d=Math.hypot(b[0]-a[0],b[1]-a[1])||1,nx=-(b[1]-a[1])/d,ny=(b[0]-a[0])/d,w=(w0+(w1-w0)*i/(pts.length-1))/2;L.push([pts[i][0]+nx*w,pts[i][1]+ny*w]);Rr.unshift([pts[i][0]-nx*w,pts[i][1]-ny*w])}
+function limb(pts,w0,w1,col,rim=1){const L=[],Rr=[];for(let i=0;i<pts.length;i++){const a=pts[Math.max(0,i-1)],b=pts[Math.min(pts.length-1,i+1)],d=Math.hypot(b[0]-a[0],b[1]-a[1])||1,nx=-(b[1]-a[1])/d,ny=(b[0]-a[0])/d,w=(w0+(w1-w0)*i/(pts.length-1))/2;L.push([pts[i][0]+nx*w,pts[i][1]+ny*w]);Rr.unshift([pts[i][0]-nx*w,pts[i][1]-ny*w])}
  const p=new Path2D();p.moveTo(...L[0]);L.slice(1).forEach(q=>p.lineTo(...q));const e=pts.at(-1),a=Math.atan2(L.at(-1)[1]-e[1],L.at(-1)[0]-e[0]);p.arc(e[0],e[1],w1/2,a,a-Math.PI,true);Rr.slice(1).forEach(q=>p.lineTo(...q));const b=Math.atan2(Rr.at(-1)[1]-pts[0][1],Rr.at(-1)[0]-pts[0][0]);p.arc(pts[0][0],pts[0][1],w0/2,b,b-Math.PI,true);p.closePath();
- const xs=pts.map(q=>q[0]),ys=pts.map(q=>q[1]),x=Math.min(...xs)-w0,y=Math.min(...ys)-w0;solid(p,col,[x,y,Math.max(...xs)+w0-x,Math.max(...ys)+w0-y])}
-const SKIN=['#e9b07a','#b9784a','#ffd6a4'];
+ const xs=pts.map(q=>q[0]),ys=pts.map(q=>q[1]),x=Math.min(...xs)-w0,y=Math.min(...ys)-w0;solid(p,col,[x,y,Math.max(...xs)+w0-x,Math.max(...ys)+w0-y],rim)}
+const SKIN=['#e6b088','#bd8260','#ffd9b6'];
 // o: k, dir (1 faces right), sit, coat, pants, veil, hair, beard, glasses, mood, hand:[x,y] front hand, steth
 function figure(x,floor,o){const k=o.k||1,d=o.dir||1,sit=o.sit,hip=sit?-230:-300,sh=hip-235+(o.bob||0),hy=sh-128,sk=o.skin||SKIN;
  g.save();g.translate(x,floor);g.scale(k*d,k);
@@ -47,4 +48,4 @@ function figure(x,floor,o){const k=o.k||1,d=o.dir||1,sit=o.sit,hip=sit?-230:-300
  arm(-22,coat,o.hand||[112,hip-14]);
  g.restore()}
 function glow(x,y,r,c){const q=g.createRadialGradient(x,y,0,x,y,r);q.addColorStop(0,c);q.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=q;g.fillRect(x-r,y-r,r*2,r*2)}
-function house(x,y,w,h,col,lit){fill(P(`M${x} ${y}h${w}v${h}h${-w}Z`),col);fill(P(`M${x-10} ${y}h${w+20}v16h${-w-20}Z`),'#3a3a4a');for(let i=0;i<Math.floor(w/70);i++)for(let j=0;j<Math.floor(h/95);j++){const wx=x+22+i*70,wy=y+40+j*95,on=R()<lit;fill(P(`M${wx} ${wy}h34v48h-34Z`),on?'#ffb347':'#14141f');if(on){glow(wx+17,wy+24,60,'rgba(255,170,60,.22)');g.strokeStyle='#5a3418';g.lineWidth=4;g.stroke(P(`M${wx+17} ${wy}v48M${wx} ${wy+24}h34`))}}}
+function house(x,y,w,h,col,lit){fill(P(`M${x} ${y}h${w}v${h}h${-w}Z`),col);fill(P(`M${x-10} ${y}h${w+20}v16h${-w-20}Z`),'#3a3a4a');for(let i=0;i<Math.floor(w/70);i++)for(let j=0;j<Math.floor(h/95);j++){const wx=x+22+i*70,wy=y+40+j*95,on=R()<lit;fill(P(`M${wx} ${wy}h34v48h-34Z`),on?'#ffb347':'#14141f');if(on){glow(wx+17,wy+24,60,'rgba(255,170,60,.22)');g.strokeStyle='#5a3418';g.lineWidth=4;g.stroke(P(`M${wx+17} ${wy}v48`))}}}
