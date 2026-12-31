@@ -47,7 +47,7 @@ const K=[
  [94.6,-.9,2.2,13.2,0,1.75,4,46,1],[96.5,.2,2.1,12.4,0,1.75,4,46],[109,.4,2.1,12.2,0,1.75,4,46],
  [109.05,...MAP,1],[121,...MAP]];
 function campos(t){let i=K.length-1;while(i>0&&t<K[i][0])i--;const a=K[i],b=K[i+1];if(!b||b[8])return a.slice(1,8);const u=cl((t-a[0])/(b[0]-a[0])),k=.35*u+.65*u*u*(3-2*u);return[1,2,3,4,5,6,7].map(j=>lerp(a[j],b[j],k))}
-const out3=[[11.61,13.56],[35.71,45.55],[109.04,130]];const inside=t=>!out3.some(([a,b])=>t>=a&&t<b);
+const out3=[[11.61,13.56],[35.71,46.08],[109.04,130]];const inside=t=>!out3.some(([a,b])=>t>=a&&t<b);
 function three(t,o={}){WD.frame(t,campos(t),{inside:inside(t),shake:1,...o});c.drawImage(WD.R.domElement,0,0,W,H)}
 function two(t,o){WD.stage2(t,o);c.drawImage(WD.R.domElement,0,0,W,H)}
 function top(a=1,h=560){A(a,()=>{const g=c.createLinearGradient(0,0,0,h);g.addColorStop(0,rgba(CH,.97));g.addColorStop(.62,rgba(CH,.9));g.addColorStop(1,rgba(CH,0));c.fillStyle=g;c.fillRect(0,0,W,h)})}
