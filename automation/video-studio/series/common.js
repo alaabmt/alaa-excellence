@@ -15,9 +15,11 @@ function monkey(x,y,s,o={}){const t=o.t||0,br=n1(t*2,11)*4,mood=o.mood||'calm',F
 function outlined(s,x,y,size,col='#fff',lw){g.font=`800 ${size}px Tajawal, sans-serif`;g.direction='rtl';g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';g.lineWidth=lw||size*.2;g.strokeStyle=INK;g.strokeText(s,x,y);g.fillStyle=col;g.fillText(s,x,y)}
 function fit(s,x,y,size,max,col){g.font=`800 ${size}px Tajawal, sans-serif`;const w=g.measureText(s).width;outlined(s,x,y,w>max?size*max/w:size,col)}
 
-function brandBar(y){g.fillStyle='rgba(13,23,48,.9)';g.fillRect(150,y-38,780,76);g.strokeStyle='#c9952b';g.lineWidth=4;g.strokeRect(150,y-38,780,76);
- g.textAlign='center';g.textBaseline='middle';g.direction='rtl';g.font='800 40px Tajawal, sans-serif';g.fillStyle='#ffd36a';g.fillText('حكايا تميّز',760,y);
- g.direction='ltr';g.font='800 38px sans-serif';g.fillStyle='#fff';g.fillText('tamayuz10x.com',390,y+2);ell(590,y,8,8,'#c9952b')}
+function brandBar(n){g.fillStyle='rgba(13,23,48,.92)';g.fillRect(130,1712,820,164);g.strokeStyle='#c9952b';g.lineWidth=4;g.strokeRect(130,1712,820,164);
+ g.textAlign='center';g.textBaseline='middle';g.direction='rtl';g.font='800 56px Tajawal, sans-serif';g.fillStyle='#fff';g.fillText('آخر تحذير',590,1756);
+ ell(380,1756,34,34,'#ffd36a');g.direction='ltr';g.textAlign='center';g.textBaseline='middle';g.font='800 46px sans-serif';g.fillStyle=INK;g.fillText(String(n),380,1759);
+ g.direction='rtl';g.font='800 40px Tajawal, sans-serif';g.fillStyle='#ffd36a';g.fillText('تميّز 10X',800,1832);
+ g.direction='ltr';g.font='800 36px sans-serif';g.fillStyle='#fff';g.fillText('www.tamayuz10x.com',420,1835);ell(676,1832,7,7,'#c9952b')}
 // ---------- social row, end card, references ----------
 function iconLike(){path('M-44 -4 H-22 V52 H-44 Z M-14 52 V-2 C8 -18 10 -44 14 -58 C38 -58 40 -30 30 -10 L52 -10 C68 -10 66 14 56 16 C68 24 60 40 50 40 C58 52 44 56 34 52 Z','#fff',INK,7)}
 function iconComment(){path('M-54 -46 H54 Q62 -46 62 -36 V22 Q62 32 52 32 H0 L-32 58 V32 H-52 Q-62 32 -62 22 V-36 Q-62 -46 -54 -46 Z','#fff',INK,7);for(let i=-1;i<2;i++)ell(i*28,-7,9,9,INK)}
@@ -46,5 +48,5 @@ function thumb(n){g=X;X.setTransform(1,0,0,1,0,0);
  if(n===3){land('day',960);dam(0,1,640,1420);glow(540,900,700,'#ffd36a',.5);lion(400,1640,1.0,{t:1,mood:'sad',tilt:.16,hy:40});rock(840,1680,1.4);sparrow(840,1420,1.0,{t:1,dir:-1,mood:'calm'});sparkle(1,560,1100,330,14)}
  X.fillStyle=lg(0,0,0,700,[[0,'rgba(5,8,20,.92)'],[.7,'rgba(5,8,20,.5)'],[1,'rgba(5,8,20,0)']]);X.fillRect(0,0,W,700);
  X.fillStyle=lg(0,1500,0,1920,[[0,'rgba(5,8,20,0)'],[1,'rgba(5,8,20,.9)']]);X.fillRect(0,1500,W,420);
- outlined('حكايا تميّز • الحكاية 002',540,310,58,'#ffd36a');g.strokeStyle='#c9952b';g.lineWidth=8;g.strokeRect(36,36,W-72,H-72);fit('آخر تحذير',540,470,170,980,'#fff');
+ outlined('تميّز 10X • الحكاية 002',540,310,58,'#ffd36a');g.strokeStyle='#c9952b';g.lineWidth=8;g.strokeRect(36,36,W-72,H-72);fit('آخر تحذير',540,470,170,980,'#fff');
  inkParts([{p:E(540,1790-90,118,118),c:'#ffd36a'}],16);g.fillStyle=INK;g.font='800 160px sans-serif';g.textAlign='center';g.textBaseline='middle';g.direction='ltr';g.fillText(String(n),540,1708)}
