@@ -6,7 +6,7 @@ const root=path.join(__dirname,'..');
  const font=fs.readFileSync(require.resolve('@fontsource/tajawal/files/tajawal-arabic-800-normal.woff2')).toString('base64');
  const b=await chromium.launch(),p=await b.newPage();p.on('pageerror',e=>{console.error('PAGE',e.message);process.exit(1)});
  await p.setContent(`<style>@font-face{font-family:Tajawal;font-weight:800;src:url(data:font/woff2;base64,${font})}</style><canvas id=c width=1080 height=1920></canvas>`);
- await p.addScriptTag({content:['common/engine.js','rabbit/art.js','warning/art.js','warning/scenes.js','series/common.js','series/words.js','series/episodes.js'].map(f=>fs.readFileSync(path.join(root,f),'utf8')).join('\n')});
+ await p.addScriptTag({content:['common/engine.js','rabbit/art.js','warning/art.js','warning/scenes.js','series/common.js','series/episodes.js'].map(f=>fs.readFileSync(path.join(root,f),'utf8')).join('\n')});
  if(!process.env.PHOTO)throw new Error('set PHOTO to the presenter photo (square)');
  await p.evaluate(async([src,n])=>{window.EP=n;window.photo=new Image();photo.src=src;await photo.decode();await document.fonts.load('800 80px Tajawal','اترك')},['data:image/jpeg;base64,'+fs.readFileSync(process.env.PHOTO).toString('base64'),+n]);
  const shot=async t=>Buffer.from((await p.evaluate(t=>{frame(t);return cv.toDataURL('image/jpeg',.93)},t)).split(',')[1],'base64');

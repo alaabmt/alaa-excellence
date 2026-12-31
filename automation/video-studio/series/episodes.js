@@ -58,11 +58,9 @@ add(3,37.28,42.04,t=>{const up=ph(t,38,39.5),c=ph(t,40,41.6);cam(lerp(1,1.12,ph(
 add(3,42.04,45.84,t=>{zoom(t,42.04,45.84,1,1.12,540,1200,()=>{team(t,{m1:t>44.2?'soft':'sad',m2:t>43?'soft':'calm',say1:talk(t,44,45.6)*.5,up:t>43.8&&t<45.6})});tag('اشكر أول من يخبرك',720,ph(t,43.1,43.6),'#ffd36a',80)});
 add(3,45.84,99,t=>{zoom(t,45.84,47.1,1,1.08,540,1150,()=>{land('day');lion(360,1700,.9,{t,mood:'happy'});rock(830,1740,1.3);sparrow(830,1495,1.0,{t,dir:-1,mood:'calm'});sparkle(t,540,1100,300,12)});tag('تابع تميّز',700,ph(t,45.9,46.3),'#ffd36a',110)});
 
-function epCaption(t,n){const L=EPW[n];let i=-1;while(i+1<L.length&&L[i+1][0]<=t)i++;if(i<0)return;const [a,w,b]=L[i];if(t>b+.7)return;const k=.82+.18*back((t-a)/.14);
- X.save();X.translate(540,370);X.scale(k,k);g=X;outlined(w,0,0,112,'#fff',22);X.restore()}
 function frame(t){const n=window.EP,v=EPVOICE[n];g=X;X.setTransform(1,0,0,1,0,0);
  if(t>=v+EPCARD[n]){refCard(n);return}if(t>=v){endCard(t-v,n);return}
  if(n===1)ep1(t);else S2[n].find(s=>t<s[1])[2](t);X.setTransform(1,0,0,1,0,0);g=X;
  X.save();X.globalCompositeOperation='overlay';X.globalAlpha=.2;X.fillStyle=X.createPattern(grain,'repeat');X.fillRect(0,0,W,H);X.restore();
  X.fillStyle=rg(540,960,1200,[[0,'rgba(0,0,0,0)'],[.55,'rgba(0,0,0,0)'],[1,'rgba(4,3,10,.6)']]);X.fillRect(0,0,W,H);
- epCaption(t,n);brandBar(1820);if(t<2.4){g.save();g.globalAlpha=1-ph(t,2,2.4);outlined(`الحلقة ${n} من 3`,540,1700,66,'#ffd36a');g.restore()}}
+ brandBar(1820);if(t<2.4){g.save();g.globalAlpha=1-ph(t,2,2.4);outlined(`الحلقة ${n} من 3`,540,1700,66,'#ffd36a');g.restore()}}
