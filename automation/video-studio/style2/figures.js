@@ -1,5 +1,5 @@
 // Original round-headed paper-theatre figures with soft volume and a warm rim light.
-const W=1080,H=1920,TAU=Math.PI*2,cv=document.getElementById('c'),g=cv.getContext('2d');
+const W=1080,H=1920,TAU=Math.PI*2,cv=document.getElementById('c');let g=cv.getContext('2d');
 let s=7;const R=()=>(s=(s*16807)%2147483647)/2147483647,U=(a,b)=>a+R()*(b-a);
 const E=(x,y,rx,ry,a=0)=>{const p=new Path2D();p.ellipse(x,y,rx,ry,a,0,TAU);return p},P=d=>new Path2D(d);
 const lg=(x0,y0,x1,y1,c)=>{const q=g.createLinearGradient(x0,y0,x1,y1);c.forEach((v,i)=>Array.isArray(v)?q.addColorStop(v[0],v[1]):q.addColorStop(i/(c.length-1),v));return q};

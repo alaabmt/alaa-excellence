@@ -1,5 +1,8 @@
 // Episodes 060-064, with small props for the batch 060-091.
 Object.assign(DUR8,{blanket:44.472,confid:41.904,mute:44.28,jealous:45.096,loyal:43.848});
+// fade a whole figure as one flat layer, so nothing shows through clothes
+let gcv14=null;const gh14=(a,fn)=>{if(a<=.01)return;if(a>=.995)return fn();const m=g.getTransform(),o=g;gcv14=gcv14||Object.assign(document.createElement('canvas'),{width:W,height:H});g=gcv14.getContext('2d');
+ try{g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.clearRect(0,0,W,H);g.setTransform(m);fn()}finally{g=o}g.save();g.setTransform(1,0,0,1,0,0);g.globalAlpha*=a;g.drawImage(gcv14,0,0);g.restore()};
 const al14=(a,fn)=>{if(a<=.01)return;g.save();g.globalAlpha*=Math.min(1,a);fn();g.restore()},
  rr14=(x,y,w,h,r)=>{const q=new Path2D();q.roundRect(x,y,w,h,r);return q},
  ac14=(x,y,k,on,t)=>at([x,y],k,0,()=>{const q=rr14(-210,-70,420,140,34);shade(()=>fill(q,'#f4f7fa'));line(q,10,BK);line('M-176 36H176',12,'#8b97ad');fill(E(166,-30,11,11),on?'#4fb27a':REDD);if(on)for(let i=0;i<6;i++){const u=(t*.6+i/6)%1;al14(Math.sin(u*3.1)*.85,()=>line(`M${-150+i*60-u*90} ${84+u*260}q-22 26 0 52t0 52`,10,'#8fd0f0'))}}),
