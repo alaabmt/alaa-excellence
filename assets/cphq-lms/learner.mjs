@@ -1,5 +1,5 @@
 import {directory} from './course.mjs?v=course7'
-import {learningModule} from './module.mjs?v=clinic16'
+import {learningModule} from './module.mjs?v=stakeholders17'
 import {hierarchy} from './hierarchy.mjs?v=module6'
 import {outline,practiceCount} from './outline.mjs?v=practice12'
 import {mountVideo,clock} from './watch.mjs?v=module6'
@@ -207,10 +207,11 @@ export function mount(root,state,api){
       :link(practice,t('أسئلة تدريبية','Practice questions'))+link(extras,t('المرفقات','Resources'))
     const displayEntry=separateLesson && lesson.entry.displayCode
       ? {...lesson.entry,code:lesson.entry.displayCode} : lesson?.entry
+    const currentPart=lesson?.part||plan?.path?.[1]
     const currentPath=separateLesson?hierarchy({...plan,code:displayEntry.code,
-      path:[plan.path[0],plan.path[1],displayEntry]},api,format):path
+      path:[plan.path[0],currentPart,displayEntry]},api,format):path
     const context=curr.step?currentPath.lessonLabel:plan?'':group?'<bdi>'+topic(group)+'</bdi>':''
-    head.dataset.subdomain=plan?.path?.[1]?.code||''
+    head.dataset.subdomain=currentPart?.code||''
     head.innerHTML=currentPath.heading(curr,where,context)
     if(focus){window.scrollTo({top:0,behavior:'instant'});head.querySelector('h1').focus({preventScroll:true})}
     surface.className='lesson-surface '+(isVideo?'lesson-film':'lesson-page')

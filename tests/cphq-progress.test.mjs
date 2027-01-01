@@ -238,3 +238,29 @@ test('Domain goals follow the selected domain and language, independently of tas
     assert.doesNotMatch(html,lang==='ar'?/Skill two/:/مهارة ثانية/)
   }
 })
+
+test('A combined practice appears once under its own subdomain and leaves other topics planned',()=>{
+  const topic=code=>({code,ar:'عنوان '+code,en:'Topic '+code})
+  const entry={...topic('1.B.1'),displayCode:'1.B.1 + 1.B.3'}
+  const domainParts=[{...topic('1.B'),topics:[1,2,3,4,5].map(n=>topic('1.B.'+n))}]
+  const plan={code:'1.A.1',path:['1','A','1.A.1'].map(topic),course:{modules:[topic('1')]},
+    upcomingLessons:[entry],tools:['map'],steps:[
+      {items:['intro'],ar:'مقدمة',en:'Intro'},
+      {items:[],lessonCode:entry.code,ar:'تدريب',en:'Practice',set:'practice-1-6',sets:['practice-1-6','practice-1-8'],count:10}
+    ]}
+  const map={id:'map',kind:'reading',revisionId:'map1',info:{format:'map',plan}}
+  for(const lang of ['ar','en']){
+    const api={t:(ar,en)=>lang==='ar'?ar:en,icon:()=>'',escape:String}
+    const tree=outline([{items:[map,{id:'intro',revisionId:'i',kind:'reading',info:{}}]}],api.t)
+    const view=learningModule(tree,api,hierarchy(plan,api,String),{
+      map,domainParts,format:String,ref:i=>'data-go="'+i.id+'"',meta:()=>''})
+    assert.deepEqual(tree.steps.map(i=>view.lessonFor(i).part.code),['A','B'])
+    for(const html of [view.render(),view.navigation()]){
+      const [first,second]=html.split('data-subdomain="B"')
+      assert.doesNotMatch(first,/data-go="practice-1-6"/)
+      assert.equal(second.match(/data-go="practice-1-6"/g)?.length,1)
+      assert.ok(second.includes(entry.displayCode))
+      assert.deepEqual(Array.from(second.matchAll(/<li><bdi dir="ltr">([^<]+)</g),m=>m[1]),['1.B.2','1.B.4','1.B.5'])
+    }
+  }
+})
