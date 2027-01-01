@@ -7,9 +7,9 @@
   "branch": "main",
   "website": "https://tamayuz10x.com",
   "timezone": "Asia/Dubai",
-  "updated_at": "2027-01-01T07:00:06Z",
+  "updated_at": "2027-01-01T07:02:38Z",
   "workflow_status": "in_progress",
-  "current_stage": "candidate_scan",
+  "current_stage": "arabic_draft",
   "run_lease": {
     "owner": "daily-cases-2027-01-01-1100",
     "acquired_at": "2027-01-01T07:00:06Z",
@@ -20,9 +20,13 @@
     "artifact_root": "automation/10x-cases/case-bahrain-sijilat-commercial-registration/",
     "mode": "daily_production",
     "requested_at": "2027-01-01T07:00:06Z",
-    "candidate_status": "provisional_research_only",
+    "candidate_status": "qualified_draft_only_video_and_source_checks_pending",
     "standards_sha": "76f3fe8aa92c6c8de607d16b7069af13d0eea3ba",
-    "artifacts": []
+    "artifacts": [
+      "automation/10x-cases/case-bahrain-sijilat-commercial-registration/candidate-notes.md",
+      "automation/10x-cases/case-bahrain-sijilat-commercial-registration/evidence-pack.md",
+      "automation/10x-cases/case-bahrain-sijilat-commercial-registration/backcasting-and-10x-analysis.md"
+    ]
   },
   "stage_order": [
     "capability_check",
@@ -63,7 +67,7 @@
     "duplicate_rule": "Check the checkpoint, repository records, intended artifacts and live destination before publication or delivery.",
     "routine_approval": "Continue without routine editorial approval when authorized; stop for confirmations required by the platform."
   },
-  "next_action": "Evaluate the next owner-priority unlisted candidate, Sijilat Bahrain, against direct and independent documented implementation/outcome evidence; reject if insufficient. Save candidate-notes and Evidence Pack before drafting. Prior BINAA, Medellin and invisible customs published on Dec 28, 29, 31; date registry has no Jan 1 case. Do not repeat prior cases.",
+  "next_action": "Write original Arabic and English drafts, simulate insider critique and verify parity; resolve WTO screenshot/source access and official video suitability; if suitable use manual_qa. No release without real visuals and other gates.",
   "last_run": {
     "mode": "daily_primary",
     "date": "2027-01-01",
@@ -71,7 +75,7 @@
     "scheduled_for": "2027-01-01T07:00:00Z",
     "started_at": "2027-01-01T06:56:49.738407Z",
     "starting_head": "76f3fe8aa92c6c8de607d16b7069af13d0eea3ba",
-    "last_checkpoint": "duplicate_check",
+    "last_checkpoint": "backcasting_and_10x_analysis",
     "current_item": "case-bahrain-sijilat-commercial-registration"
   },
   "last_completed_item": {
@@ -84,7 +88,10 @@
   "completed_stages": [
     "capability_check",
     "load_checkpoint",
-    "duplicate_check"
+    "duplicate_check",
+    "candidate_scan",
+    "evidence_pack",
+    "backcasting_and_10x_analysis"
   ],
   "blocker": null,
   "pending_tts": [],
