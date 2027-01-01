@@ -13,14 +13,15 @@ function stick(o,L){const t=window.T,k=o.k||1,d=o.d||1,sd=o.seed||0,p=seqS(t,L);
  const W0=13,leg=(f,b)=>{const [j,e]=bend(hip,[f[0],f[1]-10],112,112,-1);inkL(curve(hip,j,e),W0);fill(E(e[0]+15,e[1]+3,31,13),PAPER);line(E(e[0]+15,e[1]+3,31,13),7,BK)};
  const hands=[];const arm=(h,q,pt)=>{const T0=[sho[0]+h[0],sho[1]+h[1]+Math.sin(t*2+sd+q)*3],[j,e]=bend(sho,T0,98,98,q);inkL(curve(sho,j,e),W0-1);const a=Math.atan2(e[1]-j[1],e[0]-j[0]);g.save();g.translate(e[0],e[1]);g.rotate(a);const f=P(pt>.5?'M-8 -14C6 -18 14 -12 18 -7L48 -6Q54 0 48 5L18 6C12 16 -2 18 -10 12Z':'M-10 -13C2 -18 12 -18 18 -15Q30 -22 34 -14Q42 -10 38 -3Q44 4 36 9Q32 18 20 15C8 19 -4 17 -10 12Z');fill(f,PAPER);line(f,6,BK);g.restore();hands.push(e)};
  leg(fB);arm(p.hB,1,0);
- if(o.who==='woman'){const q=P(`M${sho[0]-26} ${sho[1]-8}C${hip[0]-60} ${hip[1]} -74 -90 -78 -16H78C72 -90 ${hip[0]+58} ${hip[1]} ${sho[0]+26} ${sho[1]-8}Z`);leg(fF);fill(q,lg(-80,0,80,0,['#c3c9d2','#e6e9ed','#b4bbc6']));line(q,8,BK)}else{inkL([hip,neck],W0+1);leg(fF)}
+ if(o.who==='woman'){const q=P(`M${sho[0]-26} ${sho[1]-8}C${hip[0]-60} ${hip[1]} -74 -90 -78 -16H78C72 -90 ${hip[0]+58} ${hip[1]} ${sho[0]+26} ${sho[1]-8}Z`);leg(fF);fill(q,lg(-80,0,80,0,o.robe||['#c3c9d2','#e6e9ed','#b4bbc6']));line(q,8,BK)}else{inkL([hip,neck],W0+1);leg(fF)}
  // head
  const R=88,hc=[neck[0]+s*78+Math.sin(p.tilt)*22,neck[1]-c*78];g.save();g.translate(hc[0],hc[1]);g.rotate(p.lean*.5+p.tilt+Math.sin(t*1.7+sd)*.012);
- if(o.who==='woman'){const dr=P('M-70 40C-84 104 -60 128 0 124C52 124 66 96 58 50Z');fill(dr,'#aab2bf');line(dr,8,BK);fill(E(0,-2,R+8,R+8),lg(-90,-90,60,90,['#c8ced7','#9da6b5']));line(E(0,-2,R+8,R+8),9,BK);fill(E(13,6,68,71),PAPER);line(E(13,6,68,71),6,BK)}
+ if(o.who==='woman'){const dr=P('M-70 40C-84 104 -60 128 0 124C52 124 66 96 58 50Z');fill(dr,o.veil?o.veil[1]:'#aab2bf');line(dr,8,BK);fill(E(0,-2,R+8,R+8),lg(-90,-90,60,90,o.veil||['#c8ced7','#9da6b5']));line(E(0,-2,R+8,R+8),9,BK);fill(E(13,6,68,71),PAPER);line(E(13,6,68,71),6,BK)}
  else{fill(E(0,0,R,R),(()=>{const q=g.createRadialGradient(24,-30,20,0,0,R*1.15);q.addColorStop(0,'#ffffff');q.addColorStop(.7,'#f3f4f4');q.addColorStop(1,'#c9ced6');return q})());line(E(0,0,R,R),10,BK);if(o.hair)for(const [a,l] of [[-1.95,30],[-1.65,40],[-1.35,32]])line(`M${Math.cos(a)*R} ${Math.sin(a)*R}q8 -${l*.6} 22 -${l}`,8,BK)}
  const bl=(()=>{const u=(t+sd*1.3)%3.4;return u<.13?.08:1})(),ex=14+p.lx*17,ey=-6+p.ly*14,eo=Math.max(.06,Math.min(p.eye,1.3)*bl)*(1-p.cry*.93);
  for(const m of [-1,1]){const X=ex+m*29;if(eo<.2)line(`M${X-13} ${ey+(p.cry>.4?-3:0)}Q${X} ${ey+(p.cry>.4?9:4)} ${X+13} ${ey+(p.cry>.4?-3:0)}`,7,BK);else{fill(E(X,ey,10,17*eo),BK);fill(E(X+3,ey-6*eo,3.4,4.4*eo),'#fff')}
   const b=p.brow,yi=b>0?b*13:b*13,yo=b>0?-b*9:-b*9;line(`M${X-m*17} ${ey-32+yi}L${X+m*17} ${ey-32+yo}`,8,BK)}
+ if(o.glasses)for(const m of [-1,1]){line(E(ex+m*29,ey,25,25),6,BK);if(m>0)line(`M${ex-5} ${ey-3}q5 -6 10 0`,6,BK)}
  const mx=ex-1,my=40;
  if(p.grit>.5){const q=new Path2D();q.roundRect(mx-27,my-11,54,23,10);fill(q,'#fff');line(q,6,BK);for(const u of [-13,0,13])line(`M${mx+u} ${my-10}v21`,4,BK);line(`M${mx-25} ${my}h50`,3.5,BK)}
  else if(p.op>.1){const w=20+p.op*9,h=p.op*31,q=p.sm>=0?P(`M${mx-w} ${my-6}Q${mx} ${my-6+4} ${mx+w} ${my-6}Q${mx+w*.8} ${my+h} ${mx} ${my+h}Q${mx-w*.8} ${my+h} ${mx-w} ${my-6}Z`):P(`M${mx-w} ${my+h*.8}Q${mx-w} ${my-12} ${mx} ${my-12}Q${mx+w} ${my-12} ${mx+w} ${my+h*.8}Q${mx} ${my+h*.45} ${mx-w} ${my+h*.8}Z`);fill(q,'#2a1c22');line(q,6,BK)}
@@ -28,5 +29,5 @@ function stick(o,L){const t=window.T,k=o.k||1,d=o.d||1,sd=o.seed||0,p=seqS(t,L);
  if(p.cry>.4)for(const m of [-1,1])for(const f of [0,.5]){const u=(t*1.25+f+m*.13+sd)%1;g.save();g.globalAlpha=(1-u)*p.cry;g.translate(ex+m*(31+u*20),ey+14+u*66);fill(P('M0 -13q11 15 0 21q-11 -6 0 -21Z'),'#5fb4e8');line(P('M0 -13q11 15 0 21q-11 -6 0 -21Z'),3,'#2b6e9c');g.restore()}
  g.restore();
  if(o.who==='hero'){const n=up(182),w=Math.sin(t*3+sd)*6+(o.walk?-10:0),q=P(`M${n[0]-12} ${n[1]}q-24 28 ${-30+w} 74l22 4q2 -40 22 -66Z`);fill(q,TEAL);line(q,5,BK);const r=new Path2D();r.roundRect(n[0]-27,n[1]-13,54,25,12);fill(r,TEAL);line(r,6,BK)}
- if(o.who==='bad'){const n=up(172),w=Math.sin(t*3.3+sd)*4,q=P(`M${n[0]-9} ${n[1]-9}h18l-3 16l11 58l-16 18l-14 -20l8 -56Z`);g.save();g.translate(n[0],n[1]);g.rotate(p.lean+w*.01);g.translate(-n[0],-n[1]);fill(q,REDD);line(q,5,BK);g.restore()}
+ if(o.who==='bad'||o.tie){const n=up(172),w=Math.sin(t*3.3+sd)*4,q=P(`M${n[0]-9} ${n[1]-9}h18l-3 16l11 58l-16 18l-14 -20l8 -56Z`);g.save();g.translate(n[0],n[1]);g.rotate(p.lean+w*.01);g.translate(-n[0],-n[1]);fill(q,REDD);line(q,5,BK);g.restore()}
  arm(p.hF,1,p.pt);const W1=q=>[x+jx+q[0]*k*d,o.fl+q[1]*k];const out={hB:W1(hands[0]),hF:W1(hands[1]),head:W1(hc),k};g.restore();return out}
