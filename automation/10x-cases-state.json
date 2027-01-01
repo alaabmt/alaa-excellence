@@ -7,101 +7,22 @@
   "branch": "main",
   "website": "https://tamayuz10x.com",
   "timezone": "Asia/Dubai",
-  "updated_at": "2026-12-31T03:50:00Z",
-  "workflow_status": "completed",
-  "current_stage": "completed",
-  "run_lease": null,
+  "updated_at": "2027-01-01T07:00:06Z",
+  "workflow_status": "in_progress",
+  "current_stage": "candidate_scan",
+  "run_lease": {
+    "owner": "daily-cases-2027-01-01-1100",
+    "acquired_at": "2027-01-01T07:00:06Z",
+    "expires_at": "2027-01-01T08:50:06Z"
+  },
   "current_item": {
-    "slug": "case-abu-dhabi-invisible-customs",
-    "artifact_root": "automation/10x-cases/case-abu-dhabi-invisible-customs/",
+    "slug": "case-bahrain-sijilat-commercial-registration",
+    "artifact_root": "automation/10x-cases/case-bahrain-sijilat-commercial-registration/",
     "mode": "daily_production",
-    "requested_at": "2026-12-31T03:26:56Z",
-    "candidate_status": "published",
-    "standards_sha": "c7e0df35a011959bad5ad846673d0462aa7a96c8",
-    "artifacts": [
-      "automation/10x-cases/case-abu-dhabi-invisible-customs/candidate-notes.md",
-      "automation/10x-cases/case-abu-dhabi-invisible-customs/evidence-pack.md",
-      "automation/10x-cases/case-abu-dhabi-invisible-customs/backcasting-and-10x-analysis.md",
-      "automation/10x-cases/case-abu-dhabi-invisible-customs/draft-ar.md",
-      "automation/10x-cases/case-abu-dhabi-invisible-customs/draft-en.md",
-      "automation/10x-cases/case-abu-dhabi-invisible-customs/company-insider-critique.md",
-      "automation/10x-cases/case-abu-dhabi-invisible-customs/bilingual-parity.md",
-      "automation/10x-cases/case-abu-dhabi-invisible-customs/quality-review.md",
-      "automation/10x-cases/case-abu-dhabi-invisible-customs/publication-spec.json",
-      "automation/10x-cases/case-abu-dhabi-invisible-customs/flow-metrics.json",
-      "automation/10x-cases/case-abu-dhabi-invisible-customs/corrective-backcasting-and-10x-analysis.md",
-      "automation/10x-cases/case-abu-dhabi-invisible-customs/reconciliation-report-2026-12-31.md",
-      "automation/10x-cases/case-abu-dhabi-invisible-customs/publication-report.md",
-      "automation/10x-cases/case-abu-dhabi-invisible-customs/cycle-report-2026-12-31.md",
-      "automation/10x-cases/case-abu-dhabi-invisible-customs/manual-release-evidence.md"
-    ],
-    "publishing": {
-      "status": "published",
-      "date": "2026-12-31",
-      "initial_publication_commit": "4d24eb84536782320e142a08f95e123ec7ebff14",
-      "final_deployed_commit": "48c12f4863a8bfe156c3b35e526d31ca42abd353",
-      "arabic_url": "https://tamayuz10x.com/case-abu-dhabi-invisible-customs.html",
-      "english_url": "https://tamayuz10x.com/en/case-abu-dhabi-invisible-customs.html",
-      "actions": [
-        {
-          "id": 52896038977,
-          "name": "Site health QA",
-          "head": "48c12f4863a8bfe156c3b35e526d31ca42abd353",
-          "conclusion": "success"
-        },
-        {
-          "id": 52896038998,
-          "name": "Article date integrity",
-          "head": "48c12f4863a8bfe156c3b35e526d31ca42abd353",
-          "conclusion": "success"
-        },
-        {
-          "id": 52896039021,
-          "name": "Validate article editorial disclaimer",
-          "head": "48c12f4863a8bfe156c3b35e526d31ca42abd353",
-          "conclusion": "success"
-        },
-        {
-          "id": 52896039003,
-          "name": "Maintain sitemap and crawlability",
-          "head": "48c12f4863a8bfe156c3b35e526d31ca42abd353",
-          "conclusion": "success"
-        },
-        {
-          "id": 52896039035,
-          "name": "Generate social share cards",
-          "head": "48c12f4863a8bfe156c3b35e526d31ca42abd353",
-          "conclusion": "success"
-        },
-        {
-          "id": 52896039054,
-          "name": "Arabic editorial gate",
-          "head": "48c12f4863a8bfe156c3b35e526d31ca42abd353",
-          "conclusion": "success"
-        },
-        {
-          "id": 52896038306,
-          "name": "pages build and deployment",
-          "head": "48c12f4863a8bfe156c3b35e526d31ca42abd353",
-          "conclusion": "success"
-        }
-      ],
-      "live_verification": {
-        "date": "2026-12-31",
-        "arabic": true,
-        "english": true,
-        "index_ar": true,
-        "canonical_hreflang": true,
-        "official_pillars_ar": 8,
-        "official_pillars_en": 8,
-        "cover_dimensions": "1200x630",
-        "tts": "pending"
-      }
-    },
-    "quality_review": {
-      "status": "PASS",
-      "path": "automation/10x-cases/case-abu-dhabi-invisible-customs/quality-review.md"
-    }
+    "requested_at": "2027-01-01T07:00:06Z",
+    "candidate_status": "provisional_research_only",
+    "standards_sha": "76f3fe8aa92c6c8de607d16b7069af13d0eea3ba",
+    "artifacts": []
   },
   "stage_order": [
     "capability_check",
@@ -142,21 +63,16 @@
     "duplicate_rule": "Check the checkpoint, repository records, intended artifacts and live destination before publication or delivery.",
     "routine_approval": "Continue without routine editorial approval when authorized; stop for confirmations required by the platform."
   },
-  "next_action": "Next scheduled daily cycle: reconcile any unpublished delivery, check Dubai-date and slug duplicate guards; publish directly after other gates pass. No routine audible TTS verification or retry under the owner waiver of 2026-12-31. Do not republish today's completed case.",
+  "next_action": "Evaluate the next owner-priority unlisted candidate, Sijilat Bahrain, against direct and independent documented implementation/outcome evidence; reject if insufficient. Save candidate-notes and Evidence Pack before drafting. Prior BINAA, Medellin and invisible customs published on Dec 28, 29, 31; date registry has no Jan 1 case. Do not repeat prior cases.",
   "last_run": {
     "mode": "daily_primary",
-    "date": "2026-12-31",
-    "status": "completed",
-    "started_at": "2026-12-31T03:26:56Z",
-    "starting_head": "95ddda360d31c915093013f4f359414fb1944176",
-    "last_checkpoint": "completed",
-    "current_item": "case-abu-dhabi-invisible-customs",
-    "initial_publication_commit": "4d24eb84536782320e142a08f95e123ec7ebff14",
-    "final_deployed_commit": "48c12f4863a8bfe156c3b35e526d31ca42abd353",
-    "actions_status": "success",
-    "pages_status": "success",
-    "live_verification": "verified",
-    "pending_tts": true
+    "date": "2027-01-01",
+    "status": "in_progress",
+    "scheduled_for": "2027-01-01T07:00:00Z",
+    "started_at": "2027-01-01T06:56:49.738407Z",
+    "starting_head": "76f3fe8aa92c6c8de607d16b7069af13d0eea3ba",
+    "last_checkpoint": "duplicate_check",
+    "current_item": "case-bahrain-sijilat-commercial-registration"
   },
   "last_completed_item": {
     "slug": "case-abu-dhabi-invisible-customs",
@@ -164,12 +80,11 @@
     "status": "published",
     "commit": "48c12f4863a8bfe156c3b35e526d31ca42abd353"
   },
-  "run_date": "2026-12-31",
+  "run_date": "2027-01-01",
   "completed_stages": [
     "capability_check",
     "load_checkpoint",
-    "duplicate_check",
-    "candidate_scan"
+    "duplicate_check"
   ],
   "blocker": null,
   "pending_tts": [],
@@ -483,15 +398,12 @@
     }
   ],
   "daily_content_cycle": {
-    "date": "2026-12-31",
-    "status": "completed",
-    "slug": "case-abu-dhabi-invisible-customs",
-    "slugs": [
-      "case-abu-dhabi-invisible-customs"
-    ],
-    "published": true,
-    "publication_write_detected": true,
-    "final_deployed_commit": "48c12f4863a8bfe156c3b35e526d31ca42abd353"
+    "date": "2027-01-01",
+    "status": "in_progress",
+    "slug": "case-bahrain-sijilat-commercial-registration",
+    "slugs": [],
+    "published": false,
+    "publication_write_detected": false
   },
   "last_published_item": {
     "slug": "case-uae-mohre-ai-work-permit-quota-allocation",
