@@ -5,8 +5,7 @@ _a=add
 def add(t,x,v):
     for (a,b),(c,d) in zip(MAP,MAP[1:]):
         if c>a and b<=t<=d: return _a(a+(c-a)*(t-b)/(d-b),x,v)
-for t in (.2,.5,.8): whoosh(t,.16,.25)
-pop(1.0);steps(1.25,1.95,.2,.5);whoosh(1.85,.2,.6);thud(2.04,1.3);click(2.06,500,.4);whoosh(2.1,.6,.4)
+whoosh(.92,.35,.5);ding(1.0,.35);pop(1.0);steps(1.25,1.95,.2,.5);whoosh(1.85,.2,.6);thud(2.04,1.3);click(2.06,500,.4);whoosh(2.1,.6,.4)
 for i in range(6): ding(3.1+i*.14,.16)
 steps(3.2,4.2,.19,.2)
 for i in range(5): whoosh(4.35+i*.42,.18,.3);click(4.7+i*.42,1500,.12)

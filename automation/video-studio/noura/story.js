@@ -1,7 +1,7 @@
 // «عقاب مهذّب»: scenes keep their own clock; MAP locks it to the recording. No words on screen.
 // voice clock -> scene clock: every pair ties a word of the recording to the moment drawn for it (also read by cues.py)
-const MAP=[[0,0],[1,1.15],[1.84,1.35],[2.78,2.04],[3.75,3.1],[4.42,4.32],[6.72,6.45],[7.65,7.2],[9.95,10.25],[11,11.72],[12.15,13.15],[13.45,14.35],[15.3,15.65],[16.5,16.45],[17.6,17.15],[18.2,18.06],[19.7,19.92],[23,24.4],[24.6,26.15],[26.75,28.55],[27.55,30.3],[28.35,31.5],[28.75,31.72],[29.65,32.65],[30.55,34.12],[32.6,36.05],[33.03,36.35],[33.95,37.72],[36,39.75],[37,40.95],[39.1,42.92],[41.95,45.5],[43.9,47.95],[45,49.62],[46.6,51.2],[47.75,52.84],[48.85,54.2],[50,55.6],[51.4,57],[51.4,59.35],[52.6,61],[53.8,62.2],[55.3,63.7]];
-const VO=53.81,REC=n=>{let i=0;while(i<MAP.length-2&&n>=MAP[i+1][0])i++;const [a,b]=MAP[i],[c,d]=MAP[i+1];return b+(d-b)*(n-a)/(c-a)};TITLE='عقاب مهذّب';EPV[3]=55.2-3.5;SC[3].length=0;nightT=()=>false;
+const MAP=[[0,0.9],[1.0,1.5],[1.84,2.04],[3.75,3.1],[4.42,4.32],[6.72,6.45],[7.65,7.2],[9.95,10.25],[11,11.72],[12.15,13.15],[13.45,14.35],[15.3,15.65],[16.25,16.3],[16.25,26.15],[18.54,28.55],[19.34,30.3],[20.14,31.5],[20.54,31.72],[21.44,32.65],[22.34,34.12],[24.39,36.05],[24.82,36.35],[25.74,37.72],[27.79,39.75],[28.79,40.95],[30.89,42.92],[33.74,45.5],[35.69,47.75],[36.04,47.94],[36.04,16.45],[37.39,17.15],[37.99,18.06],[39.49,19.92],[42.39,24.0],[42.39,49.3],[44.25,51.18],[44.37,51.2],[45.66,52.84],[46.76,54.2],[47.91,55.6],[49.31,57],[49.31,59.35],[50.51,61],[51.71,62.2],[53.22,63.7]];
+const VO=51.72,REC=n=>{let i=0;while(i<MAP.length-2&&n>=MAP[i+1][0])i++;const [a,b]=MAP[i],[c,d]=MAP[i+1];return b+(d-b)*(n-a)/(c-a)};TITLE='عقاب مهذّب';EPV[3]=53.1-3.5;SC[3].length=0;nightT=()=>false;
 frame=function(T0){const t=REC(T0);g.setTransform(1,0,0,1,0,0);window.T=t;let sc=SC[3][0];for(const q of SC[3])if(t>=q[0])sc=q;sc[1](t);g.setTransform(1,0,0,1,0,0);const q=g.createRadialGradient(540,1000,560,540,960,1350);q.addColorStop(0,'rgba(0,0,0,0)');q.addColorStop(1,'rgba(20,30,60,.2)');g.fillStyle=q;g.fillRect(0,0,W,H)};
 const S10=(a,fn)=>add(3,a,fn),cm=(t,z,cx,cy,k,fn)=>cam(z,cx+Math.sin(t*71)*k,cy+Math.cos(t*83)*k,fn);
 const NV={who:'woman',veil:['#58bdb3','#2c8f87'],robe:['#8d93b8','#b6bbd8','#7b81a6'],seed:2},LV={who:'woman',veil:['#b58ac0','#835a92'],robe:['#d9c6a4','#efe2c8','#bfa982'],seed:5},BS={who:'bad',glasses:1,seed:1},CO={who:'man',hair:1,seed:4};
@@ -23,8 +23,8 @@ const ribbon=(a,b,c)=>{line(`M${a[0]} ${a[1]}L${b[0]} ${b[1]}L${c[0]} ${c[1]}`,2
 const clock10=(x,y,r,h)=>{shade(()=>fill(E(x,y,r,r),'#fff'));line(E(x,y,r,r),8,BK);for(let i=0;i<12;i++){const a=i*TAU/12;line(`M${x+Math.sin(a)*r*.78} ${y-Math.cos(a)*r*.78}L${x+Math.sin(a)*r*.88} ${y-Math.cos(a)*r*.88}`,4,BK)}const a=h*TAU/12,b=h*TAU;line(`M${x} ${y}L${x+Math.sin(a)*r*.5} ${y-Math.cos(a)*r*.5}`,9,BK);line(`M${x} ${y}L${x+Math.sin(b)*r*.74} ${y-Math.cos(b)*r*.74}`,6,REDD)};
 const lines10=(c,r,n=7,a0=3.4,da=.42)=>{const t=window.T;for(let i=0;i<n;i++){const a=a0+i*da,q=r+((t*3+i*.3)%1)*40;line(`M${c[0]+Math.cos(a)*q} ${c[1]+Math.sin(a)*q}l${Math.cos(a)*44} ${Math.sin(a)*44}`,11,REDD)}};
 // ---------- 1: done first, then the pile lands ----------
-function hook10(t){const H=2.04;cm(t,t<H?1.04:1.04+.07*spring(t-H,2,6),470,1020,snap(t,H,2.6),()=>{staff10();
- fly10(t,H,400,1150);const K=1.6,f=1660,nx=360;const hot=t>H;
+function hook10(t){const H=2.04;cm(t,t<H?1.04+.1*clamp((1.25-t)/.35)**2:1.04+.07*spring(t-H,2,6),470,1020,snap(t,H,2.6),()=>{staff10();
+ fly10(t,.84,640,1250,7);fly10(t,H,400,1150);const K=1.6,f=1660,nx=360;const hot=t>H;
  const u=(t*3.2)%1,tk=t<.95?[40+Math.sin(u*TAU)*16,148+Math.cos(u*TAU)*10]:null;
  const N=act10(NV,nx,f,K,1,[[0,{brow:.1,sm:.4,ly:.8,hF:tk||[70,140],hB:[-60,140],lean:.06}],[.95,{...JOY,hF:[150,-110],hB:[-150,-110],lean:-.05}],[1.75,{brow:-.5,sm:.1,hF:[110,20],hB:[-110,40],lx:.9}],[H,{...SHO,op:.9,hF:[172,-6],hB:[-150,40],lean:-.2,tilt:-.1}]]);
  desk10(400,1330,700);
