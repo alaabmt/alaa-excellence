@@ -7,26 +7,32 @@
   "branch": "main",
   "website": "https://tamayuz10x.com",
   "timezone": "Asia/Dubai",
-  "updated_at": "2027-01-01T07:02:38Z",
-  "workflow_status": "in_progress",
-  "current_stage": "arabic_draft",
-  "run_lease": {
-    "owner": "daily-cases-2027-01-01-1100",
-    "acquired_at": "2027-01-01T07:00:06Z",
-    "expires_at": "2027-01-01T08:50:06Z"
-  },
+  "updated_at": "2027-01-01T07:04:38Z",
+  "workflow_status": "blocked",
+  "current_stage": "final_quality_gate",
+  "run_lease": null,
   "current_item": {
     "slug": "case-bahrain-sijilat-commercial-registration",
     "artifact_root": "automation/10x-cases/case-bahrain-sijilat-commercial-registration/",
     "mode": "daily_production",
     "requested_at": "2027-01-01T07:00:06Z",
-    "candidate_status": "qualified_draft_only_video_and_source_checks_pending",
+    "candidate_status": "draft_saved_quality_gate_open",
     "standards_sha": "76f3fe8aa92c6c8de607d16b7069af13d0eea3ba",
     "artifacts": [
       "automation/10x-cases/case-bahrain-sijilat-commercial-registration/candidate-notes.md",
       "automation/10x-cases/case-bahrain-sijilat-commercial-registration/evidence-pack.md",
-      "automation/10x-cases/case-bahrain-sijilat-commercial-registration/backcasting-and-10x-analysis.md"
-    ]
+      "automation/10x-cases/case-bahrain-sijilat-commercial-registration/backcasting-and-10x-analysis.md",
+      "automation/10x-cases/case-bahrain-sijilat-commercial-registration/draft-ar.md",
+      "automation/10x-cases/case-bahrain-sijilat-commercial-registration/draft-en.md",
+      "automation/10x-cases/case-bahrain-sijilat-commercial-registration/company-insider-critique.md",
+      "automation/10x-cases/case-bahrain-sijilat-commercial-registration/bilingual-parity.md",
+      "automation/10x-cases/case-bahrain-sijilat-commercial-registration/quality-review.md",
+      "automation/10x-cases/case-bahrain-sijilat-commercial-registration/flow-metrics.json"
+    ],
+    "quality_review": {
+      "path": "automation/10x-cases/case-bahrain-sijilat-commercial-registration/quality-review.md",
+      "status": "STOP_source_and_video_verification_incomplete"
+    }
   },
   "stage_order": [
     "capability_check",
@@ -67,16 +73,17 @@
     "duplicate_rule": "Check the checkpoint, repository records, intended artifacts and live destination before publication or delivery.",
     "routine_approval": "Continue without routine editorial approval when authorized; stop for confirmations required by the platform."
   },
-  "next_action": "Write original Arabic and English drafts, simulate insider critique and verify parity; resolve WTO screenshot/source access and official video suitability; if suitable use manual_qa. No release without real visuals and other gates.",
+  "next_action": "Resume Sijilat at final_quality_gate; reconcile dates/no duplicate, verify direct official sources and official briefing and video suitability, re-evaluate qualified evidence, refresh editorial attestation/date and use manual_qa if suitable video. Require actual bilingual JPEG/mobile and technical gates before publication. Read quality-review.md.",
   "last_run": {
     "mode": "daily_primary",
     "date": "2027-01-01",
-    "status": "in_progress",
+    "status": "blocked",
     "scheduled_for": "2027-01-01T07:00:00Z",
     "started_at": "2027-01-01T06:56:49.738407Z",
     "starting_head": "76f3fe8aa92c6c8de607d16b7069af13d0eea3ba",
-    "last_checkpoint": "backcasting_and_10x_analysis",
-    "current_item": "case-bahrain-sijilat-commercial-registration"
+    "last_checkpoint": "bilingual_parity",
+    "current_item": "case-bahrain-sijilat-commercial-registration",
+    "blocker": "Direct opening of multiple primary/press sources failed; WTO page screenshot failed; relevant official video metadata found but playback/embedding suitability not confirmed. No candidate technical or visual QA yet. Do not publish or attest no suitable video."
   },
   "last_completed_item": {
     "slug": "case-abu-dhabi-invisible-customs",
@@ -91,9 +98,13 @@
     "duplicate_check",
     "candidate_scan",
     "evidence_pack",
-    "backcasting_and_10x_analysis"
+    "backcasting_and_10x_analysis",
+    "arabic_draft",
+    "company_insider_critique",
+    "english_draft",
+    "bilingual_parity"
   ],
-  "blocker": null,
+  "blocker": "Direct opening of multiple primary/press sources failed; WTO page screenshot failed; relevant official video metadata found but playback/embedding suitability not confirmed. No candidate technical or visual QA yet. Do not publish or attest no suitable video.",
   "pending_tts": [],
   "content_cycle_resolution": "published_live_content_verified_followups_open",
   "previous_blocker": {
@@ -406,7 +417,7 @@
   ],
   "daily_content_cycle": {
     "date": "2027-01-01",
-    "status": "in_progress",
+    "status": "blocked",
     "slug": "case-bahrain-sijilat-commercial-registration",
     "slugs": [],
     "published": false,
@@ -670,6 +681,17 @@
       "flow_metrics": "automation/10x-cases/case-abu-dhabi-invisible-customs/flow-metrics.json",
       "quality": "FAIL content and technical on observed publication commit; live NOT VERIFIED",
       "pilot": "exclude incomplete cycle from latency sample"
+    },
+    {
+      "date": "2027-01-01",
+      "slug": "case-bahrain-sijilat-commercial-registration",
+      "result": "draft_saved_release_blocked",
+      "published_count": 0,
+      "lease_to_live_seconds": null,
+      "start_to_live_seconds": null,
+      "flow_metrics": "automation/10x-cases/case-bahrain-sijilat-commercial-registration/flow-metrics.json",
+      "quality": "Source/video checks open; no candidate QA or publication",
+      "pilot": "incomplete cycle; exclude from published latency sample"
     }
   ],
   "owner_audio_verification_policy": {
