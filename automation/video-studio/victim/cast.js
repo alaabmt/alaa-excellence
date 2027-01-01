@@ -3,10 +3,10 @@ const BK='#1d2027',PAPER='#fbfbf8',TEAL='#2fa39b',REDD='#d5493f';
 const inkL=(pts,w,c=BK)=>{const p=new Path2D();pts.forEach((q,i)=>i?p.lineTo(q[0],q[1]):p.moveTo(q[0],q[1]));line(p,w+9,'rgba(251,251,248,.9)');line(p,w,c)};
 const S0={hF:[52,150],hB:[-46,150],lean:0,tilt:0,brow:-.1,eye:1,sm:.1,op:0,grit:0,cry:0,lx:.5,ly:0,drop:0,pt:0,shake:0};
 const seqS=(t,L)=>{let v=null;for(const [a,o] of L){const p={...S0,...o};if(!v){v=p;continue}if(t<a)break;const w=spring(t-a,1.6,7),q={};for(const k in S0)q[k]=mix(v[k],p[k],w);v=q}return v};
-// o: x|walk, fl, k, d, L, who:'hero'|'bad'|'man'|'woman', seed, shout:[[a,b]], tone
+// o: pace (steps in place, turns per second; S = half a step), x|walk, fl, k, d, L, who:'hero'|'bad'|'man'|'woman', seed, shout:[[a,b]], tone
 function stick(o,L){const t=window.T,k=o.k||1,d=o.d||1,sd=o.seed||0,p=seqS(t,L);let x=o.x,fF=[30,0],fB=[-26,0],bob=0;
  if(o.sit){fF=[104,0];fB=[74,0]}
- if(o.walk){x=o.walk(t);const v=(o.walk(t+.03)-o.walk(t-.03))/.06/k,a=clamp(Math.abs(v)/160),S=52,q=x*d/k/(4*S),A=step(q,S),B=step(q+.5,S);fF=mix(fF,[A[0],A[1]],a);fB=mix(fB,[B[0],B[1]],a);bob=Math.abs(Math.sin(TAU*q))*8*a;const w=Math.sin(TAU*q)*70*a;if(!o.carry){p.hF=[p.hF[0]-w,p.hF[1]];p.hB=[p.hB[0]+w,p.hB[1]]}p.lean+=.06*a}
+ if(o.walk){x=o.walk(t);const v=(o.walk(t+.03)-o.walk(t-.03))/.06/k,a=o.pace?1:clamp(Math.abs(v)/160),S=o.pace?o.S||34:52,q=o.pace?t*o.pace:x*d/k/(4*S),A=step(q,S),B=step(q+.5,S);fF=mix(fF,[A[0],A[1]],a);fB=mix(fB,[B[0],B[1]],a);bob=Math.abs(Math.sin(TAU*q))*8*a;const w=Math.sin(TAU*q)*70*a;if(!o.carry){p.hF=[p.hF[0]-w,p.hF[1]];p.hB=[p.hB[0]+w,p.hB[1]]}p.lean+=.06*a}
  const sh=(o.shout||[]).some(([a,b])=>t>=a&&t<b);if(sh){p.op=.45+.5*Math.abs(Math.sin(t*10.5+sd));p.hF=[p.hF[0]+Math.sin(t*9)*9,p.hF[1]+Math.cos(t*8)*12];p.tilt+=Math.sin(t*9)*.05}
  const jx=p.shake*Math.sin(t*46)*4,br=Math.sin(t*2.3+sd)*3;
  g.save();g.translate(x+jx,o.fl);g.save();g.scale(k,k);g.filter='blur(7px)';fill(E(10,6,92,13),'rgba(40,46,60,.28)');g.filter='none';g.restore();g.scale(k*d,k);if(o.a!=null)g.globalAlpha=o.a;
