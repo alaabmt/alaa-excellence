@@ -1745,6 +1745,27 @@
       }
     },
     {
+      "slug": "article-oe-evidence-lean-hospitals",
+      "background": "assets/previews/story-backgrounds/article-oe-evidence-lean-hospitals.jpg",
+      "category": "article",
+      "ar": {
+        "title": [
+          "منهج «لين»",
+          "في المستشفيات"
+        ],
+        "subtitle": "ماذا تقول خمس مراجعات؟",
+        "alt": "غلاف توضيحي بالكحلي والذهبي لمقال عن مراجعات منهج «لين» في المستشفيات، يظهر فيه مسار من ثلاث خطوات وصليب مستشفى."
+      },
+      "en": {
+        "title": [
+          "Lean in",
+          "Hospitals"
+        ],
+        "subtitle": "What five reviews show",
+        "alt": "Navy and gold editorial cover for an article about reviews of Lean in hospitals, showing a process flow of three steps and a hospital cross."
+      }
+    },
+    {
       "slug": "article-oe-evidence-medication-reconciliation",
       "background": "assets/previews/story-backgrounds/article-oe-evidence-medication-reconciliation.jpg",
       "category": "article",

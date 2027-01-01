@@ -1,0 +1,67 @@
+{
+  "article": "article-oe-evidence-lean-hospitals.html",
+  "headline": "ما الذي وجدته خمس مراجعات علمية عن تطبيق منهج «لين» (Lean) في المستشفيات؟",
+  "reviewed_at": "2027-01-01",
+  "reviewer": "AI editorial review using the owner's arabic-editorial-reviewer and english-editorial-reviewer agents (not a human reader test)",
+  "introduction_answers": {
+    "problem": "تواجه المستشفيات طوابير انتظار طويلة وأسرّة مزدحمة وضغطًا لخفض التكاليف، وتسمع وعودًا كبيرة عن منهج «لين».",
+    "who": "قادة المستشفيات وفرقها الصحية ومرضاها.",
+    "change": "طبّقت مستشفيات منهج «لين» لإزالة الأنشطة التي لا تضيف قيمة؛ وتعرض خمس مراجعات علمية دليلًا مختلطًا: تحسّنت مقاييس سير العمل في مراجعات عدة، ولم تجد مراجعة ارتباطًا برضا المرضى أو بنتائجهم الصحية يمكن فصله عن الصدفة."
+  },
+  "summary": "تعرض خمس مراجعات علمية عن منهج «لين» في المستشفيات دليلًا مختلطًا: أفادت مراجعة عن المرضى المنوَّمين بأن 16 من 23 دراسة قاست مدة الإقامة وجدت أنها قصرت، ولم تجد مراجعة أخرى ارتباطًا برضا المرضى أو بنتائجهم الصحية يمكن فصله عن الصدفة. ويرى الكاتب أن تُقاس مقاييس سير العمل ونتائج المرضى والعاملين معًا.",
+  "gates": {
+    "title": "PASS",
+    "introduction": "PASS",
+    "summary": "PASS",
+    "terminology": "PASS",
+    "evidence": "PASS",
+    "mobile": "PASS",
+    "language": "PASS"
+  },
+  "terminology_evidence": "Lean, non-value-added activity, process measure, outcome measure, systematic review, realist review, comprehensive review, statistical significance, PRISMA, length of stay, turnover and turnaround time, boarding time and readmission are explained at first use or in the glossary.",
+  "language_evidence": "Arabic and English reviewed with the owner's arabic-editorial-reviewer and english-editorial-reviewer agents; all BLOCK/FIX findings applied before delivery. Editorial simulation, not a human reader test.",
+  "mobile_evidence": {
+    "method": "Playwright Chromium browser, 320/375/390/430px viewports",
+    "results": "editorial-qa/mobile-artifacts/oe-lean-hospitals-results.json",
+    "screenshots": [
+      "editorial-qa/mobile-artifacts/oe-lean-hospitals-320.png",
+      "editorial-qa/mobile-artifacts/oe-lean-hospitals-375.png",
+      "editorial-qa/mobile-artifacts/oe-lean-hospitals-390.png",
+      "editorial-qa/mobile-artifacts/oe-lean-hospitals-430.png"
+    ],
+    "scope": "Automated rendered-layout verification; screenshots retained for human visual review"
+  },
+  "source_evidence": [
+    {
+      "claim": "Realist review, 33 articles, Jan 1998-Feb 2008 plus snowballing; hybrid approaches excluded; all articles report positive results; initial implementation and technical aspects; four mechanisms; narrow technical applications with limited organisational reach; senior management, cross-functional work, value for patients, long-term view",
+      "url": "https://doi.org/10.1136/qshc.2009.037986",
+      "location": "PubMed abstract",
+      "assessment": "Realist literature review (Mazzocato et al., 2010)"
+    },
+    {
+      "claim": "Comprehensive review, 243 articles up to September 2013; Lean a means to increase productivity; hospitals the more explored setting, emergency and surgery pioneers; USA leading by number of applications; sustainability, measurement frameworks and critical appraisal underestimated; system-wide evaluations few; results promising but no final word",
+      "url": "https://doi.org/10.1016/j.healthpol.2015.02.002",
+      "location": "PubMed abstract",
+      "assessment": "Comprehensive literature review (D'Andreamatteo et al., 2015)"
+    },
+    {
+      "claim": "Systematic review, nine databases, 22 articles passed quality review (4 health outcomes only, 3 health and process, 15 process); no statistically significant association with patient satisfaction and health outcomes; negative association with financial costs and worker satisfaction; potential but inconsistent process benefits; full text: no accepted article reviewed actual financial costs, largest worker-satisfaction study by the Saskatchewan Union of Nurses",
+      "url": "https://doi.org/10.1093/intqhc/mzv123",
+      "location": "PubMed abstract",
+      "assessment": "Systematic literature review (Moraros et al., 2016); abstract plus PMC full text"
+    },
+    {
+      "claim": "Systematic review (PRISMA), six databases, 2002-2019, 39 of 5,732 studies; length of stay 16 of 23 reduced; turnover time 6 of 8; turnaround time 5 of 5; on-time starts 7 of 7; earlier discharge 8 of 9; boarding time 4 of 4; readmission not increased in 9 of 9; staff and patient satisfaction improved in 8 of 8",
+      "url": "https://doi.org/10.3390/ijerph17155609",
+      "location": "PubMed abstract",
+      "assessment": "Systematic review (Zepeda-Lugo et al., 2020)"
+    },
+    {
+      "claim": "Systematic review, Jan 2019-Oct 2024, 6,021 screened, 60 included; efficiency 49 studies, quality 12, cost 17 (operating costs in 7), satisfaction; no effect sizes in the abstract; authors describe positive outcomes",
+      "url": "https://doi.org/10.34172/ijhpm.8974",
+      "location": "PubMed abstract",
+      "assessment": "Systematic review (Wang et al., 2025)"
+    }
+  ],
+  "decision": "CI candidate PASS only; authoritative approval is successful GitHub Actions job"
+}

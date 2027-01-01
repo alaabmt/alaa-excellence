@@ -64,6 +64,14 @@ jobs:
           PY
       - name: Render current or preceding published Qur'anic reflection at actual mobile widths
         run: python3 scripts/check_quran_reflection_mobile.py
+      - name: Render the OE evidence Lean in hospitals article at actual mobile widths
+        env:
+          ARABIC_ARTICLE: article-oe-evidence-lean-hospitals.html
+          EDITORIAL_REPORT: editorial-qa/oe-lean-hospitals.json
+          MOBILE_ARTIFACT_PREFIX: oe-lean-hospitals
+        run: python3 scripts/check_arabic_mobile.py
+      - name: Check OE evidence Lean in hospitals editorial gates
+        run: python3 scripts/check_arabic_editorial.py article-oe-evidence-lean-hospitals.html editorial-qa/oe-lean-hospitals.json
       - name: Render the OE evidence medication reconciliation article at actual mobile widths
         env:
           ARABIC_ARTICLE: article-oe-evidence-medication-reconciliation.html
@@ -192,6 +200,7 @@ jobs:
             editorial-qa/oe-barcode.json
             editorial-qa/oe-dbn.json
             editorial-qa/oe-triage.json
+            editorial-qa/oe-lean-hospitals.json
             editorial-qa/oe-medication-reconciliation.json
             editorial-qa/oe-rounding.json
             editorial-qa/oe-reminders.json
