@@ -1,4 +1,4 @@
-// 017: seven scenes on the owner's shot table; shares the private scope of story.js
+// 011 (second version): seven scenes on the owner's shot table; shares the private scope of story.js
 // wide places: 25% more wall and floor around the frame, so the camera can step back (zoom down to .82)
 const bgW=n=>{cached('w9-'+n,()=>{g.translate(540,960);g.scale(.8,.8);g.translate(-540,-960);R9[n]()});g.drawImage(CACHE.get('w9-'+n),-135,-240,1350,2400)};
 const CW=(t,z,cx,cy,k,fn)=>{g.save();g.translate(540,960);g.scale(z,z);g.translate(-clamp(cx+Math.sin(t*71)*k,540/z-130,1210-540/z),-clamp(cy+Math.cos(t*83)*k,960/z-235,2155-960/z));fn();g.restore()};
@@ -9,7 +9,7 @@ R9.field=()=>{g.fillStyle=lg(0,0,0,1400,['#f2b487','#ffeec9']);g.fillRect(-300,-
 const chairA=(x,y,k,c)=>at([x,y],k,0,()=>{const q=new Path2D();q.roundRect(-140,-440,280,330,64);shade(()=>fill(q,lg(-140,0,140,0,c)));line(q,9,BK);const s=new Path2D();s.roundRect(-118,-180,236,100,30);fill(s,c[1]);line(s,8,BK);for(const m of [-1,1]){const a=new Path2D();a.roundRect(m*142-38,-250,76,190,34);fill(a,c[0]);line(a,8,BK);line(`M${m*120} -62V0`,16,BK)}}),C1=['#5d8f96','#7fb0b3','#3f6c75'],C2=['#b58a6a','#d3ad8b','#96694a'];
 const sitP=(c,x,y,k,d,L)=>act10(c,x,y,k,d,L.map(([a,q])=>[a,{drop:82,lean:.05,hF:[72,110],hB:[15,120],...q}]),{sit:1});
 const duf=(p,k)=>at(p,k,0,()=>{const q=new Path2D();q.roundRect(-90,0,180,130,20);shade(()=>fill(q,'#6d7f9c'));line(q,8,BK);line('M-34 0v-26h68v26',9,BK);line('M-90 50H90',6,BK)});
-FILMS.regret=()=>{TITLE='قبل أن تصير الأصوات ذكريات';COV=[4.6,17];
+FILMS.regret=()=>{TITLE='قبل أن تصير الأصوات ذكريات';COV=[4.6,11];
  WARM.push(...['hall','hallE','hallN','sunroad','field','street'].map(n=>()=>bgW(n)));
  const photo=(x,y,k,a,gl)=>at([x,y],k,a,()=>{if(gl)halo9(0,0,420,`rgba(255,214,130,${gl})`);const fr=P('M-250 -190H250V190H-250Z');shade(()=>fill(fr,'#9c6f42'));line(fr,9,BK);const n=P('M-216 -156H216V156H-216Z');fill(n,lg(0,-156,0,156,['#fff0cf','#f1d3a0']));g.save();g.clip(n);act10(FA,-110,330,.86,1,[[0,{...GRIN}]]);act10(MO,110,330,.84,-1,[[0,{...GRIN}]]);act10(KR,0,300,.56,1,[[0,{...JOY}]]);g.restore();line(n,6,BK)});
  const pair=(x,Lf,Lm,o={})=>{const d=o.d||1,y=o.y||1660;chairA(x-165,y,1,C1);chairA(x+165,y,1,C2);return [sitP(FA,x-165,y+20,1.25,o.df||d,Lf),sitP(MO,x+165,y+20,1.2,o.dm||d,Lm)]};
