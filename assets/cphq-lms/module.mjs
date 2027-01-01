@@ -69,14 +69,27 @@ export function learningModule(tree,api,path,{ref,meta,format,map,domainParts=[]
     ${heading(name,key?'h4':'h3')}${items.map(row).join('')}</details>`:''
   // Syllabus entries name the cards. Only resolved activities make a card
   // available. Existing steps without a lesson code belong to the original map.
-  const primary={entry:lesson,items:[]}
+  const primary={entry:lesson,items:[],part:subdomain}
   const lessons=new Map([[lesson.code,primary]])
-  const prefix=domain.code+'.'+subdomain.code+'.'
-  for(const entry of Array.isArray(plan.upcomingLessons)?plan.upcomingLessons:[]){
-    if(typeof entry?.code!=='string'||!entry.code.startsWith(prefix)||
-      !/^[1-9]\d*$/.test(entry.code.slice(prefix.length))||lessons.has(entry.code)||!entry.ar||!entry.en)continue
-    lessons.set(entry.code,{entry,items:[]})
+  // Additional subdomains come from this domain's syllabus, not from an
+  // activity's translated title. Keep their cards out of the original path.
+  const parts=new Map([[subdomain.code,subdomain]])
+  for(const part of Array.isArray(domainParts)?domainParts:[]){
+    const code=String(part?.topics?.[0]?.code||'').split('.')[1]
+    if(!/^[A-Z]$/.test(code||'')||parts.has(code)||!part.ar||!part.en||
+      !Array.isArray(part.topics)||!part.topics.every(x=>typeof x?.code==='string'&&x.code.startsWith(domain.code+'.'+code+'.')))continue
+    parts.set(code,{...part,code})
   }
+  for(const entry of Array.isArray(plan.upcomingLessons)?plan.upcomingLessons:[]){
+    if(typeof entry?.code!=='string'||lessons.has(entry.code)||!entry.ar||!entry.en)continue
+    const [domainCode,partCode,number]=entry.code.split('.')
+    const part=parts.get(partCode)
+    if(!part||domainCode!==domain.code||entry.code!==domainCode+'.'+partCode+'.'+number||
+      !/^[1-9]\d*$/.test(number)||
+      (part!==subdomain&&!part.topics.some(x=>x.code===entry.code)))continue
+    lessons.set(entry.code,{entry,items:[],part})
+  }
+  const cardsFor=part=>Array.from(lessons.values()).filter(card=>card.part===part)
   const lessonFor=item=>lessons.get(item.spec?.lessonCode)||primary
   for(const item of steps)lessonFor(item).items.push(item)
   const materialsTitle=t('الخرائط ودراسة الحالة والمرفقات','Maps, case study and resources')
@@ -114,23 +127,25 @@ export function learningModule(tree,api,path,{ref,meta,format,map,domainParts=[]
       <div>${actions}${owner?`<a href="/cphq-course-admin.html?lang=${t('ar','en')}&amp;session=${encodeURIComponent(entry.code)}">${icon(files.length?'edit':'plus')}${files.length?t('إدارة ملفات الدرس','Manage files'):t('إضافة ملف للدرس','Add a session file')}</a>`:''}</div>
     </details>`
   }
-  function planned(compact){
+  function additionalParts(compact,renderCard){
     const tag=compact?'h4':'h2'
-    return domainParts.map(part=>{
-      const code=part.topics?.[0]?.code?.split('.')[1]
-      if(!/^[A-Z]$/.test(code||'')||code===subdomain.code||!part.ar||!part.en||
-        !part.topics.every(x=>x.code?.startsWith(domain.code+'.'+code+'.')))return ''
-      return `<details class="${compact?'module-jumps':'strategy-card'} is-planned" data-subdomain="${code}" data-fold="outline-${code}">
+    return Array.from(parts.values()).filter(part=>part!==subdomain).map(part=>{
+      const {code}=part
+      const cards=cardsFor(part).filter(card=>card.items.length)
+      const covered=new Set(cards.flatMap(({entry})=>[entry.code,...String(entry.displayCode||'').split(/\s*\+\s*/)]))
+      const pending=part.topics.filter(x=>!covered.has(x.code))
+      const planned=t('ضمن الخطة','Planned')
+      return `<details class="${compact?'module-jumps':'strategy-card'}${cards.length?'':' is-planned'}" data-subdomain="${code}" data-fold="outline-${code}"${cards.length?' open':''}>
         <summary><${tag}><span class="subdomain-label">${t('المجال الفرعي','Subdomain')} <bdi dir="ltr">${format(domain.code)}.${code}</bdi></span>
-          ${pair(part)}<span class="subdomain-planned">${t('ضمن الخطة','Planned')}</span></${tag}>${icon('down')}</summary>
-        <p>${t('موضوعات هذا المجال الفرعي لم تُنشر دروسها بعد.','Lessons for these topics have yet to be published.')}</p>
-        <ol>${part.topics.map(x=>`<li><bdi dir="ltr">${format(x.code)}</bdi> · ${format(t(x.ar,x.en))}</li>`).join('')}</ol>
+          ${pair(part)}${cards.length?'':`<span class="subdomain-planned">${planned}</span>`}</${tag}>${icon('down')}</summary>
+        ${cards.map(renderCard).join('')}
+        ${pending.length?`<p>${cards.length?planned:t('موضوعات هذا المجال الفرعي لم تُنشر دروسها بعد.','Lessons for these topics have yet to be published.')}</p>
+        <ol>${pending.map(x=>`<li><bdi dir="ltr">${format(x.code)}</bdi> · ${format(t(x.ar,x.en))}</li>`).join('')}</ol>`:''}
       </details>`
     }).join('')
   }
   function lessonCard(){
     const attachments=()=>group(materialsTitle,[...resources,extras],false,'materials')
-    if(!steps.length)return attachments()
     const card=lessonData=>{
       const {entry,items}=lessonData
       const code=format(entry.code),head=lessonHead(lessonData,'h3')
@@ -144,11 +159,12 @@ export function learningModule(tree,api,path,{ref,meta,format,map,domainParts=[]
         </div>
       </details>`
     }
+    if(!steps.length)return attachments()+additionalParts(false,card)
     return `<details class="strategy-card" data-subdomain="${format(subdomain.code)}" data-fold="subdomain" open>
       <summary><h2><span class="subdomain-label">${subLabel}</span>${pair(subdomain)}</h2>${icon('down')}</summary>
-      ${Array.from(lessons.values(),card).join('')}
+      ${cardsFor(subdomain).map(card).join('')}
       ${primary.items.length?'':attachments()}
-    </details>`
+    </details>${additionalParts(false,card)}`
   }
   function render(){
     const last=progress.last()
@@ -194,7 +210,7 @@ export function learningModule(tree,api,path,{ref,meta,format,map,domainParts=[]
           <small>${notice()} ${t('يشمل الوقت المتبقي الأنشطة الاختيارية.','Remaining time includes optional activities.')}</small>
         </div>
         ${overview.map(row).join('')}
-        ${lessonCard()}${planned(false)}
+        ${lessonCard()}
         ${group(t('دروس أخرى','Other lessons'),other)}
       </section>
     </div>`
@@ -231,8 +247,8 @@ export function learningModule(tree,api,path,{ref,meta,format,map,domainParts=[]
           ${separate?overview.map(jump).join(''):''}
           ${separate&&steps.length?`<details class="module-jumps" data-subdomain="${format(subdomain.code)}" open>
             <summary><h4>${subLabel}${pair(subdomain)}</h4>${icon('down')}</summary>
-            ${Array.from(lessons.values(),navCard).join('')}
-          </details>${planned(true)}`:''}
+            ${cardsFor(subdomain).map(navCard).join('')}
+          </details>${additionalParts(true,navCard)}`:''}
         </details>
         ${!separate&&practice?grade(practice)+`<a class="module-shortcut" ${ref(practice)}>${icon('quiz')}${format(label(practice))}</a>`:''}
         ${references}
@@ -243,11 +259,10 @@ export function learningModule(tree,api,path,{ref,meta,format,map,domainParts=[]
     const form=menu.querySelector('.module-search'),input=form.querySelector('input')
     const results=menu.querySelector('.module-results'),links=menu.querySelector('.module-menu-default')
     const names=pair=>[pair?.ar,pair?.en,pair?.code,pair?.displayCode]
-    const topic=[domain,subdomain].flatMap(names)
     const entries=[...(start&&!separate?[start]:[]),home,...activities,...other,...resources,extras,...archive].map(i=>{
       const words=[label(i),...names(i.spec||plan.labels?.[i.id]),kindName(i)]
-      if(i===home||i.step)words.push(...topic)
-      if(i.step)words.push(...names(lessonFor(i).entry))
+      if(i===home)words.push(...[domain,subdomain].flatMap(names))
+      if(i.step)words.push(...[domain,lessonFor(i).part,lessonFor(i).entry].flatMap(names))
       return [i,normalize(words.join(' '))]
     })
     function search(){
