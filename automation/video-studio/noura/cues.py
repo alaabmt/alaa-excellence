@@ -1,5 +1,10 @@
-# effects for «عقاب مهذّب», in recording time; the film runs 1.2x faster
-_a=add;add=lambda t,x,v:_a(t/1.2,x,v)
+# effects for «عقاب مهذّب», written on the scene clock and moved to the voice clock with MAP from story.js
+import re,json
+MAP=json.loads(re.search(r'const MAP=(\[\[.*?\]\]);',open(f'{HERE}/../noura/story.js').read())[1])
+_a=add
+def add(t,x,v):
+    for (a,b),(c,d) in zip(MAP,MAP[1:]):
+        if c>a and b<=t<=d: return _a(a+(c-a)*(t-b)/(d-b),x,v)
 for t in (.2,.5,.8): whoosh(t,.16,.25)
 pop(1.0);steps(1.25,1.95,.2,.5);whoosh(1.85,.2,.6);thud(2.04,1.3);click(2.06,500,.4);whoosh(2.1,.6,.4)
 for i in range(6): ding(3.1+i*.14,.16)
@@ -18,9 +23,10 @@ steps(43.4,45.4,.3,.3)
 for t in np.arange(43.1,45.3,.5): click(t,2600,.08)
 whoosh(45.55,.25,.35);thud(46.8,.4)
 heart(48,49.3);whoosh(49.5,.3,.5);thud(50.02,1.5);click(50.03,280,.5);steps(50.4,51.2,.22,.4)
-whoosh(51.25,.4,.4);pop(51.5);pop(51.68);pop(51.86);thud(52.9,.3);ding(53.22,.35);ding(53.6,.4)
-whoosh(55.2,.5,.35);ding(55.85,.25);pop(57.15)
-for i in range(11): click(57.95+i*.125,1700 if i%2 else 1300,.28)
+whoosh(51.25,.4,.4);pop(51.5);pop(51.68);pop(51.86);thud(52.9,.3);pass
+for i in range(21): click(53.0+i*.045,1200+i*45,.14)
+ding(54.0,.3)
+whoosh(54.35,.8,.3);ding(55.2,.35);pop(55.65);ding(56.12,.3)
 pop(59.5);ding(59.95,.2);click(61.0,900,.6);ding(61.05,.5)
 b=np.tanh(b*.8)*.8
 # soft pad under the voice: slow warm chords, gentle edges, no percussion
@@ -28,6 +34,6 @@ def pad(a,z,notes,v):
     q=T(z-a);e=np.minimum(1,np.minimum(q/1.6,(z-a-q)/1.8)).clip(0);x=sum(np.sin(2*np.pi*f*q+.4*np.sin(2*np.pi*.17*q+i))+.25*np.sin(2*np.pi*2.003*f*q) for i,f in enumerate(notes));_a(a,x*e*e*(3-2*e),v)
 C={'C':(130.8,196,261.6,329.6),'F':(174.6,220,261.6,349.2),'Am':(110,220,261.6,329.6),'Em':(123.5,164.8,246.9,329.6),'Dm':(146.8,220,293.7,349.2),'G':(98,196,246.9,293.7)}
 for i,c in enumerate(['C','Am','F','Am','Dm','F','C','Am','Dm','Em','F','Am','C','F','C']):
-    a=i*3.55-.4
+    a=i*3.7-.4
     if a<V+1: pad(max(0,a),min(V+1.7,a+4.9),C[c],.034)
 pop=lambda *a:None
