@@ -26,6 +26,6 @@
 
 | Item | Status | Link |
 |---|---|---|
-| Website article | Draft PR, not published | — |
-| Arabic LinkedIn post | Not published | — |
-| English LinkedIn post | Not published | — |
+| Website article | Published 2026-12-31 (PR #361) | https://tamayuz10x.com/article-oe-evidence-medication-reconciliation.html |
+| Arabic LinkedIn post | Not published — the owner asked for the article only (2026-12-31) | — |
+| English LinkedIn post | Not published — the owner asked for the article only (2026-12-31) | — |
