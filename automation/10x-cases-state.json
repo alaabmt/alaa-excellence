@@ -7,100 +7,31 @@
   "branch": "main",
   "website": "https://tamayuz10x.com",
   "timezone": "Asia/Dubai",
-  "updated_at": "2026-12-31T03:50:00Z",
-  "workflow_status": "completed",
-  "current_stage": "completed",
+  "updated_at": "2027-01-01T07:04:38Z",
+  "workflow_status": "blocked",
+  "current_stage": "final_quality_gate",
   "run_lease": null,
   "current_item": {
-    "slug": "case-abu-dhabi-invisible-customs",
-    "artifact_root": "automation/10x-cases/case-abu-dhabi-invisible-customs/",
+    "slug": "case-bahrain-sijilat-commercial-registration",
+    "artifact_root": "automation/10x-cases/case-bahrain-sijilat-commercial-registration/",
     "mode": "daily_production",
-    "requested_at": "2026-12-31T03:26:56Z",
-    "candidate_status": "published",
-    "standards_sha": "c7e0df35a011959bad5ad846673d0462aa7a96c8",
+    "requested_at": "2027-01-01T07:00:06Z",
+    "candidate_status": "draft_saved_quality_gate_open",
+    "standards_sha": "76f3fe8aa92c6c8de607d16b7069af13d0eea3ba",
     "artifacts": [
-      "automation/10x-cases/case-abu-dhabi-invisible-customs/candidate-notes.md",
-      "automation/10x-cases/case-abu-dhabi-invisible-customs/evidence-pack.md",
-      "automation/10x-cases/case-abu-dhabi-invisible-customs/backcasting-and-10x-analysis.md",
-      "automation/10x-cases/case-abu-dhabi-invisible-customs/draft-ar.md",
-      "automation/10x-cases/case-abu-dhabi-invisible-customs/draft-en.md",
-      "automation/10x-cases/case-abu-dhabi-invisible-customs/company-insider-critique.md",
-      "automation/10x-cases/case-abu-dhabi-invisible-customs/bilingual-parity.md",
-      "automation/10x-cases/case-abu-dhabi-invisible-customs/quality-review.md",
-      "automation/10x-cases/case-abu-dhabi-invisible-customs/publication-spec.json",
-      "automation/10x-cases/case-abu-dhabi-invisible-customs/flow-metrics.json",
-      "automation/10x-cases/case-abu-dhabi-invisible-customs/corrective-backcasting-and-10x-analysis.md",
-      "automation/10x-cases/case-abu-dhabi-invisible-customs/reconciliation-report-2026-12-31.md",
-      "automation/10x-cases/case-abu-dhabi-invisible-customs/publication-report.md",
-      "automation/10x-cases/case-abu-dhabi-invisible-customs/cycle-report-2026-12-31.md",
-      "automation/10x-cases/case-abu-dhabi-invisible-customs/manual-release-evidence.md"
+      "automation/10x-cases/case-bahrain-sijilat-commercial-registration/candidate-notes.md",
+      "automation/10x-cases/case-bahrain-sijilat-commercial-registration/evidence-pack.md",
+      "automation/10x-cases/case-bahrain-sijilat-commercial-registration/backcasting-and-10x-analysis.md",
+      "automation/10x-cases/case-bahrain-sijilat-commercial-registration/draft-ar.md",
+      "automation/10x-cases/case-bahrain-sijilat-commercial-registration/draft-en.md",
+      "automation/10x-cases/case-bahrain-sijilat-commercial-registration/company-insider-critique.md",
+      "automation/10x-cases/case-bahrain-sijilat-commercial-registration/bilingual-parity.md",
+      "automation/10x-cases/case-bahrain-sijilat-commercial-registration/quality-review.md",
+      "automation/10x-cases/case-bahrain-sijilat-commercial-registration/flow-metrics.json"
     ],
-    "publishing": {
-      "status": "published",
-      "date": "2026-12-31",
-      "initial_publication_commit": "4d24eb84536782320e142a08f95e123ec7ebff14",
-      "final_deployed_commit": "48c12f4863a8bfe156c3b35e526d31ca42abd353",
-      "arabic_url": "https://tamayuz10x.com/case-abu-dhabi-invisible-customs.html",
-      "english_url": "https://tamayuz10x.com/en/case-abu-dhabi-invisible-customs.html",
-      "actions": [
-        {
-          "id": 52896038977,
-          "name": "Site health QA",
-          "head": "48c12f4863a8bfe156c3b35e526d31ca42abd353",
-          "conclusion": "success"
-        },
-        {
-          "id": 52896038998,
-          "name": "Article date integrity",
-          "head": "48c12f4863a8bfe156c3b35e526d31ca42abd353",
-          "conclusion": "success"
-        },
-        {
-          "id": 52896039021,
-          "name": "Validate article editorial disclaimer",
-          "head": "48c12f4863a8bfe156c3b35e526d31ca42abd353",
-          "conclusion": "success"
-        },
-        {
-          "id": 52896039003,
-          "name": "Maintain sitemap and crawlability",
-          "head": "48c12f4863a8bfe156c3b35e526d31ca42abd353",
-          "conclusion": "success"
-        },
-        {
-          "id": 52896039035,
-          "name": "Generate social share cards",
-          "head": "48c12f4863a8bfe156c3b35e526d31ca42abd353",
-          "conclusion": "success"
-        },
-        {
-          "id": 52896039054,
-          "name": "Arabic editorial gate",
-          "head": "48c12f4863a8bfe156c3b35e526d31ca42abd353",
-          "conclusion": "success"
-        },
-        {
-          "id": 52896038306,
-          "name": "pages build and deployment",
-          "head": "48c12f4863a8bfe156c3b35e526d31ca42abd353",
-          "conclusion": "success"
-        }
-      ],
-      "live_verification": {
-        "date": "2026-12-31",
-        "arabic": true,
-        "english": true,
-        "index_ar": true,
-        "canonical_hreflang": true,
-        "official_pillars_ar": 8,
-        "official_pillars_en": 8,
-        "cover_dimensions": "1200x630",
-        "tts": "pending"
-      }
-    },
     "quality_review": {
-      "status": "PASS",
-      "path": "automation/10x-cases/case-abu-dhabi-invisible-customs/quality-review.md"
+      "path": "automation/10x-cases/case-bahrain-sijilat-commercial-registration/quality-review.md",
+      "status": "STOP_source_and_video_verification_incomplete"
     }
   },
   "stage_order": [
@@ -142,21 +73,17 @@
     "duplicate_rule": "Check the checkpoint, repository records, intended artifacts and live destination before publication or delivery.",
     "routine_approval": "Continue without routine editorial approval when authorized; stop for confirmations required by the platform."
   },
-  "next_action": "Next scheduled daily cycle: reconcile any unpublished delivery, check Dubai-date and slug duplicate guards; publish directly after other gates pass. No routine audible TTS verification or retry under the owner waiver of 2026-12-31. Do not republish today's completed case.",
+  "next_action": "Resume Sijilat at final_quality_gate; reconcile dates/no duplicate, verify direct official sources and official briefing and video suitability, re-evaluate qualified evidence, refresh editorial attestation/date and use manual_qa if suitable video. Require actual bilingual JPEG/mobile and technical gates before publication. Read quality-review.md.",
   "last_run": {
     "mode": "daily_primary",
-    "date": "2026-12-31",
-    "status": "completed",
-    "started_at": "2026-12-31T03:26:56Z",
-    "starting_head": "95ddda360d31c915093013f4f359414fb1944176",
-    "last_checkpoint": "completed",
-    "current_item": "case-abu-dhabi-invisible-customs",
-    "initial_publication_commit": "4d24eb84536782320e142a08f95e123ec7ebff14",
-    "final_deployed_commit": "48c12f4863a8bfe156c3b35e526d31ca42abd353",
-    "actions_status": "success",
-    "pages_status": "success",
-    "live_verification": "verified",
-    "pending_tts": true
+    "date": "2027-01-01",
+    "status": "blocked",
+    "scheduled_for": "2027-01-01T07:00:00Z",
+    "started_at": "2027-01-01T06:56:49.738407Z",
+    "starting_head": "76f3fe8aa92c6c8de607d16b7069af13d0eea3ba",
+    "last_checkpoint": "bilingual_parity",
+    "current_item": "case-bahrain-sijilat-commercial-registration",
+    "blocker": "Direct opening of multiple primary/press sources failed; WTO page screenshot failed; relevant official video metadata found but playback/embedding suitability not confirmed. No candidate technical or visual QA yet. Do not publish or attest no suitable video."
   },
   "last_completed_item": {
     "slug": "case-abu-dhabi-invisible-customs",
@@ -164,14 +91,20 @@
     "status": "published",
     "commit": "48c12f4863a8bfe156c3b35e526d31ca42abd353"
   },
-  "run_date": "2026-12-31",
+  "run_date": "2027-01-01",
   "completed_stages": [
     "capability_check",
     "load_checkpoint",
     "duplicate_check",
-    "candidate_scan"
+    "candidate_scan",
+    "evidence_pack",
+    "backcasting_and_10x_analysis",
+    "arabic_draft",
+    "company_insider_critique",
+    "english_draft",
+    "bilingual_parity"
   ],
-  "blocker": null,
+  "blocker": "Direct opening of multiple primary/press sources failed; WTO page screenshot failed; relevant official video metadata found but playback/embedding suitability not confirmed. No candidate technical or visual QA yet. Do not publish or attest no suitable video.",
   "pending_tts": [],
   "content_cycle_resolution": "published_live_content_verified_followups_open",
   "previous_blocker": {
@@ -483,15 +416,12 @@
     }
   ],
   "daily_content_cycle": {
-    "date": "2026-12-31",
-    "status": "completed",
-    "slug": "case-abu-dhabi-invisible-customs",
-    "slugs": [
-      "case-abu-dhabi-invisible-customs"
-    ],
-    "published": true,
-    "publication_write_detected": true,
-    "final_deployed_commit": "48c12f4863a8bfe156c3b35e526d31ca42abd353"
+    "date": "2027-01-01",
+    "status": "blocked",
+    "slug": "case-bahrain-sijilat-commercial-registration",
+    "slugs": [],
+    "published": false,
+    "publication_write_detected": false
   },
   "last_published_item": {
     "slug": "case-uae-mohre-ai-work-permit-quota-allocation",
@@ -751,6 +681,17 @@
       "flow_metrics": "automation/10x-cases/case-abu-dhabi-invisible-customs/flow-metrics.json",
       "quality": "FAIL content and technical on observed publication commit; live NOT VERIFIED",
       "pilot": "exclude incomplete cycle from latency sample"
+    },
+    {
+      "date": "2027-01-01",
+      "slug": "case-bahrain-sijilat-commercial-registration",
+      "result": "draft_saved_release_blocked",
+      "published_count": 0,
+      "lease_to_live_seconds": null,
+      "start_to_live_seconds": null,
+      "flow_metrics": "automation/10x-cases/case-bahrain-sijilat-commercial-registration/flow-metrics.json",
+      "quality": "Source/video checks open; no candidate QA or publication",
+      "pilot": "incomplete cycle; exclude from published latency sample"
     }
   ],
   "owner_audio_verification_policy": {
