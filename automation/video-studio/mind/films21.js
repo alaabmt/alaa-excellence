@@ -26,7 +26,7 @@ function W21(c,w,k,t,d,pose,fl=1690){return ac(c,w(t),k,d,L9(pose),{fl,walk:w,pa
 // barn scenes
 const MP21=[[150,1],[320,1],[800,-1],[975,-1],[560,-1]],mic21=(t,i,x,y,k,d,L,o)=>beast([MO1,MO2,{...MO1,seed:9},{...MO2,seed:12},{...MO1,seed:14}][i%5],x,y,k,d,L,o);
 const TH={fat:.7,brow:-.7};
-FILMS.emptybowl=()=>{TITLE='باب مفتوح ووعاء فارغ';COV=[52,96];
+FILMS.emptybowl=()=>{TITLE='باب مفتوح ووعاء فارغ';COV=[51.3,96];
  const B0=[560,1640];
  S(0,t=>{const B=4.3;if(t<B)CW(t,key(t,[[0,1.0],[.1,1.12,'e',4]]),key(t,[[0,640],[1.2,540,'e',1]]),1300,0,()=>{bgW('barn');MP21.slice(0,4).forEach(([x,d],i)=>mic21(t,i,x,1630+(i%2)*40,1.3,d,[[0,{brow:-.5,ly:.4,lx:.6}],[1+i*.3,{brow:-.8,ly:.6,lx:.6,eye:1.1,...TH}]]));bowl(...B0,1.5,.0,t);if(t>1.3)arrow17([700,1120],[860,1050],pu(t,1.4),'#8fb84a')});
   else CW(t,key(t,[[B,1.0],[B+.1,1.1,'e',2.6]]),500,1300,0,()=>{bgW('barn');beast(CATB,360,1650,1.9,1,[[B,{dn:1,eye:.5,brow:-.3,sm:-.1,hy:10}],[5.6,{dn:1,eye:1,brow:-.3,lx:.8,hy:-8}]])})});
