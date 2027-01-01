@@ -48,4 +48,4 @@ const closing=(A,o)=>{const use=()=>{for(const k in NV)delete NV[k];Object.assig
   g.save();g.clip(E(c[0]+60,c[1],118,118));g.translate(c[0]+60,c[1]);g.scale(1.35,1.35);g.translate(-c[0]-60,-c[1]);gear(560,930,280,-.1,1);g.restore();lens([c[0]+60,c[1]],1.14,-.5);
   act10(A,210,1700,1.5,1,[[0,{brow:-.3,sm:.1,lx:.9,ly:-.2,hF:[120,-30],hB:[-60,130]}],[o[2]+.78,{...SHO,op:.5,lx:.9,ly:-.3,hF:[140,-40],hB:[-120,60]}]]);if(hit)spark([c[0]+60,c[1]],168,t,8,REDD)})});
  put(o[3],'plant',54.25,1.0);put(o[4],'mirror',55.65,.8);put(o[5],'cta',59.4,1.0)};
-const FILMS={};let COV=[2,11];
+const FILMS={},WARM=[];let COV=[2,11];
