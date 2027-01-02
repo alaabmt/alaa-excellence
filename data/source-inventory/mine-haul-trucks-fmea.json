@@ -1,0 +1,79 @@
+{
+  "slug": "mine-haul-trucks-fmea",
+  "source": {
+    "doi": "10.47398/vyk1jz24",
+    "title": "Improving Maintenance Strategy for Scania P410-HT Using DMAIC at PT. KPP INDE Jobsite",
+    "full_text_read": true,
+    "full_text_origin": "Journal PDF (9 journal pages)",
+    "supplementary_opened": [],
+    "supplementary_missing": [
+      "No supplementary files used"
+    ],
+    "inventory_updated": "2027-01-02"
+  },
+  "items": [
+    {
+      "id": "Table 1",
+      "type": "table",
+      "title_original": "Fleet Availability and KPI Performance (Jul-Dec 2023)",
+      "page_or_location": "ILTEK 2026;21(2):708-716",
+      "importance": "supporting",
+      "license": "CC BY-SA 4.0 (open access; reuse with attribution, share alike)",
+      "placement": null,
+      "treatment": "summarized",
+      "verification": "verified-values",
+      "notes": "Availability 88.91 here, 87.84 in Table 4; the difference is reported as an observation.",
+      "exclusion_reason": "Other truck models are not needed."
+    },
+    {
+      "id": "Table 2",
+      "type": "table",
+      "title_original": "Pareto Analysis of Downtime Contributors (Sept-Dec 2023)",
+      "page_or_location": "ILTEK 2026;21(2):708-716",
+      "importance": "core",
+      "license": "CC BY-SA 4.0 (open access; reuse with attribution, share alike)",
+      "placement": null,
+      "treatment": "summarized",
+      "verification": "verified-values",
+      "notes": "42, 33, 14, 7, 4 percent; top three add up to 89, the text says 80.",
+      "exclusion_reason": "Shares given in one sentence."
+    },
+    {
+      "id": "Table 3",
+      "type": "table",
+      "title_original": "FMEA Results for Critical Failure Modes",
+      "page_or_location": "ILTEK 2026;21(2):708-716",
+      "importance": "core",
+      "license": "CC BY-SA 4.0 (open access; reuse with attribution, share alike)",
+      "placement": "source-table-3",
+      "treatment": "translated",
+      "verification": "verified-values",
+      "notes": "378, 240, 175, 112; products recalculated and match."
+    },
+    {
+      "id": "Table 4",
+      "type": "table",
+      "title_original": "KPI Performance Before vs After Improvement",
+      "page_or_location": "ILTEK 2026;21(2):708-716",
+      "importance": "core",
+      "license": "CC BY-SA 4.0 (open access; reuse with attribution, share alike)",
+      "placement": "source-table-4",
+      "treatment": "translated",
+      "verification": "verified-values",
+      "notes": "87.84->94.09; 87->124; 9->4; 15->7."
+    },
+    {
+      "id": "Figure 1",
+      "type": "figure",
+      "title_original": "Ishikawa Diagram",
+      "page_or_location": "ILTEK 2026;21(2):708-716",
+      "importance": "supporting",
+      "license": "CC BY-SA 4.0 (open access; reuse with attribution, share alike)",
+      "placement": null,
+      "treatment": "summarized",
+      "verification": "opened",
+      "notes": "Headlamps below 400 h and gearbox failures are in the figure and not in Table 3.",
+      "exclusion_reason": "Described in text."
+    }
+  ]
+}
