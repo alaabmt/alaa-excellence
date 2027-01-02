@@ -18,8 +18,8 @@ function refCard(){backCard();outlined('المراجع العلمية',540,620,8
 let grain;function finish(){const v=g.createRadialGradient(540,1050,520,540,1000,1300);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(30,10,20,.5)');g.fillStyle=v;g.fillRect(0,0,W,H);
  if(!grain){grain=document.createElement('canvas');grain.width=grain.height=400;const ng=grain.getContext('2d'),id=ng.createImageData(400,400);s=5;for(let i=0;i<id.data.length;i+=4){const q=80+R()*170;id.data.set([q,q,q,255],i)}ng.putImageData(id,0,0)}
  g.save();g.globalCompositeOperation='overlay';g.globalAlpha=.18;g.fillStyle=g.createPattern(grain,'repeat');g.fillRect(0,0,W,H);g.restore()}
-const spot=(x,y,a)=>{const r=g.createRadialGradient(x,y,160,x,y,900);r.addColorStop(0,'rgba(0,0,0,0)');r.addColorStop(1,`rgba(12,6,22,${a})`);g.fillStyle=r;g.fillRect(0,0,W,H)};
-const dim=a=>{g.fillStyle=`rgba(24,12,30,${a})`;g.fillRect(0,0,W,H)};
+let spot=(x,y,a)=>{a*=window.SOFT||1;const r=g.createRadialGradient(x,y,160,x,y,900);r.addColorStop(0,'rgba(0,0,0,0)');r.addColorStop(1,`rgba(12,6,22,${a})`);g.fillStyle=r;g.fillRect(0,0,W,H)};
+const dim=a=>{a*=window.SOFT||1;g.fillStyle=`rgba(24,12,30,${a})`;g.fillRect(0,0,W,H)};
 function cam(z,cx,cy,fn){g.save();g.translate(540,960);g.scale(z,z);g.translate(-clamp(cx,540/z,1080-540/z),-clamp(cy,960/z,1920-960/z));fn();g.restore()}
 const who=(id,x,y,k,o={})=>{const t=window.T,open=o.talk||0;person(CAST[id],{x,y,k,...o,open:open>.5?1:open>.15?.5:0,blink:o.shut||((t+x*.011)%3.7)<.11,bob:Math.sin(t*2.1+x)*3,tilt:(o.tilt||0)+(open>.1?Math.sin(t*9)*.02:Math.sin(t*1.3+x)*.01)})};
 const SEAT={rookie:140,science:405,boss:675,math:940};

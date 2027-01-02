@@ -10,7 +10,7 @@ function bubble(x,y,rx,ry,tx,ty,a,fn){if(a<=0)return;g.save();g.translate(x,y);c
 function world(m,z,cx,cy,actors,o={}){const L=land(m);view(z,cx,cy,.12,()=>put(L.sky));view(z,cx,cy,.35,()=>put(L.far));view(z,cx,cy,1,()=>{put(L.mid);actors()});view(z,cx,cy,1.5,()=>put(L.near));
  if(m==='desert'){for(let i=0;i<60;i++){const x=(i*197+window.T*(60+i%5*30))%1300-100,y=900+(i*83%800);g.globalAlpha=.3;fill(E(x,y+Math.sin(window.T*2+i)*14,3+i%4,2+i%3),'#fff0c8')}g.globalAlpha=1}
  if(o.dim){g.fillStyle=`rgba(24,12,30,${o.dim})`;g.fillRect(0,0,W,H)}}
-const spot=(x,y,a)=>{const r=g.createRadialGradient(x,y,160,x,y,900);r.addColorStop(0,'rgba(0,0,0,0)');r.addColorStop(1,`rgba(12,6,22,${a})`);g.fillStyle=r;g.fillRect(0,0,W,H)};
+let spot=(x,y,a)=>{a*=window.SOFT||1;const r=g.createRadialGradient(x,y,160,x,y,900);r.addColorStop(0,'rgba(0,0,0,0)');r.addColorStop(1,`rgba(12,6,22,${a})`);g.fillStyle=r;g.fillRect(0,0,W,H)};
 const act=(kind,x,y,k,o={})=>actor(kind,{x,y,k,t:window.T,...o});
 // the company on the road, walking right (lion in the middle)
 const troop=(t,o={})=>{const w=o.still?null:t*(o.speed||6.2),m=o.mood||'sad',dx=o.dx||0;const q=a=>w==null?null:w+a;
