@@ -53,5 +53,5 @@
 درس: توقيت الكلمات يُستخرج هنا دون رصيد بواسطة transcribe_local.py، وعند نفاد الرصيد يسلّم المالك نصًا وأمرًا صوتيًا واحدًا ليسجّل في مكان آخر.
 
 ### الحلقة 5 — شاحنات موقع التعدين (2 يناير 2027): النص جاهز، والصوت ينتظر المالك
-المقال: article-preventive-engineering-mine-haul-trucks-fmea (مسودة). رصيد ElevenLabs 50 وحدة، فسُلّم المالك أمرًا صوتيًا واحدًا (voice_command_ar.txt). بعد وصول الملف يُنتج الفيديو على نموذج episodes/04-jackfruit دون ضجيج خلفية.
+المقال: article-preventive-engineering-mine-haul-trucks-fmea (نُشر في 2 يناير 2027 بموافقة المالك، PR 395). رصيد ElevenLabs 50 وحدة، فسُلّم المالك أمرًا صوتيًا واحدًا (voice_command_ar.txt). بعد وصول الملف يُنتج الفيديو على نموذج episodes/04-jackfruit دون ضجيج خلفية.
 دراسة مستبعدة: JUTIN 9(2) DOI 10.31004/jutin.v9i2.58974، عنوانها عن FMEA والنص المنشور عن PDCA وحده.
